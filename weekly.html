@@ -60,6 +60,17 @@
   footer{padding:34px 0 56px;border-top:1px solid var(--line);
     color:var(--muted);font-size:.95rem;text-align:center}
   @media (max-width:560px){h1{font-size:1.8rem}body{font-size:17px}}
+
+  /* UX pass 2026-12-14 */
+  a:focus-visible,summary:focus-visible{outline:3px solid var(--accent2,#b57e1e);outline-offset:2px;border-radius:3px}
+  nav a{display:inline-block;padding:8px 6px}
+  .skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px 14px;z-index:9}
+  .hero-plain{font-size:1.22rem;max-width:640px;margin:0 auto 18px}
+  .cta.big{font-size:1.08rem;padding:15px 28px;border-radius:10px}
+  details{border:1px solid var(--line,#e6e0d3);border-radius:10px;padding:14px 18px;margin:0 0 10px;background:var(--card,#fff)}
+  summary{cursor:pointer;font-weight:bold;padding:4px 0}
+  details p{margin-top:10px}
+  @media (max-width:560px){nav a{margin:0 2px}.cta{display:block;text-align:center;margin:8px 0}}
 </style>
 <link rel="canonical" href="https://theopenring.org/weekly.html">
 </head>
@@ -68,17 +79,7 @@
 <div class="wrap">
 <header>
   <div class="ring" aria-hidden="true"></div>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="story.html">Day-one story</a>
-    <a href="students.html">Students</a>
-    <a href="researchers.html">Researchers</a>
-    <a href="weekly.html">Weekly</a>
-    <a href="calibration.html">Calibration</a>
-    <a href="index.html#services">Services</a>
-    <a href="index.html#issue">Issue a claim</a>
-    <a href="https://github.com/RudyRH247/the-open-ring">GitHub</a>
-  </nav>
+  <nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#verify-free"><strong>Verify free</strong></a><a href="uses.html">Ways to use</a><a href="students.html">Students</a><a href="researchers.html">Researchers</a><a href="calibration.html">Calibration</a><a href="weekly.html">Weekly</a><a href="https://github.com/RudyRH247/the-open-ring">GitHub</a></nav>
 </header>
 <main>
 <p class="muted">Verified Claims Weekly · Issue #1 · free in full</p>
@@ -153,6 +154,5 @@
   <p><em>The ring stays open.</em></p>
 </footer>
 </div>
-<footer><p><a href="terms.html">Terms of service &amp; disclaimers</a> · Verification is recomputation, not truth certification. Payment buys the check, never the verdict.</p></footer>
-</body>
+<footer><p><a href="terms.html">Terms of service &amp; disclaimers</a> · Verification is recomputation, not truth certification.</p></footer></body>
 </html>
