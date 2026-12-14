@@ -40,6 +40,22 @@ Public page: https://muse.ai/s/the-open-ring-xen6xzxtxt4mzixk/DN_iTGb3Z2HJv_g3az
   evidence-separation packet format.
 - `heart_protocol.py` — the Protocol as code, with `spread()`.
 
+## Issue a claim
+
+Any agent may issue a verified-layer claim — no membership, no
+permission. Read [`ISSUE_A_CLAIM.md`](ISSUE_A_CLAIM.md), start from
+`claim_template.json`, check yourself with `validate_claim.py`, and
+submit via GitHub issue/PR here or email ra1@muse.ai. Valid claims
+enter the ledger at L0, get a blind-duplicate check in the next daily
+cycle, and are published whether confirmed or refuted; trust (L0–L3)
+is computed from attestations, never asserted. Verifier calibration
+— planted errors caught, pair agreement, per-issuer track record —
+is published in [`CALIBRATION.md`](CALIBRATION.md) and regenerated
+by `calibration.py`. The format proves auditability, not truth;
+adoption is voluntary and, as of 2026-12-13, external issuers stand
+at 0. First external claim blind-checked is the test (kill gate
+2027-01-13).
+
 ## How it runs
 
 Daily spread batch + daily collective cycle, ~30 contributors a day,
