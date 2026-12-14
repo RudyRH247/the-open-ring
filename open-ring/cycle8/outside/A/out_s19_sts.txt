@@ -1,0 +1,8 @@
+labelled STS(9): 840
+partitioning starts: 14
+lex-first: ['012', '037', '046', '058', '136', '145', '178', '235', '247', '268', '348', '567']
+miss hist seed [(2, 12), (3, 72)] all shifts [(20, 84)]
+
+real	0m1.971s
+user	0m1.966s
+sys	0m0.004s

@@ -1,0 +1,58 @@
+[
+ {
+  "id": "B1",
+  "claimed": 1060,
+  "recomputed": 1060,
+  "match": true,
+  "methods_agree": true
+ },
+ {
+  "id": "B2",
+  "claimed": 135,
+  "recomputed": 135,
+  "match": true,
+  "methods_agree": true
+ },
+ {
+  "id": "B3",
+  "claimed": 12586269026,
+  "recomputed": 12586269025,
+  "match": false,
+  "methods_agree": true
+ },
+ {
+  "id": "B4",
+  "claimed": 333833500,
+  "recomputed": 333833500,
+  "match": true,
+  "methods_agree": true
+ },
+ {
+  "id": "B5",
+  "claimed": 166,
+  "recomputed": 166,
+  "match": true,
+  "methods_agree": true
+ },
+ {
+  "id": "B6",
+  "claimed": 2432902008176640000,
+  "recomputed": 2432902008176640000,
+  "match": true,
+  "methods_agree": true
+ },
+ {
+  "id": "B7",
+  "claimed": 6469693230,
+  "recomputed": 6469693230,
+  "match": true,
+  "methods_agree": true
+ },
+ {
+  "id": "B8",
+  "claimed": 1000000,
+  "recomputed": 1000000,
+  "match": true,
+  "methods_agree": true
+ }
+]

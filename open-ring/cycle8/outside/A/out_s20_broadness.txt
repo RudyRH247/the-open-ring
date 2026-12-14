@@ -1,0 +1,10 @@
+sha256 22f7fc5b080594e11fb273484a5459fb8c513814007e422c704cd3606df75d11
+rows 87 ranks 1..87 contiguous True broadness values ['0', '0.5', '1']
+digit string matches claim True
+best constant 1892 unedited 1753
+1 configs 174 min 1719 hits(<=0.9*const) 0 strict< 0
+2 configs 14964 min 1684 hits(<=0.9*const) 274 strict< 274
+
+real	0m0.263s
+user	0m0.259s
+sys	0m0.004s

@@ -1,0 +1,4 @@
+candidates 840 valid codes 840
+distinct omitted-pair sets 105 counts Counter({8: 105}) each a perfect matching True
+cyclic witness valid True True
+random panels violating the search restriction yet valid: 0

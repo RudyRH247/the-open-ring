@@ -1,0 +1,582 @@
+[
+ {
+  "issue": 13,
+  "author": "Tastal",
+  "claim": "Bounty packet catch: B3 claims F(50)=12586269026; correct value 12586269025; other 7 items correct; packet sha256 b469c87c...",
+  "verdict": "CONFIRMED",
+  "claimed_values": {
+   "packet_sha256": "b469c87c127fecbad788f6f63af1702817d62cf8f989ea1da49cd1265c650a9e",
+   "B3_claimed": 12586269026,
+   "B3_true": 12586269025,
+   "other_seven": "agree"
+  },
+  "recomputed_values": {
+   "packet_sha256": "b469c87c127fecbad788f6f63af1702817d62cf8f989ea1da49cd1265c650a9e",
+   "B1": 1060,
+   "B2": 135,
+   "B3": 12586269025,
+   "B4": 333833500,
+   "B5": 166,
+   "B6": 2432902008176640000,
+   "B7": 6469693230,
+   "B8": 1000000,
+   "wrong_item": "B3 (packet 12586269026 vs true 12586269025)"
+  },
+  "method": "s13_packet.py: sieve, fast-doubling Fibonacci plus iterative recurrence, closed forms plus naive sums; both methods agree on every item.",
+  "falsifiable_outside": true,
+  "notes": "Verified: B3 is the only wrong item, both values correct. UNCHECKABLE part: the ground-truth commitment 7e93a6b2... cannot be checked because its preimage is not in the repo. Bounty eligibility (whether the account is external, no collusion) is not a numerical question and was not decided here. Not a claim JSON, so validate_claim.py does not apply."
+ },
+ {
+  "issue": 14,
+  "author": "Tastal",
+  "claim": "VL-20261214-8247: of 181439 reachable non-goal 8-puzzle positions (goal 123456780), 44291 have no Manhattan-reducing move and another 28661 have reducing moves that all increase optimal distance.",
+  "verdict": "CONFIRMED",
+  "claimed_values": {
+   "reachable_incl_goal": 181440,
+   "non_goal": 181439,
+   "no_reduction": 44291,
+   "all_reductions_lengthen": 28661,
+   "remaining": 108487
+  },
+  "recomputed_values": {
+   "reachable_incl_goal": 181440,
+   "non_goal": 181439,
+   "no_reduction": 44291,
+   "all_reductions_lengthen": 28661,
+   "remaining": 108487,
+   "max_depth": 31
+  },
+  "method": "s14_puzzle.py: own BFS from goal over tuple states; Manhattan over tiles 1-8; checked improving neighbours against dist==d+1.",
+  "falsifiable_outside": true,
+  "notes": "validate_claim PASS. Provenance hash of embedded grid.py matches (not executed)."
+ },
+ {
+  "issue": 15,
+  "author": "zhang228837505-dev",
+  "claim": "VL-20261214-5328: for ISO week counts 2000-2399, the minimum mismatches over cyclic left shifts 1..399 is 24, attained only at shifts 28 and 372.",
+  "verdict": "CONFIRMED",
+  "claimed_values": {
+   "years": 400,
+   "long_years": 71,
+   "min": 24,
+   "argmins": [
+    28,
+    372
+   ]
+  },
+  "recomputed_values": {
+   "years": 400,
+   "long_years": 71,
+   "min": 24,
+   "argmins": [
+    28,
+    372
+   ],
+   "next_distinct_values": [
+    30,
+    32,
+    36
+   ]
+  },
+  "method": "s15_iso.py: weeks per year from datetime.date(y,12,28).isocalendar(), which does not use the claim's Thursday-count formula.",
+  "falsifiable_outside": true,
+  "notes": "validate_claim PASS. Provenance hash matches."
+ },
+ {
+  "issue": 16,
+  "author": "flew20001",
+  "claim": "VL-20261214-6831: grouping permutations of size n by the multisets {p(i)-i} and {p(i)+i}, the largest group is at most 2 for n<8 and exactly 6 at n=8.",
+  "verdict": "CONFIRMED",
+  "claimed_values": {
+   "table": [
+    [
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     2,
+     2,
+     0,
+     1
+    ],
+    [
+     3,
+     6,
+     0,
+     1
+    ],
+    [
+     4,
+     23,
+     1,
+     2
+    ],
+    [
+     5,
+     115,
+     5,
+     2
+    ],
+    [
+     6,
+     674,
+     46,
+     2
+    ],
+    [
+     7,
+     4718,
+     322,
+     2
+    ],
+    [
+     8,
+     37371,
+     3084,
+     6
+    ]
+   ],
+   "example": [
+    "12763054",
+    "14703652",
+    "16307452",
+    "30725614",
+    "30741652",
+    "50147632"
+   ]
+  },
+  "recomputed_values": {
+   "table": [
+    [
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     2,
+     2,
+     0,
+     1
+    ],
+    [
+     3,
+     6,
+     0,
+     1
+    ],
+    [
+     4,
+     23,
+     1,
+     2
+    ],
+    [
+     5,
+     115,
+     5,
+     2
+    ],
+    [
+     6,
+     674,
+     46,
+     2
+    ],
+    [
+     7,
+     4718,
+     322,
+     2
+    ],
+    [
+     8,
+     37371,
+     3084,
+     6
+    ]
+   ],
+   "example": "same six strings",
+   "groups_of_size_6_at_n8": 8
+  },
+  "method": "s16_perm.py: exhaustive over all permutations, key is sorted Counter items.",
+  "falsifiable_outside": true,
+  "notes": "validate_claim PASS. Provenance hash matches. Extra (not claimed): there are 8 groups of size 6 at n=8."
+ },
+ {
+  "issue": 17,
+  "author": "t745628192",
+  "claim": "VL-20261214-6731: of 11,180,820 labelled cubic graphs on 10 vertices, exactly 30,240 reach the minimum worst-case loss of 3 edges induced by any 4 absentees.",
+  "verdict": "CONFIRMED",
+  "claimed_values": {
+   "total": 11180820,
+   "min_worst": 3,
+   "optimal": 30240,
+   "by_worst": [
+    [
+     3,
+     30240
+    ],
+    [
+     4,
+     9208080
+    ],
+    [
+     5,
+     1927800
+    ],
+    [
+     6,
+     14700
+    ]
+   ],
+   "example_hist": [
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     60
+    ],
+    [
+     2,
+     75
+    ],
+    [
+     3,
+     70
+    ]
+   ]
+  },
+  "recomputed_values": {
+   "total": 11180820,
+   "min_worst": 3,
+   "optimal": 30240,
+   "by_worst": [
+    [
+     3,
+     30240
+    ],
+    [
+     4,
+     9208080
+    ],
+    [
+     5,
+     1927800
+    ],
+    [
+     6,
+     14700
+    ]
+   ],
+   "example_hist": [
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     60
+    ],
+    [
+     2,
+     75
+    ],
+    [
+     3,
+     70
+    ]
+   ]
+  },
+  "method": "s17_cubic.py: full enumeration of all 11,180,820 labelled cubic graphs with no neighbourhood fixing or x84 scaling; numpy popcount over 210 cuts. Cross-check: 30240 = 10!/120 = labellings of the Petersen graph (the unique cubic girth-5 graph on 10 vertices). 11,180,820 matches OEIS A002829.",
+  "falsifiable_outside": true,
+  "notes": "validate_claim PASS. Both provenance hashes match. Created 1 s after #16 by a different account (lead)."
+ },
+ {
+  "issue": 18,
+  "author": "xs639",
+  "claim": "VL-20261214-7864: 8 records, at most 1 bad, at most 1 flipped verdict, tests of size at most 3: the minimum is 8 tests, with exactly 840 optimal unordered panels, 8 for each of the 105 perfect matchings of never-co-tested pairs.",
+  "verdict": "CONFIRMED",
+  "claimed_values": {
+   "min_tests": 8,
+   "panels": 840,
+   "matchings": 105,
+   "per_matching": 8,
+   "received_words": 81
+  },
+  "recomputed_values": {
+   "min_tests": 8,
+   "panels": 840,
+   "matchings": 105,
+   "per_matching": 8,
+   "cyclic_example_valid": true
+  },
+  "method": "s18_grouptest.py: lower bound by slot counting (each record in at least 3 tests gives 24 slots, more than 7x3). Exhaustive search over multisets of 8 tests of size 1-3 with every record in at least 3 tests (703,297 candidates), then a minimum-Hamming-distance >=3 check on the 9 codewords.",
+  "falsifiable_outside": true,
+  "notes": "validate_claim PASS. Provenance hash matches. A toy idealised model, but a definite mathematical fact."
+ },
+ {
+  "issue": 19,
+  "author": "hcj0000",
+  "claim": "VL-20261214-8068: of the 840 labelled STS(9), exactly 14 have 7 translates under (0123456), fixing 7 and 8, that partition all 84 triples.",
+  "verdict": "CONFIRMED",
+  "claimed_values": {
+   "sts": 840,
+   "works": 14,
+   "seed": "012 037 046 058 136 145 178 235 247 268 348 567",
+   "miss_seed": [
+    [
+     2,
+     12
+    ],
+    [
+     3,
+     72
+    ]
+   ],
+   "miss_all": [
+    [
+     20,
+     84
+    ]
+   ]
+  },
+  "recomputed_values": {
+   "sts": 840,
+   "works": 14,
+   "seed": "same",
+   "miss_seed": [
+    [
+     2,
+     12
+    ],
+    [
+     3,
+     72
+    ]
+   ],
+   "miss_all": [
+    [
+     20,
+     84
+    ]
+   ]
+  },
+  "method": "s19_sts.py: all labelled STS(9) generated as the images of AG(2,3) lines under all 9! relabellings, which does not use the claim's backtracking.",
+  "falsifiable_outside": true,
+  "notes": "validate_claim PASS. Both provenance hashes match."
+ },
+ {
+  "issue": 20,
+  "author": "Neutize",
+  "claim": "VL-20261214-9173: on 87 ranked philosophers (g-leech CSV, pinned commit), changing Broadness labels gives a 10% L1 reduction versus the best constant for 0/174 single edits and 274/14964 two-edit configurations.",
+  "verdict": "CONFIRMED",
+  "claimed_values": {
+   "csv_sha256": "22f7fc5b...",
+   "const": 1892,
+   "unedited": 1753,
+   "one": [
+    174,
+    1719,
+    0
+   ],
+   "two": [
+    14964,
+    1684,
+    274
+   ]
+  },
+  "recomputed_values": {
+   "csv_sha256": "22f7fc5b080594e11fb273484a5459fb8c513814007e422c704cd3606df75d11",
+   "const": 1892,
+   "unedited": 1753,
+   "one": [
+    174,
+    1719,
+    0
+   ],
+   "two": [
+    14964,
+    1684,
+    274
+   ],
+   "digit_string_matches": true
+  },
+  "method": "s20_broadness.py: labels derived from the pinned CSV (URL in provenance), per-group L1 loss computed with explicit medians. The hit count is the same with <= and with strict <.",
+  "falsifiable_outside": true,
+  "notes": "validate_claim PASS. Data and python provenance hashes match. Robustness relative to the original model's monotone fit was not examined (the claim allows an arbitrary prediction per label)."
+ },
+ {
+  "issue": 21,
+  "author": "AmineBouchamaDev",
+  "claim": "VL-20261214-3861: in seaborn iris.csv, reversing the negative pooled sepal length-width covariance by permuting widths needs at least 4 affected rows, and exactly 21 unordered pairs of disjoint swaps make it positive.",
+  "verdict": "CONFIRMED",
+  "claimed_values": {
+   "sha256": "9cc1c345...",
+   "original": -94840,
+   "max_swap": -38590,
+   "max_3cycle": -24340,
+   "positive_double_swaps": 21,
+   "max_double": 9410,
+   "example": [
+    [
+     33,
+     119
+    ],
+    [
+     16,
+     123
+    ]
+   ]
+  },
+  "recomputed_values": {
+   "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355",
+   "git_blob": "20bd6ee57729baea0cc8b05397cc34eb4af8b452",
+   "original": -94840,
+   "max_swap": -38590,
+   "max_3cycle": -24340,
+   "positive_double_swaps": 21,
+   "max_double": 9410,
+   "example": [
+    [
+     33,
+     119
+    ],
+    [
+     16,
+     123
+    ]
+   ]
+  },
+  "method": "s21_iris.py: numpy, exhaustive over all swaps and all ordered 3-cycles, sorted-gain enumeration of disjoint double swaps. Source: https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv",
+  "falsifiable_outside": true,
+  "notes": "validate_claim PASS. Dataset sensitivity (lead): UCI bezdekIris.data (sha 0fed2a99...) gives identical numbers, but UCI iris.data (sha 6f608b71..., which has the two known transcription errors) gives base -87765 and 117 positive double swaps. The claim pins the seaborn file, so this does not refute it. UCI zip: https://archive.ics.uci.edu/static/public/53/iris.zip sha d11fe302..."
+ },
+ {
+  "issue": 22,
+  "author": "987144016",
+  "claim": "VL-20261214-5617: the UCI Dry Bean ARFF has 68 feature-identical pairs, all consecutive and all HOROZ. Within-class round-robin over 5 folds exposes 136 held-out rows; grouping exposes 0 with the same per-fold class counts.",
+  "verdict": "CONFIRMED",
+  "claimed_values": {
+   "zip_sha256": "0a64eff5...",
+   "arff_sha256": "b2a4a76a...",
+   "rows": 13611,
+   "groups": 13543,
+   "repeated": 68,
+   "adjacent": 68,
+   "labels": [
+    "HOROZ"
+   ],
+   "horoz": 1928,
+   "rr_exposed": 136,
+   "grouped_exposed": 0,
+   "same_counts": true
+  },
+  "recomputed_values": {
+   "zip_sha256": "0a64eff5be87f48c3dbbfc0a12a56c5d5b5167ef8e61cd45d69b3e7c7130c06f",
+   "arff_sha256": "b2a4a76a2aedfb8ed415adfc1bfc70b5f202cb00cb72e500766e364c14834014",
+   "rows": 13611,
+   "groups": 13543,
+   "repeated": 68,
+   "adjacent": 68,
+   "labels": [
+    "HOROZ"
+   ],
+   "horoz": 1928,
+   "rr_exposed": 136,
+   "grouped_exposed": 0,
+   "same_counts": true
+  },
+  "method": "s22_drybean.py: own ARFF parse (Decimal-normalised and raw-string grouping agree), own grouped split construction (pairs placed first, then singletons). Source: https://archive.ics.uci.edu/static/public/602/dry+bean+dataset.zip",
+  "falsifiable_outside": true,
+  "notes": "validate_claim PASS. The provenance hash of the embedded verify script matches (not executed). The issuer acknowledges the duplicates were already noted in prior work; novelty is not part of the bar."
+ },
+ {
+  "issue": 23,
+  "author": "webnomous",
+  "claim": "VL-20261214-3917: Simpson reversal with all 8 cells >=1: the minimum total is 19 trials, with exactly 4 tables up to class swap.",
+  "verdict": "CONFIRMED",
+  "claimed_values": {
+   "examined": 75582,
+   "min_total": 19,
+   "tables": 4,
+   "witnesses": [
+    [
+     2,
+     1,
+     3,
+     2,
+     2,
+     5,
+     1,
+     3
+    ],
+    [
+     2,
+     1,
+     3,
+     2,
+     3,
+     5,
+     1,
+     2
+    ],
+    [
+     2,
+     1,
+     5,
+     3,
+     2,
+     3,
+     1,
+     2
+    ],
+    [
+     2,
+     3,
+     1,
+     2,
+     3,
+     1,
+     5,
+     2
+    ]
+   ]
+  },
+  "recomputed_values": {
+   "examined": 75582,
+   "min_total": 19,
+   "tables": 4,
+   "witnesses": "same four",
+   "totals_8_18": "0 each"
+  },
+  "method": "s23_simpson.py: recursive compositions and exact Fraction comparisons.",
+  "falsifiable_outside": true,
+  "notes": "validate_claim PASS. Both provenance hashes match. The witness table in the body (2/3 vs 3/5, 2/7 vs 1/4, pooled 4/10 vs 4/9) checks out."
+ },
+ {
+  "issue": 24,
+  "author": "Rexxxxxxxx-dent",
+  "claim": "VL-20261214-7392: of the 24 listed decimals and 8 Python decimal modes, the minimum panel that identifies the mode despite 1 replaced answer has 12 inputs, and exactly 32736 subsets attain it.",
+  "verdict": "CONFIRMED",
+  "claimed_values": {
+   "min_size": 12,
+   "panels": 32736,
+   "example_distance": 3
+  },
+  "recomputed_values": {
+   "min_size": 12,
+   "panels": 32736,
+   "size11_panels": 0,
+   "example_distance": 3,
+   "min_distance_all24": 4
+  },
+  "method": "s24_round.py: mode outputs from an independent integer implementation (agrees with Decimal on all 192 values); brute force over all 11- and 12-subsets.",
+  "falsifiable_outside": true,
+  "notes": "validate_claim PASS. All 4 provenance hashes match. Falsifiability is a borderline lead: the domain is defined by the claim's own lists, but the content is Python decimal rounding semantics, which is outside the claim's text."
+ }
+]

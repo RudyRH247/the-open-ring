@@ -1,0 +1,8 @@
+panels with every record in >=3 tests: 703297
+decodable panels: 840 all triples: True
+distinct missing matchings 105 panels per matching Counter({8: 105})
+cyclic example decodable True in set True
+
+real	1m59.985s
+user	1m59.759s
+sys	0m0.174s

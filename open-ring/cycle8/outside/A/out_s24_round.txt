@@ -1,0 +1,9 @@
+integer impl agrees with Decimal: True
+min pairwise distance on all 24: 4
+size 11 correcting panels: 0
+size 12 correcting panels: 32736
+example min distance: 3
+
+real	0m3.525s
+user	0m3.517s
+sys	0m0.008s

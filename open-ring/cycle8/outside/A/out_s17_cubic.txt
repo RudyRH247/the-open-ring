@@ -1,0 +1,8 @@
+total labelled cubic graphs 11180820
+distribution worst loss -> count [(3, 30240), (4, 9208080), (5, 1927800), (6, 14700)]
+example in set True example loss hist [(0, 5), (1, 60), (2, 75), (3, 70)]
+10!/|Aut(Petersen)|= 30240
+
+real	0m53.138s
+user	0m45.221s
+sys	0m8.662s

@@ -1,0 +1,8 @@
+zip sha256 0a64eff5be87f48c3dbbfc0a12a56c5d5b5167ef8e61cd45d69b3e7c7130c06f
+['DryBeanDataset/', 'DryBeanDataset/Dry_Bean_Dataset.arff', 'DryBeanDataset/Dry_Bean_Dataset.txt', 'DryBeanDataset/Dry_Bean_Dataset.xlsx']
+arff DryBeanDataset/Dry_Bean_Dataset.arff sha256 b2a4a76a2aedfb8ed415adfc1bfc70b5f202cb00cb72e500766e364c14834014
+rows 13611 features 16
+groups 13543 string-groups 13543 repeated 68 sizes Counter({2: 68}) adjacent 68 labels Counter({'HOROZ': 136}) mixed-label groups 0
+HOROZ rows 1928
+round robin exposed 136
+grouped exposed 0 same per-class fold counts True

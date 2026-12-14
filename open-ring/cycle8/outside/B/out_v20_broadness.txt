@@ -1,0 +1,7 @@
+sha256 22f7fc5b080594e11fb273484a5459fb8c513814007e422c704cd3606df75d11
+columns ['Rank', 'Name', 'Broadness'] n 87
+ranks 1..n? True broadness values ['0', '0.5', '1']
+digits match claim True
+const 1892 unedited 1753
+1 174 1719 0
+2 14964 1684 274

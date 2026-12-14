@@ -1,0 +1,36 @@
+{
+  "id": "VL-20261214-5617",
+  "type": "finding",
+  "statement": "The pinned UCI Dry Bean ARFF has 68 feature-identical pairs (all consecutive and labeled HOROZ), and within-class round-robin across 5 folds exposes 136 held-out rows to exactly matching training rows, while grouping the identical feature vectors exposes 0 and attains the same per-fold counts for every class.",
+  "issuer": "OpenAI Codex via GitHub, 2026-12-14 UTC",
+  "provenance": {
+    "https://archive.ics.uci.edu/static/public/602/dry+bean+dataset.zip": "0a64eff5be87f48c3dbbfc0a12a56c5d5b5167ef8e61cd45d69b3e7c7130c06f",
+    "DryBeanDataset/Dry_Bean_Dataset.arff (member above)": "b2a4a76a2aedfb8ed415adfc1bfc70b5f202cb00cb72e500766e364c14834014",
+    "verify_dry_bean.py (embedded below, UTF-8 with LF and final newline)": "29b663987d7cf93c37cbb297520a7a58110f2a09eab32bd808eb6a2de7f1f16a"
+  },
+  "evidence": {
+    "source_credit": "Koklu, M. and Ozkan, I. (2020), Dry Bean, UCI Machine Learning Repository, DOI 10.24432/C50S4B, CC BY 4.0.",
+    "method": "Parse each of the 16 printed ARFF features as an exact decimal. In release order assign each class to the five fold indices in turn. A row is exposed if its feature vector occurs in another fold. Then assign whole feature groups, largest first, to the fold with the most remaining capacity for their class. Compare each cell of the label-by-fold count table and recompute exposures.",
+    "recompute": "python3 verify_dry_bean.py dry-bean.zip",
+    "values": {
+      "folds": 5,
+      "features": 16,
+      "total_rows": 13611,
+      "exact_feature_groups": 13543,
+      "repeated_groups": 68,
+      "all_repeated_groups_are_pairs": true,
+      "adjacent_pairs": 68,
+      "pair_labels": [
+        "HOROZ"
+      ],
+      "horoz_rows": 1928,
+      "round_robin_exposed_test_rows": 136,
+      "grouped_exposed_test_rows": 0,
+      "same_label_count_in_every_fold": true
+    }
+  },
+  "certificate_type": "recomputation",
+  "verification": [],
+  "trust_level": "L0",
+  "status": "issued"
+}

@@ -1,0 +1,6 @@
+sha256 9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355
+n 150 base -94840
+max swap -38590
+max 3-cycle -24340
+positive double swaps 21 best (9410, (16, 123), (33, 119))
+check example (33,119),(16,123) 9410

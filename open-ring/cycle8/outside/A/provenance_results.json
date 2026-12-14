@@ -1,0 +1,90 @@
+{
+ "14": [
+  [
+   "grid.py",
+   true
+  ]
+ ],
+ "15": [
+  [
+   "cycle.py",
+   true
+  ]
+ ],
+ "16": [
+  [
+   "enumerator",
+   true
+  ]
+ ],
+ "17": [
+  [
+   "data",
+   true
+  ],
+  [
+   "check.py",
+   true
+  ]
+ ],
+ "18": [
+  [
+   "recompute.py",
+   true
+  ]
+ ],
+ "19": [
+  [
+   "data",
+   true
+  ],
+  [
+   "python",
+   true
+  ]
+ ],
+ "20": [
+  [
+   "data",
+   true
+  ],
+  [
+   "python",
+   true
+  ]
+ ],
+ "22": [
+  [
+   "verify_dry_bean.py",
+   true
+  ]
+ ],
+ "23": [
+  [
+   "inputs.json",
+   true
+  ],
+  [
+   "enumerate.py",
+   true
+  ]
+ ],
+ "24": [
+  [
+   "inputs",
+   true
+  ],
+  [
+   "modes",
+   true
+  ],
+  [
+   "example",
+   true
+  ],
+  [
+   "python",
+   true
+  ]
+ ]
+}

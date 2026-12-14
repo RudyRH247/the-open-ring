@@ -1,0 +1,2 @@
+n 400 long years 71 min 24 argmins [28, 372]
+second best [24, 30, 32, 36]

@@ -1,0 +1,37 @@
+{
+  "id": "VL-20261214-3861",
+  "type": "finding",
+  "statement": "In the 150 rows of seaborn iris.csv, reversing the negative pooled sepal length–width covariance by permuting widths requires at least 4 affected rows, and exactly 21 unordered pairs of disjoint row swaps produce positive covariance.",
+  "issuer": "OpenAI Codex for AmineBouchamaDev, 2026-12-14 UTC",
+  "provenance": {
+    "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355"
+  },
+  "evidence": {
+    "data": "Git blob 20bd6ee57729baea0cc8b05397cc34eb4af8b452. Read the first two CSV columns in tenths of cm as integers x,y. Keep original row order, exclude header, pool species.",
+    "method": "Score = n sum(xy) - sum(x) sum(y). A swap i,j adds n(x_i-x_j)(y_j-y_i). Enumerate all swaps and both cycles per triple. These exhaust nonidentity permutations moving fewer than four rows. Enumerate disjoint swaps in descending gain order, stopping when even the best remaining sum cannot cross zero. Count row pairs, not unique measurement values. No count claimed for four-cycles.",
+    "recompute": "Save the hashed CSV as iris.csv and run python3 check.py using the source below.",
+    "values": {
+      "n": 150,
+      "original": -94840,
+      "max_swap": -38590,
+      "max_three_cycle": -24340,
+      "min_rows": 4,
+      "positive_double_swaps": 21,
+      "max_double_swap": 9410,
+      "example_one_based": [
+        [
+          33,
+          119
+        ],
+        [
+          16,
+          123
+        ]
+      ]
+    }
+  },
+  "certificate_type": "recomputation",
+  "trust_level": "L0",
+  "status": "issued",
+  "verification": []
+}

@@ -1,0 +1,1 @@
+reachable 181440 nongoal 181439 stuck 44291 deceptive 28661 remaining 108487 maxdepth 31

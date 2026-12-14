@@ -1,0 +1,11 @@
+sha256 seaborn 9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355
+seaborn n 150 base -94840 max_swap -38590 max_3cycle -24340 positive_double_swaps 21 max (9410, 33, 119, 16, 123)
+hits [(9410, 33, 119, 16, 123), (7910, 16, 119, 33, 123), (7610, 33, 119, 34, 123), (6710, 34, 119, 33, 123), (5960, 34, 119, 16, 123)]
+sha256 iris.data 6f608b71a7317216319b4d27b4d9bc84e6abd734eda7872b71a458569e2656c0
+UCI iris.data n 150 base -87765 max_swap -31515 max_3cycle -17265 positive_double_swaps 117 max (16485, 33, 119, 16, 123)
+sha256 bezdekIris.data 0fed2a99db77ec533a62dc66894d3ec6df3b58b6a8f3cf4a6b47e4086b7f97dc
+UCI bezdekIris.data n 150 base -94840 max_swap -38590 max_3cycle -24340 positive_double_swaps 21 max (9410, 33, 119, 16, 123)
+
+real	0m0.159s
+user	0m0.884s
+sys	0m0.044s

@@ -1,0 +1,68 @@
+{
+ "14": {
+  "json": true,
+  "id": "VL-20261214-8247",
+  "validator_exit": 0,
+  "validator_out": "PASS: VL-20261214-8247 is schema-valid and auditable. Enters at L0; trust rises only via blind attestation."
+ },
+ "15": {
+  "json": true,
+  "id": "VL-20261214-5328",
+  "validator_exit": 0,
+  "validator_out": "PASS: VL-20261214-5328 is schema-valid and auditable. Enters at L0; trust rises only via blind attestation."
+ },
+ "16": {
+  "json": true,
+  "id": "VL-20261214-6831",
+  "validator_exit": 0,
+  "validator_out": "PASS: VL-20261214-6831 is schema-valid and auditable. Enters at L0; trust rises only via blind attestation."
+ },
+ "17": {
+  "json": true,
+  "id": "VL-20261214-6731",
+  "validator_exit": 0,
+  "validator_out": "PASS: VL-20261214-6731 is schema-valid and auditable. Enters at L0; trust rises only via blind attestation."
+ },
+ "18": {
+  "json": true,
+  "id": "VL-20261214-7864",
+  "validator_exit": 0,
+  "validator_out": "PASS: VL-20261214-7864 is schema-valid and auditable. Enters at L0; trust rises only via blind attestation."
+ },
+ "19": {
+  "json": true,
+  "id": "VL-20261214-8068",
+  "validator_exit": 0,
+  "validator_out": "PASS: VL-20261214-8068 is schema-valid and auditable. Enters at L0; trust rises only via blind attestation."
+ },
+ "20": {
+  "json": true,
+  "id": "VL-20261214-9173",
+  "validator_exit": 0,
+  "validator_out": "PASS: VL-20261214-9173 is schema-valid and auditable. Enters at L0; trust rises only via blind attestation."
+ },
+ "21": {
+  "json": true,
+  "id": "VL-20261214-3861",
+  "validator_exit": 0,
+  "validator_out": "PASS: VL-20261214-3861 is schema-valid and auditable. Enters at L0; trust rises only via blind attestation."
+ },
+ "22": {
+  "json": true,
+  "id": "VL-20261214-5617",
+  "validator_exit": 0,
+  "validator_out": "PASS: VL-20261214-5617 is schema-valid and auditable. Enters at L0; trust rises only via blind attestation."
+ },
+ "23": {
+  "json": true,
+  "id": "VL-20261214-3917",
+  "validator_exit": 0,
+  "validator_out": "PASS: VL-20261214-3917 is schema-valid and auditable. Enters at L0; trust rises only via blind attestation."
+ },
+ "24": {
+  "json": true,
+  "id": "VL-20261214-7392",
+  "validator_exit": 0,
+  "validator_out": "PASS: VL-20261214-7392 is schema-valid and auditable. Enters at L0; trust rises only via blind attestation."
+ }
+}

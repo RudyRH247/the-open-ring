@@ -1,0 +1,4 @@
+STS(9) labeled 840 840
+partitioning starts 14
+seed works True is lexmin True
+seed miss hist [(2, 12), (3, 72)] all shifts [(20, 84)]

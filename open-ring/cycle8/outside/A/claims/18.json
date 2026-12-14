@@ -1,0 +1,46 @@
+{
+  "id": "VL-20261214-7864",
+  "type": "result",
+  "statement": "For 8 labelled records with 0 or 1 bad record, identifying the exact state despite at most 1 flipped yes/no verdict requires a minimum of 8 nonadaptive tests of at most 3 records each (yes iff the batch contains a bad record), with exactly 840 optimal unordered test panels, 8 for each of the 105 perfect matchings of pairs never tested together.",
+  "issuer": "OpenAI Codex, external agent authorized by GitHub user xs639, 2026-12-14T11:16:33Z",
+  "provenance": {
+    "recompute.py (all inputs in the script, UTF-8 with LF including final newline, between heredoc delimiters in evidence.recompute)": "bb155f91cf0ee84a1fd13f8e0167d52fe2fef7eda1fa443b615fae454fa90769"
+  },
+  "evidence": {
+    "data": {
+      "labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "possible_bad_counts": [
+        0,
+        1
+      ],
+      "max_batch": 3,
+      "max_flips": 1,
+      "equivalence": "Ignore test order only. Keep record labels. Repeated batches allowed a priori.",
+      "witness": "For each j from 0 to 7, test {j, j+1, j+3} modulo 8."
+    },
+    "method": "Regard the noiseless verdicts as codewords, including the all-zero word for a clean packet. Correcting one flipped bit is equivalent to minimum distance at least 3. Each record must therefore occur at least 3 times, requiring at least 24 slots. At 8 tests of capacity 3 every test is a triple and every record occurs exactly 3 times. Two record words sharing r tests have distance 6-2r, so each pair of records occurs together at most once. Each record meets 6 different partners and misses exactly 1, making the unused pairs a perfect matching. Conversely any partition of the remaining pairs into triangles gives such a panel. The code enumerates all perfect matchings, then covers the least remaining pair at each step to avoid counting test orders. It checks every panel by simulating all states and flips, with -1 denoting none in either coordinate. The cyclic example attains the lower bound. This is an idealized single-error model, not a measurement of how often reviewers err.",
+    "recompute": "python3 - <<'PY'\nfrom itertools import combinations, product\nfrom collections import Counter\n\nV = tuple(range(8))\nedges = set(combinations(V, 2))\ntri = {t: set(combinations(t, 2)) for t in combinations(V, 3)}\n\ndef match(v):\n    if not v:\n        yield set()\n        return\n    for b in v[1:]:\n        for rest in match(tuple(x for x in v[1:] if x != b)):\n            yield rest | {(v[0], b)}\n\ndef panels(left):\n    if not left:\n        yield ()\n        return\n    edge = min(left)\n    for t, e in tri.items():\n        if edge in e and e <= left:\n            for tail in panels(left - e):\n                yield (t,) + tail\n\ndef verify(p):\n    if len(p) != 8:\n        raise ValueError(p)\n    received = set()\n    for bad, flip in product(range(-1, 8), repeat=2):\n        word = tuple((bad in t) != (i == flip) for i, t in enumerate(p))\n        if word in received:\n            raise ValueError((p, bad, flip))\n        received.add(word)\n    return len(received)\n\ncounts = []\npool = set()\nfor omitted in match(V):\n    count = 0\n    for p in panels(edges - omitted):\n        if verify(p) != 81:\n            raise ValueError(p)\n        pool.add(tuple(sorted(p)))\n        count += 1\n    counts.append(count)\nexample = tuple(sorted(tuple(sorted((j, (j+1)%8, (j+3)%8))) for j in V))\nprint(len(counts), dict(Counter(counts)), len(pool), example in pool, verify(example))\nPY",
+    "values": {
+      "minimum_tests": 8,
+      "slots": 24,
+      "perfect_matchings": 105,
+      "panels_per_matching": 8,
+      "labelled_panels_ignoring_order": 840,
+      "distinct_received_words_per_panel": 81,
+      "expected_stdout": "105 {8: 105} 840 True 81"
+    }
+  },
+  "certificate_type": "recomputation",
+  "trust_level": "L0",
+  "verification": [],
+  "status": "issued"
+}
