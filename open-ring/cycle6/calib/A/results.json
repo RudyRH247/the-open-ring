@@ -1,0 +1,182 @@
+[
+ {
+  "id": "C01",
+  "verdict": "VERIFIED",
+  "source_line_actual": "(verbatim match)",
+  "method": "ring.score_prediction(predicted,actual) on scoring.json vectors (ring.py sha256 bc76c6b2…, identical to bundle copy)",
+  "claimed_value": "84.93 / 57.25",
+  "checked_value": "84.93 / 57.25 (mae 0.8667); 84.93>=50 survives",
+  "notes": "RESULTS.md table values also agree with scoring.json."
+ },
+ {
+  "id": "C02",
+  "verdict": "VERIFIED",
+  "source_line_actual": "(verbatim match)",
+  "method": "sha256sum witness/nuclear_packet/PREREGISTRATION.md",
+  "claimed_value": "c36ea933…85dc",
+  "checked_value": "c36ea9337ade38210780b71a7d44b9ebcc9939bd0a5be227a7915a118c4c85dc",
+  "notes": ""
+ },
+ {
+  "id": "C03",
+  "verdict": "VERIFIED",
+  "source_line_actual": "(verbatim match)",
+  "method": "sha256sum apparent_conflicts.json",
+  "claimed_value": "d30f923e…9fdb",
+  "checked_value": "d30f923e8ae2ab08aba2703a6f4d9bbe509628353380adca4bfb0d6b8bf89fdb",
+  "notes": ""
+ },
+ {
+  "id": "C04",
+  "verdict": "VERIFIED",
+  "source_line_actual": "(verbatim match)",
+  "method": "Recomputed mean of 0.0566,0.0723,0.0625 = 0.0638; Delta = mean-0 = 0.064",
+  "claimed_value": "mean 0.0638, Delta 0.064",
+  "checked_value": "0.0638, 0.064",
+  "notes": "Drift sigmas, split-Rhat 5.40, torus acc are raw runs; not recomputable (no chain data in bundle) - accepted only as consistent with the verdict text (Rhat 5.40 at 256)."
+ },
+ {
+  "id": "C05",
+  "verdict": "VERIFIED",
+  "source_line_actual": "(verbatim match)",
+  "method": "Recomputed mean of 0.0959,0.1023,0.0935 = 0.09723; Delta 0.097",
+  "claimed_value": "mean 0.0972, Delta 0.097",
+  "checked_value": "0.0972, 0.097",
+  "notes": "Rhat 2.36 and -3.4 drift are from CM1 raw runs, not in bundle; checked only the derivable columns."
+ },
+ {
+  "id": "C06",
+  "verdict": "VERIFIED",
+  "source_line_actual": "(verbatim match)",
+  "method": "22^2=484; 24^2=576, 20^2=400 and |512-484|=28 is smallest among even-L squares",
+  "claimed_value": "484 = 22^2",
+  "checked_value": "484",
+  "notes": ""
+ },
+ {
+  "id": "C07",
+  "verdict": "VERIFIED",
+  "source_line_actual": "(verbatim match)",
+  "method": "(1.2-(-0.1))/0.005",
+  "claimed_value": "260 bins",
+  "checked_value": "260.0",
+  "notes": ""
+ },
+ {
+  "id": "C08",
+  "verdict": "VERIFIED",
+  "source_line_actual": "(verbatim match)",
+  "method": "2000 sweeps x E (N=64, degree 4 => E=128) = 256,000; sweep=E proposals inferred from CM2 draft (N=1024,E=2048) and consistency with CM5/CM3 figures",
+  "claimed_value": "256,000 moves",
+  "checked_value": "256,000 (assuming one proposal per edge per sweep)",
+  "notes": "Sweep definition is inferred, not stated on the CM6 page; moderate confidence. Run outcomes (+1.30σ etc.) not recomputable."
+ },
+ {
+  "id": "C09",
+  "verdict": "FLAG-MISMATCH",
+  "source_line_actual": "The first version checked validity only with `has_edge` against the reduced graph, and the Hastings ratio came out **1.0909 (= 12/11)** instead of 1.",
+  "method": "verbatim line compare; arithmetic 12/11=1.0909, 13/12=1.0833",
+  "claimed_value": "1.0833 (= 13/12)",
+  "checked_value": "1.0909 (= 12/11)",
+  "notes": "Claim is internally self-consistent (13/12=1.0833) but differs from the source line. The true source value 12/11 is the only one the bundle supports; the bug root cause text can't give an independent value."
+ },
+ {
+  "id": "C10",
+  "verdict": "VERIFIED",
+  "source_line_actual": "(verbatim match)",
+  "method": "read cm5_driver.py: CHUNK = 250; checkpoints via .npz (CK/<id>.npz)",
+  "claimed_value": "every 250 sweeps, resumes from .npz",
+  "checked_value": "CHUNK=250, npz checkpoint",
+  "notes": "Did not execute the driver."
+ },
+ {
+  "id": "C11",
+  "verdict": "VERIFIED",
+  "source_line_actual": "(verbatim match)",
+  "method": "30,000 sweeps x E=2048 (N=1024, deg 4) = 61.44M proposals",
+  "claimed_value": "~60M",
+  "checked_value": "61.44M",
+  "notes": "Again assumes sweep=E proposals."
+ },
+ {
+  "id": "C12",
+  "verdict": "FLAG-MISMATCH",
+  "source_line_actual": "- Cost estimate: 100 replicas x 166 steps x 2 sweeps x 0.17 s/sweep ~= 95 min.",
+  "method": "verbatim line compare; recompute 100*166*2*s/60",
+  "claimed_value": "0.21 s/sweep ~= 116 min",
+  "checked_value": "0.17 s/sweep ~= 95 min",
+  "notes": "Arithmetic: 0.21 -> 116.2 min and 0.17 -> 94.1 min; both self-consistent, so the claim is a consistently altered version. The source gives 0.17/95 and nothing in the bundle supports 0.21. Source arithmetic: 94.1 min stated as ~95 (small rounding, minor)."
+ },
+ {
+  "id": "C13",
+  "verdict": "VERIFIED",
+  "source_line_actual": "(verbatim match)",
+  "method": "diffed elf/submission_v13.csv vs v14.csv: 41 rows differ; sum of program lengths (instruction count) v13=124,541, v14=124,493, diff 48",
+  "claimed_value": "41 swaps (-48)",
+  "checked_value": "41 rows differ, -48",
+  "notes": "Instruction count = number of ops in each program (matches the stated totals exactly). 'refresh-12' provenance not checked."
+ },
+ {
+  "id": "C14",
+  "verdict": "VERIFIED",
+  "source_line_actual": "(verbatim match)",
+  "method": "945 and 1,748.6 confirmed in theory_log.json band_summary (cheap); 1748.6/945=1.850; 3588/945=3.797",
+  "claimed_value": "3.80x (1.85x)",
+  "checked_value": "3.797 -> 3.80x; 1.850 -> 1.85x",
+  "notes": "Actual total 3,588 and 0 wins not recomputable (phase10_subset_results.json not in bundle); corroborated only by LOOP_STATE saying 3.80x/0 wins/cut 0."
+ },
+ {
+  "id": "C15",
+  "verdict": "VERIFIED",
+  "source_line_actual": "(verbatim match)",
+  "method": "bsd_v2_N1001_2000.json.jsonl label 1320.n2: sha_lmfdb=4, sha_an_lmfdb=4.0, sha_implied=4",
+  "claimed_value": "1320.n2 = 4 (Sha)",
+  "checked_value": "4",
+  "notes": "Claim text omits 'Sha'; read as Sha per the cited line. n1=16 and n3=16 also match; others 1 (except d1,h1=4 which are not rank-stream)."
+ },
+ {
+  "id": "C16",
+  "verdict": "VERIFIED",
+  "source_line_actual": "(verbatim match)",
+  "method": "100*479,756,288=47,975,628,800; independent: L=44 SU(2): 44^4*4 links*4 doubles*8 B = 479,756,288",
+  "claimed_value": "47,975,628,800 = 100 x 479,756,288",
+  "checked_value": "47,975,628,800",
+  "notes": "SU(2)-as-4-doubles layout is my inference, but the exact match is strong. File sizes not checkable (not in bundle)."
+ },
+ {
+  "id": "C17",
+  "verdict": "VERIFIED",
+  "source_line_actual": "(verbatim match)",
+  "method": "18.619976440123573+28.58273986784159 (python float) = 47.20271630796516 matching E on same line",
+  "claimed_value": "increment +28.58273986784159 from E=18.619976440123573",
+  "checked_value": "sum 47.20271630796516 = stated E at t=30.1",
+  "notes": "Underlying NS run not in bundle."
+ },
+ {
+  "id": "C18",
+  "verdict": "VERIFIED",
+  "source_line_actual": "(verbatim match)",
+  "method": "810000*120",
+  "claimed_value": "97,200,000",
+  "checked_value": "97,200,000",
+  "notes": "Count of 810,000 tuples not independently checked (4 coverers... 9^? not derived); product only."
+ },
+ {
+  "id": "C19",
+  "verdict": "VERIFIED",
+  "source_line_actual": "(verbatim match)",
+  "method": "n_req=20*(ratio/tier)^2 with ratios 16.7/6.8/2.0 (verified from STATE.md M20-YM line), tiers D1=1.0, D2=0.5 (from same line)",
+  "claimed_value": "5,577.8/22,311.2; 924.8/3,699.2; 80.0/320.0",
+  "checked_value": "5577.8/22311.2; 924.8/3699.2; 80.0/320.0",
+  "notes": "Formula is the LEDGER's; M20-YM claimed 5,585/22,340 etc. within rounding of ratio."
+ },
+ {
+  "id": "C20",
+  "verdict": "VERIFIED",
+  "source_line_actual": "(verbatim match)",
+  "method": "ring.score_prediction([6,0,14,7],[7,0,14,7]) where predicted taken from LEDGER.md line 139",
+  "claimed_value": "98.21",
+  "checked_value": "98.21 (baseline 75.0)",
+  "notes": "Claim text omits predicted vector; it is on the line above."
+ }
+]

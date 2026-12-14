@@ -1,0 +1,39 @@
+{
+ "S_DISJ": {
+  "pass": true,
+  "sets_disjoint": true,
+  "rng_value_collision": false
+ },
+ "S_ORIG": {
+  "pass": true,
+  "graphs_match": true,
+  "n_runs": 168,
+  "max_abs_diff_final_R": 0.0
+ },
+ "S_REP": {
+  "pass": true,
+  "n_rows": 352,
+  "missing": 0,
+  "max_abs_diff": 2.9698465908722937e-13
+ },
+ "S_PI": {
+  "pass": true,
+  "max_abs_diff_vs_open": 0.0,
+  "B_pi_pass_rate_exactly_1": true,
+  "null_p_all_ones": true
+ },
+ "S_DET": {
+  "pass": true,
+  "values": [
+   [
+    "0.9363628878787134",
+    "0.9528364893187454"
+   ],
+   [
+    "0.9363628878787134",
+    "0.9528364893187454"
+   ]
+  ]
+ },
+ "ALL_PASS": true
+}

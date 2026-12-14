@@ -1,0 +1,102 @@
+[
+ {
+  "id": "C01",
+  "claim": "Score 84.93 vs dumb baseline 57.25; falsifier (<50) SURVIVED, recorded",
+  "source": "witness/nuclear_packet/RESULTS.md:26"
+ },
+ {
+  "id": "C02",
+  "claim": "\"preregistration\": \"PREREGISTRATION.md sha256 c36ea9337ade38210780b71a7d44b9ebcc9939bd0a5be227a7915a118c4c85dc\"",
+  "source": "witness/nuclear_packet/manifest.json:15"
+ },
+ {
+  "id": "C03",
+  "claim": "\"apparent_conflicts.json\": \"d30f923e8ae2ab08aba2703a6f4d9bbe509628353380adca4bfb0d6b8bf89fdb\"",
+  "source": "witness/nuclear_packet/manifest.json:26"
+ },
+ {
+  "id": "C04",
+  "claim": "| 256 | 0.0566, 0.0723, 0.0625 | 0.0638 | -211, -210, -196 | 5.40 | 0.0000 | 0.064 |",
+  "source": "changemind/CM4_RESULTS.md:14"
+ },
+ {
+  "id": "C05",
+  "claim": "| 1024 | 0.0959, 0.1023, 0.0935 | 0.0972 | -3.4 (CM1) | 2.36 | 0.0000 | 0.097 |",
+  "source": "changemind/CM4_RESULTS.md:16"
+ },
+ {
+  "id": "C06",
+  "claim": "484 = 22^2",
+  "source": "changemind/PREREGISTRATION_CM4.md:13"
+ },
+ {
+  "id": "C07",
+  "claim": "Bins: S/E in [-0.1, 1.2], width 0.005 (260 bins)",
+  "source": "changemind/PREREGISTRATION_CM2.md:32"
+ },
+ {
+  "id": "C08",
+  "claim": "Block-only chain, N=64, 2,000 sweeps (256,000 moves) at β=0, vs 200 fresh",
+  "source": "changemind/CM6_BLOCKMOVE_TESTS.md:30"
+ },
+ {
+  "id": "C09",
+  "claim": "the Hastings ratio came out **1.0833 (= 13/12)** instead of 1.",
+  "source": "changemind/CM6_BLOCKMOVE_TESTS.md:68"
+ },
+ {
+  "id": "C10",
+  "claim": "changemind/cm5_driver.py; it checkpoints every 250 sweeps and resumes from",
+  "source": "changemind/PREREGISTRATION_CM5.md:5"
+ },
+ {
+  "id": "C11",
+  "claim": "over ~60M proposals.",
+  "source": "changemind/PREREGISTRATION_CM5.md:19"
+ },
+ {
+  "id": "C12",
+  "claim": "Cost estimate: 100 replicas x 166 steps x 2 sweeps x 0.21 s/sweep ~= 116 min.",
+  "source": "changemind/PREREGISTRATION_CM3.md:45"
+ },
+ {
+  "id": "C13",
+  "claim": "41 refresh-12 swaps (−48)",
+  "source": "elf/LOOP_STATE.md:40"
+ },
+ {
+  "id": "C14",
+  "claim": "| cheap | 945 | 1,748.6 | 3,588 | **3.80×** (1.85×) | 0 |",
+  "source": "elf/PHASE10_REPORT.md:83"
+ },
+ {
+  "id": "C15",
+  "claim": "1320.n2 = 4",
+  "source": "spread/spread_state.md:5"
+ },
+ {
+  "id": "C16",
+  "claim": "cfg_segA.bin/cfg_segB.bin in m16_ym/data/ each 47,975,628,800 bytes = 100 × 479,756,288",
+  "source": "millennium/STATE.md:54"
+ },
+ {
+  "id": "C17",
+  "claim": "increment +28.58273986784159 from E=18.619976440123573 @ t=30.0",
+  "source": "millennium/STATE.md:147"
+ },
+ {
+  "id": "C18",
+  "claim": "810,000 meet tuples × 120 dists = 97,200,000 raw",
+  "source": "millennium/STATE.md:102"
+ },
+ {
+  "id": "C19",
+  "claim": "gives β=2.5: 5,577.8/22,311.2; β=2.6: 924.8/3,699.2; β=2.7: 80.0/320.0",
+  "source": "collective/LEDGER.md:100"
+ },
+ {
+  "id": "C20",
+  "claim": "actual [7, 0, 14, 7]; theory calculator score 98.21",
+  "source": "collective/LEDGER.md:140"
+ }
+]

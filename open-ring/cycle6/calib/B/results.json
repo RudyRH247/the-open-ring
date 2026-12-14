@@ -1,0 +1,182 @@
+[
+ {
+  "id": "C01",
+  "verdict": "VERIFIED",
+  "source_line_actual": "verbatim",
+  "method": "ring.score_prediction on scoring.json predicted/actual (bundle ring.py identical to /workspace/open-ring/ring.py, cmp); RESULTS.md table cross-check",
+  "claimed_value": "84.93 vs 57.25; falsifier <50 SURVIVED",
+  "checked_value": "score 84.93, dumb_baseline 57.25, mae 0.8667; check_falsifier(threshold 50) SURVIVED",
+  "notes": "High confidence."
+ },
+ {
+  "id": "C02",
+  "verdict": "VERIFIED",
+  "source_line_actual": "verbatim",
+  "method": "sha256sum witness/nuclear_packet/PREREGISTRATION.md",
+  "claimed_value": "c36ea9337ade38210780b71a7d44b9ebcc9939bd0a5be227a7915a118c4c85dc",
+  "checked_value": "c36ea9337ade38210780b71a7d44b9ebcc9939bd0a5be227a7915a118c4c85dc",
+  "notes": "High."
+ },
+ {
+  "id": "C03",
+  "verdict": "VERIFIED",
+  "source_line_actual": "verbatim",
+  "method": "sha256sum witness/nuclear_packet/apparent_conflicts.json",
+  "claimed_value": "d30f923e8ae2ab08aba2703a6f4d9bbe509628353380adca4bfb0d6b8bf89fdb",
+  "checked_value": "d30f923e8ae2ab08aba2703a6f4d9bbe509628353380adca4bfb0d6b8bf89fdb",
+  "notes": "High."
+ },
+ {
+  "id": "C04",
+  "verdict": "VERIFIED",
+  "source_line_actual": "verbatim",
+  "method": "recomputed mean of 3 finals and Delta (torus=0); cross-read verdict text (Rhat 5.40, Delta 0.064)",
+  "claimed_value": "mean 0.0638, Delta 0.064, Rhat 5.40",
+  "checked_value": "mean 0.06380, Delta 0.064; Rhat 5.40 consistent with verdict text",
+  "notes": "Partial: drift sigma (-211,-210,-196), split-Rhat and torus acc cannot be recomputed (raw job JSONs not in bundle); only internal consistency. Recomputable cells correct. Medium-high confidence."
+ },
+ {
+  "id": "C05",
+  "verdict": "VERIFIED",
+  "source_line_actual": "verbatim",
+  "method": "recomputed mean (0.0959+0.1023+0.0935)/3=0.09723; compared with CM1_RESULTS.md (Rhat 2.362, drift -3.39 sigma, finals 0.094-0.102)",
+  "claimed_value": "mean 0.0972, drift -3.4, Rhat 2.36, Delta 0.097",
+  "checked_value": "mean 0.09723; CM1 Rhat 2.362; drift -3.39; range consistent with rounding",
+  "notes": "High (individual finals only checkable against CM1 range)."
+ },
+ {
+  "id": "C06",
+  "verdict": "VERIFIED",
+  "source_line_actual": "verbatim",
+  "method": "22^2; distance of 484 and 576 (24^2) to 512",
+  "claimed_value": "484 = 22^2",
+  "checked_value": "484; |512-484|=28 < |576-512|=64",
+  "notes": "High."
+ },
+ {
+  "id": "C07",
+  "verdict": "VERIFIED",
+  "source_line_actual": "verbatim",
+  "method": "(1.2-(-0.1))/0.005",
+  "claimed_value": "260 bins",
+  "checked_value": "260",
+  "notes": "High."
+ },
+ {
+  "id": "C08",
+  "verdict": "VERIFIED",
+  "source_line_actual": "verbatim",
+  "method": "256,000/2,000 = 128 moves/sweep = 2N edges at N=64 (4-regular); consistent with CM6 line 23 (20,096 = 157x128) and CM5 (30,000 sweeps x 2,048 = 61.4M)",
+  "claimed_value": "2,000 sweeps (256,000 moves)",
+  "checked_value": "256,000/2,000 = 128 = edges at N=64",
+  "notes": "Arithmetic and internal consistency verified; sweep=E-proposals definition inferred (package source not in bundle). Medium-high."
+ },
+ {
+  "id": "C09",
+  "verdict": "FLAG-MISMATCH",
+  "source_line_actual": "the Hastings ratio came out **1.0909 (= 12/11)** instead of 1.",
+  "method": "read cited line and paragraph; grep 13/12 and 1.0833 in changemind/*.md",
+  "claimed_value": "1.0833 (= 13/12)",
+  "checked_value": "1.0909 (= 12/11)",
+  "notes": "Claim differs from source line. Source value is self-consistent; 13/12 is a different value. High confidence."
+ },
+ {
+  "id": "C10",
+  "verdict": "VERIFIED",
+  "source_line_actual": "verbatim",
+  "method": "read cm5_driver.py: CHUNK=250, c.save(ck) after each chunk, resume via Chain.load",
+  "claimed_value": "checkpoints every 250 sweeps, resumes from .npz",
+  "checked_value": "CHUNK = 250; save each chunk; resume from ckpt npz",
+  "notes": "High."
+ },
+ {
+  "id": "C11",
+  "verdict": "VERIFIED",
+  "source_line_actual": "verbatim",
+  "method": "30,000 sweeps (CM5 prereg + driver N_SWEEPS) x 2N=2,048 proposals per sweep at N=1024",
+  "claimed_value": "~60M proposals",
+  "checked_value": "61.44M (~60M)",
+  "notes": "Depends on sweep = 2N proposals (inferred, see C08). Medium-high."
+ },
+ {
+  "id": "C12",
+  "verdict": "FLAG-MISMATCH",
+  "source_line_actual": "- Cost estimate: 100 replicas x 166 steps x 2 sweeps x 0.17 s/sweep ~= 95 min.",
+  "method": "read cited line; arithmetic of both versions",
+  "claimed_value": "0.21 s/sweep ~= 116 min",
+  "checked_value": "source: 0.17 s/sweep ~= 95 min",
+  "notes": "Claimed text is arithmetically self-consistent (6972 s = 116.2 min); source also (0.17 -> 94.07 min, written ~95); claim does not match source. High confidence on mismatch."
+ },
+ {
+  "id": "C13",
+  "verdict": "VERIFIED",
+  "source_line_actual": "verbatim",
+  "method": "parsed submission_v13.csv and v14.csv: total instructions and number of differing puzzles",
+  "claimed_value": "41 swaps, -48",
+  "checked_value": "41 puzzles differ, total -48 (124,541 -> 124,493)",
+  "notes": "High. 'Swaps' read as puzzle programs changed."
+ },
+ {
+  "id": "C14",
+  "verdict": "VERIFIED",
+  "source_line_actual": "verbatim",
+  "method": "summed champion_by_id/predicted/actual by band in elf/theory_log.json index 12; ratios 3588/945, 1748.6/945",
+  "claimed_value": "champion 945, predicted 1,748.6, actual 3,588, 3.80x (1.85x), wins 0",
+  "checked_value": "945; 1748.6; 3588; 3.797x (1.850x); wins 0",
+  "notes": "High."
+ },
+ {
+  "id": "C15",
+  "verdict": "VERIFIED",
+  "source_line_actual": "verbatim",
+  "method": "parsed bsd/bsd_v2_N1001_2000.json.jsonl label 1320.n2",
+  "claimed_value": "sha 4",
+  "checked_value": "sha_implied 4, sha_lmfdb 4, sha_an_lmfdb 4.0, verdict VERIFIED",
+  "notes": "High. n1=16, n3=16 also match."
+ },
+ {
+  "id": "C16",
+  "verdict": "VERIFIED",
+  "source_line_actual": "verbatim",
+  "method": "100*479,756,288; also 44^4*128 = 479,756,288; 60*479,756,288=28,785,377,280 matches line 52",
+  "claimed_value": "47,975,628,800 = 100 x 479,756,288",
+  "checked_value": "47,975,628,800",
+  "notes": "Arithmetic verified; the files are not in the bundle so 'verified firsthand' not independently checkable. High on arithmetic."
+ },
+ {
+  "id": "C17",
+  "verdict": "VERIFIED",
+  "source_line_actual": "verbatim (line 147)",
+  "method": "float addition 18.619976440123573 + 28.58273986784159; threshold 1.01*E0",
+  "claimed_value": "+28.58273986784159 from E=18.619976440123573 @ t=30.0",
+  "checked_value": "sum 47.20271630796516 = stated E at t=30.1; 1.01*E0 = 23.81552829367169 as stated",
+  "notes": "Raw series not in bundle; internal arithmetic consistent. Medium-high."
+ },
+ {
+  "id": "C18",
+  "verdict": "VERIFIED",
+  "source_line_actual": "verbatim (line 102)",
+  "method": "810,000 x 120",
+  "claimed_value": "97,200,000 raw",
+  "checked_value": "97,200,000",
+  "notes": "Arithmetic only; enumeration not re-run. High on arithmetic."
+ },
+ {
+  "id": "C19",
+  "verdict": "VERIFIED",
+  "source_line_actual": "verbatim",
+  "method": "20*(ratio/tier)^2 with ratios 16.7/6.8/2.0 (tier 1 for D1, 0.5 for D2 inferred from 4x)",
+  "claimed_value": "5,577.8/22,311.2; 924.8/3,699.2; 80.0/320.0",
+  "checked_value": "5577.8/22311.2; 924.8/3699.2; 80.0/320.0",
+  "notes": "High (tiers inferred; formula per line 99)."
+ },
+ {
+  "id": "C20",
+  "verdict": "VERIFIED",
+  "source_line_actual": "verbatim",
+  "method": "ring.score_prediction([6,0,14,7],[7,0,14,7]); actual vs LEDGER entry 0008 text",
+  "claimed_value": "actual [7,0,14,7], score 98.21",
+  "checked_value": "score 98.21, dumb_baseline 75.0, mae 0.25; actual matches 0008",
+  "notes": "High."
+ }
+]

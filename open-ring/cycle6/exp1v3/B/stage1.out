@@ -1,0 +1,12 @@
+[TUNE] 153/1536 jobs, wall 12.5s, cpu 49.9s
+[TUNE] 306/1536 jobs, wall 25.1s, cpu 99.2s
+[TUNE] 459/1536 jobs, wall 37.3s, cpu 148.3s
+[TUNE] 612/1536 jobs, wall 49.5s, cpu 197.1s
+[TUNE] 765/1536 jobs, wall 61.7s, cpu 246.2s
+[TUNE] 918/1536 jobs, wall 75.2s, cpu 296.2s
+[TUNE] 1071/1536 jobs, wall 87.8s, cpu 345.7s
+[TUNE] 1224/1536 jobs, wall 100.2s, cpu 394.6s
+[TUNE] 1377/1536 jobs, wall 112.6s, cpu 443.7s
+[TUNE] 1530/1536 jobs, wall 125.1s, cpu 493.1s
+[TUNE] 1536/1536 jobs, wall 125.6s, cpu 495.0s
+delta_star written (values readable per SPEC s0.6): {'B': 2.4, 'B_fixed': 3.141592653589793}

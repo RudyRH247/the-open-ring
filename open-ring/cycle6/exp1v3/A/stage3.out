@@ -1,0 +1,12 @@
+budget: projected single-core total 0.57 h (limit 2 h)
+[stage3] jobs 70/704 runs 280 wall 43s
+[stage3] jobs 140/704 runs 560 wall 69s
+[stage3] jobs 210/704 runs 840 wall 93s
+[stage3] jobs 280/704 runs 1120 wall 118s
+[stage3] jobs 350/704 runs 1400 wall 143s
+[stage3] jobs 420/704 runs 2472 wall 162s
+[stage3] jobs 490/704 runs 4292 wall 178s
+[stage3] jobs 560/704 runs 6112 wall 193s
+[stage3] jobs 630/704 runs 7932 wall 208s
+[stage3] jobs 700/704 runs 8312 wall 221s
+[stage3] jobs 704/704 runs 8320 wall 222s

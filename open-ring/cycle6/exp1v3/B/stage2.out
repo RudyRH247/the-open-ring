@@ -1,0 +1,11 @@
+[CONF] 128/1280 jobs, wall 13.5s, cpu 53.6s
+[CONF] 256/1280 jobs, wall 27.0s, cpu 107.0s
+[CONF] 384/1280 jobs, wall 40.5s, cpu 160.5s
+[CONF] 512/1280 jobs, wall 54.2s, cpu 214.5s
+[CONF] 640/1280 jobs, wall 67.8s, cpu 268.1s
+[CONF] 768/1280 jobs, wall 81.3s, cpu 322.2s
+[CONF] 896/1280 jobs, wall 95.0s, cpu 375.8s
+[CONF] 1024/1280 jobs, wall 109.0s, cpu 430.0s
+[CONF] 1152/1280 jobs, wall 123.3s, cpu 484.4s
+[CONF] 1280/1280 jobs, wall 137.2s, cpu 538.8s
+stage2 rows 1792

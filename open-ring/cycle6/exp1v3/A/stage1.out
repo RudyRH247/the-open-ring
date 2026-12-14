@@ -1,0 +1,13 @@
+budget: projected single-core total 0.51 h (limit 2 h)
+[stage1] jobs 76/768 runs 152 wall 15s
+[stage1] jobs 152/768 runs 304 wall 29s
+[stage1] jobs 228/768 runs 456 wall 42s
+[stage1] jobs 304/768 runs 608 wall 55s
+[stage1] jobs 380/768 runs 760 wall 69s
+[stage1] jobs 456/768 runs 912 wall 82s
+[stage1] jobs 532/768 runs 1064 wall 95s
+[stage1] jobs 608/768 runs 1216 wall 109s
+[stage1] jobs 684/768 runs 1368 wall 122s
+[stage1] jobs 760/768 runs 1520 wall 135s
+[stage1] jobs 768/768 runs 1536 wall 137s
+delta_star {"B": 2.4, "B_fixed": 3.141592653589793}

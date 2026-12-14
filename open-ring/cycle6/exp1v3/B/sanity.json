@@ -1,0 +1,15 @@
+{
+ "S_ORIG": true,
+ "S_REP": true,
+ "S_PI": true,
+ "S_DET": true,
+ "S_DISJ": true,
+ "max_diffs": {
+  "S_ORIG_final_R": 0.0,
+  "S_REP_final_R": 0.0,
+  "S_REP_R_last10": 2.9698465908722937e-13,
+  "S_PI": 0.0
+ },
+ "graphs_match": true,
+ "overall": true
+}

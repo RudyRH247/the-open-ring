@@ -1,0 +1,21 @@
+# Ambiguities and resolutions (implementer B), written BEFORE any non-sanity run
+
+Forbidden-file disclosure: I have NOT read cycle6/exp1v3/design/, cycle5/exp1v2/A or B, cycle6/exp1v3/A, ledger.jsonl, cycle3/ or cycle4/. I read PREREG.md, SPEC.md, REF/v2_reference.csv (header and first rows; fully by code in S-REP), ORIG exp1_gate_vs_exchange.py and exp1_raw.json (by code), and grep'd v2 SPEC/PREREG for the R_last10 definition. The parent conversation summary I was given mentions v2's published results (e.g. delta*=1.6, H1/H2 values), which are also restated in PREREG s1.
+Pre-run timing: I timed my own loop on seed 9001 (the designer's timing seed, in no v3 set) for 30000 steps per condition; only wall times were printed, no R.
+
+1. **Window means.** R_last10 etc. = python sum() over the stored list of R_t in index order, divided by window length. Floating-point summation order may differ from A by ~1e-16; immaterial at the 1e-6 agreement bar.
+2. **time_to_09** computed from the stored R_t list after the run (first t+1 with R_t >= 0.9; 0 if R0 >= 0.9). Equivalent to ORIG's in-loop check.
+3. **Open pass statistics.** "Open: fail blank": n_fail and mean_absdiff_fail are both left blank for open; n_pass = T, pass_rate = 1, mean_absdiff_pass computed. Control: all pass statistics blank.
+4. **Null runs.** SPEC lets the null job re-run the matching gate. I compute the gate run and its null in the SAME job (gate run first, its 1000-step pass blocks fed to the null). This is the identical deterministic gate run; the gate row is written once (as the B/B_fixed row) and not duplicated. For noise_gate in Stage 2 I use ci=0 as SPEC says.
+5. **S-PI nulls.** "N_B/N_Bf with all-ones p": p is set literally to all ones (30 blocks); I also check that B(pi)'s and B_fixed(pi)'s own block pass rates are all ones. Written to results.csv as set SANITY, condition N_B / N_Bf, delta = math.pi (since all-ones p is what B(pi) produces). Both N_B and N_Bf with all-ones p are the same run (same null stream); both rows written.
+6. **S-DET run** (control, seed 2000, T=30000) is written once as set SANITY. The S30 control seed-2000 run is the same deterministic key (2000, 30000, control); per SPEC s6 ("written once with the first matching set") it is NOT written again under S30; analysis addresses runs by (seed, T, condition, delta) ignoring set.
+7. **CURVE delta* cells** at T_P on CONF64 are the Stage-2 CONF rows (not re-run, not re-written). If delta*_B != 1.6, B(1.6) for X24/X25 comes from the CURVE runs.
+8. **Order of full-curve tests (26+).** Read literally as nested loops variant -> delta ascending -> comparator (control, open) -> horizon (T_P on CONF64, then T_30 on CONF256). So each (variant, delta, comparator) gives two consecutive tests. This only affects RNG consumption of exploratory tests.
+9. **V1 bootstrap n** = number of seeds where both g's are defined; bootstrap uses that n. If n = 0 nothing can be drawn: the test is recorded NOT EVALUABLE and no rng draw is made (documented degenerate case; SPEC asks every test to consume the rng, which is impossible with n=0). V1 verdict values PASS/FAIL/NOT EVALUABLE.
+10. **V2 tests** get a bootstrap CI (consuming the rng in order 7-10); verdict PASS iff |mean| <= 0.005.
+11. **Claim reason "INCONCLUSIVE (neither)"** read as: neither test SUPPORTED and neither FALSIFIED. Reasons can be multiple.
+12. **ADOPTED** at implementer level means the implementer-level conditions (both SUPPORTED, V1 PASS, V2 PASS, sanity passed); S5 and A/B agreement are for the reconciler.
+13. **Stage-3 job order** sorted longest-first for load balancing; outputs are sorted in results.csv (per stage, by set, seed, T, condition, delta). Run order cannot affect results (each run has its own RNG).
+14. **Budget guard.** Single-core CPU (sum of per-job process_time) logged per stage in timing.json; I project after Stage 0 from measured us/step x remaining steps and stop if projected > 2 h.
+15. **set labels**: Stage-2 rows set CONF (including noise_gate, N_B, N_Bf); CURVE non-delta* rows CONF64; S30 rows S30; S600 rows S600; S-ORIG, S-PI, S-DET rows SANITY; S-REP rows REPV2.
+16. **noise_gate err**: computed as `(z0*sigma - 0.0) % 2pi` wrapped, i.e. circ_diff(z*sigma, 0.0) as ORIG:112 (operand order z*sigma as ORIG; for B, rep = phi_j + sigma*z as SPEC; multiplication is commutative in IEEE).
