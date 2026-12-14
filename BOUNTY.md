@@ -152,3 +152,11 @@ The bounty is closed early by the maintainer, ahead of the 2027-01-13 deadline, 
 The ground-truth preimage for SHA-256 `7e93a6b28d464fbc4d8ad8f03af2ca9b79f72299832040909915b5e07e8d7200` has not been published yet, because the original file was not found on the publishing machine. It will be added unchanged, and its hash checked against that value, if it is recovered. Until then the commitment cannot be checked.
 
 Note on the text above: the closure notice and corrections earlier on this page record prize obligations ($45 and $40, both to Tastal, payment pending a payment rail). Those earlier statements are left unchanged. This note records the maintainer's later decision of 2026-12-14 to close the bounty with no award.
+
+## Withdrawal of earlier prize statements (2026-12-14)
+
+By the maintainer's decision, the earlier closure notice's prize statements are withdrawn: the $45 to Tastal for the first external claim surviving blind verification, and the $40 honored for the packet catch, $85 in total. No prize is owed or will be paid. The bounty is closed with no award.
+
+Thank you, Tastal, for the correct catch of the planted error in issue #13.
+
+The earlier text on this page is left unchanged for the record.

@@ -843,3 +843,26 @@ verification record.
 - **note:** Mingshu claim remains genuine, L2, third in arrival
   order. Apology sent on their email thread; public correction
   in BOUNTY.md; comments on issues #14/#15.
+
+## VL-20261214-0038 — correction (withdrawal of bounty prize obligations; withdraws VL-20261214-0036 and VL-20261214-0037 prize statements)
+- **statement:** By the maintainer's decision of 2026-12-14 ("No award.
+  Withdraw the earlier $85 to Tastal."), the prize obligations recorded
+  in VL-20261214-0036 ($40 packet-catch bounty earned, honored, payment
+  pending a rail) and VL-20261214-0037 ($45 winner Tastal plus $40
+  packet catch = $85 total to Tastal, pending one payment rail) are
+  withdrawn. No prize is owed or will be paid. The bounty is closed
+  with no award.
+- **issuer:** The Open Ring (maintainer decision), 2026-12-14.
+- **scope:** This withdraws the prize statements only. The findings
+  themselves stand: B3 is the planted error (claimed 12586269026,
+  recomputed 12586269025), Tastal's catch in issue #13 was correct and
+  first, and the arrival-order correction in VL-20261214-0037 is
+  unchanged. The free pack of 5 verifications credited to Mingshu Data
+  Checks in VL-20261214-0037 is not a cash prize and is not addressed
+  by this decision.
+- **certificate_type:** correction (status change as new claim,
+  original entries unedited).
+- **trust_level:** L1 (records a maintainer decision; not independently
+  verified). **status:** checked.
+- **note:** Earlier public comments announcing the awards remain on
+  issues #13 and #14; the announcements are not edited here.
