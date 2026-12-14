@@ -13,7 +13,7 @@
 
 | Claim | Statement / record | Source |
 |---|---|---|
-| VL-20261214-8247 | External claim, first in cross-channel arrival order | GitHub issue #14 |
+| VL-20261214-8247 | External claim, first in cross-channel arrival order | GitHub issue #14, ledger entry (recorded late, VL-20261214-0041) |
 | VL-20261214-0036 | Bounty packet catch: B3, F(50) off by one (both values stated) | GitHub issue #13, ledger entry |
 
 ## Badge
