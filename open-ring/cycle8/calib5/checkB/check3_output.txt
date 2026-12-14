@@ -1,0 +1,11 @@
+B vs N_B 2.0 < 221 <= 221
+Bf vs N_Bf 2.0 < 245
+B vs N_B 2.2 < 241 <= 241
+Bf vs N_Bf 2.2 < 240
+B vs N_B 2.4 < 236 <= 236
+Bf vs N_Bf 2.4 < 238
+B vs N_B 2.6 < 230 <= 230
+Bf vs N_Bf 2.6 < 225
+B2.6 vs N_Bf2.6 < 230
+B2.6 vs open < 231
+B2.6 vs N_B2.6 tau995 < 230

@@ -1,0 +1,22 @@
+C01 < 240 > 16 = 0
+C02 > 41 < 215 = 0
+C06 < 230 > 26 = 0
+C03 5128-5255 128 median 19076.0 raw nonempty median 19076.0
+C03 5000-5127 128 median 17998.0 raw nonempty median 17998.0
+Bf 1.8 2nd half median 19563.5
+Bf 2.0 2nd half median 18638.5
+Bf 2.4 2nd half median 17810.0
+Bf 2.6 2nd half median 20583.0
+B 2.2 2nd half median 18872.5
+B 2.4 2nd half median 18154.5
+Bf2.2 full median 18503.0 first half 17998.0
+C04 >=1000 147 >1000 146 ==1000 1
+nf near 1000 [900, 901, 907, 907, 908, 911, 924, 924, 924, 927, 928, 931, 932, 936, 938, 940, 941, 944, 947, 951, 958, 965, 968, 972, 974, 975, 982, 983, 985, 990, 992, 1000, 1001, 1004, 1009, 1010, 1012, 1017, 1022, 1023, 1026, 1027, 1030, 1030, 1034, 1034, 1034, 1034, 1035, 1035, 1038, 1039, 1040, 1043, 1047, 1048, 1053, 1055, 1057, 1058, 1059, 1060, 1062, 1065, 1066, 1067, 1068, 1068, 1068, 1071, 1072, 1074, 1076, 1082, 1082, 1084, 1088, 1097]
+B_fixed 2.0 nfail>=1000 256
+B_fixed 2.4 nfail>=1000 23
+B 2.2 nfail>=1000 117
+B 2.4 nfail>=1000 21
+npass Bf2.2 >=1000 256
+no-verdict entries sample: [["171_XLEVEL_B_2.0", {"k": 171, "D": 0.04822255761187342, "ci_lo": 0.04742836173168625, "ci_hi": 0.04890479571804428, "n": 256, "verdict": null, "exploratory": true, "threshold": "level", "n_gate_cens": null, "n_comp_cens": null, "n_both_cens": null, "guard": "none"}], ["172_XLEVEL_B_2.2", {"k": 172, "D": 0.04930311512779108, "ci_lo": 0.04883751152606028, "ci_hi": 0.04966956804609601, "n": 256, "verdict": null, "exploratory": true, "threshold": "level", "n_gate_cens": null, "n_comp_cens": null, "n_both_cens": null, "guard": "none"}]]
+top keys ['sanity', 'tests', 'v1', 'cells', 'claims', 'proposed_band', 'descriptives', 'counts', 'theta']
+Counter({('D', 'ci_hi', 'ci_lo', 'exploratory', 'gcens_condition', 'ggate_condition', 'guard', 'k', 'mechanical', 'n', 'n_both_cens', 'n_comp_cens', 'n_gate_cens', 'threshold', 'verdict'): 81, ('D', 'ci_hi', 'ci_lo', 'exploratory', 'guard', 'k', 'min_x', 'n', 'n_below_margin', 'n_both_cens', 'n_comp_cens', 'n_gate_cens', 'threshold', 'verdict'): 9, ('D', 'a', 'ci_hi', 'ci_lo', 'exploratory', 'guard', 'k', 'n', 'n_both_cens', 'n_comp_cens', 'n_gate_cens', 'threshold', 'verdict'): 9, ('D', 'ci_hi', 'ci_lo', 'exploratory', 'guard', 'k', 'n', 'n_both_cens', 'n_comp_cens', 'n_gate_cens', 'threshold', 'verdict'): 9, ('D', 'ci_hi', 'ci_lo', 'exploratory', 'guard', 'k', 'mechanical', 'n', 'n_both_cens', 'n_comp_cens', 'n_excluded', 'n_gate_cens', 'threshold', 'verdict'): 9})

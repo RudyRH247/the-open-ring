@@ -1,0 +1,43 @@
+steps_run CONF v5: Counter({'300000': 5120}) v4: Counter({'300000': 1536})
+empty tau_099 v5 by cell: {('B', '2.0'): 15, ('B', '2.2'): 2, ('B', '2.4'): 0, ('B', '2.6'): 0, ('B_fixed', '1.8'): 0, ('B_fixed', '2.0'): 0, ('B_fixed', '2.2'): 0, ('B_fixed', '2.4'): 0, ('B_fixed', '2.6'): 0, ('N_B', '2.0'): 0, ('N_B', '2.2'): 0, ('N_B', '2.4'): 0, ('N_B', '2.6'): 0, ('N_Bf', '1.8'): 1, ('N_Bf', '2.0'): 1, ('N_Bf', '2.2'): 2, ('N_Bf', '2.4'): 0, ('N_Bf', '2.6'): 0, ('control', ''): 256, ('open', ''): 0}
+empty tau_090 v5 by cell: {('B', '2.0'): 0, ('B', '2.2'): 0, ('B', '2.4'): 0, ('B', '2.6'): 0, ('B_fixed', '1.8'): 0, ('B_fixed', '2.0'): 0, ('B_fixed', '2.2'): 0, ('B_fixed', '2.4'): 0, ('B_fixed', '2.6'): 0, ('N_B', '2.0'): 0, ('N_B', '2.2'): 0, ('N_B', '2.4'): 0, ('N_B', '2.6'): 0, ('N_Bf', '1.8'): 1, ('N_Bf', '2.0'): 1, ('N_Bf', '2.2'): 2, ('N_Bf', '2.4'): 0, ('N_Bf', '2.6'): 0, ('control', ''): 0, ('open', ''): 0}
+empty tau_099 v4 open: 1
+second half == last 128 in sorted order: True
+nfail empties 0
+ledger lines 53
+snap sha 40a5c159caf32b6faece51ebff63bed4c148f65b3e62b06eb0b5556d1bb0c755 last L-20261214-0006
+R_last10 empties 0
+tests type dict 117
+C01 240
+C01_ties 0
+C02 41
+C02_ties 0
+C03 19076.0
+C04 147
+C05 19639.0
+C05_medians (37884.5, 18245.5)
+C06 230
+C06_ties 0
+C07 36038.0
+C08 168298
+C09 47
+C09_labels Counter({('verified', 'L2'): 47, ('lead', 'L0'): 2, ('verified', 'L1'): 2, ('lead', 'L1'): 1})
+C10 2.0828
+C10_raw (37884.5, 18189.0, 2.0828247842102368)
+C11 14641.5
+C12 8
+C12_eq_boundary 0
+C13 140
+C13_eq 0
+C14 219
+C14_ties 1
+C15 3
+C15_types Counter({'list': 52})
+C16 3636.0
+C16_medians (37884.5, 34248.5)
+C17 15661.0
+C18 138
+C18_eq 0
+C19 607.5
+C20 69
+C20_verdicts Counter({"'SUPPORTED'": 69, "'PASS'": 18, "'FALSIFIED'": 18, 'None': 9, "'INCONCLUSIVE'": 3})
