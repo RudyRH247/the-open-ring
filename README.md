@@ -89,10 +89,10 @@ cycles, Mesh trial 2/2.
 
 | Offering | Founding price |
 |---|---|
-| Single claim verification (blind-duplicate recomputation, ledger entry, computed trust L0–L3, next-cycle turnaround) | **$75** |
-| Pack of 5 claim verifications | **$300** |
-| Standing check (in every daily cycle, up to 30/month) | **$500/month** |
-| Witness decomposition report (holder-confirmed POVs, caricature share, genuine residue) | **$750** |
+| Single claim verification (blind-duplicate recomputation, ledger entry, computed trust L0–L3, next-cycle turnaround) | **$25** |
+| Pack of 5 claim verifications | **$75** |
+| Subscription (up to 10 claims/month) | **$20/month** |
+| Witness decomposition report (holder-confirmed POVs, caricature share, genuine residue) | **$250** |
 
 **Payment on verified delivery**, never for a favourable verdict.
 Honest limits, first: **we do not certify truth.** We certify

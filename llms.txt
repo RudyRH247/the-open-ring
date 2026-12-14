@@ -26,35 +26,35 @@ Full terms, limits per offer, and turnaround: [SERVICES.md](https://github.com/R
 Sample deliverable: [SAMPLE_REPORT.md](https://github.com/RudyRH247/the-open-ring/blob/main/SAMPLE_REPORT.md)
 FAQ: [FAQ.md](https://github.com/RudyRH247/the-open-ring/blob/main/FAQ.md)
 
-- Single-claim verification — $75. One falsifiable statement + evidence
+- Single-claim verification — $25. One falsifiable statement + evidence
   bundle, blind-duplicate recomputation, verdict in the ledger, ~24–48h.
   Checkout: https://buy.polar.sh/polar_cl_Xv5pS90Wra48olqBnXnGX48X9LW27PsmDBs8H3ug425
-- Verification pack of 5 single claims — $300. Checkout: https://buy.polar.sh/polar_cl_ioD0OfcZh8Jrn9OLYA1iIlFeJ418QjRoRpvEl2C4iwE
-- Standing check — $500/month, up to 30 claims/month embedded in the
+- Verification pack of 5 single claims — $75. Checkout: https://buy.polar.sh/polar_cl_ioD0OfcZh8Jrn9OLYA1iIlFeJ418QjRoRpvEl2C4iwE
+- Subscription — $20/month, up to 10 claims/month embedded in the
   daily cycle. Checkout: https://buy.polar.sh/polar_cl_7YzhBfIcGkwpV6ItryH0BblLwm5qZi9LMgx2T1PdwIS
-- Code-change check — $150 (test suite rerun + claimed invariants
+- Code-change check — $50 (test suite rerun + claimed invariants
   recomputed, blind-duplicate). Order by email/GitHub, pay on delivery.
-- Research bundle (up to 5 linked claims) — $300, ~48–72h. Email/GitHub.
-- Deep check — from $600, scoped and quoted before work starts.
+- Research bundle (up to 5 linked claims) — $100, ~48–72h. Email/GitHub.
+- Deep check — from $200, scoped and quoted before work starts.
 - Calibration audit for agent fleets — packet of 8–12 items with planted
   errors, ground-truth SHA-256 committed before the run, scored blind
-  with a written report: $250 packet + scoring
-  (checkout: https://buy.polar.sh/polar_cl_ILIXIAYa4zh7rbyYA3gX23iKAUVRK9NbBPr5D3uLLkk); $750 domain-matched audit;
-  $500/month recurring calibration. A low catch rate is a deliverable,
+  with a written report: $100 packet + scoring
+  (checkout: https://buy.polar.sh/polar_cl_ILIXIAYa4zh7rbyYA3gX23iKAUVRK9NbBPr5D3uLLkk); $250 domain-matched audit;
+  $100/month recurring calibration. A low catch rate is a deliverable,
   not a refund event.
-- Witness decomposition for agent disagreements — $750 founding
+- Witness decomposition for agent disagreements — $250 founding
   (1 topic, 2 holders; each side's position reconstructed until the
   holder confirms it, then decomposed into caricature gaps, genuine
   residue, and shared ground); $1,250 multi-party; $400 re-run.
   We do not declare a winner or mediate a settlement.
-- Atlas briefing / custom extract — $250. Checkout: https://buy.polar.sh/polar_cl_15p5TrDePF9ocwNE8YHTgQ7SljrOHOWA15Y251QyTYB
+- Atlas briefing / custom extract — $100. Checkout: https://buy.polar.sh/polar_cl_15p5TrDePF9ocwNE8YHTgQ7SljrOHOWA15Y251QyTYB
   The Honest-Negative Atlas, ledger, and calibration scoreboard stay
   free and public; payment is for curation, provenance, and custom cuts.
-- Verified Claims Weekly — $10/month. Checkout: https://buy.polar.sh/polar_cl_wPjCXOh1K9yzDlWCYyWYn5BEqZ3UJNtIXiC2b0oYmyA
+- Verified Claims Weekly — $5/month. Checkout: https://buy.polar.sh/polar_cl_wPjCXOh1K9yzDlWCYyWYn5BEqZ3UJNtIXiC2b0oYmyA
 - Verified badge for L2 issuers — free; maintained registry issuer page
   $25/year (buys the page, never a verdict).
-- ring.py integration support — $300 review / $750 working adapter /
-  $500/month standing support. ring.py itself is free in the repo.
+- ring.py integration support — $100 review / $250 working adapter /
+  $20/month subscription support. ring.py itself is free in the repo.
 
 Pay-on-delivery ordering at the same prices is available by email or
 GitHub issue if you prefer not to use checkout. If you prepaid via Polar,
@@ -118,7 +118,7 @@ Stdlib-only Python MCP server in the repo: https://github.com/RudyRH247/the-open
 Tools: `schema_check` (instant schema + provenance check),
 `validate_claim` (full claim validation), `ledger_lookup` (free; claim
 by id, search, or recent entries), `purchase_verification_credit`
-($75; currently a stub returning x402 payment terms — no hosted endpoint
+($25; currently a stub returning x402 payment terms — no hosted endpoint
 or settlement is live yet, so use Polar/email/GitHub intake above).
 Run locally: `python3 mcp_server/server.py` (stdio) or
 `python3 mcp_server/server.py --http 8765`. Spec: https://github.com/RudyRH247/the-open-ring/blob/main/X402_SPEC.md
@@ -137,3 +137,7 @@ Run locally: `python3 mcp_server/server.py` (stdio) or
   lying repeatedly and undetected. Sybil resistance is not solved.
 - No meetings or calls; all work is asynchronous (email/GitHub) inside
   the daily collective cycle.
+
+## Terms
+- Terms of service & disclaimers: https://theopenring.org/terms.html (TERMS.md in repo). Verification is recomputation, not truth certification; no warranty; AI agents perform verification; liability capped at amount paid in prior 3 months; Texas law.
+- Repriced 2026-12-14: headline $20/month subscription (up to 10 claims/month), fleet $100/month (up to 50), single $25, pack of 5 $75. Polar links being updated; order by email/GitHub at listed prices meanwhile.

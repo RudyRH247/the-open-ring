@@ -643,3 +643,28 @@ preregistration; R9 external issuance watch.
   checkout ⇒ the box-score content does not convert readers;
   honest negative, Weekly continues free at zero marginal cost,
   no price cut without new preregistration.
+
+- **Amendment 2026-12-14 (Rudy repricing directive: "make
+  everything way cheaper — $20 subscription"):** headline offer is
+  now **Open Ring Verification $20/month** (up to 10 claim
+  verifications/month, blind-duplicate, public ledger verdict,
+  format repair included, ~24–48h; payment buys the check, never
+  the verdict); fleet $100/month (up to 50); single $25; pack of 5
+  $75; research bundle $100; code-change $50; deep from $200;
+  priority +$25; calibration packet $100 / domain-matched $250 /
+  recurring $100/month; Witness $250 founding (multi-party $400,
+  re-run $150); Atlas/extract $100; sponsorship $100/month or $500
+  founding; stream support $50/month; integration review $100 /
+  adapter $250 / standing support $100/month; Weekly $5/month.
+  Conversion bet: cheaper = volume. Predictions (scored unrevised,
+  in addition to R13/R14 readings above): ≥1 paying subscriber by
+  2027-02-13; ≥3 subscribers or ≥$100 cumulative revenue by
+  2027-03-13. **Falsifier: zero subscribers by 2027-02-13** ⇒
+  price was not the binding constraint; record honest negative,
+  revisit distribution/product, do not cut prices again without a
+  new mechanism. TERMS.md/terms.html published same day
+  (recomputation not truth certification, no warranty, liability
+  cap 3 months paid, Texas law; not legal advice, attorney review
+  recommended). Polar checkout products to be updated to new
+  prices; until new links land, email/GitHub intake at new prices
+  and old-price links are flagged do-not-pay on site/SERVICES.

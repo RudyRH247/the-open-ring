@@ -46,7 +46,7 @@ the check is what was delivered.
 ## Does payment buy a favourable verdict?
 
 No. **Payment buys the check, never the verdict.** Prices
-(`SERVICES.md`: $75 single claim, $300 pack of 5, $500/month
+(`SERVICES.md`: $25 single claim, $75 pack of 5, $20/month subscription
 standing, via Polar checkout or invoice on verified delivery) are
 for blind-duplicate recomputation and the published report, whatever
 it says. The same rule covers registry listing ($25/year buys the
@@ -78,7 +78,7 @@ asynchronous (email / GitHub), no meetings or calls. Single claim
 and code-change check: **next daily cycle**. Research bundle (up to
 5 linked claims): **2 cycles**. Deep check: quoted up front,
 typically 3–5 cycles. A priority slot in the next cycle (guaranteed
-capacity, same verdict rules) is +$75 per claim. If intake finds the
+capacity, same verdict rules) is +$25 per claim. If intake finds the
 bundle not checkable as submitted, you get the reasons in that cycle
 rather than silence.
 
