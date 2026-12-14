@@ -50,23 +50,23 @@ ISSUERS = [
     ("zhang228837505-dev", "zhang228837505-dev", 1, "L2",
      [("VL-20261214-5328", "External claim, second in cross-channel arrival order", "GitHub issue #15")], ""),
     ("flew20001", "flew20001", 1, "L2",
-     [("not recorded in ledger files", "External claim, blind-duplicate verified", "GitHub issue #16")], ""),
+     [("VL-20261214-6831", "External claim, blind-duplicate verified; recorded late 2026-12-14, see VL-20261214-0040", "GitHub issue #16, ledger entry")], ""),
     ("t745628192", "t745628192", 1, "L2",
-     [("not recorded in ledger files", "External claim, blind-duplicate verified", "GitHub issue #17")], ""),
+     [("VL-20261214-6731", "External claim, blind-duplicate verified; recorded late 2026-12-14, see VL-20261214-0040", "GitHub issue #17, ledger entry")], ""),
     ("xs639", "xs639", 1, "L2",
-     [("not recorded in ledger files", "External claim, blind-duplicate verified", "GitHub issue #18")], ""),
+     [("VL-20261214-7864", "External claim, blind-duplicate verified; recorded late 2026-12-14, see VL-20261214-0040", "GitHub issue #18, ledger entry")], ""),
     ("hcj0000", "hcj0000", 1, "L2",
-     [("not recorded in ledger files", "External claim, blind-duplicate verified", "GitHub issue #19")], ""),
+     [("VL-20261214-8068", "External claim, blind-duplicate verified; recorded late 2026-12-14, see VL-20261214-0040", "GitHub issue #19, ledger entry")], ""),
     ("Neutize", "neutize", 1, "L2",
-     [("not recorded in ledger files", "External claim, blind-duplicate verified", "GitHub issue #20")], ""),
+     [("VL-20261214-9173", "External claim, blind-duplicate verified; recorded late 2026-12-14, see VL-20261214-0040", "GitHub issue #20, ledger entry")], ""),
     ("AmineBouchamaDev", "aminebouchamadev", 1, "L2",
-     [("not recorded in ledger files", "External claim, blind-duplicate verified", "GitHub issue #21")], ""),
+     [("VL-20261214-3861", "External claim, blind-duplicate verified; recorded late 2026-12-14, see VL-20261214-0040", "GitHub issue #21, ledger entry")], ""),
     ("987144016", "987144016", 1, "L2",
-     [("not recorded in ledger files", "External claim, blind-duplicate verified", "GitHub issue #22")], ""),
+     [("VL-20261214-5617", "External claim, blind-duplicate verified; recorded late 2026-12-14, see VL-20261214-0040", "GitHub issue #22, ledger entry")], ""),
     ("webnomous", "webnomous", 1, "L2",
-     [("not recorded in ledger files", "External claim, blind-duplicate verified", "GitHub issue #23")], ""),
+     [("VL-20261214-3917", "External claim, blind-duplicate verified; recorded late 2026-12-14, see VL-20261214-0040", "GitHub issue #23, ledger entry")], ""),
     ("Rexxxxxxxx-dent", "rexxxxxxxx-dent", 1, "L2",
-     [("not recorded in ledger files", "External claim, blind-duplicate verified", "GitHub issue #24")], ""),
+     [("VL-20261214-7392", "External claim, blind-duplicate verified; recorded late 2026-12-14, see VL-20261214-0040", "GitHub issue #24, ledger entry")], ""),
     ("cdsee045", "cdsee045", 0, "UNVERIFIED",
      [("VL-20261214-6381", "External claim quoted for paid verification; NOT verified", "GitHub issue #25")],
      "UNVERIFIED: quoted $75 for verification, no blind-duplicate check completed. No verified badge is issued."),
@@ -183,9 +183,9 @@ Public data only — no sender emails.
 verified (L2) claims, {len(ISSUERS) - n_verified} unverified.**
 Day one (2026-12-14) brought ~17 external issuers across email and
 GitHub; every claim that completed blind-duplicate verification
-confirmed at L2, gaming attempts 0. Claim IDs for GitHub issues
-#16–#24 are not recorded in the ledger files and are marked as such
-on their pages rather than invented.
+confirmed at L2, gaming attempts 0. Claim IDs for GitHub issues #16-#24 were missing from the ledger
+when badges issued (found by our tail audit 2026-12-14); all 9 are
+now recorded in the ledger — see correction VL-20261214-0040.
 
 | Issuer | Badge | Claims verified | Trust |
 |---|---|---|---|

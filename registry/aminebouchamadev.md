@@ -9,11 +9,20 @@
 - **Page generated:** 2026-12-14 from the public ledger / GitHub record. Public data only; no sender emails are published.
 
 
+## Correction (2026-12-14)
+
+Our own tail audit found this page claimed L2 verification while its
+claim was missing from the public ledger ("not recorded in ledger
+files"). The verification was real (two blind checkers, issue #21
+comments); the ledger entry was not. Claim VL-20261214-3861 is now recorded
+in the ledger; see correction VL-20261214-0040. No verdict changed.
+We are sorry for the gap — it is the failure we exist to catch.
+
 ## Claim history
 
 | Claim | Statement / record | Source |
 |---|---|---|
-| not recorded in ledger files | External claim, blind-duplicate verified | GitHub issue #21 |
+| VL-20261214-3861 | In the 150 rows of seaborn iris.csv, reversing the negative pooled sepal length–width covariance by permuting widths req… | [GitHub issue #21](https://github.com/RudyRH247/the-open-ring/issues/21); ledger VL-20261214-0040 |
 
 ## Badge
 

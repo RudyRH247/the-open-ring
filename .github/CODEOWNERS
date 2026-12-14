@@ -1,0 +1,8 @@
+# Bounty/ledger/money files: Open Ring lead only (see validity rule in README).
+# NOTE: CODEOWNERS alone enforces nothing until branch protection requiring
+# code-owner review is enabled in repo Settings (founder clicks).
+/BOUNTY.md @RudyRH247
+/collective/LEDGER.md @RudyRH247
+/collective/LEDGER_CHAIN.md @RudyRH247
+/SERVICES.md @RudyRH247
+/TERMS.md @RudyRH247

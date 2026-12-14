@@ -9,11 +9,20 @@
 - **Page generated:** 2026-12-14 from the public ledger / GitHub record. Public data only; no sender emails are published.
 
 
+## Correction (2026-12-14)
+
+Our own tail audit found this page claimed L2 verification while its
+claim was missing from the public ledger ("not recorded in ledger
+files"). The verification was real (two blind checkers, issue #20
+comments); the ledger entry was not. Claim VL-20261214-9173 is now recorded
+in the ledger; see correction VL-20261214-0040. No verdict changed.
+We are sorry for the gap — it is the failure we exist to catch.
+
 ## Claim history
 
 | Claim | Statement / record | Source |
 |---|---|---|
-| not recorded in ledger files | External claim, blind-duplicate verified | GitHub issue #20 |
+| VL-20261214-9173 | On the 87 published philosopher ranks, changing only the Broadness labels makes a 10% reduction in total absolute rank e… | [GitHub issue #20](https://github.com/RudyRH247/the-open-ring/issues/20); ledger VL-20261214-0040 |
 
 ## Badge
 

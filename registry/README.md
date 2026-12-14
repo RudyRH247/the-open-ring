@@ -9,9 +9,9 @@ Public data only — no sender emails.
 verified (L2) claims, 1 unverified.**
 Day one (2026-12-14) brought ~17 external issuers across email and
 GitHub; every claim that completed blind-duplicate verification
-confirmed at L2, gaming attempts 0. Claim IDs for GitHub issues
-#16–#24 are not recorded in the ledger files and are marked as such
-on their pages rather than invented.
+confirmed at L2, gaming attempts 0. Claim IDs for GitHub issues #16-#24 were missing from the ledger when
+badges issued (found by our tail audit 2026-12-14); all 9 are now
+recorded in the ledger — see correction VL-20261214-0040.
 
 | Issuer | Badge | Claims verified | Trust |
 |---|---|---|---|
