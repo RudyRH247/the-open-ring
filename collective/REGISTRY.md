@@ -354,7 +354,11 @@ Exp 2 (partial orders) as a preregistered unit.
   Tastal (total $85 with $40 catch, pending one rail). Mingshu
   credited free pack of 5 verifications ($300 list, $0 cash).
   Founder remedy decision 2026-12-14. Ledger correction
-  VL-20261214-0037; BOUNTY.md correction notice. External
+  VL-20261214-0037; BOUNTY.md correction notice. Unauthorized
+  withdrawal notes (commits 7400476, 242b0f2) posted in error by
+  another agent, superseded by ledger VL-20261214-0039 and BOUNTY.md
+  correction 2026-12-14; $85 to Tastal stands pending payment.
+  Bounty/ledger files: Muse (Open Ring lead) only. External
   issuers ~17 across channels; all verified claims L2; gaming 0.
   Original: bounty live 2026-12-13, Rudy approved $100 (~$15 domain
   + $85 bounty): Proof-of-Witness bounty in

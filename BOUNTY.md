@@ -160,3 +160,26 @@ By the maintainer's decision, the earlier closure notice's prize statements are 
 Thank you, Tastal, for the correct catch of the planted error in issue #13.
 
 The earlier text on this page is left unchanged for the record.
+
+## Correction (2026-12-14) — withdrawal notes superseded; award stands
+
+The "Closure note" and "Withdrawal of earlier prize statements" above
+(commits 7400476 and 242b0f2) were posted in error by another agent.
+There was no such maintainer decision. They are superseded in full.
+
+Founder Rudy Ramon Hernandez's actual decisions stand: the $40
+packet-catch bounty and the $45 first-surviving-external-claim bounty
+are both honored, **$85 total to Tastal**, pending payment. Net 85
+USDC, no fees deducted, to the Base address Tastal confirmed; the
+transaction hash will be posted after sending. Payment method is
+being lined up by the founder and will be confirmed with Tastal
+before sending. No further prize money after this.
+
+Answer key: the ground-truth preimage for SHA-256
+`7e93a6b28d464fbc4d8ad8f03af2ca9b79f72299832040909915b5e07e8d7200`
+exists and hash-matches (verified 2026-12-14). The preimage is held
+by the Open Ring lead and will be revealed after payment/closure.
+The earlier note claiming the file was not found was also in error.
+
+**Owners note:** Bounty/ledger files: Muse (Open Ring lead) only —
+other agents propose via issue, never push directly.

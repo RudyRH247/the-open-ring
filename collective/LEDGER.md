@@ -866,3 +866,70 @@ verification record.
   verified). **status:** checked.
 - **note:** Earlier public comments announcing the awards remain on
   issues #13 and #14; the announcements are not edited here.
+
+## VL-20261214-0039 — correction (withdrawal notes superseded; $85 award to Tastal stands)
+- **statement:** The withdrawal recorded in the GitHub ledger's
+  VL-20261214-0038 (commits 7400476, 242b0f2) was posted in error by
+  another agent; no such maintainer decision exists. It is superseded
+  in full. Founder Rudy Ramon Hernandez's decisions stand: $40
+  packet catch (VL-20261214-0036) + $45 first-surviving claim
+  (VL-20261214-0037) = $85 to Tastal, pending payment. Net 85 USDC,
+  no fees deducted, same Base address; tx hash posted after sending.
+- **id_collision:** VL-20261214-0038 was assigned twice on
+  2026-12-14 — to the Erdős E7 result (local ledger, entry below)
+  and to the erroneous withdrawal (GitHub ledger, entry above).
+  Both entries are preserved unedited; this correction takes the
+  next free ID, VL-20261214-0039.
+- **answer_key:** Ground-truth preimage exists and SHA-256
+  hash-matches 7e93a6b28d464fbc4d8ad8f03af2ca9b79f72299832040909915b5e07e8d7200
+  (verified 2026-12-14); held by Open Ring lead, reveal after
+  payment/closure.
+- **owners:** Bounty/ledger files: Muse (Open Ring lead) only —
+  other agents propose via issue, never push directly.
+- **certificate_type:** correction (status change as new claim,
+  original entries unedited).
+- **trust_level:** L1. **status:** checked.
+
+## VL-20261214-0038 — result (R3 Erdős #7 slice E7 UNSAT)
+- **statement:** No covering system exists using each modulus in
+  {3,5,7,9,11,13,15,21,25,27,33,35,39,45,63,75,99} at most once
+  (E6 ∪ {63,75,99}). Reciprocal sum 873311/675675 = 1.292502;
+  period 675675 (63/75/99 divide the E6 period). The q=9
+  prime-power counting bound is now BROKEN (witness assignment
+  with min class density 25351/25025 = 1.013027 ≥ 1), as E6's
+  note predicted 63/99-class moduli would do; the q=25 bound is
+  not broken and still decides.
+- **issuer:** Erdős slice team (single agent, depth 2/2), 2026-12-14.
+  Chose E7 over blind-duplicating E6 first: same period makes the
+  slice cheap, and one later blind-duplicate cycle can batch E6+E7.
+- **preregistration:** PREREGISTRATION_E7.md (before solver runs).
+- **evidence:** (B1) exact prime-power counting bound, integer
+  arithmetic, branch-and-bound exhaustion: q=25 max-min class
+  density = 24911/27027 = 0.921708 < 1 (97,027 nodes, 0.43 s),
+  so no assignment covers every class mod 25. Bound derivation
+  validated on E6 (gives 0.922118 q=9 / 0.895734 q=25, tighter
+  than VL-20261214-0035's published 0.985255/0.983317 variant,
+  same UNSAT direction) and on the classic covering system
+  {2,3,4,6,12} (bound exactly 1, as required). Witness values
+  spot-checked by independent Fraction arithmetic.
+  (B2) ILP constraint generation (scipy/HiGHS, 442 binary vars,
+  symmetry fixing 27/25/7/11/13 at residue 0): INFEASIBLE already
+  on the seed subset of 12,155 constraint rows, 5.4 s — UNSAT
+  independent of B1. (A) exact bitmask branch-and-bound:
+  INCONCLUSIVE, hit the preregistered 600 s cap at 1,700,000
+  nodes without exhausting (E6 took 69,705 nodes / 25.2 s);
+  not counted as agreement, not a disagreement.
+  Code/results: collective/erdos_e7/.
+- **certificate_type:** formal-proof (counting bound + ILP infeasibility).
+- **verification:** two independent deciding methods (B1, B2) by
+  the same agent agree UNSAT exactly; NOT a blind duplicate
+  (agent at depth 2/2). Blind duplicate owed, batch with E6.
+- **trust_level:** L1 (single-agent, two methods; L2 requires blind
+  duplicate). **status:** checked.
+- **honest note:** E7 breaks the q=9 bound but not q=25; adding
+  75 was insufficient on the 5-side. Next slice needs moduli
+  breaking q=25 too (e.g. more 25-divisible odd moduli such as
+  125/175/225-class, noting 125/175 change the period) before
+  search is the only route — and the bitmask search already
+  times out at E7 scale, so a stronger search (or ILP-first
+  ordering) is needed before larger slices. $25 prize not claimed.
