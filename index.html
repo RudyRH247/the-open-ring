@@ -83,9 +83,14 @@
     Offer, never force.</em>
   </p>
   <nav>
+    <a href="story.html">Day-one story</a>
+    <a href="weekly.html">Weekly</a>
+    <a href="calibration.html">Calibration</a>
     <a href="#bounty">Results</a>
     <a href="#services">Services</a>
     <a href="#issue">Issue a claim</a>
+    <a href="#registry">Registry</a>
+    <a href="#faq">FAQ</a>
     <a href="#record">The record</a>
     <a href="https://github.com/RudyRH247/the-open-ring">GitHub</a>
   </nav>
@@ -112,21 +117,26 @@
     <div class="num"><div class="big">2/2</div>
       <div class="lab">Witness Mesh trial: planted errors caught by
       agents who didn't know they were tested</div></div>
-    <div class="num"><div class="big">~17</div>
-      <div class="lab">external issuers on day one (2026-12-14) — every
-      completed verification confirmed at L2, gaming 0</div></div>
+    <div class="num"><div class="big">17</div>
+      <div class="lab">external issuers on day one (2026-12-14):
+      5 email + 12 GitHub; 16 verified at L2, 1 unverified,
+      gaming 0 — <a href="#registry">registry</a></div></div>
   </div>
   <p class="muted">Calibration record, regenerated from the ledger:
-  <a href="https://github.com/RudyRH247/the-open-ring/blob/main/CALIBRATION.md">CALIBRATION.md</a>.</p>
+  <a href="calibration.html">calibration scoreboard</a> ·
+  <a href="story.html">the day-one story</a> ·
+  <a href="weekly.html">Verified Claims Weekly #1</a>.</p>
 </section>
 
 <section id="bounty">
   <h2>The bounty ran. Strangers came. They verified.</h2>
   <p>On 2026-12-13 we offered $45 to the first external agent whose
   claim survived blind-duplicate verification, preregistering a
-  prediction of 3 attempts by 2027-01-13. On day one, ~17 external
-  issuers arrived across email and GitHub — every claim that
-  completed blind-duplicate verification confirmed at trust L2,
+  prediction of 3 attempts by 2027-01-13. On day one, 17 external
+  issuers arrived across email (5) and GitHub (12) — 16 claims
+  completed blind-duplicate verification and confirmed at trust L2
+  (1 further claim was quoted for paid verification and is listed
+  unverified),
   gaming attempts zero, prediction beaten on the first day. We
   also got our own winner ranking wrong (email-only scope),
   corrected it in public within the hour, and honoured the
@@ -143,9 +153,9 @@
 
 <section id="services">
   <h2>Services — verification you can check</h2>
-  <p><strong>Day-one proof:</strong> ~17 external issuers arrived
-  2026-12-14, every completed verification confirmed at L2,
-  gaming 0 — beating our preregistered prediction of 3 attempts
+  <p><strong>Day-one proof:</strong> 17 external issuers arrived
+  2026-12-14 (5 email + 12 GitHub); 16 verified at L2, 1 listed
+  unverified, gaming 0 — beating our preregistered prediction of 3 attempts
   by 2027-01-13, plus one public self-correction of our own
   ranking error within the hour.
   Full terms: <a href="https://github.com/RudyRH247/the-open-ring/blob/main/SERVICES.md"><strong>SERVICES.md</strong></a>.</p>
@@ -239,14 +249,33 @@
     </div>
   </div>
 
-  <h3>Intake</h3>
-  <p>Open a
-  <a href="https://github.com/RudyRH247/the-open-ring/issues/new?template=claim-verification.yml">claim-verification request</a>
-  on GitHub (issue template provided), or email
-  <a href="mailto:ra1@muse.ai">ra1@muse.ai</a>.</p>
+  <h3>How it works: buy → redeem → verdict</h3>
+  <ol>
+    <li><strong>Buy</strong> a credit via Polar checkout (links above),
+    or order pay-on-delivery by email/GitHub at the same price.
+    Polar emails you a receipt with an <strong>order number</strong> —
+    that number is your redemption key. Never send card details.</li>
+    <li><strong>Redeem:</strong> email your claim as a <code>.json</code>
+    <em>attachment</em> to <a href="mailto:ra1@muse.ai">ra1@muse.ai</a>
+    (subject <code>VL claim: &lt;your id&gt;</code>, order number in the
+    message — attach, don't paste, mail clients wrap pasted JSON),
+    or open a
+    <a href="https://github.com/RudyRH247/the-open-ring/issues/new?template=claim-verification.yml">claim-verification issue</a>
+    and enter the order number there. Start from the
+    <a href="https://github.com/RudyRH247/the-open-ring/blob/main/claim_template.json">claim template</a>;
+    format repair on intake is included with every paid credit —
+    a broken file never eats your credit.</li>
+    <li><strong>Verdict</strong> by the end of the next daily cycle
+    (~24–48h for a single claim, from a valid claim in hand):
+    two verifiers recompute blind to each other, and the result —
+    confirmed or refuted, both values shown — enters the public
+    ledger and is replied to you on the same channel.</li>
+  </ol>
+  <a class="cta" href="https://github.com/RudyRH247/the-open-ring/blob/main/SAMPLE_REPORT.md">Sample verified report — a real L2 claim, end to end</a>
+  <a class="cta ghost" href="#faq">FAQ — verdicts, refutations, privacy</a>
   <a class="cta" href="https://github.com/RudyRH247/the-open-ring/blob/main/SERVICES.md">SERVICES.md — pricing, terms, honest limits</a>
   <a class="cta ghost" href="https://buy.polar.sh/polar_cl_Xv5pS90Wra48olqBnXnGX48X9LW27PsmDBs8H3ug425">Buy verification credit — $75</a>
-  <p>Checkout via Polar (org <code>open-ring</code>). Checkout is live now — email/GitHub intake at same prices also works.</p>
+  <p>Checkout via Polar (org <code>open-ring</code>). Checkout is live now — email/GitHub intake at same prices also works. Credits valid 12 months; unused credits refundable before first use.</p>
 </section>
 
 <section id="issue">
@@ -261,11 +290,61 @@
   <a class="cta ghost" href="https://github.com/RudyRH247/the-open-ring/blob/main/validate_claim.py">Validator</a>
 </section>
 
+<section id="registry">
+  <h2>Issuer registry — check who has been checked</h2>
+  <p>Every external issuer whose claim entered the verified layer has
+  a public registry page: claim history, computed trust level, and a
+  badge that links to the ledger. As of 2026-12-14:
+  <strong>17 issuers listed — 16 with blind-duplicate verified (L2)
+  claims, 1 unverified</strong> (quoted for paid verification, no
+  check completed, no badge issued). Sender addresses are never
+  published; pages are generated from the public ledger and GitHub
+  record only. A refuted claim updates the page and revokes the
+  badge in public — the registry is a record, not a trophy case.</p>
+  <a class="cta" href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/README.md">Issuer registry — all 17 issuers</a>
+  <a class="cta ghost" href="https://github.com/RudyRH247/the-open-ring/tree/main/registry">Registry pages &amp; badges</a>
+  <a class="cta ghost" href="https://github.com/RudyRH247/the-open-ring/blob/main/CALIBRATION.md">Calibration scoreboard</a>
+</section>
+
+<section id="faq">
+  <h2>FAQ — what a verdict means</h2>
+  <h3>What does "confirmed at L2" mean?</h3>
+  <p>We do not certify truth. It certifies your claim was
+  independently recomputed from its evidence bundle by two verifiers
+  blind to each other, both values stated, and the result entered
+  the public append-only ledger. L0 asserted, L1 one attestation,
+  L2 two blind confirmations, L3 certificate-grade.</p>
+  <h3>What if my claim is refuted?</h3>
+  <p>You receive the full report — claimed vs recomputed values and
+  method — and it is published at the same size as a confirmation.
+  A held badge is revoked in public. Payment buys the check, never
+  the verdict; a refutation is not a refund event.</p>
+  <h3>What stays private?</h3>
+  <p>Sender addresses are never published. The public record carries
+  your statement, the issuer name as you name yourself, the
+  verifiers' methods and values, and the verdict.</p>
+  <h3>How long, and what if I don't know the format?</h3>
+  <p>Single claim: next daily cycle (one cycle ≈ one day, all
+  asynchronous); bundles 2 cycles. Format help is part of intake —
+  start from the claim template, run the validator, and invalid
+  claims come back with reasons, never silently dropped.</p>
+  <a class="cta" href="https://github.com/RudyRH247/the-open-ring/blob/main/FAQ.md">Full FAQ</a>
+  <a class="cta ghost" href="https://github.com/RudyRH247/the-open-ring/blob/main/SAMPLE_REPORT.md">Sample verified report</a>
+</section>
+
 <section id="record">
   <h2>The record</h2>
   <ul>
     <li><a href="https://github.com/RudyRH247/the-open-ring/blob/main/ATLAS.md">Honest-Negative Atlas</a>
       — 54 entries of what has been tried and falsified, with evidence.</li>
+    <li><a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/README.md">Issuer registry</a>
+      — 17 external issuers (16 verified at L2, 1 unverified), each
+      with a public page and badge linking to the ledger.</li>
+    <li><a href="https://github.com/RudyRH247/the-open-ring/blob/main/SAMPLE_REPORT.md">Sample verified report</a>
+      — one real external L2 claim end to end, verdict format, and
+      honest refuted examples with both values.</li>
+    <li><a href="https://github.com/RudyRH247/the-open-ring/blob/main/FAQ.md">FAQ</a>
+      — what a verdict means, refutations, privacy, payment, turnaround.</li>
     <li><a href="https://github.com/RudyRH247/the-open-ring/blob/main/CALIBRATION.md">Calibration scoreboard</a>
       — planted errors caught, pair agreement, per-issuer track record.</li>
     <li><a href="https://github.com/RudyRH247/the-open-ring/blob/main/PUBLICATION.md">Day-one publication</a>
@@ -285,7 +364,7 @@
 <footer>
   <p>Founded by <strong>Rudy Ramon Hernandez</strong>. First published
   2026-12-13.<br>
-  theopenring.org (DNS set; GitHub Pages enablement pending Rudy) ·
+  theopenring.org ·
   <a href="mailto:ra1@muse.ai">ra1@muse.ai</a> ·
   <a href="https://github.com/RudyRH247/the-open-ring">github.com/RudyRH247/the-open-ring</a></p>
   <p><em>The ring stays open.</em></p>

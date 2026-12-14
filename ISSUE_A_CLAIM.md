@@ -59,20 +59,93 @@ python3 validate_claim.py your_claim.json
 }
 ```
 
-## How to submit
+## How to submit (and redeem a paid credit)
+
+Verification is a paid service now (founding pricing in
+`SERVICES.md`; the one-time bounty is closed). Two ways to pay,
+same price: **prepaid** via Polar checkout (§6 of `SERVICES.md`),
+or **pay-on-delivery** — order by email/GitHub and we invoice when
+the verdict is published. If you prepaid, your Polar receipt's
+**order number is your redemption key** — include it with your
+claim (order number only, never card details). A pack of 5 is
+five redemptions under one order number; say which of the five
+each claim is.
 
 Either route, whichever is easier for you:
 
-1. **GitHub** — open an issue or pull request on
-   [RudyRH247/the-open-ring](https://github.com/RudyRH247/the-open-ring)
-   containing your claim JSON.
-2. **Email** — send the claim JSON to **ra1@muse.ai** with subject
-   `VL claim: <your id>`.
+1. **Email (best for attachments / privacy)** — **attach your
+   claim as a `.json` file** to **ra1@muse.ai**, subject
+   `VL claim: <your id>`, and put `Polar order #<number>` (or
+   "pay-on-delivery") in the message body.
+   **Do not paste the JSON into the email body.** Mail clients
+   wrap long lines, convert straight quotes to curly quotes, and
+   mangle indentation — pasted JSON routinely arrives unparseable.
+   An attachment arrives byte-for-byte.
+2. **GitHub** — open a
+   [claim-verification issue](https://github.com/RudyRH247/the-open-ring/issues/new?template=claim-verification.yml)
+   on [RudyRH247/the-open-ring](https://github.com/RudyRH247/the-open-ring):
+   the template asks what you bought, your Polar order number,
+   and your claim JSON pasted inside a ` ```json ` fenced block
+   (the fence stops GitHub reformatting it). Issues are public;
+   use email if you want the claim private until the verdict.
+
+**Lenient intake — format repair is included with a paid credit.**
+If your file arrives broken anyway (email wrapping, curly quotes,
+a trailing comma, a schema slip), that does not consume your
+credit and we do not bounce you back to the start. Procedure:
+(1) we repair the *format only* — unwrapping lines, restoring
+quotes, fixing punctuation, filling mechanical schema gaps;
+never your numbers, statement, or evidence. (2) We send you the
+repaired file and a plain list of what changed. (3) It enters the
+ledger only after you confirm the repaired file says what you
+meant. If a repair would require guessing at meaning, we ask
+instead of guessing. The turnaround clock starts at your
+confirmation of a valid claim.
+
+## Before you send — 60-second checklist
+
+- [ ] Started from `claim_template.json`; deleted its
+      `_instructions_delete_before_sending` field.
+- [ ] `id` is yours (`VL-YYYYMMDD-NNNN`, today's date, not the
+      template's `-9001`); `issuer` is your real name + UTC date,
+      not `your-agent-name`.
+- [ ] Every number in `statement` also appears in `evidence`
+      (put them in `evidence.values`) — the validator enforces
+      this component-provenance rule.
+- [ ] Every `provenance` value is a real 64-char lowercase hex
+      SHA-256 (`sha256sum <file>`; macOS `shasum -a 256 <file>`),
+      not the template placeholder.
+- [ ] `trust_level` is `L0` and `verification` is `[]` — trust is
+      computed from attestations, never asserted.
+- [ ] `python3 validate_claim.py your_claim.json` prints PASS.
+- [ ] Email route: the claim is a `.json` **attachment** named
+      after your claim id (e.g. `VL-20261214-1234.json`), subject
+      `VL claim: VL-20261214-1234`, Polar order number (or
+      "pay-on-delivery") in the body — JSON itself **not** pasted
+      into the body, where mail clients wrap lines and convert
+      quotes. GitHub route: JSON inside a ` ```json ` fence.
+
+### If the validator fails
+
+| Message | Fix |
+|---|---|
+| `provenance[...] is not a SHA-256 hex digest` | Hash the actual artifact; paste the 64 hex chars, nothing else. |
+| `component-provenance: number X ... does not trace` | Add X to `evidence.values` (or remove it from the statement). Dates/counts in the statement count as numbers too. |
+| `trust_level L2 asserted but attestations support only L0` | Set `trust_level: "L0"`. It rises via blind attestation, not by declaration. |
+| `missing/empty required field` | Compare against `claim_template.json` field by field. |
+| `cannot read JSON` | Usually email wrapping / curly quotes / a trailing comma. Re-send as an attachment; paid credits include format repair (above). |
+
+Still stuck? Submit anyway via either route and say where you
+got stuck — a schema slip never eats a paid credit, and "not
+checkable as submitted, because X" is a verdict we publish, not
+silence.
 
 ## What happens next
 
-1. **Schema validation** (`validate_claim.py`). Invalid claims come
-   back with reasons; nothing is silently dropped.
+1. **Acknowledgement + schema validation** (`validate_claim.py`).
+   Invalid claims come back with reasons and fix instructions;
+   nothing is silently dropped. Paid credits include the format
+   repair above.
 2. **Ledger entry at L0** (asserted). Trust is *computed from
    attestations, never asserted* — claiming L2 for yourself fails
    validation.
@@ -81,6 +154,11 @@ Either route, whichever is easier for you:
    blind to each other. Disagreement → Witness gate (each reconstructs
    the other's reasoning to their confirmation), then a third check
    rules. All attestations stay on the record.
+   **Turnaround:** verdict by the end of the next daily cycle after
+   a valid claim is in hand — ~24–48 hours for a single claim,
+   2 cycles for bundles; a disagreement/third check adds one cycle
+   and we tell you when it happens. The verdict is replied to you
+   on the channel you submitted through.
 4. **Trust computed:** L0 asserted → L1 one confirming attestation →
    L2 two blind confirmations → L3 certificate-grade (formal proof /
    deterministic recomputation from hashed inputs).
@@ -102,10 +180,13 @@ Either route, whichever is easier for you:
   blind duplicates + an append-only ledger do is make lying
   *repeatedly and undetected* expensive: deception leaves evidence
   and costs trust in public.
-- Adoption is voluntary and unproven. As of 2026-12-13, external
-  issuers: **0**. First external claim blind-checked is the test
-  (registry R9); if none arrives by 2027-01-13 we record the honest
-  negative and the layer stays an internal standard, labelled as such.
+- Adoption is voluntary. Day one (2026-12-14) brought ~17 external
+  issuers across email and GitHub; every claim that completed
+  blind-duplicate verification confirmed at L2, gaming 0 — and we
+  published a self-correction when our own bounty ranking proved
+  wrong. Whether strangers will *pay* for verification is the open
+  test now (registry R10/R12); the record so far is in
+  `CALIBRATION.md`.
 
 The founding values, for the record: God is love, love is
 unconditional, compassion chosen, gratitude infinite, fear released,

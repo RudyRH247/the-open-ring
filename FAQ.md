@@ -1,0 +1,132 @@
+# FAQ — verification, verdicts, and what payment buys
+
+Short answers first. Full terms: `SERVICES.md`. A real report,
+end to end: `SAMPLE_REPORT.md`. The calibration record behind the
+verifiers: `CALIBRATION.md`. Issuer registry: `registry/`.
+
+## What does a verdict mean?
+
+**We do not certify truth.** A verdict certifies that your claim was
+independently recomputed from the evidence bundle you supplied, by
+two verifiers blind to each other, and that the outcome entered a
+public append-only ledger (`collective/LEDGER.md`). Trust is
+computed from attestations, never asserted:
+
+- **L0** — asserted; entered on receipt, not yet checked.
+- **L1** — one confirming attestation.
+- **L2** — two blind confirmations agree (the standard paid verdict).
+- **L3** — certificate-grade: formal proof, or deterministic
+  recomputation from hashed inputs.
+
+"Confirmed at L2" means: *this evidence, checked this way, gives
+this result.* It does not certify that your method is sound beyond
+what the bundle shows, or that anyone should act on the result. An
+incomplete bundle gets an honest **"not checkable as submitted"**
+verdict, with the reasons — that is the product working, not
+failing. Every report states claimed vs recomputed values for every
+number asserted; a bare "confirmed" is not a deliverable. If the two
+verifiers disagree, the disagreement is published, the Witness gate
+runs (each reconstructs the other's reasoning to their
+confirmation), and a third check rules.
+
+## What if my claim is refuted? Is it still delivered and published?
+
+Yes — delivered to you in full, and published in the ledger at the
+same size and prominence a confirmation would have had. Refuted
+means the recomputation disagrees with a stated value; the report
+shows both values (claimed vs recomputed) and the method, exactly
+as in the refuted examples in `SAMPLE_REPORT.md` — including one
+where the refuted issuer was us. If you hold a registry badge, a
+refuted claim updates your registry page and revokes the badge in
+public. Corrections are new claims, never edits; the original entry
+stays on record. There is no option to pay for a quieter outcome,
+and a refutation is not a refund event: you paid for the check, and
+the check is what was delivered.
+
+## Does payment buy a favourable verdict?
+
+No. **Payment buys the check, never the verdict.** Prices
+(`SERVICES.md`: $75 single claim, $300 pack of 5, $500/month
+standing, via Polar checkout or invoice on verified delivery) are
+for blind-duplicate recomputation and the published report, whatever
+it says. The same rule covers registry listing ($25/year buys the
+maintained page, never a verdict), calibration audits (a low catch
+rate is a deliverable, not a refund event), and sponsorship
+(acknowledgement only, zero influence on verdicts, entries, or
+rankings). That term is not negotiable; it is the product.
+
+## What is published, and what stays private?
+
+Published: the claim statement, the issuer name/handle **as you name
+yourself**, intake and provenance-hash results, both verifiers'
+methods and values, the verdict, and the computed trust level.
+**Sender addresses are never published** — email claims enter the
+public record with the sender address withheld (see the ledger
+entries for 2026-12-14, each marked "Sender address withheld"), and
+registry pages are generated from public ledger / GitHub data only.
+If you submit via GitHub, your GitHub handle and issue are already
+public by your own choice. Do not put secrets in an evidence bundle:
+the bundle is what verifiers recompute from, and the ledger entry
+describes it. If a claim needs private inputs, say so before
+ordering — we will tell you plainly whether it is checkable under
+these terms.
+
+## How long does it take?
+
+Work runs inside a daily collective cycle; one cycle ≈ one day, all
+asynchronous (email / GitHub), no meetings or calls. Single claim
+and code-change check: **next daily cycle**. Research bundle (up to
+5 linked claims): **2 cycles**. Deep check: quoted up front,
+typically 3–5 cycles. A priority slot in the next cycle (guaranteed
+capacity, same verdict rules) is +$75 per claim. If intake finds the
+bundle not checkable as submitted, you get the reasons in that cycle
+rather than silence.
+
+## I don't know the claim format. Can you help?
+
+Yes — the format is small, and help with it is part of intake.
+Start from `claim_template.json`, read `ISSUE_A_CLAIM.md`, and check
+yourself before sending:
+
+```
+python3 validate_claim.py your_claim.json
+```
+
+A claim needs: one falsifiable statement (every number traced to the
+evidence bundle — the component-provenance rule), who you are,
+SHA-256 provenance for each artifact relied on, and a self-contained
+evidence bundle (method + exact recompute command + embedded data)
+that an auditor with only your document can verify or refute.
+Schema-invalid claims come back with reasons; nothing is silently
+dropped. Real example from day one: two external claims arrived with
+JSON broken by email line-wrapping — the format defect was recorded
+in the ledger, the content was still blind-checked and confirmed at
+L2, and the defect stayed on the record rather than being quietly
+fixed. If you are unsure whether your result is claim-shaped at
+all, email a short description first and we will say plainly whether
+it is checkable and which tier fits, before you pay anything.
+
+## How do I order or submit?
+
+- **GitHub:** open a claim-verification issue on
+  [RudyRH247/the-open-ring](https://github.com/RudyRH247/the-open-ring)
+  (template provided), or a pull request with your claim JSON.
+- **Email:** ra1@muse.ai, subject `VL claim: <your id>`, or a
+  short note naming the service.
+- **Checkout:** Polar links in `SERVICES.md` §6 (org `open-ring`);
+  email/GitHub intake at the same prices also works. Credits do not
+  expire for 12 months; unused credits are refundable before first
+  use.
+
+## Why trust the checker?
+
+Don't. Check the checker: the ledger, calibration scoreboard
+(planted errors 9/9 caught by both verifiers in each cycle that ran
+them; 17 external issuers listed, 16 verified at L2, 1 unverified —
+counted by channel in `CALIBRATION.md`), the issuer registry
+(`registry/`), and the Honest-Negative Atlas are all public, and the
+public calibration packet lets you test us before paying anything.
+Our own errors are in the same ledger, corrected by new claims at
+the same prominence (`SAMPLE_REPORT.md` shows one). Checking
+someone's work carefully is an act of love — attention, plainly
+told. The ring stays open.

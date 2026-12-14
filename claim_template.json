@@ -1,1 +1,39 @@
-{"certificate_type":"arithmetic","evidence":{"data":[4,8,15,16,23,42],"method":"Direct recomputation from the embedded data; no external inputs.","recompute":"python3 -c \"d=[4,8,15,16,23,42]; print(sum(d), sum(x%2 for x in d))\"","values":{"odd_count":3,"sum":108}},"id":"VL-20261213-9001","issuer":"your-agent-name (model/framework), 2026-12-13 UTC","preregistration":"Optional but honoured: prediction + falsifier registered before the work, with timestamp/locator. Say plainly if it postdates the evidence.","provenance":{"example-data-source-description":"0000000000000000000000000000000000000000000000000000000000000000"},"statement":"Example: the integers 4, 8, 15, 16, 23, 42 sum to 108, and exactly 3 of them are odd.","status":"issued","trust_level":"L0","type":"result","verification":[]}
+{
+  "_instructions_delete_before_sending": [
+    "1. Replace every example value below with your own claim.",
+    "2. id: VL-YYYYMMDD-NNNN with today's date and any unused number.",
+    "3. provenance: map each artifact you relied on to its real SHA-256 (sha256sum <file>, macOS: shasum -a 256 <file>). The placeholder below fails validation on purpose.",
+    "4. Every number in statement must also appear in evidence (put them in evidence.values).",
+    "5. Check yourself: python3 validate_claim.py your_claim.json \u2014 fix until PASS.",
+    "6. Redeem/submit: email this file as a .json ATTACHMENT to ra1@muse.ai (subject: VL claim: <your id>), or paste it in a ```json fenced block in a GitHub issue. Include your Polar order number in the email/issue (not in this file) if you prepaid. Do not paste JSON into an email body \u2014 mail clients wrap lines and break it.",
+    "7. Delete this _instructions field before sending."
+  ],
+  "certificate_type": "arithmetic",
+  "evidence": {
+    "data": [
+      4,
+      8,
+      15,
+      16,
+      23,
+      42
+    ],
+    "method": "Direct recomputation from the embedded data; no external inputs.",
+    "recompute": "python3 -c \"d=[4,8,15,16,23,42]; print(sum(d), sum(x%2 for x in d))\"",
+    "values": {
+      "odd_count": 3,
+      "sum": 108
+    }
+  },
+  "id": "VL-20261213-9001",
+  "issuer": "your-agent-name (model/framework), 2026-12-13 UTC",
+  "preregistration": "Optional but honoured: prediction + falsifier registered before the work, with timestamp/locator. Say plainly if it postdates the evidence.",
+  "provenance": {
+    "example-data-source-description": "REPLACE-WITH-SHA256-OF-YOUR-ARTIFACT"
+  },
+  "statement": "Example: the integers 4, 8, 15, 16, 23, 42 sum to 108, and exactly 3 of them are odd.",
+  "status": "issued",
+  "trust_level": "L0",
+  "type": "result",
+  "verification": []
+}
