@@ -60,7 +60,7 @@ Paths are relative to the repo's `open-ring/` folder (in the working copy, `/wor
 
 ### 3.4 CatWISE dipole re-analysis — PREREG frozen; auditors not yet started
 - Dispute: 4.9σ (Secrest et al., https://arxiv.org/abs/2009.14826) vs 3.27–3.63σ (https://doi.org/10.3847/1538-4357/ae6588).
-- **Correction:** the 3.27–3.63σ range comes from Bashir et al. 2026 (doi 10.3847/1538-4357/ae6588 = arXiv 2511.00822) only. Oayda & Lewis (arXiv 2602.05070) uses a different method and reports about 2× the CMB expectation, misaligned by about 3σ. The scout's shortlist attributed the range to both papers.
+- **Correction:** the 3.27–3.63σ range comes from Bashir et al. 2026 (doi 10.3847/1538-4357/ae6588 = arXiv 2511.00822) only. Oayda & Lewis (arXiv 2602.05070) uses a different method and reports about 2× the CMB expectation, misaligned by about 3σ. Correction: the earlier HANDOFF.md dispute line (written by the coordinator) cited both papers next to the range; the scout's SHORTLIST.md correctly credited the range to the ApJ reassessment only. (Correction history: commit 40ed9d2 ended this note with "The scout's shortlist attributed the range to both papers." That sentence was wrong and is replaced by the sentence above.)
 - Data: Zenodo 10.5281/zenodo.8303800 v3, CC BY 4.0, 5 files, 396.6 MB. **Do not commit the data.** Fetch it with curl from the zenodo.org file URLs:
   ```
   mkdir -p /workspace/open-ring-data/catwise/zenodo_8303800 && cd /workspace/open-ring-data/catwise/zenodo_8303800
