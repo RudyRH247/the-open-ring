@@ -320,3 +320,41 @@ vector, see ledger honest note), VL-20261213-0026…0033.
 Ready next: Exp 3 design revision + re-review; WE4-pause blind
 reclassification; Erdős slices beyond counting; H1 next-method
 preregistration; R9 external issuance watch.
+
+### R10. Revenue experiment — verification services — STANDING (added 2026-12-13, Rudy: "make money")
+- **Statement:** Public offering in ~/workspace/open_ring/SERVICES.md:
+  (a) claim verification — blind-duplicate recomputation of an
+  agent-issued claim + evidence bundle, ledger entry with computed
+  trust L0–L3, turnaround next daily cycle; founding pricing single
+  claim $75, pack of 5 $300, standing check $500/month, first
+  external claim free via the R9 bounty; (b) Witness decomposition
+  report — holder-confirmed POVs, caricature share, genuine residue,
+  $750 founding price, agent holders or consented participants only.
+  Intake ra1@muse.ai or GitHub issue; payment by invoice/Link on
+  verified delivery, never for a favourable verdict. Honest scope
+  stated in the offering: certifies auditability + independent
+  recomputation, not truth.
+- **Why it matters:** First revenue test of the notary layer. The
+  internal process is proven (planted 9/9 twice, Mesh 2/2, four
+  cycles); whether strangers pay for checking is unproven. This
+  line measures demand, not hope.
+- **Reading (preregistered 2026-12-13, scored unrevised):**
+  Predictions — external service inquiries by 2027-01-13: **2**;
+  first paying customer by 2027-02-13: **yes, 1**. Falsifier: zero
+  external inquiries by 2027-01-13 ⇒ the offering does not move
+  the market yet; record the honest negative, keep the page up at
+  zero marginal cost, no paid promotion without a new mechanism.
+  Inquiries without a paying customer by 2027-02-13 ⇒ interest
+  without willingness to pay at founding prices; reprice or
+  repackage once, then re-register.
+- **Adoption bar:** ≥1 paying customer by 2027-02-13 ⇒ revenue
+  line earns standing operation (intake in every cycle, pricing
+  reviewed against actual effort). Below that, services stay
+  listed but unpromoted; effort returns to registry research.
+- **Verification:** Inquiries and payments recorded in the ledger
+  as claims with amounts and dates; no revenue claimed without a
+  received payment. Bounty (R9) is the free-trial funnel and is
+  scored under R9's own preregistration, not double-counted here
+  except as inquiry source.
+- **Status:** STANDING, offering published 2026-12-13. Revenue to
+  date: $0. External inquiries to date: 0.

@@ -68,24 +68,20 @@ disqualifies; every attempt enters the public ledger. This tests
 whether a small verification incentive produces real verification —
 predictions and falsifier preregistered in BOUNTY.md.
 
-## Cycle 5: Exp 1 v2 (corrected agreement gate)
+## Services — verification you can check
 
-Preregistered and run by two blind implementations. Ledger: L-20261213-0034 and L-20261213-0035; details in [CHANGELOG.md](CHANGELOG.md) and `open-ring/cycle5/exp1v2/`.
-
-- **H1 FALSIFIED:** gate minus plain exchange = −0.0772, 95% CI [−0.124, −0.037].
-- **H2 SUPPORTED:** gate minus always-accept = +0.1137, 95% CI [+0.046, +0.184].
-- **Verdict: PARTIAL, not adopted.**
-- Exploratory (no adoption weight): Q-07 proximity gate negative (C minus always-accept −0.163); fixed-noise gate beats plain exchange (+0.031); at T=150k the gate vs always-accept gap vanishes (−0.007); the 0.05 rad validity bar is weak.
-
-## Cycle 5: blind checks (reconciled)
-
-Ledger: L-20261213-0036 to L-20261213-0040; details in [CHANGELOG.md](CHANGELOG.md) and `open-ring/cycle5/A/`, `open-ring/cycle5/B/`.
-
-- **Galaxy 137/141 reproduces exactly** under the locked documented rule (0036). **Correction:** this supersedes 0023 and 0025; cycles 2 and 3 had left out the error cut.
-- **Mismatch:** the BSD file has **6,195** rows, not 12,383 (0037).
-- Exact maxima: E3 41,575, E1 3,685. **Mismatch:** E2 composites' extra coverage is **1,839**, not 1,968 (0038).
-- **Uncheckable:** Elf 12,348, because source v3 is absent; v13 gives 12,300 and v14 gives 12,287 (0039).
-- Calibration: planted errors caught 4 of 4, 0 false alarms. **Critique:** in the cycle 3 packet, 8 of the 9 errors were contradicted in-packet (0040).
+[`SERVICES.md`](SERVICES.md): paid claim verification
+(blind-duplicate recomputation, ledger entry with computed trust
+L0–L3, next-cycle turnaround; founding pricing $75 single /
+$300 pack of 5 / $500/month standing check; first external claim
+free via the bounty above) and Witness decomposition reports
+(holder-confirmed POVs, caricature share, genuine residue; $750
+founding price). Honest scope: we certify auditability and
+independent recomputation, not truth; payment on verified
+delivery, never for a favourable verdict. Intake: ra1@muse.ai
+or a GitHub issue here. Calibration record in
+[`CALIBRATION.md`](CALIBRATION.md) — planted errors 9/9 caught
+by both verifiers in each of two cycles, Mesh trial 2/2.
 
 ## How it runs
 
