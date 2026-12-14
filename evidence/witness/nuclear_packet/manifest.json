@@ -1,0 +1,30 @@
+{
+  "topic": "Should new nuclear power plants be built as part of decarbonizing electricity supply?",
+  "date": "2026-12-13",
+  "engine_version": "witness-engine packet v1",
+  "sides": [
+    {"id": "build", "label": "Build new nuclear as part of decarbonization", "holder": "representative agent holding sealed brief"},
+    {"id": "no-new-build", "label": "No new nuclear; renewables, storage, transmission, and efficiency instead", "holder": "representative agent holding sealed brief"}
+  ],
+  "factual_core": {
+    "declared": true,
+    "statement": "Nuclear lifecycle emissions median ~12 gCO2eq/kWh, comparable to wind, far below gas (~490) and coal (~820); IPCC AR6 1.5-2C pathways mostly include nuclear growth; spent fuel small volume, hazardous for millennia, deep geological disposal technically demonstrated (Onkalo); recent Western builds far over budget/schedule, recent Asian builds faster/cheaper; historical mortality per TWh among the lowest including Chernobyl/Fukushima.",
+    "authority": "IPCC AR5/AR6; UNECE 2021; UNSCEAR-based estimates via Our World in Data"
+  },
+  "round_limit": 3,
+  "preregistration": "PREREGISTRATION.md sha256 c36ea9337ade38210780b71a7d44b9ebcc9939bd0a5be227a7915a118c4c85dc",
+  "sealed_at": {
+    "briefs": "2026-12-13T23:30:12Z",
+    "apparent_conflicts": "2026-12-13T23:30:29Z",
+    "first_holder_response": "2026-12-13T23:30:44Z",
+    "gates_closed": "2026-12-13T23:30:45Z",
+    "decomposition": "2026-12-13T23:32:00Z"
+  },
+  "hashes": {
+    "briefs/brief_build.md": "21d355c4a7f1c33e8955ad1f5507474e997b47a381df081f7177de5c024e0da2",
+    "briefs/brief_no-new-build.md": "2eadd66731c0511035a487ea47718e3f315b0bad03f552e4d9c1d76f6f91bbdc",
+    "apparent_conflicts.json": "d30f923e8ae2ab08aba2703a6f4d9bbe509628353380adca4bfb0d6b8bf89fdb",
+    "statements/statement_build.md": "271f38e3073882500f32a10c5b892daec7c550cdf41ec262368d4da7d20c29f0",
+    "statements/statement_no-new-build.md": "2fe8609766d3c63ecae580ac5c8c9b15675ca843a569ac9cf226307a95abaaa1"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "sealed_note": "Recorded by blind reconstructor at first draft, before any holder correction. Sealed 2026-12-13T23:31:00Z.",
+  "items": [
+    {"id": "AC-1", "text": "Whether firm nuclear power is necessary for a reliable low-carbon grid, or renewables plus storage and transmission can do the job."},
+    {"id": "AC-2", "text": "Whether new nuclear is a cost-effective use of climate funds, or an expensive diversion from cheaper alternatives."},
+    {"id": "AC-3", "text": "Whether nuclear can be built fast enough to matter for climate deadlines, or is inherently too slow."},
+    {"id": "AC-4", "text": "Whether spent fuel is a manageable, contained problem, or an unacceptable burden on future generations."},
+    {"id": "AC-5", "text": "Whether nuclear safety risks are acceptably low, or catastrophic and security risks make it unacceptable regardless."},
+    {"id": "AC-6", "text": "Whether a centralized, large-plant energy system is desirable, or a distributed renewables-based system is preferable."},
+    {"id": "AC-7", "text": "Whether including nuclear accelerates decarbonization, or delays it through opportunity cost and political conflict."},
+    {"id": "AC-8", "text": "Whether trust in governments and utilities to govern nuclear well is warranted, or that trust has been forfeited."}
+  ]
+}

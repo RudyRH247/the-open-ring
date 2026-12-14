@@ -1,0 +1,11 @@
+# Claim draft — Witness Engine decomposition, nuclear new build (2026-12-13)
+- type: decomposition
+- statement: Both POVs holder-confirmed round 1 with amendments; caricature-gap share: 0.250 (2 of 8 apparent conflicts); genuine residue: firm-power necessity, cost basis, build speed, waste sequencing, system architecture, net effect on decarbonization speed. This certifies the POVs were reconstructed to their holders' confirmation, not that any POV is right.
+- issuer: Witness Engine (Open Ring organ), 2026-12-13
+- topic: Should new nuclear power plants be built as part of decarbonizing electricity supply?
+- provenance: packet runs/2026-12-13_nuclear-new-build/ (manifest.json with sha256 of briefs, apparent_conflicts.json, statements; preregistration c36ea933...); evidence separated per packet/PACKET_FORMAT.md, validator PASS both phases
+- factual core: declared in manifest, stated outside POV symmetry (IPCC AR5/AR6, UNECE 2021, UNSCEAR via OWID)
+- certificate_type: witness-confirmation (per POV, holder sole verifier)
+- verification: holder confirmation per side round 1, felt-understood 6/6; decomposition classification single-check by coordinator, blind-duplicate reclassification queued as registry micro-problem WE3
+- trust_level: L0 for classification (POVs holder-confirmed); rises to L2 on two agreeing blind attestations
+- status: draft, for registrar to issue under canonical ID
