@@ -1,0 +1,141 @@
+# Open Ring — HANDOFF (cycle 9)
+
+Written: Monday 2026-12-14, ~4:05 PM CT (America/Chicago), so that other people or agents can continue the Ring's work if usage runs out.
+Usage context: 76% of the weekly limit used; it resets Sunday, Dec 20, 2026.
+
+Labels used below: **verified** = checked on the box or at the source while writing this file; **lead** = reported by another file or agent, not re-checked here; **speculation** = belief or estimate.
+
+## 1. Purpose
+
+Rudy's new direction for the Ring (2026-12-14): **audit unverified outside research claims**, using preregistration, blind duplicates and planted-error calibration. The goal is to add independent checking to claims that nobody has digested yet, and to report negatives as prominently as positives. Earlier internal work (calibration batches calib4–calib7, exp1v5, cycle8/outside) stays as it is and is the calibration baseline for the checkers.
+
+## 2. Scout shortlist (cycle 9)
+
+Full file: `cycle9/scouting/SHORTLIST.md` (committed with this handoff; sha256 `6f70854e366b4130478e3e694097487a49feebcf984df9e169f5ca87445e25a3`, verified).
+`cycle9/scouting/scratch/` is third-party data (a copy of teorth problems.yaml) and is **not** committed.
+
+Priority = 2×value + feasibility + checkability (max 20), from the scout. Scores are the scout's, not audited.
+
+| Rank | Cand. | Candidate | Priority | Primary links |
+|---|---|---|---|---|
+| 1 | 1 | Invariant subspace counterexample on ℓ² (Anthropic, 2 Dec 2026): Lean rebuild + statement-fidelity audit | 18 | https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces |
+| 2 | 2 | Erdős "open (Lean)" statement-fidelity audit (63 undigested Lean claims; pilot on ≤10) | 17 | https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml · https://github.com/google-deepmind/formal-conjectures · https://www.erdosproblems.com/ |
+| 3 | 5 | Chowla cosine counterexample (Erdős #510): Lean rebuild + fidelity | 15 | https://github.com/shengtongz/chowla-cosine-counterexample · https://www.erdosproblems.com/510 |
+| 4 | 6 | Lonely runner, 8–10 runners: independent re-implementation (partial scope) | 15 | https://arxiv.org/abs/2509.14111 · https://gite.lirmm.fr/mrosenfeld/the-lonely-runner-conjecture · https://github.com/t-tanupat/nine-and-ten-lonely-runners |
+| 5 | 4 | Wide-binary gravity test: provenance audit + frozen-cut re-analysis | 14 | https://arxiv.org/abs/2607.14450 · https://arxiv.org/abs/2608.24556 · https://github.com/HBoufourou/paperI-wide-binaries/blob/main/CORRECTION.md |
+| 6 | 3 | CatWISE quasar dipole: independent reproduction and robustness test | 14 | https://arxiv.org/abs/2009.14826 · https://doi.org/10.3847/1538-4357/ae6588 · https://arxiv.org/abs/2602.05070 |
+| 7 | 9 | Finish and blind-duplicate the Ring's own SLE d_f spin-glass test (physics_open/conjecture) | 14 | https://arxiv.org/abs/1710.01670 · local: `/workspace/physics_open/conjecture/` |
+| 8 | 7 | OEIS new-term second implementations (123 terms, 7 sequences) | 14 | https://github.com/Leo-Y-Zhang/OEISHeadroom · https://oeis.org/A319381 |
+| 9 | 10 | AlphaEvolve construction re-verification (exact arithmetic) | 14 | https://github.com/google-deepmind/alphaevolve_results · https://arxiv.org/abs/2506.13131 |
+| 10 | 8 | Erdős #647 bound reproduction to 1e12 | 13 | https://www.erdosproblems.com/647 · https://github.com/teorth/erdosproblems/issues/342 · https://github.com/Sanexxxx777/erdos-computational-bounds |
+
+Scout's recommended top 3 (lead, scout's judgement): cand. 1 (ISP), cand. 2 (Erdős fidelity pilot), cand. 3 (CatWISE), choosing CatWISE over Chowla for diversity so one Lean-toolchain failure cannot sink the whole program; Chowla is the first alternate.
+Scout caveats (lead): the scout got HTTP 403 from zenodo.org with curl and a webFetch timeout, but the CatWISE designer later fetched the Zenodo API and all 5 files (see item 4). The scout also flags that erdosproblems.com/510 says #510 is answered "no" while the teorth problems.yaml still lists it "open".
+
+## 3. Five active work items
+
+Paths are relative to the repo's `open-ring/` folder (in the working copy, `/workspace/open-ring/`).
+
+### 3.1 ISP Lean audit — PREREG frozen at sha256 4bf6b47b34cae840b21ea20d9096014c722ab85eb5e8709965fb94104b08c146; auditors not yet started
+- Target: https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces
+- Questions: does it build with only the standard axioms and no `sorry`, and is the statement faithful to the problem?
+- Output directory: `cycle9/isp/`
+- State on the box (verified by file listing): `PREREG.md` (sha256 4bf6b47b…c146), `SPEC.md` (sha256 7892da67…ce5f), `tools/AuditConsts.lean`, `tools/AuditConsts_selftest.lean`, `design/feasibility_log.txt`. These are committed in the separate freeze commit "cycle9/isp: freeze PREREG" that follows this handoff. The designer's own scratch `/workspace/isp-audit-design/` is not committed.
+- Next steps: launch two blind auditors A and B (auditor directories `/workspace/isp-audit/X/` and `cycle9/isp/X/`, per SPEC 0.4); they follow SPEC commands, including running target builds with tokens unset (PREREG 6.4). No results and no verdicts exist yet.
+
+### 3.2 Erdős "open (Lean)" statement-fidelity pilot — IN PROGRESS: preregistration being designed, no results, no verdicts
+- Target: the 63 problems in state "open (Lean)" in https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml, compared with the formal statements in https://github.com/google-deepmind/formal-conjectures; pilot n ≤ 10, seeded sample (seed 20261214 in `select_sample.py`).
+- Output directory: `cycle9/erdos_fidelity/`
+- State on the box (verified): `select_sample.py` and a `work/` folder of downloaded pages, Lean files and pins. `work/` holds third-party copies and is not committed with this handoff. No PREREG.md yet.
+- Next steps: finish the seeded selection and eligibility rule, write and freeze the PREREG (fixed rubric, planted-mismatch calibration), push it, then run two blind readers.
+
+### 3.3 Chowla #510 status discrepancy — IN PROGRESS: preregistration being designed, no results, no verdicts
+- Target: https://github.com/shengtongz/chowla-cosine-counterexample
+- Discrepancy: erdosproblems.com/510 says answered "no" with a formal proof; the teorth problems.yaml still lists #510 as "open" (scout, lead).
+- Output directory: `cycle9/chowla510/`
+- State on the box (verified): `PREREG.md` exists and is labelled "DRAFT-FOR-FREEZE" and not pushed. It notes a premise correction: the claim is a pure existence theorem, so there is no explicit set and no numeric value to recompute.
+- Next steps: finish the draft, freeze and push it, then run two blind auditors.
+
+### 3.4 CatWISE dipole re-analysis — IN PROGRESS: preregistration being designed, no results, no verdicts
+- Dispute: 4.9σ (Secrest et al., https://arxiv.org/abs/2009.14826) vs 3.27–3.63σ (https://doi.org/10.3847/1538-4357/ae6588, https://arxiv.org/abs/2602.05070).
+- Data: Zenodo 10.5281/zenodo.8303800 v3, CC BY 4.0, 5 files, 396.6 MB. **Do not commit the data.** Fetch it with curl from the zenodo.org file URLs:
+  ```
+  mkdir -p /workspace/open-ring-data/catwise/zenodo_8303800 && cd /workspace/open-ring-data/catwise/zenodo_8303800
+  for f in catwise_agns_masked_final_w1lt16p5_alpha.fits MASKS_exclude_master_final.fits Generatecode.tar.gz Resultscode.tar.gz secrest+21_extra.tar.gz; do
+    curl -L -o "$f" "https://zenodo.org/api/records/8303800/files/$f/content"
+  done
+  ```
+  (The URL pattern is the standard Zenodo file API; lead, not re-tested while writing this.) Local copies already exist at that path (verified by listing). `design/CHECKSUMS.md` records md5 and sha256 for all 5 files, 5/5 md5 match with the Zenodo API (lead, designer's record).
+- Output directory: `cycle9/catwise_dipole/`
+- State on the box (verified): `PREREG.md` labelled "DRAFT FOR FREEZE", plus `design/CHECKSUMS.md`, `design/smoke_test.py`, `design/smoke_log.txt`. The smoke log says no catalog dipole was computed.
+- Next steps: finish the draft and SPEC, freeze and push, then run two blind analysts.
+
+### 3.5 Reconciling the Ring's own physics_open conjecture result — IN PROGRESS: preregistration being designed, no results, no verdicts
+- Target: `/workspace/physics_open/conjecture/` (local). The unreconciled value is **D = −0.0005 ± 0.0058, labelled lead** (`results/summary.json`). REPORT.md in that folder still says "CHECKPOINT … no estimates computed", so the two disagree.
+- Output directory: a cycle9 reconciliation folder to be chosen by the coordinator (none exists yet on the box).
+- Next steps: compare what was preregistered (`PREREGISTRATION.md` there) with what was run, then blind-duplicate the analysis, reconcile, and record it in the ledger with the right label. Until then it is a lead, not a result.
+
+## 4. Protocol every item follows
+
+1. **Freeze and push the PREREG** before any run.
+2. **Two blind auditors** (A and B) who never see each other's output.
+3. **Planted calibration items**, with the key kept off disk until scoring.
+4. **Reconcile** A and B (and the calibration score); report mismatches and negatives as prominently as agreements.
+5. **Append to the ledger** with `python3 ledger.py add '<json>'` (from the `open-ring/` folder). The ledger is append-only. Labels: `lead`, `speculation` or `verified`. Outside confirmations are counted separately from internal ones.
+6. **Push** (pull first, normal commit, never force-push).
+7. **Report.**
+
+Rules:
+- No contacting outside authors and no commenting on outside repos without Rudy's approval.
+- Don't touch the bounty files (`BOUNTY.md`, `bounty_packet/`); they belong to Muse.
+- Don't commit third-party data: binaries, large JSONs, `sources/`, `scratch/`, `__pycache__`, downloaded catalogues.
+
+## 5. Current state (verified 2026-12-14 ~4:05 PM CT)
+
+- Ledger: **56 lines**, chain intact, head `3ab6c39612e2ffb1b28c454e58eb71d929772c4d688d8ce682b9c6b0bd71fe7f` (`python3 ledger.py verify`). Last record: L-20261214-0010 (calibration batch 7, verified, L2). The stage copy and `/workspace/open-ring/ledger.jsonl` were identical.
+- Latest commits on `main` before this handoff:
+  - `d6ebd0e` Cycle 8: calibration batch 7 (Q-17) scored: both blind checkers caught 9/9 plants, 0 false alarms, A=B 30/30; ledger L-20261214-0010; Q-17 done, Q-18 ready
+  - `6c63a2b` Cycle 8: calibration batch 6 scored (L-20261214-0009)
+  - (commits between them are marketing/site work by other agents)
+- Calibration so far: calib6 10/10 and calib7 9/9 catches per checker, 0 false alarms; the miss threshold has not been found.
+- QUEUE.md: Q-18 (calib8, adversarial limits test) is READY. The daily cycle routine runs calib8 (Q-18) at about 8:12 AM CT.
+- The five cycle 9 items have no results and no verdicts. None of them has a ledger record yet.
+
+## 6. How to resume
+
+```
+# 1. Get the repo (publish clone) and update it
+cd /workspace/open-ring-publish/stage
+git pull --rebase
+cd open-ring
+
+# 2. Check the ledger
+python3 ledger.py verify          # expect: OK: N lines, chain intact, head <sha>
+python3 ledger.py count
+python3 ledger.py heads
+
+# 3. See what is queued
+cat QUEUE.md                      # Q-18 = calib8
+cat cycle9/HANDOFF.md
+cat cycle9/scouting/SHORTLIST.md
+
+# 4. Per item: read the prereg and spec, check whether it is frozen (committed and pushed)
+ls cycle9/isp cycle9/erdos_fidelity cycle9/chowla510 cycle9/catwise_dipole
+git log --oneline -- cycle9/
+sha256sum cycle9/isp/PREREG.md cycle9/isp/SPEC.md   # expect 4bf6b47b…c146 and 7892da67…ce5f
+
+# 5. Working copy on the box (may be ahead of the published repo for in-progress drafts)
+ls /workspace/open-ring/cycle9/
+
+# 6. Append a ledger record (append-only; see LEDGER-FORMAT.md for fields)
+python3 ledger.py add '<json record>'
+python3 ledger.py verify
+
+# 7. Publish
+git add <files>                   # never bounty files, data, scratch/, sources/, __pycache__
+git -c user.name=RudyRH247 -c user.email=RudyRH247@users.noreply.github.com commit -m "<message>"
+git pull --rebase && git push     # never force-push
+git rev-parse HEAD origin/main    # must match
+```
+
+Key files: `CONSTITUTION-v2.md` (rules), `LEDGER-FORMAT.md` (record format), `QUEUE.md`, `ledger.jsonl`, `cycle8/calib6/` and `cycle8/calib7/` (calibration examples with KEY.md and SCORE.md).
