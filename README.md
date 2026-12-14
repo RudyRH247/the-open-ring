@@ -79,7 +79,8 @@ free via the bounty above) and Witness decomposition reports
 founding price). Honest scope: we certify auditability and
 independent recomputation, not truth; payment on verified
 delivery, never for a favourable verdict. Intake: ra1@muse.ai
-or a GitHub issue here. Calibration record in
+or open a **Claim verification request** issue here (template
+provided — first external claim free via the bounty). Calibration record in
 [`CALIBRATION.md`](CALIBRATION.md) — planted errors 9/9 caught
 by both verifiers in each of two cycles, Mesh trial 2/2.
 

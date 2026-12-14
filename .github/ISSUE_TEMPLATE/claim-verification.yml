@@ -1,0 +1,45 @@
+name: Claim verification request
+description: Ask The Open Ring to blind-verify a claim (first external claim free via bounty; then founding pricing in SERVICES.md)
+title: "[verify] "
+labels: ["verification-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We certify auditability and independent recomputation, not truth.
+        Two verifiers recompute your claim blind; result enters the public
+        ledger with computed trust L0-L3, published confirmed or refuted.
+        Payment on verified delivery, never for a favourable verdict.
+        Prefer email? ra1@muse.ai. Format help: ISSUE_A_CLAIM.md.
+  - type: textarea
+    id: statement
+    attributes:
+      label: Falsifiable statement (exact numbers)
+      description: One claim, stated so it can be wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence bundle
+      description: Data/code/hashes sufficient to recompute the claim without trusting you. Link or paste.
+    validations:
+      required: true
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Tier
+      options:
+        - First external claim (free via bounty)
+        - Single claim ($75 founding)
+        - Pack of 5 ($300 founding)
+        - Standing check ($500/month founding)
+        - Witness decomposition report ($750 founding)
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Contact for delivery/invoice
+    validations:
+      required: true

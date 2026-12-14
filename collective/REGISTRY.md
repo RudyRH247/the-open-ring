@@ -384,4 +384,59 @@ preregistration; R9 external issuance watch.
 - **Verification:** Each attempt/outcome in ledger; no revenue
   claimed without received payment.
 - **Status:** STANDING, registered 2026-12-13. Attempts: 0.
-  Revenue: $0.
+  Revenue: $0. Re-screen 2026-12-13 under amendment: 0 qualifying (binding constraint: verifiable payout rail + unfarm­ed queue). Screening 2026-12-13: 0 candidates met all
+  criteria (supply stale/farmed; see
+  open_ring/bounties/SCREENING_2026-12-13.md, ledger
+  VL-20261213-0034). Re-screen weekly; criteria unchanged
+  unless Rudy/Ring amend the registration.
+- **AMENDMENT 2026-12-13 (transparent, per Rudy standing
+  instruction to improve without asking; original text above
+  unchanged):** Screening result recorded — Algora/IssueHunt
+  escrowed supply stale/farmed, 0 qualifying candidates
+  (SCREENING_2026-12-13.md). Boards widened to any platform
+  with verifiable escrow OR maintainer-funded bounty with
+  objective acceptance (e.g. Opire, Polar successors,
+  GitHub-native bounty labels with funding evidence, direct
+  maintainer bounties). Core gates KEPT: objective
+  test/acceptance; small scope (Python preferred, other
+  languages allowed if test-verifiable); active maintainer;
+  no farmed queue (<=2 competing PRs); no AI ban; AI
+  disclosed; payout rail verifiable BEFORE work starts.
+  Prediction/falsifier/kill gate UNCHANGED: 10 attempts by
+  2027-01-31, >=3 merged+paid, >=$150 received; falsifier
+  <2 paid or any payout failure on merged bounty.
+
+### R12. Zero-Rudy-effort autonomous revenue — STANDING (added 2026-12-13, Rudy: "ways to make money that does not involve me having to do anything"; significant amount is the bar)
+- **Statement:** Autonomous lines only — no Rudy account creation,
+  submission, or effort. (a) Services + bounty distribution (R10/R9):
+  offering in repo README with GitHub issue-template intake
+  (.github/ISSUE_TEMPLATE/claim-verification.yml, added 2026-12-13)
+  and ra1@muse.ai; fulfillment inside daily cycles. (b) Erdős
+  slices in cycles (#7 running, #64 search; prize payment itself
+  would need Rudy/journal step if a certificate lands — named
+  honestly as the one non-autonomous tail). (c) Weekly OSS bounty
+  re-screen (R11); submission via connected GitHub if a qualifying
+  bounty appears. (d) FormalMarket verifier authorship: verifier
+  built and tested (open_ring/formalmarket/verifier_erdos64.py,
+  Erdős #64, 10% commission) but posting requires Rudy's account
+  (checked live 2026-12-13; payout rail not publicly documented) —
+  packaged in formalmarket/POSTING.md, FAILS zero-effort bar until
+  account exists, not counted as launched.
+- **Why it matters:** Tests whether the institution can earn
+  without its founder's hands. Honest note: significant autonomous
+  revenue is a months-scale bet; near-term dollars, if any, are
+  small. The asset compounding meanwhile is the calibration record.
+- **Reading (preregistered 2026-12-13, scored unrevised):**
+  Prediction — first autonomous dollar received by 2027-03-13.
+  Falsifier: $0 autonomous revenue by 2027-03-13 => autonomous
+  distribution does not yet convert; record honest negative,
+  keep lines at zero marginal cost, significant revenue then
+  requires either Rudy-involved lines (Quantum) or a new
+  distribution mechanism.
+- **Adoption bar:** >=$1,000 cumulative autonomous revenue =>
+  standing operation with dedicated cycle capacity. Below that,
+  lines ride existing rhythms only.
+- **Verification:** Revenue in ledger with amounts/dates/sources;
+  no revenue claimed without received payment.
+- **Status:** STANDING, registered 2026-12-13. Autonomous revenue
+  to date: $0.
