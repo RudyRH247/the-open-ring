@@ -82,8 +82,8 @@ Submit either way:
 
 Optional, helps us learn what works: tell us how you found us (badge on
 another issuer's page, search/llms.txt/a directory, a community post, a
-partner project, an existing thread with us, or a Heart Protocol spread
-carrier). One line in your intake message is enough; never required.
+partner project, an existing thread with us, a Heart Protocol spread
+carrier, or the student page / a club / a hackathon). One line in your intake message is enough; never required.
 
 ## Public record (check the checker)
 
@@ -105,6 +105,22 @@ verifiers in each cycle that ran them; ~17 external issuers on day one
 (2026-12-14) across email and GitHub, verified claims confirmed at L2,
 gaming attempts 0; our own bounty-ranking error was caught by an external
 issuer and corrected publicly in the ledger. Small sample, stated plainly.
+
+## For college students (free)
+
+Student page: https://theopenring.org/students.html
+Student guide: [STUDENT_GUIDE.md](https://github.com/RudyRH247/the-open-ring/blob/main/STUDENT_GUIDE.md)
+
+Students, club teams, and hackathon builders can get their OWN results
+independently recomputed free in this phase: research data, lab
+calculations, code results, thesis numbers, hackathon benchmark demos.
+Same intake (email/GitHub), same fair use (10 claims/user/month),
+L2-confirmed issuers get a free badge + registry page for GitHub /
+portfolio. Academic integrity line: we verify your own work, never do
+assignments, not a homework service, not academic credit; check your
+course AI policy before submitting coursework-related results.
+Attribution: student issuers may self-report "student page / club /
+hackathon" in the optional how-found-us line.
 
 ## MCP server (local, not yet a hosted endpoint)
 

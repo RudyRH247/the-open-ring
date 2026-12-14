@@ -135,3 +135,41 @@ operators at scale, honest negative, rethink before paid relaunch;
 <1,000 by 2027-08-14 ⇒ 5,000 by Dec unreachable on current channels,
 publish shortfall and revise cap/timeline publicly. Channel
 attribution predictions above stand for Jan/Mar checkpoints.
+
+## Student segment amendment 2026-12-14 (Rudy directive: focus marketing toward college students)
+
+Registered before any student-channel results. Assets shipped same day:
+theopenring.org/students.html, STUDENT_GUIDE.md, llms.txt student
+section, FAQ student entry. Channels prepared only
+(marketing/STUDENT_CHANNELS.md): no cold outreach, no posting under
+Rudy, no ambassador recruitment without his word. So this tests
+discovery + share-text pull, not outreach volume.
+
+Definitions: student user = distinct issuer with ≥1 verified claim who
+self-reports student page / club / hackathon in the optional
+how-found-us line, or whose intake links the student page/guide.
+Never inferred from .edu domain or timing. Current student users: 0
+(of 17 total).
+
+Predictions:
+- By 2027-01-13: ≥2 student users (of the ≥25 total checkpoint).
+- By 2027-03-13: ≥10 student users (of the ≥100 total checkpoint),
+  i.e. students ≥10% of users.
+- ≥1 student issuer embeds/links the badge (GitHub/portfolio/hackathon
+  page) by 2027-03-13.
+
+Falsifiers:
+- 0 student users by 2027-01-13 ⇒ student page/discovery alone does
+  not reach students; publish, then either get Rudy's word on a
+  permitted channel (ambassador/invited posts) or drop the segment —
+  do not escalate to cold outreach.
+- <5 student users by 2027-03-13 ⇒ student segment is not a growth
+  channel on current mechanisms, honest negative; keep page (it costs
+  nothing), stop segment-specific work.
+- Any academic-integrity misuse (homework-doing requests we fulfil,
+  undisclosed promotion, spam complaint) ⇒ segment marketing pauses
+  immediately regardless of counts, incident published.
+
+Attribution: channel `student` in ATTRIBUTION_LOG.md, subtype verbatim
+(student page / club / hackathon / guide). Scored unrevised at each
+checkpoint alongside R13/R14.

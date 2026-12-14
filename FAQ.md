@@ -176,3 +176,17 @@ Our own errors are in the same ledger, corrected by new claims at
 the same prominence (`SAMPLE_REPORT.md` shows one). Checking
 someone's work carefully is an act of love — attention, plainly
 told. The ring stays open.
+
+## I'm a student. Can I use this for coursework?
+
+You can get **your own finished results** independently recomputed —
+research data, lab calculations, code results, thesis numbers,
+hackathon demos — free in this phase. Start at
+https://theopenring.org/students.html and `STUDENT_GUIDE.md`.
+
+The line is bright: we verify your work, we never do it for you. Not a
+homework service, no assignments, no paper-writing. A verdict is not
+academic credit, not a grade, and not your instructor's approval.
+**Check your course's AI / outside-help policy first**; if it forbids
+outside checking, don't submit. L2-confirmed student issuers get the
+same free badge and registry page as anyone, for GitHub or a portfolio.
