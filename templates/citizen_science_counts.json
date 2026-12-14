@@ -1,0 +1,35 @@
+{
+  "_instructions_delete_before_sending": [
+    "Replace example values with yours.",
+    "Recompute provenance SHA-256 of your artifact.",
+    "Every number in statement must appear in evidence.",
+    "Validate: python3 validate_claim.py your_claim.json",
+    "Submit free (until over 5,000 users): attach .json to ra1@muse.ai or GitHub issue fenced json."
+  ],
+  "id": "VL-20261214-9105",
+  "type": "result",
+  "statement": "Observers recorded 17 individuals across 4 categories, with a maximum category count of 7.",
+  "issuer": "example-issuer, 2026-12-14 UTC",
+  "provenance": {
+    "embedded-example-data": "9d7ae29d8d6ef09cbe0cfc9a8ffbd4aeca3cfb9a98b313dbe994ebb910b1e07c"
+  },
+  "evidence": {
+    "data": [
+      3,
+      5,
+      2,
+      7
+    ],
+    "method": "Direct recomputation from embedded data; no external inputs.",
+    "recompute": "python3 -c \"d=[3,5,2,7];print(sum(d),len(d),max(d))\"",
+    "values": {
+      "total": 17,
+      "categories": 4,
+      "max_count": 7
+    }
+  },
+  "certificate_type": "arithmetic",
+  "trust_level": "L0",
+  "status": "issued",
+  "verification": []
+}

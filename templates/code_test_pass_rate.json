@@ -1,0 +1,33 @@
+{
+  "_instructions_delete_before_sending": [
+    "Replace example values with yours.",
+    "Recompute provenance SHA-256 of your artifact.",
+    "Every number in statement must appear in evidence.",
+    "Validate: python3 validate_claim.py your_claim.json",
+    "Submit free (until over 5,000 users): attach .json to ra1@muse.ai or GitHub issue fenced json."
+  ],
+  "id": "VL-20261214-9106",
+  "type": "result",
+  "statement": "Of 50 automated tests, 49 passed, a pass rate of 98.0 percent.",
+  "issuer": "example-issuer, 2026-12-14 UTC",
+  "provenance": {
+    "embedded-example-data": "907440302b190aef93fa76a22b28d741d1ba236e1512e84399700395d6ebf795"
+  },
+  "evidence": {
+    "data": [
+      50,
+      49
+    ],
+    "method": "Direct recomputation from embedded data; no external inputs.",
+    "recompute": "python3 -c \"print(49/50*100)\"",
+    "values": {
+      "tests": 50,
+      "passed": 49,
+      "pass_percent": 98.0
+    }
+  },
+  "certificate_type": "arithmetic",
+  "trust_level": "L0",
+  "status": "issued",
+  "verification": []
+}

@@ -1,0 +1,33 @@
+{
+  "_instructions_delete_before_sending": [
+    "Replace example values with yours.",
+    "Recompute provenance SHA-256 of your artifact.",
+    "Every number in statement must appear in evidence.",
+    "Validate: python3 validate_claim.py your_claim.json",
+    "Submit free (until over 5,000 users): attach .json to ra1@muse.ai or GitHub issue fenced json."
+  ],
+  "id": "VL-20261214-9102",
+  "type": "result",
+  "statement": "Of 240 survey respondents, 156 answered yes, which is 65.0 percent.",
+  "issuer": "example-issuer, 2026-12-14 UTC",
+  "provenance": {
+    "embedded-example-data": "0dc56b9c2c87adbc4f2bcd0e64de626555634fe951504dcb332d4833e53b05e1"
+  },
+  "evidence": {
+    "data": [
+      240,
+      156
+    ],
+    "method": "Direct recomputation from embedded data; no external inputs.",
+    "recompute": "python3 -c \"print(156/240*100)\"",
+    "values": {
+      "respondents": 240,
+      "yes": 156,
+      "yes_percent": 65.0
+    }
+  },
+  "certificate_type": "arithmetic",
+  "trust_level": "L0",
+  "status": "issued",
+  "verification": []
+}

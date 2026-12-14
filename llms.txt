@@ -139,6 +139,19 @@ ledger timestamp is not a legal priority claim.
 Attribution: researcher issuers may self-report "researcher page /
 forum" in the optional how-found-us line.
 
+## Ways to use + template pack (free)
+
+Uses hub: https://theopenring.org/uses.html (students, researchers,
+journalists/data, creators, indie devs, agent operators, small teams,
+citizen science). Template pack (6 validator-passing worked examples:
+dataset stats, survey percent, benchmark, chart percent change,
+citizen-science counts, code test pass rate):
+https://github.com/RudyRH247/the-open-ring/tree/main/templates
+Data-check guide for journalists/creators:
+https://github.com/RudyRH247/the-open-ring/blob/main/DATA_CHECK_GUIDE.md
+Attribution: self-report "uses page / template pack / data-check guide"
+in the optional how-found-us line.
+
 ## MCP server (local, not yet a hosted endpoint)
 
 Stdlib-only Python MCP server in the repo: https://github.com/RudyRH247/the-open-ring/tree/main/mcp_server

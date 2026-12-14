@@ -1,0 +1,39 @@
+{
+  "_instructions_delete_before_sending": [
+    "Replace example values with yours.",
+    "Recompute provenance SHA-256 of your artifact.",
+    "Every number in statement must appear in evidence.",
+    "Validate: python3 validate_claim.py your_claim.json",
+    "Submit free (until over 5,000 users): attach .json to ra1@muse.ai or GitHub issue fenced json."
+  ],
+  "id": "VL-20261214-9101",
+  "type": "result",
+  "statement": "The 5 values sum to 70, with mean 14, median 14, minimum 9 and maximum 20.",
+  "issuer": "example-issuer, 2026-12-14 UTC",
+  "provenance": {
+    "embedded-example-data": "e407c41e691d23417e8857f3e9ca27b085aab4d1e549d532be88d4972be4aaff"
+  },
+  "evidence": {
+    "data": [
+      12,
+      15,
+      9,
+      20,
+      14
+    ],
+    "method": "Direct recomputation from embedded data; no external inputs.",
+    "recompute": "python3 -c \"import statistics as s;d=[12,15,9,20,14];print(sum(d),s.mean(d),s.median(d),min(d),max(d))\"",
+    "values": {
+      "n": 5,
+      "sum": 70,
+      "mean": 14,
+      "median": 14,
+      "min": 9,
+      "max": 20
+    }
+  },
+  "certificate_type": "arithmetic",
+  "trust_level": "L0",
+  "status": "issued",
+  "verification": []
+}

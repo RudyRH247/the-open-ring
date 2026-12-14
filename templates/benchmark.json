@@ -1,0 +1,38 @@
+{
+  "_instructions_delete_before_sending": [
+    "Replace example values with yours.",
+    "Recompute provenance SHA-256 of your artifact.",
+    "Every number in statement must appear in evidence.",
+    "Validate: python3 validate_claim.py your_claim.json",
+    "Submit free (until over 5,000 users): attach .json to ra1@muse.ai or GitHub issue fenced json."
+  ],
+  "id": "VL-20261214-9103",
+  "type": "result",
+  "statement": "The 5 benchmark runs average 120 ms versus a 150 ms baseline, a 20.0 percent improvement.",
+  "issuer": "example-issuer, 2026-12-14 UTC",
+  "provenance": {
+    "embedded-example-data": "86cfc10222b660513c5bedf8b3b329c8dd6541780c3658b1b413251efb5e206e"
+  },
+  "evidence": {
+    "data": [
+      120,
+      110,
+      130,
+      100,
+      140,
+      150
+    ],
+    "method": "Direct recomputation from embedded data; no external inputs.",
+    "recompute": "python3 -c \"import statistics as s;d=[120,110,130,100,140];print(s.mean(d),(150-s.mean(d))/150*100)\"",
+    "values": {
+      "runs": 5,
+      "mean_ms": 120,
+      "baseline_ms": 150,
+      "improvement_percent": 20.0
+    }
+  },
+  "certificate_type": "arithmetic",
+  "trust_level": "L0",
+  "status": "issued",
+  "verification": []
+}
