@@ -1,0 +1,31 @@
+claim,stated,recomputed,verdict,note
+C01,19564.6,19564.6,CORRECT,mean tau*_0.99 B_fixed 2.2
+C02,124,124,CORRECT,count N_Bf2.4<=open tau*_0.99
+C03,126,124,FALSE,count N_B2.6<open tau*_0.995
+C04,16894.0,16894.0,CORRECT,median paired diff N_B2.2-B2.2 tau*_0.99
+C05,2,2,CORRECT,records with empty attestations
+C06,19710.0,19701.5,FALSE,median tau*_0.995 B2.6 seeds%4==1
+C07,1.9998,1.9998,CORRECT,ratio of means
+C08,239,239,CORRECT,B_fixed2.2 tau*_0.95 < open tau*_0.9
+C09,0.9297,0.9297,CORRECT,median W 18 rows
+C10,136,120,FALSE,N_B2.2<open tau*_0.95
+C11,0.7837,0.7837,CORRECT,mean ln(open/B_fixed2.0) tau*_0.95
+C12,15317.0,15521.0,FALSE,median tau*_0.9 B_fixed1.8 seeds 5000-5127
+C13,6,6,CORRECT,count B CONF 0.99<=R_last10<0.9902 (exact Fraction of strings)
+C14,5019.3,5019.3,CORRECT,mean v4 N_B2.2 - mean v5 N_B2.2 tau*_0.99; v4 mean=50258.44921875 v5 mean=45239.17578125
+C15,0.5781,0.5781,CORRECT,mean ci_lo of 7 nonexploratory HO995 tests
+C16,10,13,FALSE,B2.4 tau*_0.995>40000
+C17,442830 and B identical,A=442830 B=442830,CORRECT,sum n_fail B_fixed2.0 A and B
+C18,14901.0,14901.0,CORRECT,median tau*_0.9 B_fixed2.0 seeds%4==0
+C19,6.6,395.2,FALSE,jobs/wall*60; exact=395.1512732251808
+C22,3.84,3.84,CORRECT,cpu/wall; exact=3.8419315829950573
+C20,21,21,CORRECT,B/results.csv CONF non-control cens_099==1
+C21,4,5,FALSE,records dated 12-14 trust L2
+C23,241,241,CORRECT,v4 B_fixed2.0<open tau*_0.9
+C24,2395,2395,CORRECT,sum n_wins B_fixed rows (rows=10)
+C25,295576,295296,FALSE,sum n_fail N_B2.2
+C26,98,98,CORRECT,attestations blind==true
+C27,2.2832,2.2833,FALSE,ratio of means
+C28,8,8,CORRECT,claims containing median (n claims=20)
+C29,0.0315,0.0315,CORRECT,mean mean_absdiff_pass B2.4 (B/results.csv); exact=0.03148181689151685
+C30,45098.7,47090.1,FALSE,mean tau*_0.99 N_Bf2.2
