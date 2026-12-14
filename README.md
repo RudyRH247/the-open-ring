@@ -74,7 +74,7 @@ survived blind-duplicate verification at L2, gaming attempts 0 —
 against a preregistered
 prediction of 3 attempts by 2027-01-13. No further prize money is
 offered; the packet in `bounty_packet/` remains as a calibration
-exercise. Verification is FREE in the proof-of-concept phase (until >100 users); prices below are the planned post-100-users plans, not purchasable now.
+exercise. Verification is FREE in the proof-of-concept phase (until >5,000 users); prices below are the planned post-5,000-users plans, not purchasable now.
 
 ## Services — verification you can check
 

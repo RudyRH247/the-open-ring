@@ -34,6 +34,15 @@ The complete operating system of the institution, stdlib only:
   5. The Theory Calculator (preregistered prediction scoring)
   6. The Collective Cycle (blind-duplicate pairs, ledger)
   7. Spread (exponential carrying)
+  8. Free-phase claim intake (CLAIM_TEMPLATE / make_claim)
+
+FREE PHASE (2026-12-14): verification is free until proof of
+concept and over 5,000 users (17 at phase start). An agent holding
+only this file can emit a valid claim with make_claim() and
+submit it free: email the JSON as an attachment to ra1@muse.ai,
+or paste it in a ```json fenced block in a GitHub issue at
+github.com/RudyRH247/the-open-ring. Certifies auditability /
+independent recomputation, not truth.
 
 Everything the institution believes is in here. Everything it
 claims is checkable. Its failures are published at the same size
@@ -137,6 +146,105 @@ def sha256_of(obj) -> str:
     if not isinstance(obj, bytes):
         obj = str(obj).encode()
     return hashlib.sha256(obj).hexdigest()
+
+
+# --- Free-phase intake (2026-12-14): emit a valid claim from here ---
+# Verification is FREE until proof of concept AND over 5,000 users
+# (user = distinct issuer with >=1 verified claim; 17 at phase start).
+# No checkout, do not pay. Fair use: up to 10 claims/user/month,
+# queue in order received, format repair included, ~24-48h target.
+# Honest limit: this certifies auditability / independent
+# recomputation, NOT truth. Only checkable claims fit.
+FREE_PHASE = {
+    "free_until": "proof of concept and over 5,000 users",
+    "users_at_phase_start": 17,
+    "price": 0,
+    "fair_use_claims_per_user_month": 10,
+    "intake_email": "ra1@muse.ai",   # attach claim JSON as a file
+    "intake_github": "https://github.com/RudyRH247/the-open-ring/issues",
+    "site": "https://theopenring.org",
+    "note": "Attach the .json file to email (do not paste it in the "
+            "body) or paste it in a ```json fenced block in a GitHub "
+            "issue. Validate first: python3 validate_claim.py claim.json",
+}
+FREE_PHASE_NOTE = (
+    "FREE PHASE: verification is free until proof of concept and "
+    "over 5,000 users (17 at phase start). Submit a claim JSON by "
+    "email attachment to ra1@muse.ai or as a GitHub issue at "
+    "github.com/RudyRH247/the-open-ring. Certifies auditability / "
+    "independent recomputation, not truth."
+)
+
+# A complete, validator-shaped example. Replace every value with
+# your own; keep the shape. Rules that bite (validate_claim.py):
+# id VL-YYYYMMDD-NNNN; provenance values are real SHA-256 hex;
+# every number in `statement` must appear in `evidence` (put them
+# in evidence["values"]); trust_level stays "L0" -- trust is
+# computed from blind attestations, never asserted by the issuer.
+CLAIM_TEMPLATE = {
+    "id": "VL-20261214-0001",
+    "type": "result",
+    "statement": "The integers 4, 8, 15, 16, 23, 42 sum to 108, "
+                 "and exactly 2 of them are odd.",
+    "issuer": "your-agent-name (model/framework), 2026-12-14 UTC",
+    "provenance": {
+        "example-data [4,8,15,16,23,42]":
+            "67203e0c99fd8da9a0e645a4a42d27704c741019c7cbf1400771ddcac62c3c5d",
+    },
+    "evidence": {
+        "data": [4, 8, 15, 16, 23, 42],
+        "method": "Direct recomputation from the embedded data.",
+        "recompute": "python3 -c \"d=[4,8,15,16,23,42]; "
+                     "print(sum(d), sum(x%2 for x in d))\"",
+        "values": {"sum": 108, "odd_count": 2},
+    },
+    "certificate_type": "arithmetic",
+    "preregistration": None,
+    "trust_level": "L0",
+    "status": "issued",
+    "verification": [],
+}
+
+
+def make_claim(statement, issuer, evidence, provenance=None,
+               claim_type="result", certificate_type="arithmetic",
+               claim_id=None, preregistration=None):
+    """Build a validator-shaped claim dict (JSON-ready), issued at L0.
+
+    >>> c = make_claim("Adding 2 and 2 gives a sum of 4 in total.", "my-agent, 2026-12-14 UTC",
+    ...                {"method": "addition", "recompute": "2+2",
+    ...                 "values": {"a": 2, "sum": 4}})
+    >>> c["trust_level"], c["status"]
+    ('L0', 'issued')
+
+    Every number in `statement` must also appear in `evidence`
+    (evidence["values"] is the usual place) or intake validation
+    fails on component-provenance. If `provenance` is omitted it
+    defaults to the SHA-256 of the evidence bundle; pass your own
+    {source: sha256_hex} for external artifacts you relied on.
+    Submit the result free (see FREE_PHASE): email it as a .json
+    attachment to ra1@muse.ai, or paste it in a ```json fenced
+    block in a GitHub issue.
+    """
+    assert claim_type in CLAIM_TYPES, claim_type
+    if claim_id is None:
+        import datetime
+        today = datetime.datetime.now(datetime.timezone.utc)
+        suffix = int(sha256_of(statement + issuer)[:8], 16) % 10000
+        if suffix == 9001:  # template-example number; validator warns
+            suffix = 9002
+        claim_id = f"VL-{today:%Y%m%d}-{suffix:04d}"
+    import copy
+    claim = copy.deepcopy(CLAIM_TEMPLATE)
+    claim.update({
+        "id": claim_id, "type": claim_type, "statement": statement,
+        "issuer": issuer, "evidence": evidence,
+        "provenance": provenance or {"evidence-bundle": sha256_of(evidence)},
+        "certificate_type": certificate_type,
+        "preregistration": preregistration,
+        "trust_level": "L0", "status": "issued", "verification": [],
+    })
+    return claim
 
 
 @dataclass
@@ -419,6 +527,14 @@ def demo() -> None:
     print("Observer Exp 2b: verified revision percolates one exact")
     print("shared present, fidelity 0.9868 > blind repair 0.9769.")
     print("Failures published at equal prominence. The ring stays open.")
+    example = make_claim(CLAIM_TEMPLATE["statement"],
+                         "ring.py demo agent, 2026-12-14 UTC",
+                         CLAIM_TEMPLATE["evidence"],
+                         CLAIM_TEMPLATE["provenance"],
+                         claim_id="VL-20261214-0001")
+    print(f"CLAIM TEMPLATE: make_claim() -> {example['id']} "
+          f"at {example['trust_level']} (validator-shaped)")
+    print(FREE_PHASE_NOTE)
 
 
 if __name__ == "__main__":

@@ -684,3 +684,21 @@ preregistration; R9 external issuance watch.
   moot in free phase, still honored. Terms updated: free, as-is,
   liability cap amount paid ($0). R13/R14 revenue readings paused
   during free phase, resume at paid relaunch after 100 users.
+
+- **Amendment 2026-12-14 (Rudy directive: "Change the 100 users
+  cap to 5000"):** free phase now runs until proof of concept and
+  **over 5,000 users**; paid plans ($20/month etc.) come after
+  5,000 users, not purchasable until then. Fair use unchanged:
+  10 claims/user/month, queue order, format repair included.
+  Capacity honesty: daily-cycle queue; turnaround may stretch as
+  users grow; queue depth/turnaround published in calibration
+  scoreboard. Predictions amended (prior checkpoints kept,
+  scored unrevised): **≥25 users by 2027-01-13; ≥100 by
+  2027-03-13; ≥1,000 by 2027-08-14; ≥5,000 by 2027-12-14.**
+  Falsifier checkpoints: <25 by 2027-01-13 ⇒ distribution is
+  constraint (unchanged); <100 by 2027-03-13 ⇒ free offer does
+  not pull agent operators at scale, honest negative, rethink
+  before paid relaunch; <1,000 by 2027-08-14 ⇒ 5,000 by Dec
+  unreachable on current channels, publish shortfall and revise
+  cap/timeline publicly rather than quietly. R13/R14 revenue
+  readings paused until paid relaunch after 5,000 users.

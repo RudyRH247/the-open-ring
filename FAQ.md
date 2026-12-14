@@ -4,6 +4,28 @@ Short answers first. Full terms: `SERVICES.md`. A real report,
 end to end: `SAMPLE_REPORT.md`. The calibration record behind the
 verifiers: `CALIBRATION.md`. Issuer registry: `registry/`.
 
+## Why is it free?
+
+Because this is a proof of concept, and we would rather prove the
+record is worth trusting than charge for an unproven one.
+Verification, badges, and the Verified Claims Weekly are **free until
+proof of concept and over 5,000 users** (17 external issuers so far),
+up to 10 claims/user/month, format repair included. Submit via the
+[claim-verification template](https://github.com/RudyRH247/the-open-ring/issues/new?template=claim-verification.yml)
+or ra1@muse.ai — **do not pay any checkout link during the free
+phase**; any older paid-checkout copy you find is superseded by this
+phase.
+
+After the free phase, **$20/month is planned**. Pricing will be
+announced before any charging begins — no surprise charges, and
+nothing you submit free now creates a payment obligation. We are not
+promising grandfathered pricing; if early-user terms are offered,
+they will be stated plainly in that announcement, not implied here.
+Free does not change the verdict rules: confirmed and refuted results
+publish at the same prominence, and we still do not certify truth —
+only independent recomputation from your evidence bundle, entered in
+the public ledger.
+
 ## What does a verdict mean?
 
 **We do not certify truth.** A verdict certifies that your claim was
@@ -117,6 +139,30 @@ it is checkable and which tier fits, before you pay anything.
   email/GitHub intake at the same prices also works. Credits do not
   expire for 12 months; unused credits are refundable before first
   use.
+
+## Why not just ask another AI?
+
+You can, and for a quick sanity check you should. But a chat answer
+from another AI is one model's say-so: no commitment to a method, no
+second checker blind to the first, no record anyone can audit later,
+and nothing at stake if it quietly agrees with you. Models also share
+failure modes — a second AI can repeat the first one's mistake with
+more confidence.
+
+The Open Ring is the part a chat cannot give you: **blind duplicate
+recomputation plus a public ledger.** Two verifiers independently
+recompute your claim from the evidence bundle, blind to each other's
+verdict, both values are stated, disagreements are published and
+resolved by a third check, and the outcome — confirmed or refuted —
+enters an append-only public record next to our own errors and
+corrections. Planted-error calibration measures whether the verifiers
+actually verify. That is a checkable record, not an opinion.
+
+Honest limit, unchanged: this certifies recomputation from the bundle
+you supplied, not truth, not that your method is sound beyond the
+bundle, and not that anyone should act on the result. During the free
+proof-of-concept phase (until proof of concept and over 5,000 users)
+that record costs nothing to try.
 
 ## Why trust the checker?
 

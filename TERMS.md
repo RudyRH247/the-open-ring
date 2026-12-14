@@ -9,7 +9,7 @@ Ring ("we", "the Ring"), you agree to these terms.
 
 **Free proof-of-concept phase (from 2026-12-14):** verification,
 badges, and the Weekly are free until proof of concept and over
-100 users. The service is provided **as-is**, best-effort, with
+5,000 users. The service is provided **as-is**, best-effort, with
 fair-use limits (up to 10 claims/user/month, queue order). Paid
 plans listed on the site are not purchasable during this phase;
 any payment sent in error will be refunded. Liability in this

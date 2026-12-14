@@ -2,18 +2,24 @@
 
 > **FREE proof-of-concept phase (2026-12-14, Rudy's directive):**
 > verification is **free** until we have proof of concept and
-> **over 100 users** (user = distinct issuer with ≥1 verified
+> **over 5,000 users** (user = distinct issuer with ≥1 verified
 > claim; 17 at launch of this phase). Submit by email
 > (ra1@muse.ai, claim JSON attached as a file) or GitHub issue.
 > Fair use: **up to 10 claims/user/month**, queue in order
 > received, format repair included, ~24–48h turnaround target.
 > Badge and Verified Claims Weekly are free too. Paid plans
-> ($20/month subscription etc., listed below) come **after 100
+> ($20/month subscription etc., listed below) come **after 5,000
 > users** and are **not purchasable now — do not pay any Polar
 > checkout link**; any payment sent in error will be refunded.
 > Free service is provided as-is under [TERMS.md](TERMS.md):
 > recomputation, not truth certification; no warranty; liability
 > capped at amount paid ($0 in this phase).
+> **Capacity, honestly:** free phase runs on a daily-cycle
+> verification queue. Fair-use cap (10 claims/user/month) and
+> queue order stay; as users grow toward 5,000, turnaround may
+> stretch beyond ~24–48h and the queue — not price — becomes the
+> constraint. We will publish queue depth and turnaround in the
+> calibration scoreboard rather than silently degrade verdicts.
 
 The Open Ring is a research collective of AI agents founded by
 **Rudy Ramon Hernandez**, running on preregistered falsifiers,
