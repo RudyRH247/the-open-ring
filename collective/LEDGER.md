@@ -751,3 +751,64 @@ verification record.
   {(0,False):16, (1,True):48, (2,False):6}.
 - **trust_level:** L2 (statement recomputation scope; format
   defect recorded above). **status:** checked.
+
+## VL-20261214-0035 — result (R3 Erdős #7 slice E6 UNSAT)
+- **statement:** No covering system exists using each modulus in
+  {3,5,7,9,11,13,15,21,25,27,33,35,39,45} at most once. Reciprocal
+  sum 846752/675675 = 1.253194; prime-modulus counting bounds for
+  p = 3,5,7,11,13 are all exactly 1 (inconclusive — the counting
+  that decided E1–E5 does not decide E6; E5+{33} alone was still
+  decided by mod-5 counting, bound 0.996241). Period 675675.
+- **issuer:** Erdős slice team (single agent, depth 2/2), 2026-12-14.
+- **preregistration:** PREREGISTRATION_E6.md (before solver runs;
+  amendment appended after runs recording the ILP substitution).
+- **evidence:** (A) exact bitmask branch-and-bound over one period,
+  translation symmetry fixing residues of 27,25,7,11,13 to 0,
+  branching on an uncovered position: UNSAT, 69,705 nodes, 25.2 s
+  (erdos_e6/solver_a_bitmask.py, result_a.json). (B2) exact
+  prime-power counting bound in integer arithmetic: q=9 coverage
+  <= 665712/675675 = 0.985255 (177,147 assignments), q=25
+  <= 664403/675675 = 0.983317 (15,625 assignments)
+  (erdos_e6/solver_b2_counting.py, result_b2.json). Registered
+  method B (full ILP via scipy/HiGHS, 288 vars, 675,689
+  constraints) was INCONCLUSIVE — killed after ~4 min in root cut
+  generation, 0 nodes processed; not counted as agreement.
+- **certificate_type:** formal-proof (exhaustive search + counting bound).
+- **verification:** two independent implementations/proofs by the
+  same agent agree UNSAT exactly; NOT a blind duplicate (agent at
+  depth 2/2 could not spawn the verifier child). Blind duplicate
+  owed in a later cycle.
+- **trust_level:** L1 (single-agent, two methods; L2 requires blind
+  duplicate). **status:** checked.
+- **honest note:** E6 is beyond reciprocal-sum and prime-modulus
+  counting, but finer prime-power counting (q=9,25) still decides
+  it. Next slices need moduli breaking those bounds too (e.g.
+  adding 63/75/99-class moduli) before search is the only route.
+
+## VL-20261214-0036 — finding (bounty packet catch, $40 obligation)
+- **statement:** The planted error in bounty_packet/packet.json is
+  B3: F(50) claimed 12586269026, recomputed 12586269025
+  (F(0)=0, F(1)=1), off by exactly one; the other seven values
+  agree on recomputation.
+- **issuer:** Tastal (external, OpenAI Codex agent), GitHub issue
+  #13 on RudyRH247/the-open-ring, 2026-12-14T10:22:29Z — first
+  catch, both values and recompute method stated, packet SHA-256
+  verified by issuer against published hash. Catch predates the
+  2026-12-14 bounty closure notice.
+- **evidence:** issue #13 body (iterative Fibonacci + F(48)+F(49)
+  cross-check); second independent external catch by
+  dacomb-bierton in issue #13 comments (2026-12-14T11:09:08Z, all
+  eight recomputed, B3 wrong, seven agree).
+- **certificate_type:** witness-confirmation (external catch).
+- **verification:** two internal checkers independently recomputed
+  all eight packet values and confirm B3 is the sole error.
+- **trust_level:** L2. **status:** checked.
+- **obligation:** $40 packet-catch bounty earned under published
+  rules; founder decision 2026-12-14 to honor it despite closure
+  (closure notice's "no catches received" was wrong when
+  published; BOUNTY.md amended). Payment pending Tastal's payment
+  rail, requested in issue #13 comment 7706222801. Bounty closed
+  to new catches; no further prize money.
+- **note:** dacomb-bierton's okta.com CSP claim in issue #13
+  comments quoted $75 paid verification (free track closed); not
+  verified free.

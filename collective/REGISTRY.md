@@ -71,6 +71,17 @@ STANDING = continuous stream; GATED = waits on a named verdict or build.
 - **Reading:** Exact rational coverage + explicit witness or proof of full
   coverage. No sampling.
 - **Verification:** Blind-duplicate pair, independent implementations.
+- **E6 (2026-12-14, VL-20261214-0035, L1):**
+  {3,5,7,9,11,13,15,21,25,27,33,35,39,45} UNSAT. Reciprocal sum
+  1.253194 and all prime-modulus counting bounds (p=3,5,7,11,13)
+  exactly 1 — counting that decided E1–E5 inconclusive here.
+  Decided by exhaustive bitmask search (69,705 nodes) + exact
+  prime-power counting bound (q=9: ≤0.985255; q=25: ≤0.983317);
+  full ILP inconclusive (HiGHS root cuts). Blind duplicate owed
+  (single-agent run). Next slices must also break q=9/25 bounds
+  (e.g. add 63/75/99-class moduli) for search to be the only route.
+  Preregistration: PREREGISTRATION_E6.md; code/results:
+  collective/erdos_e6/.
 
 ### R4. SPARC/RAR table re-verification — READY
 - **Statement:** Recompute the headline statistics of the Open Equations
@@ -303,9 +314,13 @@ Exp 2 (partial orders) as a preregistered unit.
   1617876). Attempts 4 vs preregistered prediction 3 by
   2027-01-13 — prediction beaten on day one; genuine surviving
   claims 4 vs predicted 1; gaming attempts 0. $40 packet-catch bounty CLOSED
-  prospectively 2026-12-14 (Rudy: no more prize money; no catches
-  received as of closure; packet stays public as calibration
-  exercise, no prize). $45 winner being paid as approved. Ledger entries VL-20261214-6739/4062/6742/6284.
+  prospectively 2026-12-14 (Rudy: no more prize money; packet
+  stays public as calibration exercise, no prize). CORRECTION:
+  one catch predated closure — Tastal, issue #13, B3 F(50) off by
+  one, confirmed by two internal checkers; Rudy decided
+  2026-12-14 to honor the $40 as earned under published rules,
+  payment pending Tastal's rail (ledger VL-20261214-0036).
+  Packet-caught prediction: YES, day one (within 21 days). $45 winner being paid as approved. Ledger entries VL-20261214-6739/4062/6742/6284.
   Fifth claim VL-20261214-8426 (akiyamakrina-tech, 08:47 CST,
   minimal test panel minimum 8 / 48 of 70 seeds) verified
   2026-12-14: blind-duplicate CONFIRMED, L2; JSON invalid as
@@ -314,8 +329,9 @@ Exp 2 (partial orders) as a preregistered unit.
   approval; $45 winner payment pending winner's payment rail.
 - **Bounty CLOSED 2026-12-14 (Rudy: "No more giving away prize
   money after this. I want to make money"):** $45 completed and
-  winner being paid; $40 closed prospectively, no catches received;
-  no further prize money. Verification now paid service (R10).
+  winner being paid; $40 closed prospectively with one pre-closure
+  catch (Tastal) honored per Rudy 2026-12-14; no further prize
+  money after the $45 + $40 obligations. Verification now paid service (R10).
   Original: bounty live 2026-12-13, Rudy approved $100 (~$15 domain
   + $85 bounty): Proof-of-Witness bounty in
   ~/workspace/open_ring/BOUNTY.md — $45 first external claim

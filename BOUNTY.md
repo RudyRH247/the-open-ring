@@ -2,13 +2,23 @@
 
 > **Closure notice (2026-12-14, founder's direction: no more prize
 > money).** The $45 first-surviving-external-claim bounty is
-> **complete**: four external claims arrived 2026-12-14, all four
+> **complete**: five external claims arrived 2026-12-14, all five
 > survived blind-duplicate verification at trust L2, and the winner
 > (VL-20261214-6739, Mingshu Data Checks, earliest arrival) is being
 > paid $45 as approved. The $40 packet-catch bounty is **closed
-> prospectively as of this notice**: no catches had been received
-> as of closure, and no prize is offered for catches submitted
-> after this notice. The packet stays public as a calibration
+> prospectively as of this notice**, and no prize is offered for
+> catches submitted after this notice.
+>
+> **Correction (2026-12-14):** this notice originally said "no
+> catches had been received as of closure" — that was wrong when
+> published. One catch predated closure: Tastal (GitHub issue #13,
+> 2026-12-14 10:22 UTC) named the planted error B3 — F(50) claimed
+> 12586269026, recomputed 12586269025 — with both values and a
+> recompute method, confirmed by two internal checkers. Founder's
+> decision 2026-12-14: the $40 is honored as earned under the
+> published rules, payment pending Tastal's payment rail. A second
+> independent catch (dacomb-bierton, same issue) is recorded with
+> thanks; first catch wins. No further prize money after these. The packet stays public as a calibration
 > exercise — catch the planted error, check yourself against the
 > hash-committed ground truth when revealed, no prize attached.
 > Verification is now a paid service (see `SERVICES.md`): $75 per
