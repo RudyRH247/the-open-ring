@@ -58,8 +58,9 @@ Paths are relative to the repo's `open-ring/` folder (in the working copy, `/wor
 - Earlier state: `PREREG.md` was labelled "DRAFT-FOR-FREEZE". It notes a premise correction: the claim is a pure existence theorem, so there is no explicit set and no numeric value to recompute.
 - Next steps: run two blind auditors under the frozen PREREG and SPEC. No results and no verdicts exist yet.
 
-### 3.4 CatWISE dipole re-analysis — IN PROGRESS: preregistration being designed, no results, no verdicts
-- Dispute: 4.9σ (Secrest et al., https://arxiv.org/abs/2009.14826) vs 3.27–3.63σ (https://doi.org/10.3847/1538-4357/ae6588, https://arxiv.org/abs/2602.05070).
+### 3.4 CatWISE dipole re-analysis — PREREG frozen; auditors not yet started
+- Dispute: 4.9σ (Secrest et al., https://arxiv.org/abs/2009.14826) vs 3.27–3.63σ (https://doi.org/10.3847/1538-4357/ae6588).
+- **Correction:** the 3.27–3.63σ range comes from Bashir et al. 2026 (doi 10.3847/1538-4357/ae6588 = arXiv 2511.00822) only. Oayda & Lewis (arXiv 2602.05070) uses a different method and reports about 2× the CMB expectation, misaligned by about 3σ. The scout's shortlist attributed the range to both papers.
 - Data: Zenodo 10.5281/zenodo.8303800 v3, CC BY 4.0, 5 files, 396.6 MB. **Do not commit the data.** Fetch it with curl from the zenodo.org file URLs:
   ```
   mkdir -p /workspace/open-ring-data/catwise/zenodo_8303800 && cd /workspace/open-ring-data/catwise/zenodo_8303800
@@ -69,8 +70,8 @@ Paths are relative to the repo's `open-ring/` folder (in the working copy, `/wor
   ```
   (The URL pattern is the standard Zenodo file API; lead, not re-tested while writing this.) Local copies already exist at that path (verified by listing). `design/CHECKSUMS.md` records md5 and sha256 for all 5 files, 5/5 md5 match with the Zenodo API (lead, designer's record).
 - Output directory: `cycle9/catwise_dipole/`
-- State on the box (verified): `PREREG.md` labelled "DRAFT FOR FREEZE", plus `design/CHECKSUMS.md`, `design/smoke_test.py`, `design/smoke_log.txt`. The smoke log says no catalog dipole was computed.
-- Next steps: finish the draft and SPEC, freeze and push, then run two blind analysts.
+- Frozen files: `PREREG.md` (sha256 936a511177637d0a204fc211958d3337b35405109cab821bb39deb82d922666c), `SPEC.md` (sha256 69497f3440124a9d989575ea56a4dd9ac657c18a53a698019fc29a5d13f151a8), `design/CHECKSUMS.md`, `design/smoke_test.py` and `design/smoke_log.txt`, listed in `cycle9/catwise_dipole/FROZEN.sha256`, committed in "cycle9/catwise_dipole: freeze PREREG". The smoke log says no catalog dipole was computed. Data files, tarballs and `/workspace/catwise_scratch` are not committed.
+- Next steps: run two blind analysts under the frozen PREREG and SPEC. No results and no verdicts exist yet.
 
 ### 3.5 Reconciling the Ring's own physics_open conjecture result — IN PROGRESS: preregistration being designed, no results, no verdicts
 - Target: `/workspace/physics_open/conjecture/` (local). The unreconciled value is **D = −0.0005 ± 0.0058, labelled lead** (`results/summary.json`). REPORT.md in that folder still says "CHECKPOINT … no estimates computed", so the two disagree.

@@ -1,0 +1,18 @@
+# smoke_test.py output (designer run, 2026-12-14 ~15:55 CST, venv /workspace/catwise_scratch/venv: numpy 2.5.5, astropy 8.0.3, healpy 1.20.1, scipy 1.18.1, camb 2.0.5)
+NROWS 1604392
+NCOLS 28
+['source_id', 'ra', 'dec', 'sigra', 'sigdec', 'sigradec', 'w1cov', 'w2cov', 'meanobsmjd', 'pmra', 'pmdec', 'sigpmra', 'sigpmdec', 'ebv', 'w1', 'w2', 'w1e', 'w2e', 'w12', 'w12e', 'tile', 'l', 'b', 'elon', 'elat', 'k', 'alpha_W1', 'nu_W1_iso']
+N_flux_gt_cut 1355352
+w1 range 9.065128618923946 16.50094722830057 N w1<=16.4 1355352
+mean alpha (S21 sign) sel 1.261022445091755 median 1.162
+n nonfinite flux 0
+min |b| sel 30.000039114580716
+MASK rows 292 ['obj', 'ra', 'dec', 'radius', 'ba', 'pa']
+circles pa<=2 & r<15: 288 ellipses pa>2: 3 radius in [15,30): 0
+(the one remaining row is 'GC', r = 30 deg, pa 0, excluded by both makeMask versions; ellipses: M31, NGC253, M33)
+elapsed s 0.6
+# Timing probes (synthetic data only, no catalog dipole):
+3.3M random unit vectors -> vec2pix(nside 64) + bincount: 0.795 s
+Gaussian alm field (lmax 191) + alm2map + Poisson, nside 64: 50.0 ms per mock
+multinomial(1355352, 49152 cells): 12.2 ms per mock
+4-parameter linear LS via precomputed pseudo-inverse: 70.8 us per fit

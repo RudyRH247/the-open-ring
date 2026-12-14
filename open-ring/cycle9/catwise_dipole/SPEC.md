@@ -1,0 +1,72 @@
+# Cycle 9 — CatWISE dipole — SPEC (normative algorithms)
+
+Companion to PREREG.md (same folder). Written 2026-12-14 ~16:10 CST by the designer, before any confirmation run. SPEC governs algorithms; PREREG governs hypotheses, tolerances and verdicts. Labels as in PREREG.
+
+## 0. Ground rules
+0.1 Inputs (read-only): /workspace/open-ring-data/catwise/zenodo_8303800/catwise_agns_masked_final_w1lt16p5_alpha.fits (sha256 1fc8bcfc19da3602037dc7bdaa1a044a1d0c13cc76816b21c9e97e68f014605d) and MASKS_exclude_master_final.fits (sha256 fcacb23a6805c2c0cc2fdd64c55d546fb56343555580c100f99fca80ebab6131). Check both hashes first (gate S-HASH). Never copy these or any derived per-source file into the repo. Maps, mock summaries (per-mock dipole vectors) and logs may be kept under cycle9/catwise_dipole/A or /B if < 20 MB per file; larger outputs go under /workspace/open-ring-data/catwise/work_A or work_B.
+0.2 Analysts may read the authors' code (unpacked by each analyst into their own scratch dir from the tarballs) to understand it, but must write their own implementation; no import or copy-paste of the authors' modules. Analysts must not read design/ or the other analyst's folder.
+0.3 Environment: Python 3 venv with numpy, scipy, astropy, healpy (A: any version ≥ 1.16; B: healpy only for pix2vec, vec2pix, ang2pix, pix2ang, ud_grade, nside2npix, alm2map), camb 2.0.x. Record pip freeze in the report.
+0.4 Seeds: A uses numpy.random.default_rng(7100000 + k), B uses default_rng(7200000 + k), where k is the task index in §8 (one generator per task; chunked parallel runs use SeedSequence(7100000 + k).spawn(n_chunks)). Coordinator calibration seeds 7300000+.
+0.5 Units: angles in degrees in reports; β_ecl means ecliptic latitude (barycentric mean ecliptic, astropy); Galactic coordinates from the catalog columns l, b.
+0.6 Stop rule: projected CPU for an analyst > 12 h → STOP and ask. Any gate failure → STOP, report both values, ask the designer via the coordinator; answers go in PREREG "Clarifications" (append-only).
+
+## 1. Sample
+1.1 Load the FITS table (HDU 1). flux = k · nu_W1_iso^alpha_W1; α = −alpha_W1. Analysis sample: flux > 8.52707e-28. Gate S-N: exactly 1,355,352 rows; max(w1) = 16.4000 (to 4 dp).
+1.2 The "extended" arrays (all 1,604,392 rows): flux_ext, α_ext, used only to resample mock fluxes (§4.1).
+
+## 2. Mask (S21 replica, quirks included)
+2.1 hires: nside 1024, RING. Start all ones. Circles: mask rows with pa ≤ 2 and radius < 15 (288 rows). Convert (ra, dec) to Galactic (astropy SkyCoord icrs → galactic). Zero every pixel whose CENTRE is within radius (hp.query_disc default inclusive=False semantics: pixel centre inside the disc). onesided: no antipodal discs.
+2.2 Ellipses: rows with pa > 2 (M31, NGC253, M33). Centre converted to Galactic; position angle pa used unchanged; semi-major = radius; "e" = ba (quirk P4a, copy it). Foci: offset from the centre by c = radius·ba degrees along position angles (90 − pa) and (270 − pa) using the spherical offset of helperfunctions.offset_by (bearing measured from north through east; implement from the formula). A pixel centre is inside iff sep(focus1) + sep(focus2) ≤ 2·radius. Zero those pixels.
+2.3 Galactic plane: zero pixels with |b_pix| < 30° (pixel centre latitude; the authors use query_disc of radius 90 ± 30 about the north Galactic pole — equivalent for centres, boundary ties at exactly 30° are measure-zero).
+2.4 lores: hp.ud_grade(hires, 64) (mean of 256 children), then any pixel != 1 → 0. Report N_unmasked_64 and f_sky = N_unmasked_64 / 49152.
+2.5 V6 extra mask: additionally zero nside-64 pixels with centre within 5° of the north ecliptic pole (β_ecl = +90°).
+
+## 3. Data map, ecliptic correction, estimators
+3.1 Counts map: nside 64 RING, Galactic, ang2pix(l, b, lonlat) for the 1,355,352 sources. dens = counts × (60 / resol_arcmin(64))².
+3.2 Ecliptic fit (S21 notebook cells 25–31, exactly):
+- source ecliptic latitudes from (l, b) → icrs → barycentricmeanecliptic.
+- ecliptic-frame hires mask (notebook makeMask(..., ecliptic=True)): an nside-1024 RING map whose pixel (lon, lat) are read as ECLIPTIC coordinates. Zero: the same 288 circles and 3 ellipses with centres transformed icrs → barycentricmeanecliptic (ellipse pa unchanged, same e = ba quirk), and the Galactic-plane band = pixels whose centre lies within 30° of the great circle whose pole is the ecliptic-frame image of the north Galactic pole (Galactic (0, 90) → icrs → barycentricmeanecliptic). latmap = latitude of the hires pixel centres of this ecliptic-frame map.
+- 20 bins per hemisphere: edges linspace(0, 90, 21) and linspace(−90, 0, 21); strict inequalities (lat > lo) & (lat < hi). unmasked_i = sum of hires_mask_ecl in bin i; num_i = number of sources with β_ecl in bin i. Drop bins with unmasked_i = 0.
+- pfit = numpy.polyfit(|bincenter|, num/unmasked, 1, w = sqrt(num)) (quirk P5: w = sqrt(num)).
+- Report slope_deg = pfit[0]·(60/resol_arcmin(1024))² and offset_deg = pfit[1]·(same). Gate H-P4 tolerance in PREREG.
+3.3 Correction (additive, quirk): dens_corr_p = dens_p − slope_deg · |β_ecl,p| where β_ecl,p is the ecliptic latitude of the nside-64 pixel centre (Galactic pix2ang → astropy galactic → barycentricmeanecliptic). Masked pixels (lores = 0) set to UNSEEN/NaN.
+3.4 Estimator M+D: weighted-free least squares over unmasked pixels of dens_corr_p = A0 + A·n̂_p (n̂_p = pixel-centre unit vector, Galactic). D_vec = A/A0, D = |D_vec|, (l, b) of D_vec. A: hp.fit_dipole(map, bad=UNSEEN) (gal_cut 0 on the data, as in the notebook). B: lstsq on [1, x, y, z]. Both report θ_CMB = great-circle angle from (264.021, 48.253).
+3.5 Estimators V4: add real orthonormal spherical-harmonic templates for ℓ = 2 (5), ℓ = 3 (7), ℓ = 4 (9) evaluated at pixel centres (any real basis spanning the same space; D is invariant to the choice); keep [1, x, y, z] for ℓ ≤ 1 so D = |A|/A0 is defined as in 3.4. Models: M+D+Q (ℓ ≤ 2), M+D+Q+O (ℓ ≤ 3), M+D+Q+O+ℓ4 (ℓ ≤ 4). Descriptive: condition number of XᵀX with all columns orthonormal Y_ℓm (including Y00, Y1m) — compare to B26's 5.05/34.8/56.6/228 (lead only, normalization-dependent).
+3.6 Kinematic inputs: K1 (verdicts): x = 1.7, α = 1.26, v = 369.82 km/s, c = 299792.458 km/s, direction (264.021, 48.253); D_kin = [2 + x(1+α)] v/c = 0.0072066. K2 (exploratory): x = s / (0.4 ln 10), s = OLS slope of ln N(w1 ≤ m) vs m over m = 16.30, 16.31, …, 16.50 using all 1,604,392 rows; α_K2 = mean α over rows with 16.3 < w1 ≤ 16.4.
+
+## 4. Null mocks
+4.1 S0 source level (A only; replica of runsimulations/doAll_Vectors_resampling, 4,000 mocks): draw N_init = 3.3e6 isotropic unit vectors (Galactic); aberrate toward the CMB direction with β = 369.82/c (tanθ' = sinθ·sqrt(1−β²)/(β + cosθ)); remove |b| < 30° and the LMC (280.46526, −32.88850, r 11.5°) and SMC (302.79699, −44.29931, r 5.52°) discs (onesided); draw indices i ~ U{0..1,604,391} with replacement and take (flux_ext[i], α_ext[i]) jointly (the authors' same-seed double resample selects identical indices); boost flux × (γ(1 + β cosθ'))^(1+α) with θ' the aberrated angle to the CMB direction; keep flux > 8.52707e-28; keep the first 1,355,352 (if fewer, increase N_init and log it); bin at nside 64; set lores = 0 pixels to masked; fit M+D with the |b| < 30° cut (fit_dipole gal_cut = 30). No ecliptic trend, no correction (P6).
+4.2 S0 pixel level (A 10⁵, B 2×10⁵): for unmasked pixel p, λ_p = ((1 + β cosθ_p)/sqrt(1 − β²))^(2 + x(1+α)) with K1 inputs; counts = multinomial(1,355,352, λ/Σλ) over unmasked pixels; fit M+D on counts. Gate G-SRC (A): per-component means of D_vec from 4.1 and 4.2 agree within 3 combined standard errors and the three diagonal variances agree within ratio [0.9, 1.1]. If G-SRC fails, A uses 4.1 for V0/V0a and flags it.
+4.3 Clustering field (V1–V3, 10⁵ mocks each per analyst):
+- C_ℓ: CAMB 2.0.x, Planck 2018 base: H0 67.66, ombh2 0.02242, omch2 0.11933, ns 0.9665, As 2.105e-9, tau 0.0561, mnu 0.06, one massive neutrino; NonLinear = NonLinear_both (halofit default). One SplinedSourceWindow on z = linspace(0.001, 3.5, 351) with W(z) ∝ z^0.86 exp[−(z/1.48)^2.36] normalized to unit integral and bias_z = 1.54 + 0.53z + 0.50z²; source_terms: counts_density True, counts_redshift True, counts_lensing False, others CAMB defaults; Want_CMB False; SourceLimberWindows False (exact low-ℓ); lmax 191. Use the window's auto-spectrum C_ℓ (dimensionless number-count overdensity), ℓ = 2..191. Save the C_ℓ table in the report. [DESIGN deviation from B26: CAMB not CLASS, one window instead of 35 FLASK shells, Gaussian not lognormal; PREREG R2.]
+- Each mock: draw Gaussian alm with C_ℓ (ℓ = 2..191; C₀ = C₁ = 0), δ = alm2map at nside 64 (pixwin off); add the clustering dipole term for V2/V3; λ_p = kin_p × max(0, 1 + δ_p + d_clus·n̂_p); counts = multinomial(1,355,352, λ/Σλ) over unmasked pixels. Log the number of clipped pixels (expected 0).
+- V2 clustering dipole: d_clus = 3-vector with i.i.d. N(0, D_clus²/3) components, D_clus = 0.81e-3 (equivalent to a_1m drawn with C₁ = 0.91e-6). V3: d_clus = D_clus · sqrt(χ²₃/3) · n̂_CMB.
+- Fit M+D on every mock; also fit M+D+Q and M+D+Q+O on the V1, V2 and V3 maps (V4-null).
+- Exploratory X-S4: as V2 with D_clus = 1.48e-3; X-S5: d_clus = 1.48e-3 · n̂_CMB fixed amplitude. 2×10⁴ mocks each.
+4.4 Mock map units: counts. The data fit uses deg⁻² density; D is unit-free.
+
+## 5. p-values and z
+5.1 Statistics per mock j: D_j = |D_vec,j|; θ_j = angle(D_vec,j, n̂_CMB). Data: D_obs, θ_obs from the same estimator as the mocks (M+D for V0–V3; the named V4 model for V4-null).
+5.2 Joint criterion (S21; V0): exceed_j = (D_j > D_obs) and (θ_j < θ_obs). Amplitude criterion (B26; V0a, V1–V4): exceed_j = (D_j ≥ D_obs).
+5.3 Direct count: k exceedances in n mocks. p̂ = k/n. Garwood 95% interval p ∈ [χ²₀.₀₂₅(2k)/(2n), χ²₀.₉₇₅(2k+2)/(2n)] (lower = 0 if k = 0). z = scipy.stats.norm.isf(p); CI_z = [isf(p_hi), isf(p_lo)] (upper = +∞ if k = 0).
+5.4 Gaussian tail (primary for V0 and V0a; secondary for V1–V4): fit μ̂ = mean, Σ̂ = covariance (ddof 1) of the n mock D_vec. p_G = P(criterion | D_vec ~ N(μ̂, Σ̂)) by importance sampling with proposal N(D_vec,obs, Σ̂), M = 10⁷ draws, weights φ(·; μ̂, Σ̂)/φ(·; D_vec,obs, Σ̂), rng default_rng(base + 1). Report p_G, its IS standard error, z_G = isf(p_G).
+5.5 CI for z_G: nonparametric bootstrap over mocks, B = 1000 resamples (rng base + 2), each re-estimating μ̂, Σ̂ and p_G with M = 10⁶ (rng base + 3 + b); percentile [2.5, 97.5] of z_G. This interval is the CI used in PREREG §4 for V0/V0a.
+5.6 G-GAUSS (per variant): with the fitted Gaussian, compute amplitude thresholds t_q at Gaussian exceedance probabilities q ∈ {0.1, 0.01, 0.001}; the observed mock counts of D_j ≥ t_q must lie inside the Poisson 99% interval of n·q (for q·n ≥ 50 only). For V0 also the joint criterion at the threshold where Gaussian p = 0.01. Any failure → that variant's Gaussian tail is INVALID; its verdict uses the direct count only (with 10⁵ mocks a p ~ 10⁻⁶ count gives only a bound, so H-P3/H-B0 would usually be INCONCLUSIVE; this is accepted, not patched).
+5.7 For V1–V4 the verdict CI is the Garwood CI of 5.3 (like-for-like with B26). The Gaussian-tail z is reported beside it.
+
+## 6. V5 and V6 (exploratory / proxy)
+6.1 V5a: M+D on dens without correction. V5b: multiplicative weight w_p = offset_deg / (offset_deg + slope_deg·|β_ecl,p|) using the analyst's own fitted slope_deg and offset_deg (§3.2); fit M+D on dens·w. V5c: LS of dens on [1, x, y, z, |β_ecl,p|]. Report D, l, b each; z via V0a S0 mocks re-fitted with the same estimator (mock maps get no trend; for V5c the template is fitted on mocks too).
+6.2 V6: maximize Σ_p [c_p ln λ_p − λ_p] over unmasked pixels (S21 mask + NEP 5° disc), λ_p = N̄(1 + d·n̂_p)(1 + η(|β_ecl,p| − 45)/45); parameters N̄, d (3), η; scipy.optimize.minimize (L-BFGS-B), start at the M+D solution and η = 0, plus two restarts from d = 0 and d = 2·D_kin·n̂_CMB; keep the best. R = |d̂| / 0.0072066.
+6.3 V6 null covariance: 2,000 mocks with λ_p as fitted (d̂, η̂), multinomial N = 1,355,352, refit by 6.2. Tangent-plane 2D covariance of the mock directions about d̂; m = Mahalanobis distance of the CMB direction projected to that plane (gnomonic); p₂ = exp(−m²/2); z_equiv = isf(p₂/2). H-O2 passes iff z_equiv ≥ 2.0. Also report m.
+6.4 V6c: η-template replaced by T_p = log10(median w1cov of the sources in pixel p) − its unmasked-pixel mean (pixels with no source: masked). Report only.
+
+## 7. Stage 0 gates (each analyst, all must pass before Stage 1)
+S-HASH (both sha256). S-N (§1.1). S-MASK: f_sky of lores in [0.46, 0.49] (B26 quotes ≈ 0.474; failing means the mask is wrong, not that B26 is). S-UNB: 200 pixel-level mocks with a pure injected dipole D = 0.0155 in a random direction and no kinematic term: mean recovered D within ±3 SE of 0.0155 and mean offset < 2°. S-IS: on a synthetic 3D Gaussian with μ = (0.007, 0, 0), Σ = (0.0016²)·I, the IS estimate of P(|d| ≥ 0.0155) agrees with 10⁸ direct draws within 3 combined SE. S-CAMB: C₂, C₃, C₁₀ printed; C_ℓ positive and decreasing for ℓ ≥ 3 [sanity only].
+
+## 8. Tasks and seed indices k
+k = 1 data fits (V0, V4-data, V5, V6 data); 2 S0 pixel; 3 S0 source (A only); 4 V1; 5 V2; 6 V3; 7 X-S4; 8 X-S5; 9 V6 null; 10 calibration catalogs processing; 11 S-UNB; 12 S-IS. Generator for task k: default_rng(seed0 + k), seed0 = 7100000 (A) or 7200000 (B).
+Gaussian-tail seeds (§5.4–5.5) for variant index v (V0 = 0, V0a = 1, V1 = 2, V2 = 3, V3 = 4, V4null-MDQ = 5, V4null-MDQO = 6, X-S4 = 7, X-S5 = 8): base = seed0 + 20000 + 100·v; IS uses base + 1, bootstrap resampling base + 2, and the per-resample IS draws use default_rng(SeedSequence([base, b])) for b = 0..999 (no collisions with other seeds).
+
+## 9. Output (each analyst: A/REPORT.json, B/REPORT.json, plus REPORT.md and code)
+Required keys: env (pip freeze), hashes, N, f_sky, N_unmasked_64, ecl {slope_deg, offset_deg}, data {model: {D, l, b, theta_cmb, D_vec, A0}} for M+D, M+D+Q, M+D+Q+O, M+D+Q+O+ℓ4, V5a, V5b, V5c, V6, V6c; kinematic {K1 D_kin, K2 x, alpha, D_kin}; for each variant v ∈ {V0, V0a, V1, V2, V3, V4null-MDQ, V4null-MDQO, X-S4, X-S5}: n_mocks, k, p_hat, z, z_CI_garwood, mu, Sigma, p_G, p_G_se, z_G, z_G_CI, G_GAUSS {pass, details}; G_SRC (A); calibration [{mock_id, D, l, b, D_vec, chi2_vs_null}] (analysts do not know D_inj); gates {S-HASH, S-N, S-MASK, S-UNB, S-IS, S-CAMB}; CPU seconds per task; deviations (free text, every departure from this SPEC).
+Verdicts are NOT computed by analysts; the coordinator applies PREREG §4 and §8 to both reports.
