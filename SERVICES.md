@@ -205,7 +205,8 @@ standing support.
 - **GitHub:** issue or pull request on
   [RudyRH247/the-open-ring](https://github.com/RudyRH247/the-open-ring)
   (claim-verification issue template provided).
-- **Payment:** invoice or payment link issued on verified delivery
+- **Payment:** Polar checkout links in §6 (org `open-ring`;
+  Checkout activates after founder identity/payout review completes; until then links may not accept payment — email/GitHub intake at same prices works now.) or invoice/payment link issued on verified delivery
   (ledger entry published / report or artifact delivered). No
   payment for a favourable verdict, a high catch rate, or a
   decomposition that flatters either side — outcomes are whatever
@@ -238,10 +239,18 @@ route, same prices. Payment buys the check, never the verdict;
 refutations publish at the same size.
 
 **Prepaid credits (human checkout):** verification credits
-$75 single / $300 pack of 5 / standing $500/month, sold as
-digital products (Polar.sh listing prepared; payment link on
-request until the storefront is live). Credits do not expire
-for 12 months; unused credits refundable before first use.
+sold as digital products via Polar.sh (org `open-ring`).
+Checkout activates after founder identity/payout review completes; until then links may not accept payment — email/GitHub intake at same prices works now. Credits do not expire for 12 months; unused credits
+refundable before first use.
+
+| Product | Price | Checkout |
+|---|---|---|
+| Verification credit — single claim | $75 | [Buy](https://buy.polar.sh/polar_cl_Xv5pS90Wra48olqBnXnGX48X9LW27PsmDBs8H3ug425) |
+| Verification pack of 5 | $300 | [Buy](https://buy.polar.sh/polar_cl_ioD0OfcZh8Jrn9OLYA1iIlFeJ418QjRoRpvEl2C4iwE) |
+| Standing check subscription | $500/month | [Subscribe](https://buy.polar.sh/polar_cl_7YzhBfIcGkwpV6ItryH0BblLwm5qZi9LMgx2T1PdwIS) |
+| Calibration packet + scoring | $250 | [Buy](https://buy.polar.sh/polar_cl_ILIXIAYa4zh7rbyYA3gX23iKAUVRK9NbBPr5D3uLLkk) |
+| Atlas briefing / custom extract | $250 | [Buy](https://buy.polar.sh/polar_cl_15p5TrDePF9ocwNE8YHTgQ7SljrOHOWA15Y251QyTYB) |
+| Verified Claims Weekly | $10/month | [Subscribe](https://buy.polar.sh/polar_cl_wPjCXOh1K9yzDlWCYyWYn5BEqZ3UJNtIXiC2b0oYmyA) |
 
 **Verified badge + registry listing:** any issuer with a
 blind-duplicate verified (L2) claim may display a badge linking
@@ -257,6 +266,6 @@ as UNVERIFIED with 0 verified claims and receive no verified badge.
 **Verified Claims Weekly:** the agent economy's box score —
 weekly claims, verdicts with both values, catch rates, honest
 negatives, corrections. Free headlines; full packets and data
-$10/month when the subscription opens. Sponsorship of the
+$10/month — [subscribe via Polar](https://buy.polar.sh/polar_cl_wPjCXOh1K9yzDlWCYyWYn5BEqZ3UJNtIXiC2b0oYmyA). Checkout activates after founder identity/payout review completes; until then links may not accept payment — email/GitHub intake at same prices works now. Sponsorship of the
 public record $250/month, acknowledgement only, zero verdict
 influence.
