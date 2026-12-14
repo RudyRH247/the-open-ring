@@ -1,0 +1,1555 @@
+library constants reached: 109; non-library constants: 7
+NONLIB Statement.L2 @ Statement
+NONLIB Statement.L2._proof_1 @ Statement
+NONLIB Statement.HilbertSpaceForm @ Statement
+NONLIB Statement.ISP @ Statement
+NONLIB Statement.OnL2 @ Statement
+NONLIB Statement.OnL2._proof_2 @ Statement
+NONLIB Statement.OnL2._proof_1 @ Statement
+B_REACH total=3252 nonlib=[Statement.L2,
+ Statement.L2._proof_1,
+ Statement.HilbertSpaceForm,
+ Statement.ISP,
+ Statement.OnL2,
+ Statement.OnL2._proof_2,
+ Statement.OnL2._proof_1] axioms=[Classical.choice]
+B_REACH total=3 nonlib=[] axioms=[propext]
+def Statement.OnL2 : Prop :=
+@Exists.{1}
+  (@ContinuousLinearMap.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+    (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) Statement.L2
+    (@UniformSpace.toTopologicalSpace.{0} Statement.L2
+      (@PseudoMetricSpace.toUniformSpace.{0} Statement.L2
+        (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Statement.L2
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Statement.L2
+            (@lp.normedAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex)
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  Statement.L2._proof_1))
+              (fun (i : Nat) => Complex.instNormedAddCommGroup) fact_one_le_two_ennreal)))))
+    (@AddSubmonoidClass.toAddCommMonoid.{0, 0}
+      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+      (@PreLp.instAddCommMonoid.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+      (@AddSubgroup.{0} (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+        (@AddCommGroup.toAddGroup.{0}
+          (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+          (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+            Complex.instNormedAddCommGroup)))
+      (@AddSubgroup.instSetLike.{0}
+        (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+        (@AddCommGroup.toAddGroup.{0}
+          (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+          (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+            Complex.instNormedAddCommGroup)))
+      Statement.OnL2._proof_1
+      (@lp.{0, 0} Nat (fun (x : Nat) => Complex) (fun (i : Nat) => Complex.instNormedAddCommGroup)
+        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+            Statement.L2._proof_1))))
+    Statement.L2
+    (@UniformSpace.toTopologicalSpace.{0} Statement.L2
+      (@PseudoMetricSpace.toUniformSpace.{0} Statement.L2
+        (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Statement.L2
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Statement.L2
+            (@lp.normedAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex)
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  Statement.L2._proof_1))
+              (fun (i : Nat) => Complex.instNormedAddCommGroup) fact_one_le_two_ennreal)))))
+    (@AddSubmonoidClass.toAddCommMonoid.{0, 0}
+      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+      (@PreLp.instAddCommMonoid.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+      (@AddSubgroup.{0} (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+        (@AddCommGroup.toAddGroup.{0}
+          (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+          (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+            Complex.instNormedAddCommGroup)))
+      (@AddSubgroup.instSetLike.{0}
+        (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+        (@AddCommGroup.toAddGroup.{0}
+          (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+          (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+            Complex.instNormedAddCommGroup)))
+      Statement.OnL2._proof_1
+      (@lp.{0, 0} Nat (fun (x : Nat) => Complex) (fun (i : Nat) => Complex.instNormedAddCommGroup)
+        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+            Statement.L2._proof_1))))
+    (@lp.instModuleSubtypePreLpMemAddSubgroup.{0, 0, 0} Complex Nat (fun (x : Nat) => Complex)
+      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+          Statement.L2._proof_1))
+      (fun (i : Nat) => Complex.instNormedAddCommGroup)
+      (@CStarAlgebra.toNormedRing.{0} Complex
+        (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+      (fun (i : Nat) =>
+        @Semiring.toModule.{0} Complex
+          (@Ring.toSemiring.{0} Complex
+            (@NormedRing.toRing.{0} Complex
+              (@CStarAlgebra.toNormedRing.{0} Complex
+                (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+      Statement.OnL2._proof_2)
+    (@lp.instModuleSubtypePreLpMemAddSubgroup.{0, 0, 0} Complex Nat (fun (x : Nat) => Complex)
+      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+          Statement.L2._proof_1))
+      (fun (i : Nat) => Complex.instNormedAddCommGroup)
+      (@CStarAlgebra.toNormedRing.{0} Complex
+        (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+      (fun (i : Nat) =>
+        @Semiring.toModule.{0} Complex
+          (@Ring.toSemiring.{0} Complex
+            (@NormedRing.toRing.{0} Complex
+              (@CStarAlgebra.toNormedRing.{0} Complex
+                (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+      Statement.OnL2._proof_2))
+  fun
+    (T :
+      @ContinuousLinearMap.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+        (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) Statement.L2
+        (@UniformSpace.toTopologicalSpace.{0} Statement.L2
+          (@PseudoMetricSpace.toUniformSpace.{0} Statement.L2
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Statement.L2
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Statement.L2
+                (@lp.normedAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex)
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      Statement.L2._proof_1))
+                  (fun (i : Nat) => Complex.instNormedAddCommGroup) fact_one_le_two_ennreal)))))
+        (@AddSubmonoidClass.toAddCommMonoid.{0, 0}
+          (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+          (@PreLp.instAddCommMonoid.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+            Complex.instNormedAddCommGroup)
+          (@AddSubgroup.{0}
+            (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+            (@AddCommGroup.toAddGroup.{0}
+              (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+              (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                Complex.instNormedAddCommGroup)))
+          (@AddSubgroup.instSetLike.{0}
+            (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+            (@AddCommGroup.toAddGroup.{0}
+              (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+              (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                Complex.instNormedAddCommGroup)))
+          Statement.OnL2._proof_1
+          (@lp.{0, 0} Nat (fun (x : Nat) => Complex) (fun (i : Nat) => Complex.instNormedAddCommGroup)
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                Statement.L2._proof_1))))
+        Statement.L2
+        (@UniformSpace.toTopologicalSpace.{0} Statement.L2
+          (@PseudoMetricSpace.toUniformSpace.{0} Statement.L2
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Statement.L2
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Statement.L2
+                (@lp.normedAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex)
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      Statement.L2._proof_1))
+                  (fun (i : Nat) => Complex.instNormedAddCommGroup) fact_one_le_two_ennreal)))))
+        (@AddSubmonoidClass.toAddCommMonoid.{0, 0}
+          (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+          (@PreLp.instAddCommMonoid.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+            Complex.instNormedAddCommGroup)
+          (@AddSubgroup.{0}
+            (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+            (@AddCommGroup.toAddGroup.{0}
+              (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+              (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                Complex.instNormedAddCommGroup)))
+          (@AddSubgroup.instSetLike.{0}
+            (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+            (@AddCommGroup.toAddGroup.{0}
+              (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+              (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                Complex.instNormedAddCommGroup)))
+          Statement.OnL2._proof_1
+          (@lp.{0, 0} Nat (fun (x : Nat) => Complex) (fun (i : Nat) => Complex.instNormedAddCommGroup)
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                Statement.L2._proof_1))))
+        (@lp.instModuleSubtypePreLpMemAddSubgroup.{0, 0, 0} Complex Nat (fun (x : Nat) => Complex)
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              Statement.L2._proof_1))
+          (fun (i : Nat) => Complex.instNormedAddCommGroup)
+          (@CStarAlgebra.toNormedRing.{0} Complex
+            (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+          (fun (i : Nat) =>
+            @Semiring.toModule.{0} Complex
+              (@Ring.toSemiring.{0} Complex
+                (@NormedRing.toRing.{0} Complex
+                  (@CStarAlgebra.toNormedRing.{0} Complex
+                    (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+          Statement.OnL2._proof_2)
+        (@lp.instModuleSubtypePreLpMemAddSubgroup.{0, 0, 0} Complex Nat (fun (x : Nat) => Complex)
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              Statement.L2._proof_1))
+          (fun (i : Nat) => Complex.instNormedAddCommGroup)
+          (@CStarAlgebra.toNormedRing.{0} Complex
+            (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+          (fun (i : Nat) =>
+            @Semiring.toModule.{0} Complex
+              (@Ring.toSemiring.{0} Complex
+                (@NormedRing.toRing.{0} Complex
+                  (@CStarAlgebra.toNormedRing.{0} Complex
+                    (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+          Statement.OnL2._proof_2)) =>
+  ∀
+    (M :
+      @Submodule.{0, 0} Complex Statement.L2 Complex.instSemiring
+        (@AddSubmonoidClass.toAddCommMonoid.{0, 0}
+          (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+          (@PreLp.instAddCommMonoid.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+            Complex.instNormedAddCommGroup)
+          (@AddSubgroup.{0}
+            (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+            (@AddCommGroup.toAddGroup.{0}
+              (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+              (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                Complex.instNormedAddCommGroup)))
+          (@AddSubgroup.instSetLike.{0}
+            (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+            (@AddCommGroup.toAddGroup.{0}
+              (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+              (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                Complex.instNormedAddCommGroup)))
+          Statement.OnL2._proof_1
+          (@lp.{0, 0} Nat (fun (x : Nat) => Complex) (fun (i : Nat) => Complex.instNormedAddCommGroup)
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                Statement.L2._proof_1))))
+        (@lp.instModuleSubtypePreLpMemAddSubgroup.{0, 0, 0} Complex Nat (fun (x : Nat) => Complex)
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              Statement.L2._proof_1))
+          (fun (i : Nat) => Complex.instNormedAddCommGroup)
+          (@CStarAlgebra.toNormedRing.{0} Complex
+            (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+          (fun (i : Nat) =>
+            @Semiring.toModule.{0} Complex
+              (@Ring.toSemiring.{0} Complex
+                (@NormedRing.toRing.{0} Complex
+                  (@CStarAlgebra.toNormedRing.{0} Complex
+                    (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+          Statement.OnL2._proof_2)),
+    @IsClosed.{0} Statement.L2
+        (@UniformSpace.toTopologicalSpace.{0} Statement.L2
+          (@PseudoMetricSpace.toUniformSpace.{0} Statement.L2
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Statement.L2
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Statement.L2
+                (@lp.normedAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex)
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      Statement.L2._proof_1))
+                  (fun (i : Nat) => Complex.instNormedAddCommGroup) fact_one_le_two_ennreal)))))
+        (@SetLike.coe.{0, 0}
+          (@Submodule.{0, 0} Complex Statement.L2 Complex.instSemiring
+            (@AddSubmonoidClass.toAddCommMonoid.{0, 0}
+              (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+              (@PreLp.instAddCommMonoid.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                Complex.instNormedAddCommGroup)
+              (@AddSubgroup.{0}
+                (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                (@AddCommGroup.toAddGroup.{0}
+                  (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                  (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                    Complex.instNormedAddCommGroup)))
+              (@AddSubgroup.instSetLike.{0}
+                (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                (@AddCommGroup.toAddGroup.{0}
+                  (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                  (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                    Complex.instNormedAddCommGroup)))
+              Statement.OnL2._proof_1
+              (@lp.{0, 0} Nat (fun (x : Nat) => Complex) (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    Statement.L2._proof_1))))
+            (@lp.instModuleSubtypePreLpMemAddSubgroup.{0, 0, 0} Complex Nat (fun (x : Nat) => Complex)
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  Statement.L2._proof_1))
+              (fun (i : Nat) => Complex.instNormedAddCommGroup)
+              (@CStarAlgebra.toNormedRing.{0} Complex
+                (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+              (fun (i : Nat) =>
+                @Semiring.toModule.{0} Complex
+                  (@Ring.toSemiring.{0} Complex
+                    (@NormedRing.toRing.{0} Complex
+                      (@CStarAlgebra.toNormedRing.{0} Complex
+                        (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+              Statement.OnL2._proof_2))
+          Statement.L2
+          (@Submodule.setLike.{0, 0} Complex Statement.L2 Complex.instSemiring
+            (@AddSubmonoidClass.toAddCommMonoid.{0, 0}
+              (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+              (@PreLp.instAddCommMonoid.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                Complex.instNormedAddCommGroup)
+              (@AddSubgroup.{0}
+                (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                (@AddCommGroup.toAddGroup.{0}
+                  (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                  (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                    Complex.instNormedAddCommGroup)))
+              (@AddSubgroup.instSetLike.{0}
+                (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                (@AddCommGroup.toAddGroup.{0}
+                  (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                  (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                    Complex.instNormedAddCommGroup)))
+              Statement.OnL2._proof_1
+              (@lp.{0, 0} Nat (fun (x : Nat) => Complex) (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    Statement.L2._proof_1))))
+            (@lp.instModuleSubtypePreLpMemAddSubgroup.{0, 0, 0} Complex Nat (fun (x : Nat) => Complex)
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  Statement.L2._proof_1))
+              (fun (i : Nat) => Complex.instNormedAddCommGroup)
+              (@CStarAlgebra.toNormedRing.{0} Complex
+                (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+              (fun (i : Nat) =>
+                @Semiring.toModule.{0} Complex
+                  (@Ring.toSemiring.{0} Complex
+                    (@NormedRing.toRing.{0} Complex
+                      (@CStarAlgebra.toNormedRing.{0} Complex
+                        (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+              Statement.OnL2._proof_2))
+          M) →
+      (∀ (x : Statement.L2),
+          @Membership.mem.{0, 0} Statement.L2
+              (@Submodule.{0, 0} Complex Statement.L2 Complex.instSemiring
+                (@AddSubmonoidClass.toAddCommMonoid.{0, 0}
+                  (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                  (@PreLp.instAddCommMonoid.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                    Complex.instNormedAddCommGroup)
+                  (@AddSubgroup.{0}
+                    (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@AddCommGroup.toAddGroup.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                        Complex.instNormedAddCommGroup)))
+                  (@AddSubgroup.instSetLike.{0}
+                    (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@AddCommGroup.toAddGroup.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                        Complex.instNormedAddCommGroup)))
+                  Statement.OnL2._proof_1
+                  (@lp.{0, 0} Nat (fun (x : Nat) => Complex) (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        Statement.L2._proof_1))))
+                (@lp.instModuleSubtypePreLpMemAddSubgroup.{0, 0, 0} Complex Nat (fun (x : Nat) => Complex)
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      Statement.L2._proof_1))
+                  (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                  (@CStarAlgebra.toNormedRing.{0} Complex
+                    (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+                  (fun (i : Nat) =>
+                    @Semiring.toModule.{0} Complex
+                      (@Ring.toSemiring.{0} Complex
+                        (@NormedRing.toRing.{0} Complex
+                          (@CStarAlgebra.toNormedRing.{0} Complex
+                            (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+                  Statement.OnL2._proof_2))
+              (@SetLike.instMembership.{0, 0}
+                (@Submodule.{0, 0} Complex Statement.L2 Complex.instSemiring
+                  (@AddSubmonoidClass.toAddCommMonoid.{0, 0}
+                    (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@PreLp.instAddCommMonoid.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                      Complex.instNormedAddCommGroup)
+                    (@AddSubgroup.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@AddCommGroup.toAddGroup.{0}
+                        (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                        (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                          Complex.instNormedAddCommGroup)))
+                    (@AddSubgroup.instSetLike.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@AddCommGroup.toAddGroup.{0}
+                        (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                        (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                          Complex.instNormedAddCommGroup)))
+                    Statement.OnL2._proof_1
+                    (@lp.{0, 0} Nat (fun (x : Nat) => Complex) (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          Statement.L2._proof_1))))
+                  (@lp.instModuleSubtypePreLpMemAddSubgroup.{0, 0, 0} Complex Nat (fun (x : Nat) => Complex)
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        Statement.L2._proof_1))
+                    (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@CStarAlgebra.toNormedRing.{0} Complex
+                      (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+                    (fun (i : Nat) =>
+                      @Semiring.toModule.{0} Complex
+                        (@Ring.toSemiring.{0} Complex
+                          (@NormedRing.toRing.{0} Complex
+                            (@CStarAlgebra.toNormedRing.{0} Complex
+                              (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+                    Statement.OnL2._proof_2))
+                Statement.L2
+                (@Submodule.setLike.{0, 0} Complex Statement.L2 Complex.instSemiring
+                  (@AddSubmonoidClass.toAddCommMonoid.{0, 0}
+                    (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@PreLp.instAddCommMonoid.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                      Complex.instNormedAddCommGroup)
+                    (@AddSubgroup.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@AddCommGroup.toAddGroup.{0}
+                        (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                        (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                          Complex.instNormedAddCommGroup)))
+                    (@AddSubgroup.instSetLike.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@AddCommGroup.toAddGroup.{0}
+                        (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                        (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                          Complex.instNormedAddCommGroup)))
+                    Statement.OnL2._proof_1
+                    (@lp.{0, 0} Nat (fun (x : Nat) => Complex) (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          Statement.L2._proof_1))))
+                  (@lp.instModuleSubtypePreLpMemAddSubgroup.{0, 0, 0} Complex Nat (fun (x : Nat) => Complex)
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        Statement.L2._proof_1))
+                    (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@CStarAlgebra.toNormedRing.{0} Complex
+                      (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+                    (fun (i : Nat) =>
+                      @Semiring.toModule.{0} Complex
+                        (@Ring.toSemiring.{0} Complex
+                          (@NormedRing.toRing.{0} Complex
+                            (@CStarAlgebra.toNormedRing.{0} Complex
+                              (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+                    Statement.OnL2._proof_2)))
+              M x →
+            @Membership.mem.{0, 0} Statement.L2
+              (@Submodule.{0, 0} Complex Statement.L2 Complex.instSemiring
+                (@AddSubmonoidClass.toAddCommMonoid.{0, 0}
+                  (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                  (@PreLp.instAddCommMonoid.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                    Complex.instNormedAddCommGroup)
+                  (@AddSubgroup.{0}
+                    (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@AddCommGroup.toAddGroup.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                        Complex.instNormedAddCommGroup)))
+                  (@AddSubgroup.instSetLike.{0}
+                    (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@AddCommGroup.toAddGroup.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                        Complex.instNormedAddCommGroup)))
+                  Statement.OnL2._proof_1
+                  (@lp.{0, 0} Nat (fun (x : Nat) => Complex) (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        Statement.L2._proof_1))))
+                (@lp.instModuleSubtypePreLpMemAddSubgroup.{0, 0, 0} Complex Nat (fun (x : Nat) => Complex)
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      Statement.L2._proof_1))
+                  (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                  (@CStarAlgebra.toNormedRing.{0} Complex
+                    (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+                  (fun (i : Nat) =>
+                    @Semiring.toModule.{0} Complex
+                      (@Ring.toSemiring.{0} Complex
+                        (@NormedRing.toRing.{0} Complex
+                          (@CStarAlgebra.toNormedRing.{0} Complex
+                            (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+                  Statement.OnL2._proof_2))
+              (@SetLike.instMembership.{0, 0}
+                (@Submodule.{0, 0} Complex Statement.L2 Complex.instSemiring
+                  (@AddSubmonoidClass.toAddCommMonoid.{0, 0}
+                    (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@PreLp.instAddCommMonoid.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                      Complex.instNormedAddCommGroup)
+                    (@AddSubgroup.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@AddCommGroup.toAddGroup.{0}
+                        (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                        (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                          Complex.instNormedAddCommGroup)))
+                    (@AddSubgroup.instSetLike.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@AddCommGroup.toAddGroup.{0}
+                        (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                        (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                          Complex.instNormedAddCommGroup)))
+                    Statement.OnL2._proof_1
+                    (@lp.{0, 0} Nat (fun (x : Nat) => Complex) (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          Statement.L2._proof_1))))
+                  (@lp.instModuleSubtypePreLpMemAddSubgroup.{0, 0, 0} Complex Nat (fun (x : Nat) => Complex)
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        Statement.L2._proof_1))
+                    (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@CStarAlgebra.toNormedRing.{0} Complex
+                      (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+                    (fun (i : Nat) =>
+                      @Semiring.toModule.{0} Complex
+                        (@Ring.toSemiring.{0} Complex
+                          (@NormedRing.toRing.{0} Complex
+                            (@CStarAlgebra.toNormedRing.{0} Complex
+                              (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+                    Statement.OnL2._proof_2))
+                Statement.L2
+                (@Submodule.setLike.{0, 0} Complex Statement.L2 Complex.instSemiring
+                  (@AddSubmonoidClass.toAddCommMonoid.{0, 0}
+                    (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@PreLp.instAddCommMonoid.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                      Complex.instNormedAddCommGroup)
+                    (@AddSubgroup.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@AddCommGroup.toAddGroup.{0}
+                        (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                        (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                          Complex.instNormedAddCommGroup)))
+                    (@AddSubgroup.instSetLike.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@AddCommGroup.toAddGroup.{0}
+                        (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                        (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                          Complex.instNormedAddCommGroup)))
+                    Statement.OnL2._proof_1
+                    (@lp.{0, 0} Nat (fun (x : Nat) => Complex) (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          Statement.L2._proof_1))))
+                  (@lp.instModuleSubtypePreLpMemAddSubgroup.{0, 0, 0} Complex Nat (fun (x : Nat) => Complex)
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        Statement.L2._proof_1))
+                    (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@CStarAlgebra.toNormedRing.{0} Complex
+                      (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+                    (fun (i : Nat) =>
+                      @Semiring.toModule.{0} Complex
+                        (@Ring.toSemiring.{0} Complex
+                          (@NormedRing.toRing.{0} Complex
+                            (@CStarAlgebra.toNormedRing.{0} Complex
+                              (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+                    Statement.OnL2._proof_2)))
+              M
+              (@DFunLike.coe.{1, 1, 1}
+                (@ContinuousLinearMap.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+                  (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) Statement.L2
+                  (@UniformSpace.toTopologicalSpace.{0} Statement.L2
+                    (@PseudoMetricSpace.toUniformSpace.{0} Statement.L2
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Statement.L2
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Statement.L2
+                          (@lp.normedAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex)
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                Statement.L2._proof_1))
+                            (fun (i : Nat) => Complex.instNormedAddCommGroup) fact_one_le_two_ennreal)))))
+                  (@AddSubmonoidClass.toAddCommMonoid.{0, 0}
+                    (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@PreLp.instAddCommMonoid.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                      Complex.instNormedAddCommGroup)
+                    (@AddSubgroup.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@AddCommGroup.toAddGroup.{0}
+                        (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                        (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                          Complex.instNormedAddCommGroup)))
+                    (@AddSubgroup.instSetLike.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@AddCommGroup.toAddGroup.{0}
+                        (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                        (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                          Complex.instNormedAddCommGroup)))
+                    Statement.OnL2._proof_1
+                    (@lp.{0, 0} Nat (fun (x : Nat) => Complex) (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          Statement.L2._proof_1))))
+                  Statement.L2
+                  (@UniformSpace.toTopologicalSpace.{0} Statement.L2
+                    (@PseudoMetricSpace.toUniformSpace.{0} Statement.L2
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Statement.L2
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Statement.L2
+                          (@lp.normedAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex)
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                Statement.L2._proof_1))
+                            (fun (i : Nat) => Complex.instNormedAddCommGroup) fact_one_le_two_ennreal)))))
+                  (@AddSubmonoidClass.toAddCommMonoid.{0, 0}
+                    (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@PreLp.instAddCommMonoid.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                      Complex.instNormedAddCommGroup)
+                    (@AddSubgroup.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@AddCommGroup.toAddGroup.{0}
+                        (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                        (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                          Complex.instNormedAddCommGroup)))
+                    (@AddSubgroup.instSetLike.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@AddCommGroup.toAddGroup.{0}
+                        (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                        (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                          Complex.instNormedAddCommGroup)))
+                    Statement.OnL2._proof_1
+                    (@lp.{0, 0} Nat (fun (x : Nat) => Complex) (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          Statement.L2._proof_1))))
+                  (@lp.instModuleSubtypePreLpMemAddSubgroup.{0, 0, 0} Complex Nat (fun (x : Nat) => Complex)
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        Statement.L2._proof_1))
+                    (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@CStarAlgebra.toNormedRing.{0} Complex
+                      (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+                    (fun (i : Nat) =>
+                      @Semiring.toModule.{0} Complex
+                        (@Ring.toSemiring.{0} Complex
+                          (@NormedRing.toRing.{0} Complex
+                            (@CStarAlgebra.toNormedRing.{0} Complex
+                              (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+                    Statement.OnL2._proof_2)
+                  (@lp.instModuleSubtypePreLpMemAddSubgroup.{0, 0, 0} Complex Nat (fun (x : Nat) => Complex)
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        Statement.L2._proof_1))
+                    (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@CStarAlgebra.toNormedRing.{0} Complex
+                      (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+                    (fun (i : Nat) =>
+                      @Semiring.toModule.{0} Complex
+                        (@Ring.toSemiring.{0} Complex
+                          (@NormedRing.toRing.{0} Complex
+                            (@CStarAlgebra.toNormedRing.{0} Complex
+                              (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+                    Statement.OnL2._proof_2))
+                Statement.L2 (fun (x : Statement.L2) => Statement.L2)
+                (@ContinuousLinearMap.funLike.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+                  (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) Statement.L2
+                  (@UniformSpace.toTopologicalSpace.{0} Statement.L2
+                    (@PseudoMetricSpace.toUniformSpace.{0} Statement.L2
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Statement.L2
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Statement.L2
+                          (@lp.normedAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex)
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                Statement.L2._proof_1))
+                            (fun (i : Nat) => Complex.instNormedAddCommGroup) fact_one_le_two_ennreal)))))
+                  (@AddSubmonoidClass.toAddCommMonoid.{0, 0}
+                    (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@PreLp.instAddCommMonoid.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                      Complex.instNormedAddCommGroup)
+                    (@AddSubgroup.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@AddCommGroup.toAddGroup.{0}
+                        (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                        (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                          Complex.instNormedAddCommGroup)))
+                    (@AddSubgroup.instSetLike.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@AddCommGroup.toAddGroup.{0}
+                        (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                        (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                          Complex.instNormedAddCommGroup)))
+                    Statement.OnL2._proof_1
+                    (@lp.{0, 0} Nat (fun (x : Nat) => Complex) (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          Statement.L2._proof_1))))
+                  Statement.L2
+                  (@UniformSpace.toTopologicalSpace.{0} Statement.L2
+                    (@PseudoMetricSpace.toUniformSpace.{0} Statement.L2
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Statement.L2
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Statement.L2
+                          (@lp.normedAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex)
+                            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal
+                                    ENNReal.instAddCommMonoidWithOne))
+                                Statement.L2._proof_1))
+                            (fun (i : Nat) => Complex.instNormedAddCommGroup) fact_one_le_two_ennreal)))))
+                  (@AddSubmonoidClass.toAddCommMonoid.{0, 0}
+                    (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@PreLp.instAddCommMonoid.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                      Complex.instNormedAddCommGroup)
+                    (@AddSubgroup.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@AddCommGroup.toAddGroup.{0}
+                        (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                        (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                          Complex.instNormedAddCommGroup)))
+                    (@AddSubgroup.instSetLike.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@AddCommGroup.toAddGroup.{0}
+                        (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                        (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                          Complex.instNormedAddCommGroup)))
+                    Statement.OnL2._proof_1
+                    (@lp.{0, 0} Nat (fun (x : Nat) => Complex) (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          Statement.L2._proof_1))))
+                  (@lp.instModuleSubtypePreLpMemAddSubgroup.{0, 0, 0} Complex Nat (fun (x : Nat) => Complex)
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        Statement.L2._proof_1))
+                    (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@CStarAlgebra.toNormedRing.{0} Complex
+                      (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+                    (fun (i : Nat) =>
+                      @Semiring.toModule.{0} Complex
+                        (@Ring.toSemiring.{0} Complex
+                          (@NormedRing.toRing.{0} Complex
+                            (@CStarAlgebra.toNormedRing.{0} Complex
+                              (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+                    Statement.OnL2._proof_2)
+                  (@lp.instModuleSubtypePreLpMemAddSubgroup.{0, 0, 0} Complex Nat (fun (x : Nat) => Complex)
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        Statement.L2._proof_1))
+                    (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@CStarAlgebra.toNormedRing.{0} Complex
+                      (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+                    (fun (i : Nat) =>
+                      @Semiring.toModule.{0} Complex
+                        (@Ring.toSemiring.{0} Complex
+                          (@NormedRing.toRing.{0} Complex
+                            (@CStarAlgebra.toNormedRing.{0} Complex
+                              (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+                    Statement.OnL2._proof_2))
+                T x)) →
+        Or
+          (@Eq.{1}
+            (@Submodule.{0, 0} Complex Statement.L2 Complex.instSemiring
+              (@AddSubmonoidClass.toAddCommMonoid.{0, 0}
+                (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                (@PreLp.instAddCommMonoid.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                  Complex.instNormedAddCommGroup)
+                (@AddSubgroup.{0}
+                  (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                  (@AddCommGroup.toAddGroup.{0}
+                    (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                      Complex.instNormedAddCommGroup)))
+                (@AddSubgroup.instSetLike.{0}
+                  (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                  (@AddCommGroup.toAddGroup.{0}
+                    (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                      Complex.instNormedAddCommGroup)))
+                Statement.OnL2._proof_1
+                (@lp.{0, 0} Nat (fun (x : Nat) => Complex) (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      Statement.L2._proof_1))))
+              (@lp.instModuleSubtypePreLpMemAddSubgroup.{0, 0, 0} Complex Nat (fun (x : Nat) => Complex)
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    Statement.L2._proof_1))
+                (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                (@CStarAlgebra.toNormedRing.{0} Complex
+                  (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+                (fun (i : Nat) =>
+                  @Semiring.toModule.{0} Complex
+                    (@Ring.toSemiring.{0} Complex
+                      (@NormedRing.toRing.{0} Complex
+                        (@CStarAlgebra.toNormedRing.{0} Complex
+                          (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+                Statement.OnL2._proof_2))
+            M
+            (@Bot.bot.{0}
+              (@Submodule.{0, 0} Complex Statement.L2 Complex.instSemiring
+                (@AddSubmonoidClass.toAddCommMonoid.{0, 0}
+                  (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                  (@PreLp.instAddCommMonoid.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                    Complex.instNormedAddCommGroup)
+                  (@AddSubgroup.{0}
+                    (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@AddCommGroup.toAddGroup.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                        Complex.instNormedAddCommGroup)))
+                  (@AddSubgroup.instSetLike.{0}
+                    (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@AddCommGroup.toAddGroup.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                        Complex.instNormedAddCommGroup)))
+                  Statement.OnL2._proof_1
+                  (@lp.{0, 0} Nat (fun (x : Nat) => Complex) (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        Statement.L2._proof_1))))
+                (@lp.instModuleSubtypePreLpMemAddSubgroup.{0, 0, 0} Complex Nat (fun (x : Nat) => Complex)
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      Statement.L2._proof_1))
+                  (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                  (@CStarAlgebra.toNormedRing.{0} Complex
+                    (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+                  (fun (i : Nat) =>
+                    @Semiring.toModule.{0} Complex
+                      (@Ring.toSemiring.{0} Complex
+                        (@NormedRing.toRing.{0} Complex
+                          (@CStarAlgebra.toNormedRing.{0} Complex
+                            (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+                  Statement.OnL2._proof_2))
+              (@Submodule.instBot.{0, 0} Complex Statement.L2 Complex.instSemiring
+                (@AddSubmonoidClass.toAddCommMonoid.{0, 0}
+                  (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                  (@PreLp.instAddCommMonoid.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                    Complex.instNormedAddCommGroup)
+                  (@AddSubgroup.{0}
+                    (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@AddCommGroup.toAddGroup.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                        Complex.instNormedAddCommGroup)))
+                  (@AddSubgroup.instSetLike.{0}
+                    (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@AddCommGroup.toAddGroup.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                        Complex.instNormedAddCommGroup)))
+                  Statement.OnL2._proof_1
+                  (@lp.{0, 0} Nat (fun (x : Nat) => Complex) (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        Statement.L2._proof_1))))
+                (@lp.instModuleSubtypePreLpMemAddSubgroup.{0, 0, 0} Complex Nat (fun (x : Nat) => Complex)
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      Statement.L2._proof_1))
+                  (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                  (@CStarAlgebra.toNormedRing.{0} Complex
+                    (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+                  (fun (i : Nat) =>
+                    @Semiring.toModule.{0} Complex
+                      (@Ring.toSemiring.{0} Complex
+                        (@NormedRing.toRing.{0} Complex
+                          (@CStarAlgebra.toNormedRing.{0} Complex
+                            (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+                  Statement.OnL2._proof_2))))
+          (@Eq.{1}
+            (@Submodule.{0, 0} Complex Statement.L2 Complex.instSemiring
+              (@AddSubmonoidClass.toAddCommMonoid.{0, 0}
+                (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                (@PreLp.instAddCommMonoid.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                  Complex.instNormedAddCommGroup)
+                (@AddSubgroup.{0}
+                  (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                  (@AddCommGroup.toAddGroup.{0}
+                    (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                      Complex.instNormedAddCommGroup)))
+                (@AddSubgroup.instSetLike.{0}
+                  (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                  (@AddCommGroup.toAddGroup.{0}
+                    (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                      Complex.instNormedAddCommGroup)))
+                Statement.OnL2._proof_1
+                (@lp.{0, 0} Nat (fun (x : Nat) => Complex) (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      Statement.L2._proof_1))))
+              (@lp.instModuleSubtypePreLpMemAddSubgroup.{0, 0, 0} Complex Nat (fun (x : Nat) => Complex)
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    Statement.L2._proof_1))
+                (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                (@CStarAlgebra.toNormedRing.{0} Complex
+                  (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+                (fun (i : Nat) =>
+                  @Semiring.toModule.{0} Complex
+                    (@Ring.toSemiring.{0} Complex
+                      (@NormedRing.toRing.{0} Complex
+                        (@CStarAlgebra.toNormedRing.{0} Complex
+                          (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+                Statement.OnL2._proof_2))
+            M
+            (@Top.top.{0}
+              (@Submodule.{0, 0} Complex Statement.L2 Complex.instSemiring
+                (@AddSubmonoidClass.toAddCommMonoid.{0, 0}
+                  (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                  (@PreLp.instAddCommMonoid.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                    Complex.instNormedAddCommGroup)
+                  (@AddSubgroup.{0}
+                    (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@AddCommGroup.toAddGroup.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                        Complex.instNormedAddCommGroup)))
+                  (@AddSubgroup.instSetLike.{0}
+                    (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@AddCommGroup.toAddGroup.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                        Complex.instNormedAddCommGroup)))
+                  Statement.OnL2._proof_1
+                  (@lp.{0, 0} Nat (fun (x : Nat) => Complex) (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        Statement.L2._proof_1))))
+                (@lp.instModuleSubtypePreLpMemAddSubgroup.{0, 0, 0} Complex Nat (fun (x : Nat) => Complex)
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      Statement.L2._proof_1))
+                  (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                  (@CStarAlgebra.toNormedRing.{0} Complex
+                    (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+                  (fun (i : Nat) =>
+                    @Semiring.toModule.{0} Complex
+                      (@Ring.toSemiring.{0} Complex
+                        (@NormedRing.toRing.{0} Complex
+                          (@CStarAlgebra.toNormedRing.{0} Complex
+                            (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+                  Statement.OnL2._proof_2))
+              (@Submodule.instTop.{0, 0} Complex Statement.L2 Complex.instSemiring
+                (@AddSubmonoidClass.toAddCommMonoid.{0, 0}
+                  (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                  (@PreLp.instAddCommMonoid.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                    Complex.instNormedAddCommGroup)
+                  (@AddSubgroup.{0}
+                    (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@AddCommGroup.toAddGroup.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                        Complex.instNormedAddCommGroup)))
+                  (@AddSubgroup.instSetLike.{0}
+                    (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@AddCommGroup.toAddGroup.{0}
+                      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+                      (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+                        Complex.instNormedAddCommGroup)))
+                  Statement.OnL2._proof_1
+                  (@lp.{0, 0} Nat (fun (x : Nat) => Complex) (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        Statement.L2._proof_1))))
+                (@lp.instModuleSubtypePreLpMemAddSubgroup.{0, 0, 0} Complex Nat (fun (x : Nat) => Complex)
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      Statement.L2._proof_1))
+                  (fun (i : Nat) => Complex.instNormedAddCommGroup)
+                  (@CStarAlgebra.toNormedRing.{0} Complex
+                    (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex))
+                  (fun (i : Nat) =>
+                    @Semiring.toModule.{0} Complex
+                      (@Ring.toSemiring.{0} Complex
+                        (@NormedRing.toRing.{0} Complex
+                          (@CStarAlgebra.toNormedRing.{0} Complex
+                            (@CommCStarAlgebra.toCStarAlgebra.{0} Complex instCommCStarAlgebraComplex)))))
+                  Statement.OnL2._proof_2))))
+def Statement.ISP : Prop :=
+∀ (H : Type) [inst : NormedAddCommGroup.{0} H]
+  [inst_1 :
+    @InnerProductSpace.{0, 0} Complex H Complex.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst)]
+  [@CompleteSpace.{0} H
+      (@PseudoMetricSpace.toUniformSpace.{0} H
+        (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} H (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst)))]
+  [@TopologicalSpace.SeparableSpace.{0} H
+      (@UniformSpace.toTopologicalSpace.{0} H
+        (@PseudoMetricSpace.toUniformSpace.{0} H
+          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} H
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst))))],
+  Not
+      (@FiniteDimensional.{0, 0} Complex H (@Field.toDivisionRing.{0} Complex Complex.instField)
+        (@NormedAddCommGroup.toAddCommGroup.{0} H inst)
+        (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst)
+          (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst) inst_1))) →
+    ∀
+      (T :
+        @ContinuousLinearMap.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+          (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) H
+          (@UniformSpace.toTopologicalSpace.{0} H
+            (@PseudoMetricSpace.toUniformSpace.{0} H
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} H
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst))))
+          (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H inst)) H
+          (@UniformSpace.toTopologicalSpace.{0} H
+            (@PseudoMetricSpace.toUniformSpace.{0} H
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} H
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst))))
+          (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H inst))
+          (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst)
+            (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst) inst_1))
+          (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst)
+            (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst) inst_1))),
+      @Exists.{1}
+        (@Submodule.{0, 0} Complex H Complex.instSemiring
+          (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H inst))
+          (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst)
+            (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst) inst_1)))
+        fun
+          (M :
+            @Submodule.{0, 0} Complex H Complex.instSemiring
+              (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H inst))
+              (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst)
+                (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst) inst_1))) =>
+        And
+          (@IsClosed.{0} H
+            (@UniformSpace.toTopologicalSpace.{0} H
+              (@PseudoMetricSpace.toUniformSpace.{0} H
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} H
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst))))
+            (@SetLike.coe.{0, 0}
+              (@Submodule.{0, 0} Complex H Complex.instSemiring
+                (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H inst))
+                (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst)
+                  (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst) inst_1)))
+              H
+              (@Submodule.setLike.{0, 0} Complex H Complex.instSemiring
+                (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H inst))
+                (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst)
+                  (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst) inst_1)))
+              M))
+          (And
+            (@Ne.{1}
+              (@Submodule.{0, 0} Complex H Complex.instSemiring
+                (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H inst))
+                (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst)
+                  (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst) inst_1)))
+              M
+              (@Bot.bot.{0}
+                (@Submodule.{0, 0} Complex H Complex.instSemiring
+                  (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H inst))
+                  (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst)
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst) inst_1)))
+                (@Submodule.instBot.{0, 0} Complex H Complex.instSemiring
+                  (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H inst))
+                  (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst)
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst) inst_1)))))
+            (And
+              (@Ne.{1}
+                (@Submodule.{0, 0} Complex H Complex.instSemiring
+                  (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H inst))
+                  (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst)
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst) inst_1)))
+                M
+                (@Top.top.{0}
+                  (@Submodule.{0, 0} Complex H Complex.instSemiring
+                    (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H inst))
+                    (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst)
+                      (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst) inst_1)))
+                  (@Submodule.instTop.{0, 0} Complex H Complex.instSemiring
+                    (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H inst))
+                    (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst)
+                      (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst) inst_1)))))
+              (∀ (x : H),
+                @Membership.mem.{0, 0} H
+                    (@Submodule.{0, 0} Complex H Complex.instSemiring
+                      (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H inst))
+                      (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst)
+                        (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst) inst_1)))
+                    (@SetLike.instMembership.{0, 0}
+                      (@Submodule.{0, 0} Complex H Complex.instSemiring
+                        (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H inst))
+                        (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst)
+                          (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst) inst_1)))
+                      H
+                      (@Submodule.setLike.{0, 0} Complex H Complex.instSemiring
+                        (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H inst))
+                        (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst)
+                          (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst) inst_1))))
+                    M x →
+                  @Membership.mem.{0, 0} H
+                    (@Submodule.{0, 0} Complex H Complex.instSemiring
+                      (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H inst))
+                      (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst)
+                        (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst) inst_1)))
+                    (@SetLike.instMembership.{0, 0}
+                      (@Submodule.{0, 0} Complex H Complex.instSemiring
+                        (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H inst))
+                        (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst)
+                          (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst) inst_1)))
+                      H
+                      (@Submodule.setLike.{0, 0} Complex H Complex.instSemiring
+                        (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H inst))
+                        (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst)
+                          (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst) inst_1))))
+                    M
+                    (@DFunLike.coe.{1, 1, 1}
+                      (@ContinuousLinearMap.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+                        (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) H
+                        (@UniformSpace.toTopologicalSpace.{0} H
+                          (@PseudoMetricSpace.toUniformSpace.{0} H
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} H
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst))))
+                        (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H inst)) H
+                        (@UniformSpace.toTopologicalSpace.{0} H
+                          (@PseudoMetricSpace.toUniformSpace.{0} H
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} H
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst))))
+                        (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H inst))
+                        (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst)
+                          (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst) inst_1))
+                        (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst)
+                          (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst) inst_1)))
+                      H (fun (x : H) => H)
+                      (@ContinuousLinearMap.funLike.{0, 0, 0, 0} Complex Complex Complex.instSemiring
+                        Complex.instSemiring
+                        (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) H
+                        (@UniformSpace.toTopologicalSpace.{0} H
+                          (@PseudoMetricSpace.toUniformSpace.{0} H
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} H
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst))))
+                        (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H inst)) H
+                        (@UniformSpace.toTopologicalSpace.{0} H
+                          (@PseudoMetricSpace.toUniformSpace.{0} H
+                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} H
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst))))
+                        (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H inst))
+                        (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst)
+                          (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst) inst_1))
+                        (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst)
+                          (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H inst) inst_1)))
+                      T x))))
+def Statement.HilbertSpaceForm : Prop :=
+@Exists.{2} Type fun (H : Type) =>
+  @Exists.{1} (NormedAddCommGroup.{0} H) fun (x : NormedAddCommGroup.{0} H) =>
+    @Exists.{1}
+      (@InnerProductSpace.{0, 0} Complex H Complex.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x))
+      fun
+        (x_1 :
+          @InnerProductSpace.{0, 0} Complex H Complex.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)) =>
+      @Exists.{0}
+        (@CompleteSpace.{0} H
+          (@PseudoMetricSpace.toUniformSpace.{0} H
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} H (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x))))
+        fun
+          (x_2 :
+            @CompleteSpace.{0} H
+              (@PseudoMetricSpace.toUniformSpace.{0} H
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} H
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)))) =>
+        And
+          (@TopologicalSpace.SeparableSpace.{0} H
+            (@UniformSpace.toTopologicalSpace.{0} H
+              (@PseudoMetricSpace.toUniformSpace.{0} H
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} H
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)))))
+          (And
+            (Not
+              (@FiniteDimensional.{0, 0} Complex H (@Field.toDivisionRing.{0} Complex Complex.instField)
+                (@NormedAddCommGroup.toAddCommGroup.{0} H x)
+                (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)
+                  (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x) x_1))))
+            (@Exists.{1}
+              (@ContinuousLinearMap.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+                (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) H
+                (@UniformSpace.toTopologicalSpace.{0} H
+                  (@PseudoMetricSpace.toUniformSpace.{0} H
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} H
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x))))
+                (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H x)) H
+                (@UniformSpace.toTopologicalSpace.{0} H
+                  (@PseudoMetricSpace.toUniformSpace.{0} H
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} H
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x))))
+                (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H x))
+                (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)
+                  (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x) x_1))
+                (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)
+                  (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x) x_1)))
+              fun
+                (T :
+                  @ContinuousLinearMap.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+                    (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) H
+                    (@UniformSpace.toTopologicalSpace.{0} H
+                      (@PseudoMetricSpace.toUniformSpace.{0} H
+                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} H
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x))))
+                    (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H x)) H
+                    (@UniformSpace.toTopologicalSpace.{0} H
+                      (@PseudoMetricSpace.toUniformSpace.{0} H
+                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} H
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x))))
+                    (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H x))
+                    (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)
+                      (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x) x_1))
+                    (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)
+                      (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x) x_1))) =>
+              ∀
+                (M :
+                  @Submodule.{0, 0} Complex H Complex.instSemiring
+                    (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H x))
+                    (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)
+                      (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x) x_1))),
+                @IsClosed.{0} H
+                    (@UniformSpace.toTopologicalSpace.{0} H
+                      (@PseudoMetricSpace.toUniformSpace.{0} H
+                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} H
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x))))
+                    (@SetLike.coe.{0, 0}
+                      (@Submodule.{0, 0} Complex H Complex.instSemiring
+                        (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H x))
+                        (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)
+                          (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x) x_1)))
+                      H
+                      (@Submodule.setLike.{0, 0} Complex H Complex.instSemiring
+                        (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H x))
+                        (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)
+                          (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x) x_1)))
+                      M) →
+                  (∀ (x_3 : H),
+                      @Membership.mem.{0, 0} H
+                          (@Submodule.{0, 0} Complex H Complex.instSemiring
+                            (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H x))
+                            (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)
+                              (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x) x_1)))
+                          (@SetLike.instMembership.{0, 0}
+                            (@Submodule.{0, 0} Complex H Complex.instSemiring
+                              (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H x))
+                              (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)
+                                (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x) x_1)))
+                            H
+                            (@Submodule.setLike.{0, 0} Complex H Complex.instSemiring
+                              (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H x))
+                              (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)
+                                (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x) x_1))))
+                          M x_3 →
+                        @Membership.mem.{0, 0} H
+                          (@Submodule.{0, 0} Complex H Complex.instSemiring
+                            (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H x))
+                            (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)
+                              (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x) x_1)))
+                          (@SetLike.instMembership.{0, 0}
+                            (@Submodule.{0, 0} Complex H Complex.instSemiring
+                              (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H x))
+                              (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)
+                                (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x) x_1)))
+                            H
+                            (@Submodule.setLike.{0, 0} Complex H Complex.instSemiring
+                              (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H x))
+                              (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)
+                                (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x) x_1))))
+                          M
+                          (@DFunLike.coe.{1, 1, 1}
+                            (@ContinuousLinearMap.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+                              (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring))
+                              H
+                              (@UniformSpace.toTopologicalSpace.{0} H
+                                (@PseudoMetricSpace.toUniformSpace.{0} H
+                                  (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} H
+                                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x))))
+                              (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H x)) H
+                              (@UniformSpace.toTopologicalSpace.{0} H
+                                (@PseudoMetricSpace.toUniformSpace.{0} H
+                                  (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} H
+                                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x))))
+                              (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H x))
+                              (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)
+                                (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x) x_1))
+                              (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)
+                                (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x) x_1)))
+                            H (fun (x : H) => H)
+                            (@ContinuousLinearMap.funLike.{0, 0, 0, 0} Complex Complex Complex.instSemiring
+                              Complex.instSemiring
+                              (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring))
+                              H
+                              (@UniformSpace.toTopologicalSpace.{0} H
+                                (@PseudoMetricSpace.toUniformSpace.{0} H
+                                  (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} H
+                                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x))))
+                              (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H x)) H
+                              (@UniformSpace.toTopologicalSpace.{0} H
+                                (@PseudoMetricSpace.toUniformSpace.{0} H
+                                  (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} H
+                                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x))))
+                              (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H x))
+                              (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)
+                                (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x) x_1))
+                              (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)
+                                (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x) x_1)))
+                            T x_3)) →
+                    Or
+                      (@Eq.{1}
+                        (@Submodule.{0, 0} Complex H Complex.instSemiring
+                          (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H x))
+                          (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)
+                            (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x) x_1)))
+                        M
+                        (@Bot.bot.{0}
+                          (@Submodule.{0, 0} Complex H Complex.instSemiring
+                            (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H x))
+                            (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)
+                              (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x) x_1)))
+                          (@Submodule.instBot.{0, 0} Complex H Complex.instSemiring
+                            (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H x))
+                            (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)
+                              (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x) x_1)))))
+                      (@Eq.{1}
+                        (@Submodule.{0, 0} Complex H Complex.instSemiring
+                          (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H x))
+                          (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)
+                            (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x) x_1)))
+                        M
+                        (@Top.top.{0}
+                          (@Submodule.{0, 0} Complex H Complex.instSemiring
+                            (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H x))
+                            (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)
+                              (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x) x_1)))
+                          (@Submodule.instTop.{0, 0} Complex H Complex.instSemiring
+                            (@AddCommGroup.toAddCommMonoid.{0} H (@NormedAddCommGroup.toAddCommGroup.{0} H x))
+                            (@NormedSpace.toModule.{0, 0} Complex H Complex.instNormedField
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x)
+                              (@InnerProductSpace.toNormedSpace.{0, 0} Complex H Complex.instRCLike
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} H x) x_1)))))))
+@[reducible] def Statement.L2 : Type :=
+@Subtype.{1} (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+  fun (x : @PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup) =>
+  @Membership.mem.{0, 0} (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+    (@AddSubgroup.{0} (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+      (@AddCommGroup.toAddGroup.{0}
+        (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+        (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+          Complex.instNormedAddCommGroup)))
+    (@SetLike.instMembership.{0, 0}
+      (@AddSubgroup.{0} (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+        (@AddCommGroup.toAddGroup.{0}
+          (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+          (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+            Complex.instNormedAddCommGroup)))
+      (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+      (@AddSubgroup.instSetLike.{0}
+        (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+        (@AddCommGroup.toAddGroup.{0}
+          (@PreLp.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) => Complex.instNormedAddCommGroup)
+          (@PreLp.instAddCommGroup.{0, 0} Nat (fun (x : Nat) => Complex) fun (i : Nat) =>
+            Complex.instNormedAddCommGroup))))
+    (@lp.{0, 0} Nat (fun (x : Nat) => Complex) (fun (i : Nat) => Complex.instNormedAddCommGroup)
+      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+          Statement.L2._proof_1)))
+    x
+Solution.onL2 : Statement.OnL2
+Solution.not_ISP : ¬Statement.ISP
+Solution.hilbert_space_form : Statement.HilbertSpaceForm
+Solution.onL2 @ (some Solution) : Statement.OnL2
+Solution.not_ISP @ (some Solution) : ¬Statement.ISP
+Solution.hilbert_space_form @ (some Solution) : Statement.HilbertSpaceForm
+Statement.OnL2 @ (some Statement) : Prop
+Statement.ISP @ (some Statement) : Prop
+Statement.HilbertSpaceForm @ (some Statement) : Prop
+Statement.L2 @ (some Statement) : Type

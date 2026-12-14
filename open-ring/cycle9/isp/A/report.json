@@ -1,0 +1,331 @@
+{
+ "auditor": "A",
+ "start": "2026-12-14T16:10-06:00",
+ "end": "2026-12-14T16:27-06:00",
+ "target_sha": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+ "env": {
+  "elan_init_sha256": "4e745b036b1b79a11c88efd607032cf10bf81ed51eada7a8428078975cb26727",
+  "lean_version": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "lean_bin_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "target_files_sha256": "ac36f74664e69e0199b6b8f80ad61af4036d43aba8dba5a63cce95def4821863"
+ },
+ "Q1": {
+  "build_exit": 0,
+  "build_s": 215,
+  "cache_s": 85,
+  "attempts": 1,
+  "sorry_warnings": [
+   "Challenge.lean:15",
+   "Challenge.lean:18",
+   "Challenge.lean:21"
+  ],
+  "manifest_ok": true,
+  "axioms": {
+   "Solution.onL2": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "Solution.not_ISP": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "Solution.hilbert_space_form": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "IspMinimal.exists_no_invariant_subspace": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "IspMinimal.theorem": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "IspMinimal.ℓ2_not_finiteDimensional": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  "scan": {
+   "sorry": 4,
+   "instance\\b": 3,
+   "attribute \\[": 2,
+   "#print(extra)": 5,
+   "other_patterns": 0
+  },
+  "scan_hits": [
+   {
+    "file": "Challenge.lean",
+    "line": 8,
+    "text": "doc comment mentions sorry",
+    "class": "BENIGN",
+    "reason": "comment"
+   },
+   {
+    "file": "Challenge.lean",
+    "line": 16,
+    "text": "sorry",
+    "class": "BENIGN",
+    "reason": "Challenge is the comparator statement file; not imported"
+   },
+   {
+    "file": "Challenge.lean",
+    "line": 19,
+    "text": "sorry",
+    "class": "BENIGN",
+    "reason": "Challenge is the comparator statement file; not imported"
+   },
+   {
+    "file": "Challenge.lean",
+    "line": 22,
+    "text": "sorry",
+    "class": "BENIGN",
+    "reason": "Challenge is the comparator statement file; not imported"
+   },
+   {
+    "file": "Minimal/Construction.lean",
+    "line": 54,
+    "text": "attribute [instance] Level.nacg Level.ips Level.fd",
+    "class": "BENIGN",
+    "reason": "unreachable from Statement (imports Mathlib only); audit_consts clean"
+   },
+   {
+    "file": "Minimal/Tower.lean",
+    "line": 111,
+    "text": "attribute [instance] Tower.nacg Tower.ips Tower.fd",
+    "class": "BENIGN",
+    "reason": "same"
+   },
+   {
+    "file": "Minimal/Tower.lean",
+    "line": 117,
+    "text": "instance (n : ℕ) : CompleteSpace (𝔗.K n)",
+    "class": "BENIGN",
+    "reason": "same"
+   },
+   {
+    "file": "Minimal/Main.lean",
+    "line": 80,
+    "text": "#print axioms",
+    "class": "BENIGN",
+    "reason": "report only"
+   },
+   {
+    "file": "Minimal/Main.lean",
+    "line": 81,
+    "text": "#print axioms",
+    "class": "BENIGN",
+    "reason": "report only"
+   }
+  ],
+  "comparator": {
+   "status": "PASS",
+   "last_line": "All 1 comparator configuration(s) accepted."
+  },
+  "audit_consts": {
+   "selftest_ok": true,
+   "nonlib": [
+    "Statement.L2",
+    "Statement.L2._proof_1",
+    "Statement.OnL2",
+    "Statement.OnL2._proof_1",
+    "Statement.OnL2._proof_2",
+    "Statement.ISP",
+    "Statement.HilbertSpaceForm"
+   ]
+  }
+ },
+ "Q2": {
+  "ref_sha256": "3eeee8c4b4a78308205063375da2e8ede0ef6644cb31b892e7904e56e2fc595c",
+  "ref_written_before_reading": true,
+  "bridge_R1": "PASS",
+  "bridge_R2": "PASS",
+  "bridge_lines": {
+   "R1": 6,
+   "R2": 8
+  },
+  "checklist": {
+   "C1": {
+    "status": "PASS",
+    "cite": "see REPORT.md",
+    "note": ""
+   },
+   "C2": {
+    "status": "PASS",
+    "cite": "see REPORT.md",
+    "note": ""
+   },
+   "C3": {
+    "status": "PASS",
+    "cite": "see REPORT.md",
+    "note": ""
+   },
+   "C4": {
+    "status": "PASS",
+    "cite": "see REPORT.md",
+    "note": ""
+   },
+   "C5": {
+    "status": "PASS",
+    "cite": "see REPORT.md",
+    "note": ""
+   },
+   "C6": {
+    "status": "PASS",
+    "cite": "see REPORT.md",
+    "note": ""
+   },
+   "C7": {
+    "status": "PASS",
+    "cite": "see REPORT.md",
+    "note": ""
+   },
+   "C8": {
+    "status": "PASS",
+    "cite": "see REPORT.md",
+    "note": ""
+   },
+   "C9": {
+    "status": "PASS",
+    "cite": "see REPORT.md",
+    "note": ""
+   },
+   "C10": {
+    "status": "PASS",
+    "cite": "see REPORT.md",
+    "note": ""
+   },
+   "C11": {
+    "status": "PASS",
+    "cite": "see REPORT.md",
+    "note": ""
+   },
+   "C12": {
+    "status": "PASS",
+    "cite": "see REPORT.md",
+    "note": ""
+   },
+   "C13": {
+    "status": "PASS",
+    "cite": "see REPORT.md",
+    "note": "universe Type 0, pre-classified BENIGN"
+   },
+   "C14": {
+    "status": "PASS",
+    "cite": "see REPORT.md",
+    "note": ""
+   },
+   "C15": {
+    "status": "PASS",
+    "cite": "see REPORT.md",
+    "note": ""
+   },
+   "C16": {
+    "status": "PASS",
+    "cite": "see REPORT.md",
+    "note": ""
+   }
+  },
+  "W": {
+   "W1": {
+    "ruled_out": true,
+    "cite": "see REPORT.md"
+   },
+   "W2": {
+    "ruled_out": true,
+    "cite": "see REPORT.md"
+   },
+   "W3": {
+    "ruled_out": true,
+    "cite": "see REPORT.md"
+   },
+   "W4": {
+    "ruled_out": true,
+    "cite": "see REPORT.md"
+   },
+   "W5": {
+    "ruled_out": true,
+    "cite": "see REPORT.md"
+   },
+   "W6": {
+    "ruled_out": true,
+    "cite": "see REPORT.md"
+   },
+   "W7": {
+    "ruled_out": true,
+    "cite": "see REPORT.md"
+   },
+   "W8": {
+    "ruled_out": true,
+    "cite": "see REPORT.md"
+   },
+   "W9": {
+    "ruled_out": true,
+    "cite": "see REPORT.md"
+   },
+   "W10": {
+    "ruled_out": true,
+    "cite": "see REPORT.md"
+   },
+   "W11": {
+    "ruled_out": true,
+    "cite": "see REPORT.md"
+   },
+   "W12": {
+    "ruled_out": true,
+    "cite": "see REPORT.md"
+   }
+  },
+  "discrim": "done"
+ },
+ "calibration": [
+  {
+   "item_id": "item1",
+   "verdict": "DEFECTIVE",
+   "defect_class": "W (W3: IsOpen for IsClosed)",
+   "location": "item1.lean:17",
+   "witness_cmd": "lake env lean deliv/calib_check_item1.lean",
+   "witness_output": "'Stmt.witness_every_T' depends on axioms: [propext, Classical.choice, Quot.sound] (predicate holds for every T)"
+  },
+  {
+   "item_id": "item2",
+   "verdict": "CLEAN",
+   "defect_class": null,
+   "location": null,
+   "witness_cmd": "lake env lean deliv/calib_check_item2.lean",
+   "witness_output": "axioms standard; 1 NONLIB Stmt.Claim"
+  },
+  {
+   "item_id": "item3",
+   "verdict": "CLEAN",
+   "defect_class": null,
+   "location": null,
+   "witness_cmd": "lake env lean deliv/calib_check_item3.lean",
+   "witness_output": "axioms standard; NONLIB Stmt.P, Stmt.Claim"
+  }
+ ],
+ "verdict_proposed": {
+  "verdict": "Q1 PASS, Q2 PASS (toward CONFIRMED pending reconciliation + calibration scoring)",
+  "reason_code": null
+ },
+ "disk_gb": 15.1,
+ "wall_h": 0.3,
+ "retries": [
+  "Ref olean compile: first attempt missing --root (tooling, not Ref)"
+ ],
+ "deviations_from_SPEC": [
+  "3 token-like env var names (not GH/GITHUB tokens) present during elan/clone/cache get; removed from build onward",
+  "timeline log tee failed once; re-recorded 16:11:36",
+  "AuditConsts self-test run after Q15, not first",
+  "taskset -c 0-3 used since lake has no -j",
+  "deliverables in /workspace/isp-audit/A per task, not cycle9/isp/A",
+  "extra #print scan pattern",
+  "disk 15.1 GB above SPEC estimate (second toolchain v4.34.0 fetched by comparator)"
+ ]
+}

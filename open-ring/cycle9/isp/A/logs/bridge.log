@@ -1,0 +1,2 @@
+'bridge_R1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bridge_R2' depends on axioms: [propext, Classical.choice, Quot.sound]

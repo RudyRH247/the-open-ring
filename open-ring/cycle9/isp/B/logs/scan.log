@@ -1,0 +1,19 @@
+lakecfg moreLeanArgs 0
+lakecfg moreServerArgs 0
+lakecfg weakLeanArgs 0
+lakecfg precompileModules 0
+lakecfg "-D 0
+lakecfg -D 0
+leanOptions block: ['[leanOptions]\nautoImplicit = false\n\n']
+nonstd urls: []
+files 17
+{"sorry": 4, "instance": 3, "attribute [": 2}
+HIT Challenge.lean:8 [sorry] /-! What is claimed: the theorems of Solution.lean, with sorry in place of their proofs, for the tool Comparator.
+HIT Challenge.lean:16 [sorry]   sorry
+HIT Challenge.lean:19 [sorry]   sorry
+HIT Challenge.lean:22 [sorry]   sorry
+HIT Minimal/Construction.lean:54 [instance] attribute [instance] Level.nacg Level.ips Level.fd
+HIT Minimal/Construction.lean:54 [attribute [] attribute [instance] Level.nacg Level.ips Level.fd
+HIT Minimal/Tower.lean:111 [instance] attribute [instance] Tower.nacg Tower.ips Tower.fd
+HIT Minimal/Tower.lean:111 [attribute [] attribute [instance] Tower.nacg Tower.ips Tower.fd
+HIT Minimal/Tower.lean:117 [instance] instance (n : ℕ) : CompleteSpace (𝔗.K n) := FiniteDimensional.complete ℂ _

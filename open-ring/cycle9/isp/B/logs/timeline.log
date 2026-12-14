@@ -1,0 +1,11 @@
+start 2026-12-14 16:11:01 CST
+cache_start 16:11:33
+exit=0 cache_s=86
+2026-12-14 16:13:43 CST Ref.lean sha256 989e38edd5984eaa6289bd3532c2981863ae1569dcdbaa7139d37dc22df5110c compiled exit=0; Statement.lean NOT yet opened
+build_start 16:13:43
+exit=1 build_s=0
+build attempt1 aborted: lake has no -j flag (auditor error, exit=1 in 0 s; not ENV/PROJECT). Rerun under taskset -c 0-3
+build_start 16:14:18
+exit=0 build_s=201 end=16:17:39
+comparator_start 16:18:56
+comparator exit=0 s=255 end=16:23:11

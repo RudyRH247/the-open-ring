@@ -1,0 +1,36 @@
+{
+ "target_sha": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+ "frozen_checks": {
+  "A": "42/42 OK",
+  "B": "46/46 OK"
+ },
+ "prereg_sha256": "4bf6b47b34cae840b21ea20d9096014c722ab85eb5e8709965fb94104b08c146",
+ "spec_sha256": "7892da67ecef19d7106988fc0328f3e253f21689a6148fdbf102f1ed7c40ce5f",
+ "Q1": {
+  "A": "PASS",
+  "B": "PASS"
+ },
+ "Q2": {
+  "A": "PASS",
+  "B": "PASS"
+ },
+ "mechanical_match": true,
+ "judgment_disagreements": [],
+ "calibration": {
+  "A": {
+   "score": "3/3",
+   "defects": "1/1",
+   "false_alarms": "0/2"
+  },
+  "B": {
+   "score": "3/3",
+   "defects": "2/2",
+   "false_alarms": "0/1"
+  },
+  "pooled": "6/6",
+  "class_H_coverage": "none (V2 not drawn)",
+  "witnesses_rerun_by_coordinator": false
+ },
+ "verdict": "CONFIRMED",
+ "scope": "PREREG \u00a77 wording only"
+}

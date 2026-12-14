@@ -1,0 +1,10 @@
+mathlib https://github.com/leanprover-community/mathlib4 d13f23b723b8 d13f23b723b8 clean OK
+plausible https://github.com/leanprover-community/plausible 118aa17ee846 118aa17ee846 clean OK
+LeanSearchClient https://github.com/leanprover-community/LeanSearchClient ddf04cf3949f ddf04cf3949f clean OK
+importGraph https://github.com/leanprover-community/import-graph e928b7254487 e928b7254487 clean OK
+proofwidgets https://github.com/leanprover-community/ProofWidgets4 106ff4fafc74 106ff4fafc74 clean OK
+aesop https://github.com/leanprover-community/aesop 355695d523e4 355695d523e4 clean OK
+Qq https://github.com/leanprover-community/quote4 6a489d9af5d0 6a489d9af5d0 clean OK
+batteries https://github.com/leanprover-community/batteries f2effa3d803f f2effa3d803f clean OK
+Cli https://github.com/leanprover/lean4-cli e92c9f15fdfa e92c9f15fdfa clean OK
+manifest_ok True

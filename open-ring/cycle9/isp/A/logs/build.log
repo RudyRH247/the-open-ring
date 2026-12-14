@@ -1,0 +1,20 @@
+✔ [8924/8941] Built Statement (7.5s)
+⚠ [8926/8941] Built Challenge (5.7s)
+warning: Challenge.lean:15:8: declaration uses `sorry`
+warning: Challenge.lean:18:8: declaration uses `sorry`
+warning: Challenge.lean:21:8: declaration uses `sorry`
+✔ [8928/8941] Built Minimal.Blocks (13s)
+✔ [8929/8941] Built Minimal.Lemma1 (9.6s)
+✔ [8930/8941] Built Minimal.Slots (13s)
+✔ [8931/8941] Built Minimal.Tower (18s)
+✔ [8932/8941] Built Minimal.Lemma2Setup (15s)
+✔ [8933/8941] Built Minimal.Limit (23s)
+✔ [8934/8941] Built Minimal.Lemma2Reach (45s)
+✔ [8935/8941] Built Minimal.Lemma2Split (57s)
+✔ [8936/8941] Built Minimal.Lemma2 (44s)
+✔ [8937/8941] Built Minimal.Construction (30s)
+ℹ [8938/8941] Built Minimal.Main (24s)
+info: Minimal/Main.lean:80:0: 'IspMinimal.exists_no_invariant_subspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Minimal/Main.lean:81:0: 'IspMinimal.theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8940/8941] Built Solution (10s)
+Build completed successfully (8941 jobs).

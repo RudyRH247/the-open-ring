@@ -36,21 +36,23 @@ Scout caveats (lead): the scout got HTTP 403 from zenodo.org with curl and a web
 
 Paths are relative to the repo's `open-ring/` folder (in the working copy, `/workspace/open-ring/`).
 
-### 3.1 ISP Lean audit — PREREG frozen at sha256 4bf6b47b34cae840b21ea20d9096014c722ab85eb5e8709965fb94104b08c146; auditors not yet started
+### 3.1 ISP Lean audit — DONE: verdict CONFIRMED (PREREG §7 scope only), ledger L-20261214-0013 (lead, L2), published in the commit that adds cycle9/isp/RECONCILE.md
+- Superseded heading (kept visible): `3.1 ISP Lean audit — PREREG frozen at sha256 4bf6b47b34cae840b21ea20d9096014c722ab85eb5e8709965fb94104b08c146; auditors not yet started`
+- Result: both blind auditors calibrated 3/3; A and B both Q1 PASS and Q2 PASS; mechanical items match; no judgment disagreement. Reconciliation: `cycle9/isp/RECONCILE.md`; key: `cycle9/isp/KEY.md`. Limits: class H had no calibration coverage; both reference statements only partly blind; calibration witnesses not re-run by the coordinator.
 - Target: https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces
 - Questions: does it build with only the standard axioms and no `sorry`, and is the statement faithful to the problem?
 - Output directory: `cycle9/isp/`
 - State on the box (verified by file listing): `PREREG.md` (sha256 4bf6b47b…c146), `SPEC.md` (sha256 7892da67…ce5f), `tools/AuditConsts.lean`, `tools/AuditConsts_selftest.lean`, `design/feasibility_log.txt`. These are committed in freeze commit fd4c69d ("cycle9/isp: freeze PREREG"), which follows this handoff. The designer's own scratch `/workspace/isp-audit-design/` is not committed.
 - Next steps: launch two blind auditors A and B (auditor directories `/workspace/isp-audit/X/` and `cycle9/isp/X/`, per SPEC 0.4); they follow SPEC commands, including running target builds with tokens unset (PREREG 6.4). No results and no verdicts exist yet.
 
-### 3.2 Erdős "open (Lean)" statement-fidelity pilot — PREREG frozen; auditors not yet started
+### 3.2 Erdős "open (Lean)" statement-fidelity pilot (RIN-24) — NEXT; PREREG frozen; auditors not yet started; still queued, not started
 - Target: the 63 problems in state "open (Lean)" in https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml, compared with the formal statements in https://github.com/google-deepmind/formal-conjectures; pilot n ≤ 10, seeded sample (seed 20261214 in `select_sample.py`).
 - Output directory: `cycle9/erdos_fidelity/`
 - State on the box (verified): `select_sample.py` and a `work/` folder of downloaded pages, Lean files and pins. `work/` holds third-party copies and is not committed (`.gitignore` ignores `work/`).
 - Frozen files: `PREREG.md` (sha256 38fec8c9167680c5bf6b9d9ae60870af8ff0ef946dfcee0831c18d293a8b1b9b), `SPEC.md` (sha256 d4183974dadd547ad0e558e134f588c4ad441e737c1c754c9dc352db61f310a5), `select_sample.py` (sha256 fe62f2d03c083438c606b0f9499e1834a1817457ca7ca7675d6c036c907f4143) and `.gitignore`, listed in `cycle9/erdos_fidelity/FROZEN.sha256`, committed in "cycle9/erdos_fidelity: freeze PREREG".
 - Next steps: run two blind readers under the frozen PREREG and SPEC. No results and no verdicts exist yet.
 
-### 3.3 Chowla #510 status discrepancy — PREREG frozen (sha256 bd0e66a3…); note the claim is a non-constructive Lean proof with no explicit set, so Q1 is a certificate check, not a recomputation; auditors not yet started
+### 3.3 Chowla #510 status discrepancy — queued after Erdős, not started — PREREG frozen (sha256 bd0e66a3…); note the claim is a non-constructive Lean proof with no explicit set, so Q1 is a certificate check, not a recomputation; auditors not yet started
 - Target: https://github.com/shengtongz/chowla-cosine-counterexample
 - Discrepancy: erdosproblems.com/510 says answered "no" with a formal proof; the teorth problems.yaml still lists #510 as "open" (scout, lead).
 - Output directory: `cycle9/chowla510/`
@@ -58,7 +60,7 @@ Paths are relative to the repo's `open-ring/` folder (in the working copy, `/wor
 - Earlier state: `PREREG.md` was labelled "DRAFT-FOR-FREEZE". It notes a premise correction: the claim is a pure existence theorem, so there is no explicit set and no numeric value to recompute.
 - Next steps: run two blind auditors under the frozen PREREG and SPEC. No results and no verdicts exist yet.
 
-### 3.4 CatWISE dipole re-analysis — PREREG frozen; auditors not yet started
+### 3.4 CatWISE dipole re-analysis — queued after Chowla, not started — PREREG frozen; auditors not yet started
 - Dispute: 4.9σ (Secrest et al., https://arxiv.org/abs/2009.14826) vs 3.27–3.63σ (https://doi.org/10.3847/1538-4357/ae6588).
 - **Correction:** the 3.27–3.63σ range comes from Bashir et al. 2026 (doi 10.3847/1538-4357/ae6588 = arXiv 2511.00822) only. Oayda & Lewis (arXiv 2602.05070) uses a different method and reports about 2× the CMB expectation, misaligned by about 3σ. Correction: the earlier HANDOFF.md dispute line (written by the coordinator) cited both papers next to the range; the scout's SHORTLIST.md correctly credited the range to the ApJ reassessment only. (Correction history: commit 40ed9d2 ended this note with "The scout's shortlist attributed the range to both papers." That sentence was wrong and is replaced by the sentence above.)
 - Data: Zenodo 10.5281/zenodo.8303800 v3, CC BY 4.0, 5 files, 396.6 MB. **Do not commit the data.** Fetch it with curl from the zenodo.org file URLs:
@@ -73,7 +75,8 @@ Paths are relative to the repo's `open-ring/` folder (in the working copy, `/wor
 - Frozen files: `PREREG.md` (sha256 936a511177637d0a204fc211958d3337b35405109cab821bb39deb82d922666c), `SPEC.md` (sha256 69497f3440124a9d989575ea56a4dd9ac657c18a53a698019fc29a5d13f151a8), `design/CHECKSUMS.md`, `design/smoke_test.py` and `design/smoke_log.txt`, listed in `cycle9/catwise_dipole/FROZEN.sha256`, committed in "cycle9/catwise_dipole: freeze PREREG". The smoke log says no catalog dipole was computed. Data files, tarballs and `/workspace/catwise_scratch` are not committed.
 - Next steps: run two blind analysts under the frozen PREREG and SPEC. No results and no verdicts exist yet.
 
-### 3.5 Reconciling the Ring's own physics_open conjecture result — IN PROGRESS: preregistration being designed, no results, no verdicts
+### 3.5 Reconciling the Ring's own physics_open conjecture result — published as lead in 5182940, with the 467-file data freeze
+- Superseded heading (kept visible): `3.5 Reconciling the Ring's own physics_open conjecture result — IN PROGRESS: preregistration being designed, no results, no verdicts`
 - Target: `/workspace/physics_open/conjecture/` (local). The unreconciled value is **D = −0.0005 ± 0.0058, labelled lead** (`results/summary.json`). REPORT.md in that folder still says "CHECKPOINT … no estimates computed", so the two disagree.
 - **Correction (2026-12-14):** the `D = −0.0005 ± 0.0058 unreconciled lead` was a stale 11-28 interim check (about 5% of the data, 100 bootstrap replicas). The reconciled all-data value is D = −0.00085 ± 0.00539, H3 inconclusive (label: lead); see physics_open/conjecture/RECONCILE.md.
 - Superseded original wording (kept visible): `The unreconciled value is **D = −0.0005 ± 0.0058, labelled lead**`. The original target line of this item (above the correction) is superseded by the correction; the item's heading and next steps were written before the reconciliation.

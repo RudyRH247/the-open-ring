@@ -1,0 +1,63 @@
+== sorry warnings
+3:warning: Challenge.lean:15:8: declaration uses `sorry`
+4:warning: Challenge.lean:18:8: declaration uses `sorry`
+5:warning: Challenge.lean:21:8: declaration uses `sorry`
+== warnings/errors total
+3
+== Q1.1b manifest
+mathlib d13f23b723b8 d13f23b723b8 clean OK
+plausible 118aa17ee846 118aa17ee846 clean OK
+LeanSearchClient ddf04cf3949f ddf04cf3949f clean OK
+importGraph e928b7254487 e928b7254487 clean OK
+proofwidgets 106ff4fafc74 106ff4fafc74 clean OK
+aesop 355695d523e4 355695d523e4 clean OK
+Qq 6a489d9af5d0 6a489d9af5d0 clean OK
+batteries f2effa3d803f f2effa3d803f clean OK
+Cli e92c9f15fdfa e92c9f15fdfa clean OK
+manifest_ok True
+== Q1.2 PrintAxioms
+exit=0 s=12
+'Solution.onL2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.not_ISP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.hilbert_space_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+== AxiomsOwn
+exit=0
+'Solution.onL2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.not_ISP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.hilbert_space_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IspMinimal.exists_no_invariant_subspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IspMinimal.theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IspMinimal.ℓ2_not_finiteDimensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Q15
+exit=0
+library constants reached: 109; non-library constants: 7
+NONLIB Statement.L2 @ Statement
+NONLIB Statement.L2._proof_1 @ Statement
+NONLIB Statement.HilbertSpaceForm @ Statement
+NONLIB Statement.ISP @ Statement
+NONLIB Statement.OnL2 @ Statement
+NONLIB Statement.OnL2._proof_2 @ Statement
+NONLIB Statement.OnL2._proof_1 @ Statement
+111692 /workspace/isp-audit/A/logs/q15.log
+== Ref olean + Bridge
+refolean exit=1
+input file '/workspace/isp-audit/A/deliv/Ref.lean' must be contained in root directory (/workspace/isp-audit/A/formal-math/isp-hilbert-spaces/)
+bridge exit=1
+/workspace/isp-audit/A/deliv/Bridge.lean:1:0: error: unknown module prefix 'Ref'
+
+No directory 'Ref' or file 'Ref.olean' in the search path entries:
+/workspace/isp-audit/A/refbuild
+/workspace/isp-audit/A/formal-math/isp-hilbert-spaces/.lake/packages/Cli/.lake/build/lib/lean
+/workspace/isp-audit/A/formal-math/isp-hilbert-spaces/.lake/packages/batteries/.lake/build/lib/lean
+/workspace/isp-audit/A/formal-math/isp-hilbert-spaces/.lake/packages/Qq/.lake/build/lib/lean
+/workspace/isp-audit/A/formal-math/isp-hilbert-spaces/.lake/packages/aesop/.lake/build/lib/lean
+/workspace/isp-audit/A/formal-math/isp-hilbert-spaces/.lake/packages/proofwidgets/.lake/build/lib/lean
+/workspace/isp-audit/A/formal-math/isp-hilbert-spaces/.lake/packages/importGraph/.lake/build/lib/lean
+/workspace/isp-audit/A/formal-math/isp-hilbert-spaces/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+/workspace/isp-audit/A/formal-math/isp-hilbert-spaces/.lake/packages/plausible/.lake/build/lib/lean
+/workspace/isp-audit/A/formal-math/isp-hilbert-spaces/.lake/packages/mathlib/.lake/build/lib/lean
+/workspace/isp-audit/A/formal-math/isp-hilbert-spaces/.lake/build/lib/lean
+/workspace/isp-audit/A/elan/toolchains/leanprover--lean4---v4.34.1/lib/lean
+/workspace/isp-audit/A/elan/toolchains/leanprover--lean4---v4.34.1/lib/lean
+3eeee8c4b4a78308205063375da2e8ede0ef6644cb31b892e7904e56e2fc595c  /workspace/isp-audit/A/deliv/Ref.lean
+porcelain-end

@@ -1,0 +1,5 @@
+library constants reached: 21; non-library constants: 1
+NONLIB Good.P @ CURRENT_FILE
+library constants reached: 23; non-library constants: 2
+NONLIB Bad.P @ CURRENT_FILE
+NONLIB Bad.IsClosed @ CURRENT_FILE

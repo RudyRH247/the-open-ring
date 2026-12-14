@@ -1,0 +1,3 @@
+2026-12-14 16:11:20 CST Ref.lean written, NOT yet compiled, Statement.lean NOT read: 3eeee8c4b4a78308205063375da2e8ede0ef6644cb31b892e7904e56e2fc595c  deliv/Ref.lean  [line first printed to agent transcript at 16:11:20; tee to this file failed because logs/ did not exist; re-recorded 16:11:36 CST; sha re-checked now: 3eeee8c4b4a78308205063375da2e8ede0ef6644cb31b892e7904e56e2fc595c]
+2026-12-14 16:13:48 CST Ref.lean compile done (see ref_compile.log); Statement.lean still NOT read
+2026-12-14 16:15:36 CST calibration items judged (item1 DEFECTIVE W3 line17; item2 CLEAN; item3 CLEAN); now opening Statement.lean for first time

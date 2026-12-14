@@ -1,0 +1,6 @@
+'Solution.onL2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.not_ISP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.hilbert_space_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IspMinimal.exists_no_invariant_subspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IspMinimal.theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IspMinimal.ℓ2_not_finiteDimensional' depends on axioms: [propext, Classical.choice, Quot.sound]

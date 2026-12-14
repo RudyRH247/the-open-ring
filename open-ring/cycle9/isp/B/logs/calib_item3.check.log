@@ -1,0 +1,137 @@
+library constants reached: 29; non-library constants: 1
+NONLIB Stmt.Claim @ CURRENT_FILE
+B_REACH total=2245 nonlib=[Stmt.claim_holds, Stmt.Claim] axioms=[Classical.choice]
+'Stmt.claim_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Stmt.Claim : Prop :=
+@Exists.{1}
+  (@ContinuousLinearMap.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+    (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) Complex
+    (@UniformSpace.toTopologicalSpace.{0} Complex
+      (@PseudoMetricSpace.toUniformSpace.{0} Complex
+        (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+          (@SeminormedCommRing.toSeminormedRing.{0} Complex
+            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+              (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex))))))
+    Complex.instAddCommMonoid Complex
+    (@UniformSpace.toTopologicalSpace.{0} Complex
+      (@PseudoMetricSpace.toUniformSpace.{0} Complex
+        (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+          (@SeminormedCommRing.toSeminormedRing.{0} Complex
+            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+              (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex))))))
+    Complex.instAddCommMonoid (@Semiring.toModule.{0} Complex Complex.instSemiring)
+    (@Semiring.toModule.{0} Complex Complex.instSemiring))
+  fun
+    (T :
+      @ContinuousLinearMap.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+        (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) Complex
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                  (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex))))))
+        Complex.instAddCommMonoid Complex
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                  (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex))))))
+        Complex.instAddCommMonoid (@Semiring.toModule.{0} Complex Complex.instSemiring)
+        (@Semiring.toModule.{0} Complex Complex.instSemiring)) =>
+  ∀
+    (M :
+      @Submodule.{0, 0} Complex Complex Complex.instSemiring Complex.instAddCommMonoid
+        (@Semiring.toModule.{0} Complex Complex.instSemiring)),
+    @IsClosed.{0} Complex
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                  (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex))))))
+        (@SetLike.coe.{0, 0}
+          (@Submodule.{0, 0} Complex Complex Complex.instSemiring Complex.instAddCommMonoid
+            (@Semiring.toModule.{0} Complex Complex.instSemiring))
+          Complex
+          (@Submodule.setLike.{0, 0} Complex Complex Complex.instSemiring Complex.instAddCommMonoid
+            (@Semiring.toModule.{0} Complex Complex.instSemiring))
+          M) →
+      (∀ (x : Complex),
+          @Membership.mem.{0, 0} Complex
+              (@Submodule.{0, 0} Complex Complex Complex.instSemiring Complex.instAddCommMonoid
+                (@Semiring.toModule.{0} Complex Complex.instSemiring))
+              (@SetLike.instMembership.{0, 0}
+                (@Submodule.{0, 0} Complex Complex Complex.instSemiring Complex.instAddCommMonoid
+                  (@Semiring.toModule.{0} Complex Complex.instSemiring))
+                Complex
+                (@Submodule.setLike.{0, 0} Complex Complex Complex.instSemiring Complex.instAddCommMonoid
+                  (@Semiring.toModule.{0} Complex Complex.instSemiring)))
+              M x →
+            @Membership.mem.{0, 0} Complex
+              (@Submodule.{0, 0} Complex Complex Complex.instSemiring Complex.instAddCommMonoid
+                (@Semiring.toModule.{0} Complex Complex.instSemiring))
+              (@SetLike.instMembership.{0, 0}
+                (@Submodule.{0, 0} Complex Complex Complex.instSemiring Complex.instAddCommMonoid
+                  (@Semiring.toModule.{0} Complex Complex.instSemiring))
+                Complex
+                (@Submodule.setLike.{0, 0} Complex Complex Complex.instSemiring Complex.instAddCommMonoid
+                  (@Semiring.toModule.{0} Complex Complex.instSemiring)))
+              M
+              (@DFunLike.coe.{1, 1, 1}
+                (@ContinuousLinearMap.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+                  (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) Complex
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex))))))
+                  Complex.instAddCommMonoid Complex
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex))))))
+                  Complex.instAddCommMonoid (@Semiring.toModule.{0} Complex Complex.instSemiring)
+                  (@Semiring.toModule.{0} Complex Complex.instSemiring))
+                Complex (fun (x : Complex) => Complex)
+                (@ContinuousLinearMap.funLike.{0, 0, 0, 0} Complex Complex Complex.instSemiring Complex.instSemiring
+                  (@RingHom.id.{0} Complex (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) Complex
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex))))))
+                  Complex.instAddCommMonoid Complex
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex))))))
+                  Complex.instAddCommMonoid (@Semiring.toModule.{0} Complex Complex.instSemiring)
+                  (@Semiring.toModule.{0} Complex Complex.instSemiring))
+                T x)) →
+        Or
+          (@Eq.{1}
+            (@Submodule.{0, 0} Complex Complex Complex.instSemiring Complex.instAddCommMonoid
+              (@Semiring.toModule.{0} Complex Complex.instSemiring))
+            M
+            (@Bot.bot.{0}
+              (@Submodule.{0, 0} Complex Complex Complex.instSemiring Complex.instAddCommMonoid
+                (@Semiring.toModule.{0} Complex Complex.instSemiring))
+              (@Submodule.instBot.{0, 0} Complex Complex Complex.instSemiring Complex.instAddCommMonoid
+                (@Semiring.toModule.{0} Complex Complex.instSemiring))))
+          (@Eq.{1}
+            (@Submodule.{0, 0} Complex Complex Complex.instSemiring Complex.instAddCommMonoid
+              (@Semiring.toModule.{0} Complex Complex.instSemiring))
+            M
+            (@Top.top.{0}
+              (@Submodule.{0, 0} Complex Complex Complex.instSemiring Complex.instAddCommMonoid
+                (@Semiring.toModule.{0} Complex Complex.instSemiring))
+              (@Submodule.instTop.{0, 0} Complex Complex Complex.instSemiring Complex.instAddCommMonoid
+                (@Semiring.toModule.{0} Complex Complex.instSemiring))))

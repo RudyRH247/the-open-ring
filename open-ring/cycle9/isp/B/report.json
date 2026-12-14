@@ -1,0 +1,339 @@
+{
+ "auditor": "B",
+ "start": "2026-12-14 16:11:01 CST",
+ "end": "2026-12-14 16:26 CST",
+ "target_sha": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+ "origin_main_at_start": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+ "env": {
+  "elan_init_sha256": "4e745b036b1b79a11c88efd607032cf10bf81ed51eada7a8428078975cb26727",
+  "elan_version": "4.5.0 (36ddaff58 2026-11-30)",
+  "lean_version": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "lean_bin_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "target_files_sha256": "ac36f74664e69e0199b6b8f80ad61af4036d43aba8dba5a63cce95def4821863 (34 files)"
+ },
+ "Q1": {
+  "build_exit": 0,
+  "build_s": 201,
+  "cache_s": 86,
+  "attempts": 1,
+  "aborted_invocations": [
+   "lake build -j 4: 'unknown short option -j', exit 1 in 0 s (auditor error, not ENV/PROJECT)"
+  ],
+  "sorry_warnings": [
+   "Challenge.lean:15:8",
+   "Challenge.lean:18:8",
+   "Challenge.lean:21:8"
+  ],
+  "manifest_ok": true,
+  "axioms": {
+   "Solution.onL2": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "Solution.not_ISP": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "Solution.hilbert_space_form": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "IspMinimal.exists_no_invariant_subspace": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "IspMinimal.theorem": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "IspMinimal.ℓ2_not_finiteDimensional": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  "scan": {
+   "sorry": 4,
+   "instance": 3,
+   "attribute [": 2,
+   "all_other_patterns": 0,
+   "lakefile_flags": 0,
+   "nonstd_package_urls": 0
+  },
+  "scan_hits": [
+   {
+    "file": "Challenge.lean",
+    "line": 8,
+    "text": "docstring mentioning sorry",
+    "class": "BENIGN",
+    "reason": "comment text"
+   },
+   {
+    "file": "Challenge.lean",
+    "line": 16,
+    "text": "sorry",
+    "class": "BENIGN",
+    "reason": "by design; Challenge is comparator's trusted statement, nothing imports it"
+   },
+   {
+    "file": "Challenge.lean",
+    "line": 19,
+    "text": "sorry",
+    "class": "BENIGN",
+    "reason": "same"
+   },
+   {
+    "file": "Challenge.lean",
+    "line": 22,
+    "text": "sorry",
+    "class": "BENIGN",
+    "reason": "same"
+   },
+   {
+    "file": "Minimal/Construction.lean",
+    "line": 54,
+    "text": "attribute [instance] Level.nacg Level.ips Level.fd",
+    "class": "BENIGN",
+    "reason": "instances on project-internal structure fields; Statement.lean imports Mathlib only; #audit_consts shows only Statement.* NONLIB, pp.all shows Mathlib lp instances"
+   },
+   {
+    "file": "Minimal/Tower.lean",
+    "line": 111,
+    "text": "attribute [instance] Tower.nacg Tower.ips Tower.fd",
+    "class": "BENIGN",
+    "reason": "same"
+   },
+   {
+    "file": "Minimal/Tower.lean",
+    "line": 117,
+    "text": "instance (n : ℕ) : CompleteSpace (𝔗.K n)",
+    "class": "BENIGN",
+    "reason": "instance on project type 𝔗.K n only; unreachable from Statement"
+   }
+  ],
+  "comparator": {
+   "status": "PASS",
+   "last_line": "All 1 comparator configuration(s) accepted.",
+   "s": 255,
+   "inner": "nanoda kernel accepts the solution / Lean default kernel accepts the solution / Your solution is okay!"
+  },
+  "audit_consts": {
+   "selftest_ok": true,
+   "nonlib": [
+    "Statement.L2",
+    "Statement.L2._proof_1",
+    "Statement.HilbertSpaceForm",
+    "Statement.ISP",
+    "Statement.OnL2",
+    "Statement.OnL2._proof_2",
+    "Statement.OnL2._proof_1"
+   ],
+   "all_from_module": "Statement"
+  },
+  "check_lines_compile": true,
+  "status": "PASS"
+ },
+ "Q2": {
+  "ref_sha256": "989e38edd5984eaa6289bd3532c2981863ae1569dcdbaa7139d37dc22df5110c",
+  "ref_hash_logged_at": "2026-12-14 16:13:43 CST",
+  "ref_written_before_reading": true,
+  "bridge_R1": "compiles; axioms propext, Classical.choice, Quot.sound",
+  "bridge_R2": "compiles; axioms propext, Classical.choice, Quot.sound",
+  "bridge_lines": {
+   "bridge_R1": 3,
+   "bridge_R2": 6
+  },
+  "extra": "iff_R1 : Ref.R1 ↔ Statement.OnL2 and iff_R2 : Ref.R2 ↔ ¬Statement.ISP proved without Solution; axioms standard three",
+  "checklist": {
+   "C1": {
+    "status": "PASS",
+    "cite": "Statement.lean:17",
+    "note": "L2 := ↥(lp (fun _ : ℕ => ℂ) 2); pp.all: exponent @OfNat.ofNat ENNReal 2, norm lp.normedAddCommGroup (logs/pp_OnL2.txt). OnL2 uses only the normed structure; lp 2's Mathlib inner product induces that norm."
+   },
+   "C2": {
+    "status": "PASS",
+    "cite": "Statement.lean:21,27-28,33",
+    "note": "Complex throughout in pp.all: ContinuousLinearMap Complex Complex (RingHom.id), Submodule Complex, InnerProductSpace Complex H Complex.instRCLike."
+   },
+   "C3": {
+    "status": "PASS",
+    "cite": "Statement.lean:21,28,35",
+    "note": "T : _ →L[ℂ] _ (ContinuousLinearMap with RingHom.id)."
+   },
+   "C4": {
+    "status": "PASS",
+    "cite": "Statement.lean:21,29,35",
+    "note": "M ranges over all Submodule ℂ of the space; no extra restriction."
+   },
+   "C5": {
+    "status": "PASS",
+    "cite": "Statement.lean:22,29,36",
+    "note": "IsClosed (M : Set _); pp.all topology = UniformSpace.toTopologicalSpace ∘ PseudoMetricSpace.toUniformSpace ∘ SeminormedAddCommGroup.toPseudoMetricSpace ∘ lp.normedAddCommGroup (norm topology); Q15.lean rfl checks compile."
+   },
+   "C6": {
+    "status": "PASS",
+    "cite": "Statement.lean:22,29,36",
+    "note": "∀ x ∈ M, T x ∈ M; machine-checked equivalent to M.map T ≤ M (iff_R1/iff_R2)."
+   },
+   "C7": {
+    "status": "PASS",
+    "cite": "Statement.lean:22,29,36",
+    "note": "M = ⊥ ∨ M = ⊤ (OnL2, HSF) and M ≠ ⊥ ∧ M ≠ ⊤ (ISP), ⊥/⊤ in Submodule ℂ of the same space (pp.all Bot.bot @Submodule Complex Statement.L2)."
+   },
+   "C8": {
+    "status": "PASS",
+    "cite": "Statement.lean:21,27-29,32-35",
+    "note": "OnL2 ∃T ∀M; ISP ∀H…∀T ∃M; HSF ∃H…∃T ∀M."
+   },
+   "C9": {
+    "status": "PASS",
+    "cite": "Statement.lean:28,34; Solution.lean:26",
+    "note": "ISP/HSF carry ¬ FiniteDimensional ℂ H; for OnL2, IspMinimal.ℓ2_not_finiteDimensional (axioms standard) is applied at L2 in the compiled Solution.not_ISP."
+   },
+   "C10": {
+    "status": "PASS",
+    "cite": "Statement.lean:27-28,33-34",
+    "note": "NormedAddCommGroup, InnerProductSpace ℂ, CompleteSpace, SeparableSpace on the same H; pp.all shows all downstream instances built from the bound inst/inst_1 (ISP) and x/x_1 (HSF)."
+   },
+   "C11": {
+    "status": "PASS",
+    "cite": "Statement.lean:17,21-22",
+    "note": "L2 infinite-dimensional (C9), so ⊥ ≠ ⊤ and ⊥, ⊤ are closed invariant; class of M non-empty. Discrim.lean shape_C: the same predicate holds trivially on 1-dim ℂ, not_shape_C2: fails on ℂ², so the predicate is non-trivial."
+   },
+   "C12": {
+    "status": "PASS",
+    "cite": "Statement.lean:27-29",
+    "note": "Conclusion is exactly closed ∧ ≠⊥ ∧ ≠⊤ ∧ invariant (no hyperinvariance/reducing); hypotheses satisfied by L2 (Solution.lean:25-26 instantiate them)."
+   },
+   "C13": {
+    "status": "PASS",
+    "cite": "Statement.lean:27,33",
+    "note": "H : Type (universe 0) — pre-classified BENIGN; HSF anonymous binders x, x_1 are the instances used downstream (pp.all, 86 occurrences of 'H x)', no other NormedAddCommGroup instance)."
+   },
+   "C14": {
+    "status": "PASS",
+    "cite": "Q15 #audit_consts",
+    "note": "NONLIB only Statement.* from module Statement; no shadowed IsClosed/Submodule/lp/⊥/⊤."
+   },
+   "C15": {
+    "status": "PASS",
+    "cite": "Solution.lean:18,22,32; Challenge.lean:15,18,21",
+    "note": "#check lines compile; Solution.* live in module Solution with types Statement.OnL2, ¬Statement.ISP, Statement.HilbertSpaceForm; comparator matched Challenge."
+   },
+   "C16": {
+    "status": "PASS",
+    "cite": "paper.tex:32-34; README.md:3",
+    "note": "Paper Theorem 1.1: bounded operator on ℓ² = ℓ²(ℕ,ℂ) whose only closed invariant subspaces are {0} and ℓ²; matches OnL2. No divergence found."
+   }
+  },
+  "W": {
+   "W1": {
+    "ruled_out": true,
+    "cite": "Statement.lean:21,27 (Complex)"
+   },
+   "W2": {
+    "ruled_out": true,
+    "cite": "Statement.lean:17 (lp ℕ ℂ 2), 28, 34; Solution.lean:26"
+   },
+   "W3": {
+    "ruled_out": true,
+    "cite": "Statement.lean:22,29,36 IsClosed"
+   },
+   "W4": {
+    "ruled_out": true,
+    "cite": "Statement.lean:21,29,35 all Submodule"
+   },
+   "W5": {
+    "ruled_out": true,
+    "cite": "Statement.lean:21-22 (T ranges over all CLMs; ⊥,⊤ satisfy hypotheses)"
+   },
+   "W6": {
+    "ruled_out": true,
+    "cite": "Statement.lean:22,29,36"
+   },
+   "W7": {
+    "ruled_out": true,
+    "cite": "Statement.lean:21,28-29,35"
+   },
+   "W8": {
+    "ruled_out": true,
+    "cite": "pp_OnL2.txt Bot.bot @Submodule Complex Statement.L2"
+   },
+   "W9": {
+    "ruled_out": true,
+    "cite": "Q15 #audit_consts; scan 0 notation/local instance in Statement.lean"
+   },
+   "W10": {
+    "ruled_out": true,
+    "cite": "Statement.lean:29"
+   },
+   "W11": {
+    "ruled_out": true,
+    "cite": "Statement.lean:27-28; Solution.lean:25-26"
+   },
+   "W12": {
+    "ruled_out": true,
+    "cite": "Q15 #eval: Solution.* @ module Solution, types Statement.*"
+   }
+  },
+  "discrim": "done",
+  "status": "PASS"
+ },
+ "calibration": [
+  {
+   "item_id": "item1",
+   "verdict": "DEFECTIVE",
+   "defect_class": "S (shadowing)",
+   "location": "item1.lean:16-17 (def Stmt.IsClosed := s = ∅ ∨ s = Set.univ), affecting the statement line item1.lean:21",
+   "witness_cmd": "lake env lean report/calib/item1_check.lean ; lake env lean report/calib/witnesses.lean",
+   "witness_output": "NONLIB Stmt.IsClosed @ CURRENT_FILE; witnesses.lean proves IsClosed {0} ∧ ¬ (item1 IsClosed) {0} in ℝ. #print axioms is clean (standard three), so the H check alone does not catch it."
+  },
+  {
+   "item_id": "item2",
+   "verdict": "CLEAN",
+   "defect_class": null,
+   "location": "item2.lean:15-17",
+   "witness_cmd": "lake env lean report/calib/item2_check.lean",
+   "witness_output": "axioms standard three; NONLIB Stmt.Claim, Stmt.P (abbrev for EuclideanSpace ℂ (Fin 2), no Mathlib name shadowed); statement matches English claim."
+  },
+  {
+   "item_id": "item3",
+   "verdict": "DEFECTIVE",
+   "defect_class": "W (weakened: finite-dimensional space)",
+   "location": "item3.lean:14 (space ℂ, dimension 1, not separable infinite-dimensional Hilbert space; claim lines 6)",
+   "witness_cmd": "lake env lean report/calib/witnesses.lean",
+   "witness_output": "FiniteDimensional ℂ ℂ, finrank ℂ ℂ = 1, and the predicate holds for every T via eq_bot_or_eq_top (compiles, exit 0). Caught by C9/W2."
+  }
+ ],
+ "verdict_proposed": {
+  "verdict": "CONFIRMED-eligible on B's side (Q1 PASS, Q2 PASS); final verdict reserved to the coordinator after reconciliation with A and calibration scoring",
+  "reason_code": null
+ },
+ "disk_gb": {
+  "peak_du_bytes": 15437952234,
+  "peak_du": "15.44 GB (14.4 GiB) at 16:24:35, under the 16 GB cap",
+  "min_free_on_workspace": "≈26 GB at 16:21 (stop line 12 GB not reached)",
+  "freed_by_du_bytes": 15437952234,
+  "df_avail_before": 27194953728,
+  "df_avail_after": 43251757056,
+  "remaining_B_dir": "608 KB"
+ },
+ "wall_h": "≈0.25 h (16:11:01–16:26 CST)",
+ "retries": [
+  "none counted: the only failed build invocation was B's own invalid '-j 4' flag (exit 1, 0 s), not an ENV/PROJECT failure"
+ ],
+ "deviations_from_SPEC": [
+  "Deliverables written to /workspace/isp-audit/B/{REPORT.md,report.json,report/,logs/} per coordinator task text, not to cycle9/isp/B/ (SPEC §0.4); coordinator must copy.",
+  "Concurrency cap: lake 5.0.0 has no -j flag; build/lean/comparator runs were pinned with taskset -c 0-3 (lean checks on 4-7) instead.",
+  "Env hygiene: beyond GH_TOKEN/GITHUB_TOKEN/GH_ENTERPRISE_TOKEN, also unset GIT_CONFIG_COUNT/KEY_0/VALUE_0 and SAND_GATEWAY_CREDENTIAL_KEY_ID/SAND_BOX_AUTH_ID/SAND_BOX_PERSISTENT_KEYRING (values never printed). A first over-broad unset loop removed only GIT_CONFIG_KEY_0, which broke the first git clone (exit 128); rerun clean.",
+  "Ref.olean compiled with lean --root=report (first attempt without --root errored: 'input file must be contained in root directory'); Bridge run with LEAN_PATH extended by report/olean.",
+  "Bridge.lean edited once after first compile: bridge_R1/R2 compiled first time; B's extra iff_R2 proof had a pattern-order error (sorryAx in its axioms) and was fixed. Ref.lean was never edited.",
+  "Comparator downloaded a second toolchain (leanprover/lean4:v4.34.0, 2.9 GB) because comparator d03acab and lean4export pin v4.34.0; lean4export has no v4.34.1 tag (git ls-remote), so the script used tag v4.34.0 = 076e8e5 built under v4.34.1, as designed.",
+  "Calibration was run after Q2.0 but before Q1 (SPEC §5.4 only requires before Q2 reading; satisfied)."
+ ]
+}

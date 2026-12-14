@@ -1,0 +1,75 @@
++ source /workspace/isp-audit/A/env.sh
+++ export X=A
+++ X=A
+++ export ROOT=/workspace/isp-audit/A ELAN_HOME=/workspace/isp-audit/A/elan XDG_CACHE_HOME=/workspace/isp-audit/A/xdg-cache TOOLS_DIR=/workspace/isp-audit/A/tools
+++ ROOT=/workspace/isp-audit/A
+++ ELAN_HOME=/workspace/isp-audit/A/elan
+++ XDG_CACHE_HOME=/workspace/isp-audit/A/xdg-cache
+++ TOOLS_DIR=/workspace/isp-audit/A/tools
+++ export PATH=/workspace/isp-audit/A/elan/bin:/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games
+++ PATH=/workspace/isp-audit/A/elan/bin:/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games
+++ mkdir -p /workspace/isp-audit/A/home /workspace/isp-audit/A/logs
+++ export HOME=/workspace/isp-audit/A/home
+++ HOME=/workspace/isp-audit/A/home
++++ env
++++ cut -d= -f1
++++ grep -E '(TOKEN|API_KEY|APIKEY|SECRET|PASSWORD|_KEY)$'
+++ unset GH_TOKEN GITHUB_TOKEN GH_ENTERPRISE_TOKEN
++ cd /workspace/isp-audit/A
+++ date
++ echo 'start Mon Dec 14 16:11:37 CST 2026'
+start Mon Dec 14 16:11:37 CST 2026
++ env
++ cut -d= -f1
++ grep -iE 'token|key|secret'
+SAND_GATEWAY_CREDENTIAL_KEY_ID
+SAND_BOX_PERSISTENT_KEYRING
+GIT_CONFIG_KEY_0
++ curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
++ sha256sum elan-init.sh
+4e745b036b1b79a11c88efd607032cf10bf81ed51eada7a8428078975cb26727  elan-init.sh
++ bash elan-init.sh -y --no-modify-path --default-toolchain none
+info: downloading installer
+warning: $HOME differs from euid-obtained home directory: you may be using sudo
++ elan --version
+elan 4.5.0 (36ddaff58 2026-11-30)
++ git clone https://github.com/anthropics/formal-math.git
+Cloning into 'formal-math'...
++ cd formal-math
++ git checkout --detach 6bb031d7ecd6f25331359cd20e5d4333f389da9b
+HEAD is now at 6bb031d Merge pull request #72 from anthropics/isp-hilbert-spaces
++ git rev-parse HEAD
+6bb031d7ecd6f25331359cd20e5d4333f389da9b
++ git status --porcelain
++ echo porcelain-end
+porcelain-end
++ git fetch -q origin main
+++ git rev-parse origin/main
++ echo 'origin/main HEAD: 6bb031d7ecd6f25331359cd20e5d4333f389da9b'
+origin/main HEAD: 6bb031d7ecd6f25331359cd20e5d4333f389da9b
++ cd isp-hilbert-spaces
++ lean --version
+info: downloading https://releases.lean-lang.org/lean4/v4.34.1/lean-4.34.1-linux.tar.zst
+info: installing /workspace/isp-audit/A/elan/toolchains/leanprover--lean4---v4.34.1
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
++ lake --version
+Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
+++ lean --print-prefix
++ sha256sum /workspace/isp-audit/A/elan/toolchains/leanprover--lean4---v4.34.1/bin/lean
+e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550  /workspace/isp-audit/A/elan/toolchains/leanprover--lean4---v4.34.1/bin/lean
++ git ls-files . ../.github
++ xargs sha256sum
++ sha256sum /workspace/isp-audit/A/target_files.sha256
+ac36f74664e69e0199b6b8f80ad61af4036d43aba8dba5a63cce95def4821863  /workspace/isp-audit/A/target_files.sha256
++ wc -l /workspace/isp-audit/A/target_files.sha256
+34 /workspace/isp-audit/A/target_files.sha256
++ SECONDS=0
++ lake exe cache get
++ echo 'exit=0 cache_s=85'
+exit=0 cache_s=85
+++ date
++ echo 'end Mon Dec 14 16:13:18 CST 2026'
+end Mon Dec 14 16:13:18 CST 2026
++ df -h /workspace
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdb        125G   86G   33G  73% /workspace

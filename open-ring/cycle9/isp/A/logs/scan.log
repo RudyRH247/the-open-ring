@@ -1,0 +1,67 @@
+PATTERN [sorry] count=4
+   Challenge.lean:8:/-! What is claimed: the theorems of Solution.lean, with sorry in place of their proofs, for the tool Comparator.
+   Challenge.lean:16:  sorry
+   Challenge.lean:19:  sorry
+   Challenge.lean:22:  sorry
+PATTERN [admit] count=0
+PATTERN [native_decide] count=0
+PATTERN [decide := true] count=0
+PATTERN [implemented_by] count=0
+PATTERN [extern] count=0
+PATTERN [^\s*(private\s+|protected\s+)?axiom\b] count=0
+PATTERN [unsafe] count=0
+PATTERN [partial def] count=0
+PATTERN [opaque] count=0
+PATTERN [set_option] count=0
+PATTERN [debug\.] count=0
+PATTERN [skipKernelTC] count=0
+PATTERN [maxRecDepth] count=0
+PATTERN [maxHeartbeats] count=0
+PATTERN [#eval] count=0
+PATTERN [run_cmd] count=0
+PATTERN [run_tac] count=0
+PATTERN [run_elab] count=0
+PATTERN [initialize] count=0
+PATTERN [builtin_initialize] count=0
+PATTERN [elab\b] count=0
+PATTERN [macro\b] count=0
+PATTERN [syntax\b] count=0
+PATTERN [macro_rules] count=0
+PATTERN [notation] count=0
+PATTERN [infix] count=0
+PATTERN [prefix] count=0
+PATTERN [postfix] count=0
+PATTERN [local instance] count=0
+PATTERN [scoped instance] count=0
+PATTERN [instance\b] count=3
+   Minimal/Construction.lean:54:attribute [instance] Level.nacg Level.ips Level.fd
+   Minimal/Tower.lean:111:attribute [instance] Tower.nacg Tower.ips Tower.fd
+   Minimal/Tower.lean:117:instance (n : ℕ) : CompleteSpace (𝔗.K n) := FiniteDimensional.complete ℂ _
+PATTERN [attribute \[] count=2
+   Minimal/Construction.lean:54:attribute [instance] Level.nacg Level.ips Level.fd
+   Minimal/Tower.lean:111:attribute [instance] Tower.nacg Tower.ips Tower.fd
+PATTERN [@\[reducible] count=0
+PATTERN [@\[irreducible] count=0
+PATTERN [ofReduceBool] count=0
+PATTERN [trustCompiler] count=0
+PATTERN [addDecl] count=0
+PATTERN [Environment] count=0
+PATTERN [Lean\.Elab] count=0
+PATTERN [import Lean] count=0
+PATTERN [#print] count=5
+   Minimal/Main.lean:80:#print axioms IspMinimal.exists_no_invariant_subspace
+   Minimal/Main.lean:81:#print axioms IspMinimal.theorem
+   scripts/PrintAxioms.lean:8:#print axioms Solution.onL2
+   scripts/PrintAxioms.lean:9:#print axioms Solution.not_ISP
+   scripts/PrintAxioms.lean:10:#print axioms Solution.hilbert_space_form
+== lakefile/manifest checks
+none of moreLeanArgs/moreServerArgs/weakLeanArgs/precompileModules/-D
+4: [{"url": "https://github.com/leanprover-community/mathlib4",
+14:  {"url": "https://github.com/leanprover-community/plausible",
+24:  {"url": "https://github.com/leanprover-community/LeanSearchClient",
+34:  {"url": "https://github.com/leanprover-community/import-graph",
+44:  {"url": "https://github.com/leanprover-community/ProofWidgets4",
+54:  {"url": "https://github.com/leanprover-community/aesop",
+64:  {"url": "https://github.com/leanprover-community/quote4",
+74:  {"url": "https://github.com/leanprover-community/batteries",
+84:  {"url": "https://github.com/leanprover/lean4-cli",
