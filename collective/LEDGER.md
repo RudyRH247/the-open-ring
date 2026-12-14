@@ -1157,3 +1157,52 @@ verification record.
 - **trust_level:** L1 (self-audit correction). **status:** checked.
 - **prev_hash:** `00d00d53716af17047672dc6cea9a92270095d6f1cb726e23c8fc70eb1684c6e`
 - **entry_hash:** `f1706a63500bc8ef836e9a106230cbe46481785d87050c0f01a1790329fa6665`
+
+## VL-20261214-0042 — result (Public Proof Board wave 1: Brocard interval extension)
+- **statement:** The equation n! + 1 = m^2 has no solution for n in
+  [10^15+10001, 10^15+60000]. Each of the 50,000 values is excluded by a
+  prime witness p (n < p <= n+929) with Legendre symbol (n!+1 | p) = -1.
+  With the prior Ring certificate for [10^15+1, 10^15+10000] and the
+  published search to 10^15, the certified no-solution range is
+  contiguous to 10^15+60000. Brocard's problem itself remains open;
+  known solutions remain n = 4, 5, 7.
+- **method:** preregistered in proof_board/PREREGISTRATION.md before
+  solving. Two blind independent implementations agreed exactly:
+  A (segmented sieve + Miller-Rabin witness search, certificate
+  proof_board/brocard_cert_a.csv, SHA-256
+  2b9eaaebd487f425434289cc304c53b7caa4ace923ebdadbc5076e5a22a9e2a3)
+  and B (independent segmented-sieve search resolving all 50,000,
+  max gap 929, plus row-by-row certificate verification).
+- **verification:** python3 proof_board/verify_all.py (stdlib, ~20s
+  for all three wave-1 results).
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `f1706a63500bc8ef836e9a106230cbe46481785d87050c0f01a1790329fa6665`
+- **entry_hash:** `4da8e3b8070082d9f59e013f3a30e74e8996d1c6fc618aaa67c18213c6db34eb`
+
+## VL-20261214-0043 — result (Public Proof Board wave 1: W(2,4) = 35 independent verification)
+- **statement:** Every red/blue colouring of {1..35} contains a
+  monochromatic 4-term arithmetic progression, and the colouring
+  RRBRRRBBBRBRRBRRRBBBRBRRBRRRBBBRBB of {1..34} contains none.
+  Hence W(2,4) = 35, independently reproducing the known value
+  (Chvatal 1970) — verification, not a new discovery.
+- **method:** preregistered; two blind implementations agreed exactly:
+  A (DFS + unit propagation, 201 nodes UNSAT at 35) and B (DPLL SAT
+  encoding, 433 nodes UNSAT at 35); both found the same 34-colouring.
+- **verification:** python3 proof_board/verify_all.py.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `4da8e3b8070082d9f59e013f3a30e74e8996d1c6fc618aaa67c18213c6db34eb`
+- **entry_hash:** `6899c8a685693743e1607f0448ecfb9ee0460df17c0e2787e1aa08220ad56620`
+
+## VL-20261214-0044 — result (Public Proof Board wave 1: Schur S(4) = 44 independent verification)
+- **statement:** {1..44} can be 4-coloured with no monochromatic
+  x+y=z (colouring A: ABACACBBDDDDCDADABACBCCBCABADCDCBDDDBBCACABA;
+  colouring B: 01102232011030112320333302321203011020220110), and
+  {1..45} cannot. Hence S(4) = 44, independently reproducing the
+  known value (Baumert) — verification, not a new discovery.
+- **method:** preregistered; two blind implementations agreed exactly:
+  A (sequential bitmask backtracking, 35,270,401 nodes UNSAT at 45)
+  and B (domain propagation + MRV, 230,815 nodes UNSAT at 45).
+- **verification:** python3 proof_board/verify_all.py.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `6899c8a685693743e1607f0448ecfb9ee0460df17c0e2787e1aa08220ad56620`
+- **entry_hash:** `aa52d4c31ffa1b4897d69b6a9526909a410daaa40596481206533f43d42ccda2`

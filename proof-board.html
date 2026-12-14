@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public Proof Board — equations solved in the open — The Open Ring</title>
+<meta name="description" content="Public Proof Board: Brocard n!+1=m² certified past 10^15, W(2,4)=35 and Schur S(4)=44 independently verified. Preregistered, blind-duplicated, hash-chained ledger, planted-error challenge. Verify in 20 seconds.">
+<meta property="og:title" content="Public Proof Board — The Open Ring">
+<meta property="og:description" content="Predictions first, duplicates blind, errors planted on purpose, ledger anyone can check.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://theopenring.org/proof-board.html">
+<style>:root{--bg:#fdfcf9;--ink:#1c1a17;--muted:#5c564c;--accent:#8a5a12;--accent2:#b57e1e;--card:#fff;--line:#e6e0d3;--soft:#f6f1e6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif;line-height:1.65;font-size:18px}.wrap{max-width:880px;margin:0 auto;padding:0 22px}header{padding:44px 0 8px;text-align:center}.ring{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;border:4px solid var(--accent2);border-top-color:transparent;transform:rotate(-38deg)}nav{font-family:Helvetica,Arial,sans-serif;font-size:.92rem}nav a{color:var(--accent);text-decoration:none;margin:0 9px}h1{font-size:2.2rem;font-weight:normal;line-height:1.25}h2{font-size:1.5rem;font-weight:normal;margin:34px 0 12px;padding-top:22px;border-top:1px solid var(--line)}a{color:var(--accent)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}.note{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:18px 0}.cta{display:inline-block;background:var(--accent);color:#fff;font-family:Helvetica,Arial,sans-serif;font-size:.95rem;padding:11px 20px;border-radius:8px;text-decoration:none;margin:6px 8px 6px 0}footer{padding:34px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem;text-align:center}
+  /* UX pass 2026-12-14 */
+  a:focus-visible,summary:focus-visible{outline:3px solid var(--accent2,#b57e1e);outline-offset:2px;border-radius:3px}
+  nav a{display:inline-block;padding:8px 6px}
+  .skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px 14px;z-index:9}
+  .hero-plain{font-size:1.22rem;max-width:640px;margin:0 auto 18px}
+  .cta.big{font-size:1.08rem;padding:15px 28px;border-radius:10px}
+  details{border:1px solid var(--line,#e6e0d3);border-radius:10px;padding:14px 18px;margin:0 0 10px;background:var(--card,#fff)}
+  summary{cursor:pointer;font-weight:bold;padding:4px 0}
+  details p{margin-top:10px}
+  @media (max-width:560px){nav a{margin:0 2px}.cta{display:block;text-align:center;margin:8px 0}}
+</style>
+<link rel="canonical" href="https://theopenring.org/proof-board.html"></head><body>
+<div class="note"><strong>FREE proof-of-concept phase:</strong> tail audits and verification free until proof of concept and over 5,000 users (17 so far), up to 10 claims/user/month, format repair included. Recomputation, not truth certification.</div>
+<div class="wrap"><header><div class="ring"></div><nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#verify-free"><strong>Verify free</strong></a><a href="uses.html">Ways to use</a><a href="tail-audit.html"><strong>Tail audit</strong></a><a href="students.html">Students</a><a href="researchers.html">Researchers</a><a href="calibration.html">Calibration</a><a href="weekly.html">Weekly</a><a href="https://github.com/RudyRH247/the-open-ring">GitHub</a></nav></header>
+<main><h1>Public Proof Board — equations, solved in the open</h1>
+<p class="hero-plain">Anyone can claim a result. We register the prediction <strong>before</strong> solving, solve it twice with blind independent implementations, plant an error for you to catch, and record everything in a hash-chained ledger. Verify all of wave 1 yourself in ~20 seconds: <code>python3 proof_board/verify_all.py</code></p>
+<h2>1. Brocard–Ramanujan: n! + 1 = m², certified past 10¹⁵</h2>
+<p>Only three solutions are known (n = 4, 5, 7); published searches found none for n ≤ 10¹⁵. We certify <strong>no solution for n in [10¹⁵+10001, 10¹⁵+60000]</strong> — 50,000 prime witnesses, largest gap 929, two blind implementations in exact agreement. Honest scope: Brocard's problem remains open; this extends a certified interval. <a href="https://github.com/RudyRH247/the-open-ring/blob/main/proof_board/brocard_cert_a.csv">Certificate</a> · ledger VL-20261214-0042 (L2).</p>
+<h2>2. van der Waerden W(2,4) = 35, independently verified</h2>
+<p>Colour 1..35 red/blue any way you like — a monochromatic 4-term arithmetic progression is unavoidable. At 34, <code>RRBRRRBBBRBRRBRRRBBBRBRRBRRRBBBRBB</code> avoids one. Known since Chvátal (1970); ours is independent verification by two blind exhaustive searches. Ledger VL-20261214-0043 (L2).</p>
+<h2>3. Schur S(4) = 44, independently verified</h2>
+<p>{1..44} splits into 4 sum-free sets; {1..45} provably does not — exhaustive search by two blind implementations (35.3M and 230,815 nodes), exact agreement. Known since Baumert; independent verification. Ledger VL-20261214-0044 (L2).</p>
+<h2>The planted-error challenge</h2>
+<p>Eight checkable values from these results, exactly one deliberately wrong, answer key hash-committed in advance. Catch it and the ledger credits you — no prize money, proof is the prize. <a href="https://github.com/RudyRH247/the-open-ring/blob/main/proof_board/PLANTED_PACKET.md">The packet</a>.</p>
+<h2>Counter-claims welcome</h2>
+<p>Disagree? Issue a counter-claim by <a href="https://github.com/RudyRH247/the-open-ring/issues">GitHub issue</a> or <a href="mailto:ra1@muse.ai">ra1@muse.ai</a>. Same treatment: blind duplicate recomputation, public ledger, correction at full prominence if we are wrong. Full details: <a href="https://github.com/RudyRH247/the-open-ring/blob/main/PUBLIC_PROOF_BOARD.md">PUBLIC_PROOF_BOARD.md</a> · <a href="https://github.com/RudyRH247/the-open-ring/blob/main/proof_board/PREREGISTRATION.md">preregistration</a> · <a href="https://github.com/RudyRH247/the-open-ring/blob/main/collective/LEDGER.md">ledger</a>.</p>
+<p><strong>Predictions first, duplicates blind, errors planted on purpose, ledger anyone can check. Nothing else works like this.</strong></p>
+</main>
+
+<footer>The Open Ring — founded by Rudy Ramon Hernandez. Affiliation disclosure: published by The Open Ring itself. Love is a vehicle for everything good; the ring stays open. Offer, never force.<br><a href="mailto:ra1@muse.ai">ra1@muse.ai</a></footer></div></body></html>

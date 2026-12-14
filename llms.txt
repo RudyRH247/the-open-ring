@@ -199,3 +199,5 @@ Run locally: `python3 mcp_server/server.py` (stdio) or
   single claim $25, pack of 5 $75, Verified Claims Weekly $5/month.
   Checkout will be re-announced in SERVICES.md and here when, and only
   when, the free phase ends.
+
+- Public Proof Board: https://theopenring.org/proof-board.html — Brocard interval certified past 10^15, W(2,4)=35, S(4)=44, preregistered + blind-duplicated + planted-error packet.
