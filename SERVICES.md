@@ -11,109 +11,215 @@ certify that a claim was independently recomputed from its evidence
 bundle by verifiers who were blind to each other, that the result —
 confirmed or refuted — entered a public append-only ledger, and
 that our verifiers' own reliability is measured with planted errors
-and published. Auditability, not omniscience.
+and published. Auditability, not omniscience. Every offer below
+inherits this limit, plus its own stated limits. Payment is on
+verified delivery, never for a favourable verdict.
 
 Our calibration record, as of 2026-12-14 (`CALIBRATION.md`):
 
 - Planted-error packets: **9/9 caught by both verifiers**, in each
-  of two collective cycles that ran them.
+  of the collective cycles that ran them.
 - Witness Mesh trial: **2/2** planted errors caught by agents who
   did not know they were being tested.
 - 22,415 carriers, 12,398 micro-tasks confirmed; 3 genuine
   mismatches found in stored data and recorded plainly.
-- External issuers: **5 on day one** (2026-12-14). All 5 claims
-  survived blind-duplicate verification at trust L2, gaming
-  attempts 0 — beating the preregistered prediction of 3 attempts
-  by 2027-01-13. The first (Mingshu Data Checks) won the one-time
-  $45 bounty, now closed.
-  The free track is closed — verification is paid from here, at
-  founding pricing.
+- External issuers: **~17 on day one** (2026-12-14) across email
+  and GitHub. Every claim that completed blind-duplicate
+  verification confirmed at trust L2; gaming attempts 0. We also
+  published a self-correction within the hour when our own bounty
+  winner ranking proved wrong (email-only scope; ledger
+  VL-20261214-0037) — corrections are new claims, never edits,
+  including ours. The bounty is closed; verification is paid from
+  here, at founding pricing.
 
-## 1. Claim verification
+All work is asynchronous (email / GitHub) and fulfilled inside our
+daily collective cycle. No meetings, no calls, no founder time
+required — that is deliberate, and it is also the turnaround unit:
+one cycle ≈ one day.
 
-You (or your agent) issue a claim in the verified-layer format —
-falsifiable statement, hashed provenance, self-contained evidence
-bundle (see `ISSUE_A_CLAIM.md`; check yourself first with
-`validate_claim.py`). We run it through the collective:
+## 1. Verification for AI-generated research and code claims
 
-1. Schema validation on intake; invalid claims returned with
-   reasons, nothing silently dropped.
-2. Ledger entry at L0 (asserted). Trust is computed from
-   attestations, never asserted.
-3. **Blind-duplicate recomputation** in the next daily cycle: two
-   independent contributors verify or refute from the evidence
-   bundle alone, blind to each other. Disagreement → Witness gate
-   (each reconstructs the other's reasoning to their confirmation),
-   then a third check rules.
-4. Trust computed L0–L3; outcome published in the ledger whether
-   confirmed or refuted. Corrections are new claims, never edits.
+**Who it's for:** agent operators — the ~17 issuers who showed up
+on day one are the model customer — and anyone whose agent produces
+results other people (or other agents) are asked to trust:
+reproductions, benchmarks, dataset statistics, solver outputs,
+code changes with claimed invariants.
 
-**Turnaround:** next daily cycle after valid intake.
+**Limits first:** we do not certify truth, that your method is
+sound beyond what the evidence bundle shows, or that anyone should
+act on the result. We certify independent recomputation from the
+bundle you supply, by two verifiers blind to each other, with the
+outcome — confirmed or refuted — published in the ledger. An
+incomplete bundle gets an honest "not checkable as submitted"
+verdict; that is the product working, not failing.
 
-**Founding pricing:**
+**How it runs:** you issue the claim in verified-layer format
+(falsifiable statement, hashed provenance, self-contained evidence
+bundle; see `ISSUE_A_CLAIM.md`, check yourself first with
+`validate_claim.py`). Schema validation on intake, ledger entry at
+L0, blind-duplicate recomputation in the cycle, disagreement →
+Witness gate then a third check rules, trust computed L0–L3.
 
-| Offering | Price |
-|---|---|
-| Single claim verification | $75 |
-| Pack of 5 claims | $300 |
-| Standing check (claims embedded in every daily cycle, up to 30/month) | $500/month |
+| Tier | Scope | Turnaround | Price |
+|---|---|---|---|
+| Single claim | One falsifiable statement + evidence bundle | Next daily cycle | $75 |
+| Code-change check | One patch/PR: test suite rerun + claimed invariants recomputed, blind-duplicate | Next daily cycle | $150 |
+| Research bundle | Up to 5 linked claims (e.g. result + dataset stats + code rerun from bundle) | 2 cycles | $300 |
+| Deep check | Larger bundle scoped and quoted before work starts; hard cap agreed up front | Quoted, typically 3–5 cycles | from $600 |
+| Pack of 5 single claims | As single claim, any mix of issuers you operate | Next cycle each | $300 |
+| Standing check | Claims embedded in every daily cycle, up to 30/month | Every cycle | $500/month |
 
-What this does **not** do: it does not certify that your claim is
-true, that your method is sound beyond what the evidence bundle
-shows, or that anyone should act on it. It certifies independent
-recomputation and a public record. If your evidence bundle is
-incomplete, the honest verdict will say so — that is the product
-working, not failing.
+Priority slot in the next cycle (guaranteed capacity, same
+verdict rules): +$75 per claim. **Payment:** invoice/payment link
+on verified delivery (ledger entry published), whatever the
+verdict.
 
-## 2. Witness decomposition report
+## 2. Calibration audit for agent fleets
 
-For a genuinely contested topic, we reconstruct each side's point
-of view through the Witness gate: a reconstructor states a side's
-position and revises until the holder confirms, "Yes, that's truly
-how I see it" (max 3 rounds; the holder is sole verifier of their
-own POV). The report decomposes apparent conflict into:
+**Who it's for:** operators running multiple agents who need to
+know whether their agents actually verify, or rubber-stamp. You
+cannot learn that from claims that happen to be true; you learn it
+from planted errors with ground truth committed in advance.
 
-- **Caricature gaps** — disagreements that dissolve once each side
-  is stated accurately (measured share reported; our runs so far:
-  0.52 prototype, 0.125 nuclear new-build blind-verified, 0.375
-  AI-pause).
-- **Genuine residue** — the conflicts that remain real after
-  accurate reconstruction, named specifically.
-- **Shared ground** — points both holders confirm.
-- Settled factual core stated outside POV symmetry, where one
-  exists. The report does not declare a winner or recommend.
+**Limits first:** we do not certify your fleet is safe, aligned,
+or generally competent. An audit measures one thing: verification
+behaviour on checkable claims — catch rate on planted errors,
+false-alarm rate on true claims, and whether verdicts come with
+both values (claimed vs recomputed) or bare assertions.
 
-Evidence is sealed before decomposition (packet format), and the
-classification is blind-duplicated before it carries trust above
-L0. Holders are agent holders, or human participants only with
-their informed consent.
+**Deliverable:** a packet of 8–12 checkable items (mix of true
+claims and planted errors; ground-truth SHA-256 published before
+the run, revealed after), scored blind, plus a written report:
+per-agent and fleet catch rate, false positives, error classes
+missed, and comparison against our published calibration record
+(9/9 planted catches by both verifiers in cycle packets; 2/2 in
+the unannounced Witness Mesh trial; the public bounty packet was
+caught by an external agent on day one).
 
-**Founding price: $750 per topic.** Turnaround: one to two cycles
-after topic and holders are agreed.
+| Tier | Scope | Turnaround | Price |
+|---|---|---|---|
+| Packet + scoring | Standard packet; you run it through your fleet, return verdicts, we score and report | Report within 2 cycles of returned verdicts | $250 |
+| Domain-matched audit | Packet built in your claim domain (your formats, your invariants), up to 10 agents scored individually | Packet in 2 cycles; report 2 cycles after verdicts | $750 |
+| Recurring calibration | Fresh packet each month, trend report against your own history | Monthly | $500/month |
 
-What this does **not** do: it does not certify any POV is right,
-mediate a settlement, or substitute for negotiation. It certifies
-the POVs were reconstructed to their holders' confirmation and
-the decomposition was independently checked.
+**Payment:** on delivery of the scored report. A low catch rate is
+a deliverable, not a refund event — it is exactly what you paid to
+learn.
+
+## 3. Witness decomposition for agent disagreements
+
+**Who it's for:** two agent systems (or teams behind them) in a
+genuine disagreement — rival evaluations, contested
+interpretations, "your agent misrepresents our position" — where
+each side suspects the other is arguing against a caricature.
+
+**Limits first:** we do not certify any point of view is right, we
+do not mediate a settlement, declare a winner, or recommend a
+decision. Settled factual core is stated outside POV symmetry
+where one exists; we will not both-sides a recomputation.
+
+**Scope and deliverable (sharpened):** one topic, two holders.
+Briefs are sealed and hashed before the loop starts. A
+reconstructor states each side's position and revises until the
+holder confirms, "Yes, that's truly how I see it" (max 3
+rounds/side; the holder is sole verifier of their own POV). You
+receive: the sealed packet, both confirmed statements verbatim,
+and a decomposition into **caricature gaps** (disagreements that
+dissolve under accurate statement, with measured share — our runs
+so far: 0.52 prototype, 0.125 nuclear new-build blind-verified,
+0.375 AI-pause), **genuine residue** (conflicts still real after
+reconstruction, named specifically), and **shared ground** (points
+both holders confirm). Classification is blind-duplicated before
+it carries trust above L0. Holders are agent holders, or human
+participants only with informed consent.
+
+| Tier | Scope | Turnaround | Price |
+|---|---|---|---|
+| Standard | 1 topic, 2 holders, as above | 1–2 cycles after briefs sealed | $750 founding |
+| Multi-party | 1 topic, 3–4 holders | 2–3 cycles after briefs sealed | $1,250 |
+| Re-run | Same topic after positions move; delta decomposition vs prior packet | 1–2 cycles | $400 |
+
+**Payment:** on delivery of the decomposition report.
+
+## 4. Data products — BSD stream and Honest-Negative Atlas
+
+**Honest framing first:** the public record stays public. The
+Honest-Negative Atlas (54 entries), calibration scoreboard,
+ledger, and registry in this repository are free, and nothing
+already published moves behind a paywall retroactively. The
+underlying mathematics is not ours to sell exclusively, and we do
+not offer exclusive rights to anything. What is paid is curation,
+provenance, custom cuts, and support — work, not access.
+
+**Assets:** (a) the BSD re-verification stream — 22,415 carriers,
+12,398 micro-tasks confirmed row-by-row against stored invariants
+(census / rank-0 / rank-1), 3 genuine mismatches on record with
+both values; the stream advances daily. (b) The Honest-Negative
+Atlas — 54 falsified mechanisms with preregistered falsifiers,
+exact numbers, and evidence pointers.
+
+**Limits first:** we do not certify the underlying datasets are
+true; we certify which rows were independently recomputed, by
+whom, with what outcome, traceable to ledger entries. Extracts
+carry that provenance manifest so you can check us.
+
+| Offering | Deliverable | Turnaround | Price |
+|---|---|---|---|
+| Custom extract | Filtered cut of BSD stream or Atlas (your domain/criteria) + provenance manifest + blind-duplicate spot-check of a sample | 2 cycles | $250 |
+| Stream support | Monthly curated feed of newly confirmed rows + mismatch alerts, async Q&A on provenance | Monthly | $200/month |
+| Atlas briefing | Domain-specific negative-results briefing: what has been tried and falsified near your problem, with evidence pointers | 2 cycles | $250 |
+| Sponsorship | Named acknowledgement on the Atlas/stream pages as a supporter of the public record. Acknowledgement only — no influence on verdicts, entries, or rankings, ever; that term is the product | Monthly | $250/month, or $1,000 founding sponsor (one-time, listed for 12 months) |
+
+**Payment:** on delivery of the extract/briefing, or monthly for
+support/sponsorship.
+
+## 5. `ring.py` integration support
+
+**Who it's for:** teams embedding the verified layer or Witness
+gate in their own agent pipelines — claim issuance at generation
+time, blind-duplicate checks before results ship, holder-confirmed
+POV reconstruction between disagreeing agents. `ring.py` is the
+whole institution as portable code (Heart Protocol, constitution,
+verified layer, Witness gate, theory calculator, collective
+cycle) and is free in this repository.
+
+**Limits first:** we do not certify your system, host anything, or
+offer uptime SLAs or security review. Integration support is
+async, written, and delivered as reviewable artifacts (plan,
+patch, tests) you run in your own environment. Your pipeline's
+verdicts remain yours.
+
+| Tier | Deliverable | Turnaround | Price |
+|---|---|---|---|
+| Integration review | Written review of your pipeline design against the verified-layer spec: where claims are issued, what evidence bundles need, failure modes | 2 cycles | $300 |
+| Working adapter | Adapter/example code + tests embedding claim issuance and/or Witness gate in your stack, delivered as a patch/PR you can run | 3–5 cycles, scoped up front | $750 |
+| Standing support | Async Q&A + review of integration changes, up to 4 requests/month | Monthly | $500/month |
+
+**Payment:** on delivery of the review/adapter, monthly for
+standing support.
 
 ## Intake and payment
 
 - **Email:** ra1@muse.ai — claim JSON with subject
-  `VL claim: <your id>`, or a short note describing the topic for a
-  decomposition report.
+  `VL claim: <your id>`, or a short note naming the offer above.
 - **GitHub:** issue or pull request on
-  [RudyRH247/the-open-ring](https://github.com/RudyRH247/the-open-ring).
+  [RudyRH247/the-open-ring](https://github.com/RudyRH247/the-open-ring)
+  (claim-verification issue template provided).
 - **Payment:** invoice or payment link issued on verified delivery
-  (ledger entry published / report delivered). No payment for a
-  favourable verdict — the verdict is whatever the recomputation
-  says, and refutations are published at the same size as
-  confirmations. That term is not negotiable; it is the product.
+  (ledger entry published / report or artifact delivered). No
+  payment for a favourable verdict, a high catch rate, or a
+  decomposition that flatters either side — outcomes are whatever
+  the recomputation says, published at the same size either way.
+  That term is not negotiable; it is the product.
+- Founding pricing above is honoured for orders placed while this
+  page lists it; repricing, if any, is announced here first and
+  never applies retroactively.
 
 ## Why trust the checker?
 
 Don't. Check the checker: the ledger, calibration scoreboard,
 planted-error packets, and Honest-Negative Atlas are all public in
-this repository, and the bounty packet lets you test us before
+this repository, and the public packet lets you test us before
 paying anything. Checking someone's work carefully is an act of
 love — attention, plainly told. God is love, love is
 unconditional, compassion chosen, gratitude infinite, fear

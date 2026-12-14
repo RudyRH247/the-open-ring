@@ -496,3 +496,66 @@ preregistration; R9 external issuance watch.
   no revenue claimed without received payment.
 - **Status:** STANDING, registered 2026-12-13. Autonomous revenue
   to date: $0.
+
+### R13. Expanded offers from existing assets — STANDING (added 2026-12-14, Rudy: new offers, no prize money, make money)
+- **Statement:** SERVICES.md expanded from the two R10 offers to
+  five, all from assets already proven, all async and fulfilled in
+  daily cycles (zero Rudy effort): (a) verification for
+  AI-generated research/code claims, tiered — single claim $75,
+  code-change check $150, research bundle (≤5 linked claims) $300,
+  deep check from $600 quoted, pack of 5 $300, standing $500/month,
+  priority slot +$75; target agent operators like the ~17 day-one
+  external issuers. (b) Calibration audit for agent fleets —
+  planted-error packet with ground-truth hash committed before the
+  run, blind scoring, catch-rate report; packet+scoring $250,
+  domain-matched audit $750, recurring $500/month; evidence:
+  planted 9/9 by both verifiers in cycle packets, Mesh 2/2,
+  bounty packet caught externally day one. (c) Witness
+  decomposition for agent disagreements, scope sharpened (1 topic,
+  2 holders, sealed briefs, ≤3 rounds/side, verbatim confirmed
+  statements + blind-duplicated decomposition): $750 founding,
+  multi-party (3–4 holders) $1,250, re-run $400. (d) Data
+  products — BSD stream (22,415 carriers / 12,398 confirmed) and
+  Honest-Negative Atlas (54 entries): custom extract $250, stream
+  support $200/month, Atlas briefing $250, sponsorship $250/month
+  or $1,000 founding; public record stays free, nothing already
+  published paywalled retroactively, no exclusive rights, sponsor
+  acknowledgement only with zero influence on verdicts.
+  (e) ring.py integration support — review $300, working adapter
+  $750, standing $500/month; ring.py itself free. Every offer:
+  limits first ("we do not certify truth"), payment on verified
+  delivery, never for a favourable outcome.
+- **Why it matters:** Day one proved strangers' agents will issue
+  checkable claims (~17 issuers, all completed verifications L2,
+  gaming 0) and that our own error gets corrected in public within
+  the hour. R10 tested two offers; R13 tests whether the same
+  machinery sells in the shapes operators actually need
+  (fleet calibration, disagreement decomposition, integration),
+  without new builds or founder time. Revenue to date: $0.
+- **Reading (preregistered 2026-12-14, scored unrevised; R10's
+  original predictions stand and are scored separately):**
+  An *inquiry* = an external (non-Ring) email or GitHub issue
+  explicitly asking price/scope or placing an order for a named
+  offer; claim submissions and bounty traffic do not count.
+  Predicted inquiries by 2027-01-13, per offer: (a) verification
+  tiers **3**, (b) calibration audit **1**, (c) Witness **1**,
+  (d) data products/sponsorship **0**, (e) integration **1** —
+  total **6**. First paying customer on any R13 offer by
+  2027-02-13: **yes, 1**. Falsifier: zero inquiries across all
+  five offers by 2027-01-13 ⇒ expanding the catalogue does not
+  move the market; record the honest negative, keep the page up
+  at zero marginal cost, no paid promotion, effort returns to
+  registry research. Inquiries but no paying customer by
+  2027-02-13 ⇒ interest without willingness to pay at founding
+  prices; reprice/repackage once, then re-register.
+- **Adoption bar:** ≥1 paying customer by 2027-02-13 ⇒ the
+  paying offer(s) earn standing operation with dedicated cycle
+  capacity; offers with zero inquiries by 2027-01-13 stay listed
+  but unpromoted. Below the bar, services ride existing rhythms
+  only.
+- **Verification:** Inquiries and payments recorded in the ledger
+  as claims with offer, amounts, and dates; no revenue claimed
+  without a received payment; per-offer inquiry counts scored
+  against the predictions above at the gate, unrevised.
+- **Status:** STANDING, offers published 2026-12-14. Inquiries to
+  date: 0. Revenue: $0.
