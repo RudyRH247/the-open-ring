@@ -21,3 +21,13 @@ PASS  http purchase -> 402  HTTP 402, $75.0
 
 14/14 passed
 ```
+
+## Rerun 2026-12-14 (deploy-readiness pass)
+
+`python3 smoke_test.py ../repo/collective/LEDGER.md` — **14/14 passed**,
+ledger now 45 entries (recent: VL-20261214-0038, VL-20261214-0039,
+VL-20261214-0038 — the duplicate ID is the recorded collision in
+VL-20261214-0039, preserved unedited, not a parser bug).
+`py_compile` clean on server.py / smoke_test.py / validate_claim.py.
+`mcpize.yaml` parses as valid YAML; field names still unverified
+against the live MCPize CLI (see README deploy checklist).

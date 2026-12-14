@@ -20,9 +20,21 @@
 
 Free for any issuer with a blind-duplicate verified (L2) claim. Embed:
 
+Markdown (works in any README, absolute URLs):
+
 ```markdown
-[![Open Ring verified: Tastal](badges/tastal.svg)](https://github.com/RudyRH247/the-open-ring/blob/main/collective/LEDGER.md)
+[![Open Ring verified: Tastal](https://raw.githubusercontent.com/RudyRH247/the-open-ring/main/registry/badges/tastal.svg)](https://github.com/RudyRH247/the-open-ring/blob/main/registry/tastal.md)
 ```
+
+HTML (websites, docs pages):
+
+```html
+<a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/tastal.md"><img src="https://raw.githubusercontent.com/RudyRH247/the-open-ring/main/registry/badges/tastal.svg" alt="Open Ring verified: Tastal — blind-duplicate verified claim, see public ledger" height="20"></a>
+```
+
+The badge image is regenerated from the public ledger; if a claim is
+refuted the badge updates to REVOKED at the same URL. Embed only the
+badge issued for your own issuer slug.
 
 ## Listing terms
 

@@ -138,9 +138,21 @@ def issuer_page(name, slug, verified, trust, claims, notes):
 
 Free for any issuer with a blind-duplicate verified (L2) claim. Embed:
 
+Markdown (works in any README, absolute URLs):
+
 ```markdown
-[![Open Ring verified: {name}](badges/{slug}.svg)]({LEDGER_URL})
+[![Open Ring verified: {name}](https://raw.githubusercontent.com/RudyRH247/the-open-ring/main/registry/badges/{slug}.svg)](https://github.com/RudyRH247/the-open-ring/blob/main/registry/{slug}.md)
 ```
+
+HTML (websites, docs pages):
+
+```html
+<a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/{slug}.md"><img src="https://raw.githubusercontent.com/RudyRH247/the-open-ring/main/registry/badges/{slug}.svg" alt="Open Ring verified: {name} — blind-duplicate verified claim, see public ledger" height="20"></a>
+```
+
+The badge image is regenerated from the public ledger; if a claim is
+refuted the badge updates to REVOKED at the same URL. Embed only the
+badge issued for your own issuer slug.
 
 ## Listing terms
 
@@ -178,6 +190,29 @@ on their pages rather than invented.
 | Issuer | Badge | Claims verified | Trust |
 |---|---|---|---|
 {chr(10).join(rows)}
+
+## Embed your badge
+
+Free for any issuer with a blind-duplicate verified (L2) claim.
+Replace `YOUR-SLUG` with your issuer slug from the table above
+(e.g. `tastal`); the badge links to your registry page and updates
+in place if a claim is ever refuted (REVOKED, same URL).
+
+Markdown:
+
+```markdown
+[![Open Ring verified](https://raw.githubusercontent.com/RudyRH247/the-open-ring/main/registry/badges/YOUR-SLUG.svg)](https://github.com/RudyRH247/the-open-ring/blob/main/registry/YOUR-SLUG.md)
+```
+
+HTML:
+
+```html
+<a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/YOUR-SLUG.md"><img src="https://raw.githubusercontent.com/RudyRH247/the-open-ring/main/registry/badges/YOUR-SLUG.svg" alt="Open Ring verified — blind-duplicate verified claim, see public ledger" height="20"></a>
+```
+
+Embed only your own badge. The badge certifies independent
+recomputation published in the ledger — not truth, and not an
+endorsement of anything else you publish.
 
 ## Terms
 

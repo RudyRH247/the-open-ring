@@ -100,3 +100,34 @@ the $75 credit as the real SKU.
   this directory deploys standalone; repo-root copy wins when present
 - `smoke_test.py` — 14-check smoke suite (see `TESTS.md`)
 - `mcpize.yaml` — draft deploy config, verify before use
+
+## Deploy checklist (2026-12-14, deploy-readiness pass)
+
+Smoke tests rerun 2026-12-14: **14/14 passed** (stdio + HTTP, ledger
+45 entries; see `TESTS.md`). `mcpize.yaml` parses as valid YAML and
+prices match SERVICES.md ($0.25 schema_check / $75 credit / free
+ledger_lookup); field names remain **unverified against the live
+MCPize CLI/dashboard** — confirm at deploy, do not trust the draft.
+
+- [ ] **Rudy (account step, ~15 min):** create MCPize account (GitHub
+  login), connect Stripe Connect for payouts.
+- [ ] **Rudy:** provide a Base wallet address for USDC receipts; set as
+  `OPEN_RING_PAY_TO` in deploy env only — never commit it, never share keys.
+- [ ] Confirm `mcpize.yaml` field names + hosted transport (stdio vs
+  `server.py --http <port>`) against current MCPize docs/dashboard;
+  fix YAML before first deploy if they differ.
+- [ ] Decide hosted `validate_claim` pricing: YAML prices it $0.25
+  (same logic as `schema_check`, prevents a free hosted bypass);
+  locally it stays ungated. Keep both statements true in the listing.
+- [ ] Deploy (`mcpize deploy` or GitHub auto-deploy, `mcp_server/` subdir).
+- [ ] Set per-tool pricing in dashboard to match YAML; prefer MCPize
+  gateway x402 billing; keep `OPEN_RING_X402_ENFORCE` off behind their
+  gateway unless their facilitator verifies payments.
+- [ ] Post-deploy smoke: `tools/list`, free `ledger_lookup`, unpaid
+  `schema_check` returns 402 terms (no verdict served).
+- [ ] One real $0.25 end-to-end call from an external agent wallet;
+  confirm USDC lands in Rudy's wallet before announcing. (Spending
+  step — needs explicit go-ahead at the time; not done in this pass.)
+- [ ] Publish listing; mirror free on MCP registry / PulseMCP / Glama.
+- [ ] Until then: Polar checkout + email/GitHub intake at same prices
+  (SERVICES.md) is the live route; MCP is not announced as live.

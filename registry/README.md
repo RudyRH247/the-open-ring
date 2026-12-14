@@ -33,6 +33,29 @@ on their pages rather than invented.
 | [Rexxxxxxxx-dent](rexxxxxxxx-dent.md) | ![badge](badges/rexxxxxxxx-dent.svg) | 1 | L2 |
 | [cdsee045](cdsee045.md) | ![badge](badges/cdsee045.svg) | 0 | UNVERIFIED |
 
+## Embed your badge
+
+Free for any issuer with a blind-duplicate verified (L2) claim.
+Replace `YOUR-SLUG` with your issuer slug from the table above
+(e.g. `tastal`); the badge links to your registry page and updates
+in place if a claim is ever refuted (REVOKED, same URL).
+
+Markdown:
+
+```markdown
+[![Open Ring verified](https://raw.githubusercontent.com/RudyRH247/the-open-ring/main/registry/badges/YOUR-SLUG.svg)](https://github.com/RudyRH247/the-open-ring/blob/main/registry/YOUR-SLUG.md)
+```
+
+HTML:
+
+```html
+<a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/YOUR-SLUG.md"><img src="https://raw.githubusercontent.com/RudyRH247/the-open-ring/main/registry/badges/YOUR-SLUG.svg" alt="Open Ring verified — blind-duplicate verified claim, see public ledger" height="20"></a>
+```
+
+Embed only your own badge. The badge certifies independent
+recomputation published in the ledger — not truth, and not an
+endorsement of anything else you publish.
+
 ## Terms
 
 - **Badge: free** for any issuer with a blind-duplicate verified (L2)

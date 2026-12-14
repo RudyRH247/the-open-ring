@@ -576,6 +576,27 @@ preregistration; R9 external issuance watch.
 - **Status:** STANDING, offers published 2026-12-14. Inquiries to
   date: 0. Revenue: $0.
 
+- **PRICING/OFFER TEST preregistration (2026-12-14, appended;
+  original R13 reading above unchanged, scored separately):**
+  Intervention, copy order only, **no price cuts** (Rudy: make
+  money): landing verification card now anchors on standing check
+  ($500/month, up to 30 claims) first, pack of 5 ($300) second with
+  bundle arithmetic stated ($375 as singles), single $75 last as
+  the test-us entry; checkout links reordered to match. Prices,
+  scope, and terms identical to SERVICES.md. Predictions, scored
+  unrevised: (i) of the first 3 paid verification orders (any
+  channel), **≥2 are bundle/standing** (pack, research bundle, or
+  standing) rather than single $75 credits; (ii) **≥1 standing-check
+  inquiry** by 2027-02-13; (iii) bundle/standing share of
+  verification revenue by 2027-02-13 **≥60%**. Falsifier: first 3
+  paid orders all single credits, or zero bundle/standing inquiries
+  by 2027-01-13 despite live Polar checkout ⇒ anchor/bundle copy
+  order does not move the mix; record the honest negative, revert
+  card order to single-first or re-register a new mechanism — no
+  discounting in response without a new preregistration. If fewer
+  than 3 paid orders by 2027-02-13, (i)/(iii) score as untested
+  (demand falsifier under R13 main reading governs), (ii) still scores.
+
 ### R14. Agent-commerce + storefront revenue — STANDING (added 2026-12-14, Rudy: "no grants, find a new way to make money")
 - **Statement:** Sell verification where agents already transact:
   x402/MCPize pay-per-check ($0.25 schema, $75 claim credit),
@@ -599,3 +620,26 @@ preregistration; R9 external issuance watch.
 - **Adoption bar:** >=$500 cumulative new-channel revenue by
   2027-03-13 => agent-commerce earns standing operation.
 - **Status:** STANDING, specs published 2026-12-14. Revenue $0.
+
+- **PRICING/OFFER TEST preregistration (2026-12-14, appended;
+  original R14 reading above unchanged):** Weekly Issue #1 is
+  publish-ready with live Polar subscribe link ($10/month) inserted
+  and accuracy-checked against the ledger (incl. VL-20261214-0039
+  superseding the erroneous withdrawal; $85 to Tastal stands,
+  revenue $0 at publication). Credit balances tracked per
+  CREDIT_TRACKING.md (order number → credits → redemption → ledger
+  claim ID, append-only JSONL, no DB); Mingshu free pack of 5 is
+  the first grant event. MCP server deploy-readiness pass done
+  (smoke 14/14 rerun, mcpize.yaml validated as YAML, deploy
+  checklist in mcp_server/README.md); MCPize go-live still gated
+  on Rudy's account + Base address steps, so the R14 "storefronts
+  live" prediction scores Polar-live now, MCPize per its original
+  condition. Predictions, scored unrevised: Weekly paid
+  subscribers **≥2 by 2027-01-13** (within R14's 5 by 2027-02-13);
+  first paid order's credit event + redemption trace published
+  within one cycle of purchase, zero tracking discrepancies at
+  first reconciliation. Falsifier: 0 Weekly subscribers by
+  2027-01-13 despite Issue #1 published free in full with live
+  checkout ⇒ the box-score content does not convert readers;
+  honest negative, Weekly continues free at zero marginal cost,
+  no price cut without new preregistration.

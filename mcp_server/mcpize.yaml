@@ -1,3 +1,4 @@
+# Checked 2026-12-14: parses as valid YAML, prices match SERVICES.md.
 # DRAFT — verify field names against the current mcpize CLI/dashboard
 # before deploying (written 2026-12-14 from mcpize.com/developers:
 # per-tool x402 pay-per-call pricing in YAML or dashboard, 80% author

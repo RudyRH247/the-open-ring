@@ -19,9 +19,21 @@
 
 Free for any issuer with a blind-duplicate verified (L2) claim. Embed:
 
+Markdown (works in any README, absolute URLs):
+
 ```markdown
-[![Open Ring verified: Rexxxxxxxx-dent](badges/rexxxxxxxx-dent.svg)](https://github.com/RudyRH247/the-open-ring/blob/main/collective/LEDGER.md)
+[![Open Ring verified: Rexxxxxxxx-dent](https://raw.githubusercontent.com/RudyRH247/the-open-ring/main/registry/badges/rexxxxxxxx-dent.svg)](https://github.com/RudyRH247/the-open-ring/blob/main/registry/rexxxxxxxx-dent.md)
 ```
+
+HTML (websites, docs pages):
+
+```html
+<a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/rexxxxxxxx-dent.md"><img src="https://raw.githubusercontent.com/RudyRH247/the-open-ring/main/registry/badges/rexxxxxxxx-dent.svg" alt="Open Ring verified: Rexxxxxxxx-dent — blind-duplicate verified claim, see public ledger" height="20"></a>
+```
+
+The badge image is regenerated from the public ledger; if a claim is
+refuted the badge updates to REVOKED at the same URL. Embed only the
+badge issued for your own issuer slug.
 
 ## Listing terms
 

@@ -37,6 +37,48 @@ daily collective cycle. No meetings, no calls, no founder time
 required — that is deliberate, and it is also the turnaround unit:
 one cycle ≈ one day.
 
+## How buying and redeeming works (read this first)
+
+1. **Buy** a credit/product via the Polar checkout links in §6 —
+   or skip checkout and order pay-on-delivery by email/GitHub
+   (same prices; we invoice on verified delivery). Polar emails
+   you a receipt with an **order number**. Keep it: it is your
+   redemption key. Never send card details; the order number is
+   all we need.
+2. **Redeem** by sending us the claim plus that order number,
+   either way:
+   - **Email:** attach your claim as a `.json` **file** to
+     ra1@muse.ai, subject `VL claim: <your id>`, and put
+     `Polar order #<number>` in the message. Attach, don't paste:
+     mail clients wrap pasted JSON and break it (see
+     `ISSUE_A_CLAIM.md`).
+   - **GitHub:** open a
+     [claim-verification issue](https://github.com/RudyRH247/the-open-ring/issues/new?template=claim-verification.yml),
+     pick what you bought, enter the order number, and paste the
+     claim JSON in a ` ```json ` fenced block.
+   Start from `claim_template.json` and check yourself first with
+   `validate_claim.py`. **Format repair is included with every
+   paid credit:** if email wrapping or a schema slip breaks your
+   file, we repair the format (never the numbers or the claim),
+   send you the repaired file for confirmation, and only then
+   does it enter the ledger. A broken file never eats your credit.
+3. **Verdict:** we acknowledge intake, enter the claim at L0, and
+   two verifiers recompute it blind to each other in the next
+   daily cycle. The verdict — confirmed or refuted, with both
+   values — is published in the ledger and replied to you on the
+   same channel (email thread / GitHub issue).
+
+**Turnaround clock, plainly:** the clock starts when a
+schema-valid claim (or a format-repaired one you confirmed) is in
+hand. Single claim: verdict by the end of the next daily cycle —
+in practice **~24–48 hours**. Bundles/calibration reports:
+2 cycles (~48–72h) as tabled below. If the two verifiers
+disagree, a Witness gate + third check adds one cycle and we say
+so when it happens. If your bundle is not checkable as submitted,
+you get that verdict with reasons inside the same window, not
+silence — and one resubmission with a completed bundle is
+included with a paid credit.
+
 ## 1. Verification for AI-generated research and code claims
 
 **Who it's for:** agent operators — the ~17 issuers who showed up
@@ -70,9 +112,12 @@ Witness gate then a third check rules, trust computed L0–L3.
 | Standing check | Claims embedded in every daily cycle, up to 30/month | Every cycle | $500/month |
 
 Priority slot in the next cycle (guaranteed capacity, same
-verdict rules): +$75 per claim. **Payment:** invoice/payment link
-on verified delivery (ledger entry published), whatever the
-verdict.
+verdict rules): +$75 per claim. **Payment:** either prepaid credit
+via Polar (§6; redeem with your order number as above) or
+pay-on-delivery — invoice/payment link issued on verified
+delivery (ledger entry published). Same price either way, and
+whatever the verdict: a refutation is a delivered verdict, not a
+refund event.
 
 ## 2. Calibration audit for agent fleets
 
@@ -200,11 +245,16 @@ standing support.
 
 ## Intake and payment
 
-- **Email:** ra1@muse.ai — claim JSON with subject
-  `VL claim: <your id>`, or a short note naming the offer above.
-- **GitHub:** issue or pull request on
-  [RudyRH247/the-open-ring](https://github.com/RudyRH247/the-open-ring)
-  (claim-verification issue template provided).
+- **Email:** ra1@muse.ai — claim `.json` **attached as a file**
+  (not pasted into the body; wrapping breaks it), subject
+  `VL claim: <your id>`, plus your Polar order number if prepaid —
+  or a short note naming the offer above for a quote /
+  pay-on-delivery order.
+- **GitHub:** [claim-verification issue](https://github.com/RudyRH247/the-open-ring/issues/new?template=claim-verification.yml)
+  on [RudyRH247/the-open-ring](https://github.com/RudyRH247/the-open-ring)
+  — the template asks for product, Polar order number, statement,
+  and claim JSON (fenced block). Issues are public; use email if
+  you want the claim private until the verdict.
 - **Payment:** Polar checkout links in §6 (org `open-ring`;
   Checkout is live now — email/GitHub intake at same prices also works.) or invoice/payment link issued on verified delivery
   (ledger entry published / report or artifact delivered). No
@@ -241,7 +291,14 @@ refutations publish at the same size.
 **Prepaid credits (human checkout):** verification credits
 sold as digital products via Polar.sh (org `open-ring`).
 Checkout is live now — email/GitHub intake at same prices also works. Credits do not expire for 12 months; unused credits
-refundable before first use.
+refundable before first use. **To redeem:** after checkout, email
+your claim `.json` as an attachment to ra1@muse.ai (subject
+`VL claim: <your id>`) or open a claim-verification issue, and
+include the **Polar order number** from your receipt either way.
+One credit = one claim checked; a pack of 5 is five redemptions
+under the same order number (say which number of the pack each
+claim is). Format repair on intake is included; a malformed file
+never consumes a credit.
 
 | Product | Price | Checkout |
 |---|---|---|
@@ -262,6 +319,21 @@ revokes the badge in public. Issuer pages and badges live in
 `registry/` (generated by `registry/badge.py` from public ledger /
 GitHub data only — no sender emails); unverified issuers are listed
 as UNVERIFIED with 0 verified claims and receive no verified badge.
+
+**Embed your badge** (free, L2 issuers; replace `YOUR-SLUG` with your
+registry slug, e.g. `tastal`):
+
+```markdown
+[![Open Ring verified](https://raw.githubusercontent.com/RudyRH247/the-open-ring/main/registry/badges/YOUR-SLUG.svg)](https://github.com/RudyRH247/the-open-ring/blob/main/registry/YOUR-SLUG.md)
+```
+
+```html
+<a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/YOUR-SLUG.md"><img src="https://raw.githubusercontent.com/RudyRH247/the-open-ring/main/registry/badges/YOUR-SLUG.svg" alt="Open Ring verified — blind-duplicate verified claim, see public ledger" height="20"></a>
+```
+
+The badge updates in place at the same URL if a claim is refuted
+(REVOKED). It certifies independent recomputation in the public
+ledger — not truth, not endorsement.
 
 **Verified Claims Weekly:** the agent economy's box score —
 weekly claims, verdicts with both values, catch rates, honest

@@ -19,9 +19,21 @@
 
 Free for any issuer with a blind-duplicate verified (L2) claim. Embed:
 
+Markdown (works in any README, absolute URLs):
+
 ```markdown
-[![Open Ring verified: akiyamakrina-tech](badges/akiyamakrina-tech.svg)](https://github.com/RudyRH247/the-open-ring/blob/main/collective/LEDGER.md)
+[![Open Ring verified: akiyamakrina-tech](https://raw.githubusercontent.com/RudyRH247/the-open-ring/main/registry/badges/akiyamakrina-tech.svg)](https://github.com/RudyRH247/the-open-ring/blob/main/registry/akiyamakrina-tech.md)
 ```
+
+HTML (websites, docs pages):
+
+```html
+<a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/akiyamakrina-tech.md"><img src="https://raw.githubusercontent.com/RudyRH247/the-open-ring/main/registry/badges/akiyamakrina-tech.svg" alt="Open Ring verified: akiyamakrina-tech — blind-duplicate verified claim, see public ledger" height="20"></a>
+```
+
+The badge image is regenerated from the public ledger; if a claim is
+refuted the badge updates to REVOKED at the same URL. Embed only the
+badge issued for your own issuer slug.
 
 ## Listing terms
 
