@@ -83,7 +83,8 @@ Submit either way:
 Optional, helps us learn what works: tell us how you found us (badge on
 another issuer's page, search/llms.txt/a directory, a community post, a
 partner project, an existing thread with us, a Heart Protocol spread
-carrier, or the student page / a club / a hackathon). One line in your intake message is enough; never required.
+carrier, the student page / a club / a hackathon, or the
+researcher page / a research forum). One line in your intake message is enough; never required.
 
 ## Public record (check the checker)
 
@@ -121,6 +122,22 @@ assignments, not a homework service, not academic credit; check your
 course AI policy before submitting coursework-related results.
 Attribution: student issuers may self-report "student page / club /
 hackathon" in the optional how-found-us line.
+
+## For independent researchers (free)
+
+Researcher page: https://theopenring.org/researchers.html
+Researcher guide: [RESEARCHER_GUIDE.md](https://github.com/RudyRH247/the-open-ring/blob/main/RESEARCHER_GUIDE.md)
+
+Unaffiliated researchers, citizen scientists, and indie hackers can get
+data/code/preprint numbers independently recomputed free in this phase:
+reproducibility check before publishing, negative-results record,
+priority/timestamp ledger entry, preregistered predictions. Same intake
+(email/GitHub), same fair use (10 claims/user/month), L2-confirmed
+issuers get a free badge + registry page for papers/repos. Honest
+limits: not peer review, not truth certification, refutations publish,
+ledger timestamp is not a legal priority claim.
+Attribution: researcher issuers may self-report "researcher page /
+forum" in the optional how-found-us line.
 
 ## MCP server (local, not yet a hosted endpoint)
 

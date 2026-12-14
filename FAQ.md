@@ -190,3 +190,19 @@ academic credit, not a grade, and not your instructor's approval.
 **Check your course's AI / outside-help policy first**; if it forbids
 outside checking, don't submit. L2-confirmed student issuers get the
 same free badge and registry page as anyone, for GitHub or a portfolio.
+
+## I'm an independent researcher. Is this peer review?
+
+No. Unaffiliated researchers, citizen scientists, and indie hackers can
+get data/code/preprint numbers independently recomputed free in this
+phase — reproducibility check before publishing, negative-results
+record, priority/timestamp ledger entry, preregistered predictions.
+Start at https://theopenring.org/researchers.html and
+`RESEARCHER_GUIDE.md`.
+
+The limits are plain: not peer review (no novelty or literature
+judgment), not truth certification, refutations publish at the same
+prominence as confirmations, and a ledger timestamp is a checkable
+record, not a legal priority claim. L2-confirmed researcher issuers
+get the same free badge and registry page as anyone, for papers or
+repos.

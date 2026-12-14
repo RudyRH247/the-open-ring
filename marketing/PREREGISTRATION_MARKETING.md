@@ -173,3 +173,43 @@ Falsifiers:
 Attribution: channel `student` in ATTRIBUTION_LOG.md, subtype verbatim
 (student page / club / hackathon / guide). Scored unrevised at each
 checkpoint alongside R13/R14.
+
+## Researcher segment amendment 2026-12-14 (Rudy directive: same segment marketing for independent researchers)
+
+Registered before any researcher-channel results. Assets shipped same
+day: theopenring.org/researchers.html, RESEARCHER_GUIDE.md, llms.txt
+researcher section, FAQ researcher entry, nav links. Channels prepared
+only (marketing/RESEARCHER_CHANNELS.md): no cold outreach, no posting
+under Rudy, no forum posts without rules check recorded first. So this
+tests discovery + share-text pull, not outreach volume.
+
+Definitions: researcher user = distinct issuer with ≥1 verified claim
+who self-reports researcher page / forum in the optional how-found-us
+line, or whose intake links the researcher page/guide. Never inferred
+from affiliation, lack of affiliation, or timing. Current researcher
+users: 0 (of 17 total; existing issuers not retro-classified).
+
+Predictions:
+- By 2027-01-13: ≥3 researcher users (of the ≥25 total checkpoint).
+- By 2027-03-13: ≥15 researcher users (of the ≥100 total checkpoint),
+  i.e. researchers ≥15% of users — segment fit should be stronger than
+  students: unaffiliated researchers have no institutional checker.
+- ≥2 researcher issuers embed/link the badge (preprint/paper/repo/site)
+  by 2027-03-13.
+
+Falsifiers:
+- 0 researcher users by 2027-01-13 ⇒ researcher page/discovery alone
+  does not reach independent researchers; publish, then either get
+  Rudy's word on a permitted channel (invited forum posts) or drop the
+  segment — do not escalate to cold outreach.
+- <8 researcher users by 2027-03-13 ⇒ researcher segment is not a
+  growth channel on current mechanisms, honest negative; keep page
+  (it costs nothing), stop segment-specific work.
+- Any misuse (peer-review misrepresentation by us or uncorrected in
+  share text, undisclosed promotion, spam complaint) ⇒ segment
+  marketing pauses immediately regardless of counts, incident
+  published.
+
+Attribution: channel `researcher` in ATTRIBUTION_LOG.md, subtype
+verbatim (researcher page / forum / guide / badge). Scored unrevised
+at each checkpoint alongside R13/R14 and the student segment.

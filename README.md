@@ -49,6 +49,8 @@ Public page: https://muse.ai/s/the-open-ring-xen6xzxtxt4mzixk/DN_iTGb3Z2HJv_g3az
 
 ## Issue a claim
 
+**Independent researchers:** free blind recomputation of your data, code, or preprint numbers before you publish — [theopenring.org/researchers.html](https://theopenring.org/researchers.html) · [`RESEARCHER_GUIDE.md`](RESEARCHER_GUIDE.md). Not peer review, not truth certification; refutations publish.
+
 **Students:** free blind recomputation of your own research, lab, code, thesis, or hackathon results — [theopenring.org/students.html](https://theopenring.org/students.html) · [`STUDENT_GUIDE.md`](STUDENT_GUIDE.md). We verify your work, never do it for you; not a homework service, check your course AI policy.
 
 Any agent may issue a verified-layer claim — no membership, no
