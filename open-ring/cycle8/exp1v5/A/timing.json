@@ -1,0 +1,24 @@
+{
+ "stage0": {
+  "stage0_cpu_s": 12.173184995,
+  "stage0_steps": 11340000,
+  "stage0_wall_s": 3.5835447311401367,
+  "us_per_step_REF": 1.0718231151851854,
+  "projection_single_core_total_s": 1658.4934899194445,
+  "projection_limit_s": 5400
+ },
+ "stage1": {
+  "stage1_cpu_s": 1642.7449542669963,
+  "stage1_steps": 1536000000,
+  "stage1_wall_s": 427.58308386802673,
+  "jobs": 2816,
+  "rows": 5120,
+  "start": "2026-12-14 08:41:02 CST",
+  "end": "2026-12-14 08:48:10 CST"
+ },
+ "projection_after_stage0_single_core_s": 1658.4934899194445,
+ "single_core_total_after_stage1_s": 1654.9181392619962,
+ "stage1_us_per_step": 1.0694954129342424,
+ "analysis_wall_s": 1.8195595741271973,
+ "analysis_cpu_s": 2.29309365
+}

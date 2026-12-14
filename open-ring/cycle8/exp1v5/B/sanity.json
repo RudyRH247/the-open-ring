@@ -1,0 +1,321 @@
+{
+ "S_DISJ": {
+  "pass": true,
+  "details": {
+   "conf_used_intersection": [],
+   "n_integers": 3507,
+   "n_duplicates": 0,
+   "n_used_seeds": 865,
+   "n_conf_seeds": 256
+  }
+ },
+ "S_REF": {
+  "pass": true,
+  "details": {
+   "n_ref_rows": 36,
+   "n_comparisons": 612,
+   "missing": [],
+   "published_columns_pass": true,
+   "designer_columns_pass": true,
+   "max_abs_diff": {
+    "final_R": 0.0,
+    "R_last10": 0.0,
+    "R_prev10": 0.0,
+    "R_w30k": 0.0,
+    "pass_rate": 0.0,
+    "mean_absdiff_pass": 0.0,
+    "mean_absdiff_fail": 0.0
+   },
+   "integer_mismatches": {
+    "steps_run": 0,
+    "tau_090": 0,
+    "tau_099": 0,
+    "cens_099": 0,
+    "n_pass": 0,
+    "n_fail": 0,
+    "designer_tau_050": 0,
+    "designer_tau_080": 0,
+    "designer_tau_095": 0,
+    "designer_tau_0995": 0
+   }
+  }
+ },
+ "S_ORPH": {
+  "pass": true,
+  "details": {
+   "4026_B2.2_tau_099": 34153,
+   "4026_B2.2_tau_0995": "",
+   "4026_B2.2_R_last10": 0.9900000924238738,
+   "4175_open_cens_099": 1,
+   "checks": [
+    true,
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ "S_STAT": {
+  "pass": true,
+  "details": {
+   "1_H1": {
+    "k": 1,
+    "D": 2.798815535754989,
+    "ci_lo": 2.7608946386398996,
+    "ci_hi": 2.8366286424651244,
+    "n": 256,
+    "verdict_v4": "SUPPORTED",
+    "expected_verdict_v4": "SUPPORTED",
+    "verdict_v5": "SUPPORTED",
+    "max_abs_diff": 0.0,
+    "pass": true
+   },
+   "2_H2": {
+    "k": 2,
+    "D": 0.7107134629479107,
+    "ci_lo": 0.6507513283802029,
+    "ci_hi": 0.7710416334245476,
+    "n": 256,
+    "verdict_v4": "SUPPORTED",
+    "expected_verdict_v4": "SUPPORTED",
+    "verdict_v5": "SUPPORTED",
+    "max_abs_diff": 0.0,
+    "pass": true
+   },
+   "3_H3": {
+    "k": 3,
+    "D": 0.795628616859913,
+    "ci_lo": 0.7312778266301071,
+    "ci_hi": 0.8607648674501602,
+    "n": 256,
+    "verdict_v4": "SUPPORTED",
+    "expected_verdict_v4": "SUPPORTED",
+    "verdict_v5": "SUPPORTED",
+    "max_abs_diff": 0.0,
+    "pass": true
+   },
+   "4_NI_B": {
+    "k": 4,
+    "D": 0.0009661538958527765,
+    "ci_lo": -0.00015500593918063197,
+    "ci_hi": 0.0031291066712858416,
+    "n": 256,
+    "verdict_v4": "PASS",
+    "expected_verdict_v4": "PASS",
+    "verdict_v5": "PASS",
+    "max_abs_diff": 0.0,
+    "pass": true
+   },
+   "5_V1_B": {
+    "k": 5,
+    "D": 1.7667073829130477,
+    "ci_lo": 1.7474749501681812,
+    "ci_hi": 1.7867432707408442,
+    "n": 256,
+    "verdict_v4": "PASS",
+    "expected_verdict_v4": "PASS",
+    "verdict_v5": "PASS",
+    "max_abs_diff": 0.0,
+    "pass": true
+   },
+   "6_H4": {
+    "k": 6,
+    "D": 2.7938892620320837,
+    "ci_lo": 2.7593709641909308,
+    "ci_hi": 2.828402678986732,
+    "n": 256,
+    "verdict_v4": "SUPPORTED",
+    "expected_verdict_v4": "SUPPORTED",
+    "verdict_v5": "SUPPORTED",
+    "max_abs_diff": 0.0,
+    "pass": true
+   },
+   "7_H5": {
+    "k": 7,
+    "D": 0.7057871892250052,
+    "ci_lo": 0.6463776360775828,
+    "ci_hi": 0.7674740160348917,
+    "n": 256,
+    "verdict_v4": "SUPPORTED",
+    "expected_verdict_v4": "SUPPORTED",
+    "verdict_v5": "SUPPORTED",
+    "max_abs_diff": 0.0,
+    "pass": true
+   },
+   "8_H6": {
+    "k": 8,
+    "D": 0.7959576528461845,
+    "ci_lo": 0.7391348210895344,
+    "ci_hi": 0.85430517576776,
+    "n": 256,
+    "verdict_v4": "SUPPORTED",
+    "expected_verdict_v4": "SUPPORTED",
+    "verdict_v5": "SUPPORTED",
+    "max_abs_diff": 0.0,
+    "pass": true
+   },
+   "9_NI_Bf": {
+    "k": 9,
+    "D": 0.0010434881385652382,
+    "ci_lo": -7.099464245652332e-16,
+    "ci_hi": 0.003130011834226208,
+    "n": 256,
+    "verdict_v4": "PASS",
+    "expected_verdict_v4": "PASS",
+    "verdict_v5": "PASS",
+    "max_abs_diff": 0.0,
+    "pass": true
+   },
+   "10_V1_Bf": {
+    "k": 10,
+    "D": 1.2515005733842972,
+    "ci_lo": 1.2398921273674302,
+    "ci_hi": 1.2635104524422522,
+    "n": 256,
+    "verdict_v4": "PASS",
+    "expected_verdict_v4": "PASS",
+    "verdict_v5": "PASS",
+    "max_abs_diff": 0.0,
+    "pass": true
+   },
+   "11_X1": {
+    "k": 11,
+    "D": -0.7931362129038719,
+    "ci_lo": -0.8411024265360268,
+    "ci_hi": -0.7440352844854268,
+    "n": 256,
+    "verdict_v4": "FALSIFIED",
+    "expected_verdict_v4": "FALSIFIED",
+    "verdict_v5": "FALSIFIED",
+    "max_abs_diff": 0.0,
+    "pass": true
+   },
+   "15_X5": {
+    "k": 15,
+    "D": -0.08491515391200229,
+    "ci_lo": -0.15330072626910934,
+    "ci_hi": -0.01410718032459832,
+    "n": 256,
+    "verdict_v4": "FALSIFIED",
+    "expected_verdict_v4": "FALSIFIED",
+    "verdict_v5": "FALSIFIED",
+    "max_abs_diff": 0.0,
+    "pass": true
+   }
+  }
+ },
+ "S_PI": {
+  "pass": true,
+  "details": {
+   "0_B": {
+    "d_final_R": 0.0,
+    "d_R_last10": 0.0,
+    "taus_equal": true,
+    "n_fail": 0,
+    "pass": true
+   },
+   "0_B_fixed": {
+    "d_final_R": 0.0,
+    "d_R_last10": 0.0,
+    "taus_equal": true,
+    "n_fail": 0,
+    "pass": true
+   },
+   "0_N_B": {
+    "d_final_R": 0.0,
+    "d_R_last10": 0.0,
+    "taus_equal": true,
+    "n_fail": 0,
+    "pass": true
+   },
+   "1_B": {
+    "d_final_R": 0.0,
+    "d_R_last10": 0.0,
+    "taus_equal": true,
+    "n_fail": 0,
+    "pass": true
+   },
+   "1_B_fixed": {
+    "d_final_R": 0.0,
+    "d_R_last10": 0.0,
+    "taus_equal": true,
+    "n_fail": 0,
+    "pass": true
+   },
+   "1_N_B": {
+    "d_final_R": 0.0,
+    "d_R_last10": 0.0,
+    "taus_equal": true,
+    "n_fail": 0,
+    "pass": true
+   },
+   "2_B": {
+    "d_final_R": 0.0,
+    "d_R_last10": 0.0,
+    "taus_equal": true,
+    "n_fail": 0,
+    "pass": true
+   },
+   "2_B_fixed": {
+    "d_final_R": 0.0,
+    "d_R_last10": 0.0,
+    "taus_equal": true,
+    "n_fail": 0,
+    "pass": true
+   },
+   "2_N_B": {
+    "d_final_R": 0.0,
+    "d_R_last10": 0.0,
+    "taus_equal": true,
+    "n_fail": 0,
+    "pass": true
+   },
+   "3_B": {
+    "d_final_R": 0.0,
+    "d_R_last10": 0.0,
+    "taus_equal": true,
+    "n_fail": 0,
+    "pass": true
+   },
+   "3_B_fixed": {
+    "d_final_R": 0.0,
+    "d_R_last10": 0.0,
+    "taus_equal": true,
+    "n_fail": 0,
+    "pass": true
+   },
+   "3_N_B": {
+    "d_final_R": 0.0,
+    "d_R_last10": 0.0,
+    "taus_equal": true,
+    "n_fail": 0,
+    "pass": true
+   }
+  }
+ },
+ "S_DET": {
+  "pass": true,
+  "details": {
+   "run1": {
+    "final_R": 0.9363628878787134,
+    "R_last10": 0.9528364893187454,
+    "tau_050": 2676,
+    "tau_080": 4309,
+    "tau_090": 5208,
+    "tau_095": 7276,
+    "tau_099": "",
+    "tau_0995": ""
+   },
+   "run2": {
+    "final_R": 0.9363628878787134,
+    "R_last10": 0.9528364893187454,
+    "tau_050": 2676,
+    "tau_080": 4309,
+    "tau_090": 5208,
+    "tau_095": 7276,
+    "tau_099": "",
+    "tau_0995": ""
+   }
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "stage0": {
+  "cpu_jobs_s": 11.266211317999998,
+  "cpu_main_s": 0.35808382200000005,
+  "cpu_total_s": 11.624295139999997,
+  "steps": 11340000,
+  "us_per_step": 0.9934930615520281,
+  "wall_s": 3.244434118270874,
+  "projection_single_core_total_s": 1537.6296376839152,
+  "projection_limit_s": 5400,
+  "projection_ok": true,
+  "nproc": 4,
+  "finished_local": "2026-12-14T08:40:08"
+ },
+ "stage1": {
+  "cpu_jobs_s": 1377.8918480549983,
+  "steps": 1536000000,
+  "us_per_step": 0.8970650052441396,
+  "wall_s": 363.0649836063385,
+  "n_jobs": 2816,
+  "n_rows": 5120,
+  "nproc": 4,
+  "projection_after_stage1_single_core_total_s": 1389.5161431949982,
+  "finished_local": "2026-12-14T08:48:58"
+ },
+ "analysis": {
+  "cpu_s": 2.331664716,
+  "wall_s": 1.9794495105743408
+ }
+}

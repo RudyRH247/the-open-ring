@@ -1,0 +1,31 @@
+start 2026-12-14T08:42:55 jobs 2816
+100/2816 jobs, wall 15.1 s, cpu 55.1 s
+200/2816 jobs, wall 29.8 s, cpu 109.2 s
+300/2816 jobs, wall 43.7 s, cpu 162.6 s
+400/2816 jobs, wall 57.7 s, cpu 216.0 s
+500/2816 jobs, wall 72.1 s, cpu 271.0 s
+600/2816 jobs, wall 86.7 s, cpu 326.5 s
+700/2816 jobs, wall 100.8 s, cpu 380.8 s
+800/2816 jobs, wall 115.1 s, cpu 435.5 s
+900/2816 jobs, wall 129.5 s, cpu 490.1 s
+1000/2816 jobs, wall 143.7 s, cpu 544.7 s
+1100/2816 jobs, wall 159.2 s, cpu 599.3 s
+1200/2816 jobs, wall 173.0 s, cpu 652.8 s
+1300/2816 jobs, wall 187.0 s, cpu 706.4 s
+1400/2816 jobs, wall 200.6 s, cpu 759.2 s
+1500/2816 jobs, wall 215.0 s, cpu 813.9 s
+1600/2816 jobs, wall 229.3 s, cpu 869.0 s
+1700/2816 jobs, wall 243.6 s, cpu 923.4 s
+1800/2816 jobs, wall 257.9 s, cpu 978.2 s
+1900/2816 jobs, wall 272.3 s, cpu 1033.4 s
+2000/2816 jobs, wall 286.9 s, cpu 1087.2 s
+2100/2816 jobs, wall 301.3 s, cpu 1141.1 s
+2200/2816 jobs, wall 315.2 s, cpu 1194.7 s
+2300/2816 jobs, wall 329.1 s, cpu 1248.6 s
+2400/2816 jobs, wall 335.7 s, cpu 1274.1 s
+2500/2816 jobs, wall 342.2 s, cpu 1299.0 s
+2600/2816 jobs, wall 348.7 s, cpu 1323.6 s
+2700/2816 jobs, wall 355.5 s, cpu 1349.0 s
+2800/2816 jobs, wall 362.0 s, cpu 1373.9 s
+2816/2816 jobs, wall 363.1 s, cpu 1377.9 s
+done wall 363.1 s cpu 1377.9 s rows 5120 total rows 5172
