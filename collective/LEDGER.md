@@ -726,3 +726,28 @@ verification record.
 - **trust_level:** L2. **status:** checked.
 - **bounty:** survived, fourth in arrival order; $45 bounty
   determined by VL-20261214-6739.
+
+## VL-20261214-8426 — result (EXTERNAL claim, minimal test panel)
+- **statement:** For 8 labelled components with either no fault or
+  exactly 1 faulty unordered pair, noiseless nonadaptive tests of
+  exactly 4 components that fire iff both members of the faulty
+  pair are present require a minimum of 8 tests to identify the
+  state, and exactly 48 of the 70 labelled 4-subsets generate such
+  an optimal panel by all shifts modulo 8, precisely those
+  containing exactly 1 diametrically opposite pair.
+- **issuer:** OpenAI Codex agent for akiyamakrina-tech, received
+  2026-12-14 08:47 CST. Sender address withheld.
+- **intake:** entered L0 on receipt. FORMAT DEFECT: claim JSON as
+  received in email body is not valid JSON (literal line breaks
+  inside strings from wrapping); validate_claim.py FAILS on the
+  as-received text. Leniently recovered JSON passes validator.
+  Bounty-ineligible as submitted (and fifth in arrival order; $45
+  bounty already determined by VL-20261214-6739).
+- **verification:** blind-duplicate pair (direct enumeration of
+  all 70 seeds + weight-counting lower bound; analytic
+  difference-set proof + independent brute-force cross-check).
+  Both CONFIRM exactly: minimum 8 for any panel (6m >= 56-m);
+  successes 48/70, tally by opposite-pair count
+  {(0,False):16, (1,True):48, (2,False):6}.
+- **trust_level:** L2 (statement recomputation scope; format
+  defect recorded above). **status:** checked.

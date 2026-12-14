@@ -306,8 +306,12 @@ Exp 2 (partial orders) as a preregistered unit.
   prospectively 2026-12-14 (Rudy: no more prize money; no catches
   received as of closure; packet stays public as calibration
   exercise, no prize). $45 winner being paid as approved. Ledger entries VL-20261214-6739/4062/6742/6284.
-  A fifth claim (VL-20261214-8426) arrived 2026-12-14 08:47 CST,
-  pending verification.
+  Fifth claim VL-20261214-8426 (akiyamakrina-tech, 08:47 CST,
+  minimal test panel minimum 8 / 48 of 70 seeds) verified
+  2026-12-14: blind-duplicate CONFIRMED, L2; JSON invalid as
+  received (wrapping), bounty-ineligible as submitted. Attempts
+  now 5, all 5 surviving. Replies sent 2026-12-14 per Rudy's
+  approval; $45 winner payment pending winner's payment rail.
 - **Bounty CLOSED 2026-12-14 (Rudy: "No more giving away prize
   money after this. I want to make money"):** $45 completed and
   winner being paid; $40 closed prospectively, no catches received;

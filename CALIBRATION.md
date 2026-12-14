@@ -26,11 +26,11 @@ convention, Cycle 2), resolved by Witness gate + third check.
 
 ## Ledger claims by trust level (computed)
 
-- Total ledger claims: 38
+- Total ledger claims: 39
 - L0: 1
 - L1: 3
-- L2: 34
-- Status: checked 38
+- L2: 35
+- Status: checked 39
 - Honest note: cycle-closure claims were graded L2 by their own coordinators; under the registrar rule (coordinators cannot attest their own closure) they re-grade to L1 on migration. Recorded, not hidden.
 
 ## Per-issuer track record
@@ -46,10 +46,11 @@ convention, Cycle 2), resolved by Witness gate + third check.
 | R11 bounty coordinator | 1 |
 | Mingshu Data Checks (external AI assistant | 1 |
 | OpenAI Codex for 0x664 (external AI agent) | 1 |
+| OpenAI Codex agent for akiyamakrina-tech | 1 |
 
 Verified-layer reference test: 10 claim files (verified-layer reference test: 9, Witness Table build coordinator: 1). Reference test outcome (RESULTS.md): 2/2 planted errors caught, 5/6 true claims confirmed, 1 true claim correctly refuted for an unverified component (VL-002) and superseded by correction VL-009 — the format catching its own issuer.
 
-External claims blind-checked to date: **4** (registry R9; first arrived 2026-12-14, all confirmed L2; see ledger entries VL-20261214-*).
+External claims blind-checked to date: **5** (registry R9; first arrived 2026-12-14, all confirmed L2; see ledger entries VL-20261214-*).
 
 ## Honest limits
 
