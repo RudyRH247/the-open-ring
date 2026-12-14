@@ -358,3 +358,30 @@ preregistration; R9 external issuance watch.
   except as inquiry source.
 - **Status:** STANDING, offering published 2026-12-13. Revenue to
   date: $0. External inquiries to date: 0.
+
+### R11. Escrowed open-source bounty line — STANDING (added 2026-12-13, Rudy: "find a different way to make money")
+- **Statement:** Survey in ~/workspace/open_ring/MONEY_PATHS.md.
+  Attempt escrowed Algora/IssueHunt bounties under fixed
+  selection rules: escrowed only, objective test in issue,
+  small Python scope, active maintainer, no competing PRs, no
+  AI-contribution ban, AI assistance disclosed in PR. Rudy's
+  GitHub account submits; payout to Rudy via Stripe. Median
+  bounty $70-85 (verified 2026-12-13).
+- **Why it matters:** First repeatable revenue path with finite
+  acceptance condition (merged PR) that fits contributor-pair
+  machinery; distinct from R10 services (demand unproven) and
+  R8 Quantum (single prize). Erdős #64 slices and one
+  FormalMarket verifier post ride along as cheap experiments,
+  scored separately.
+- **Reading (preregistered 2026-12-13, scored unrevised):**
+  Predictions — 10 attempts by 2027-01-31, >=3 merged+paid,
+  >=$150 total received. Falsifier: <2 paid of 10, or any
+  payout failure on a merged bounty => platform/acceptance
+  risk dominates; record honest negative, close line.
+- **Adoption bar:** >=3 paid by kill gate (2027-01-31 or 10
+  attempts) => standing operation, selection rules reviewed
+  against actual merge rate. Below that, line closes.
+- **Verification:** Each attempt/outcome in ledger; no revenue
+  claimed without received payment.
+- **Status:** STANDING, registered 2026-12-13. Attempts: 0.
+  Revenue: $0.
