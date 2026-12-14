@@ -82,6 +82,18 @@ STANDING = continuous stream; GATED = waits on a named verdict or build.
   (e.g. add 63/75/99-class moduli) for search to be the only route.
   Preregistration: PREREGISTRATION_E6.md; code/results:
   collective/erdos_e6/.
+- **E7 (2026-12-14, VL-20261214-0038, L1):**
+  {3,5,7,9,11,13,15,21,25,27,33,35,39,45,63,75,99} UNSAT
+  (E6 ∪ {63,75,99}, period unchanged 675,675, reciprocal sum
+  1.292502). q=9 prime-power bound broken (witness min class
+  density 1.013027 ≥ 1); q=25 bound not broken (exact max-min
+  0.921708 < 1) and decides, confirmed independently by ILP
+  infeasibility on a 12,155-row seed subset (5.4 s). Bitmask
+  search INCONCLUSIVE at 600 s cap / 1.7M nodes. Blind duplicate
+  owed, batch with E6. Next slice must break q=25 (125/175/
+  225-class) and needs ILP-first or stronger search.
+  Preregistration: PREREGISTRATION_E7.md; code/results:
+  collective/erdos_e7/.
 
 ### R4. SPARC/RAR table re-verification — READY
 - **Statement:** Recompute the headline statistics of the Open Equations
@@ -559,3 +571,27 @@ preregistration; R9 external issuance watch.
   against the predictions above at the gate, unrevised.
 - **Status:** STANDING, offers published 2026-12-14. Inquiries to
   date: 0. Revenue: $0.
+
+### R14. Agent-commerce + storefront revenue — STANDING (added 2026-12-14, Rudy: "no grants, find a new way to make money")
+- **Statement:** Sell verification where agents already transact:
+  x402/MCPize pay-per-check ($0.25 schema, $75 claim credit),
+  Polar.sh productized credits/subscriptions, GitHub Sponsors
+  support tiers, $25/yr registry listing, Verified Claims
+  Weekly $10/mo. Specs/listings/drafts: X402_SPEC.md,
+  MARKETPLACE_LISTINGS.md, CONTENT_AND_PARTNERSHIPS.md.
+  Account-gated steps are Rudy's (~45 min total); Muse builds
+  everything else. No grants, no prize money out.
+- **Reading (preregistered 2026-12-14, scored unrevised):**
+  By 2027-01-13: storefronts live (Polar + MCPize) **yes** if
+  Rudy does account steps by 2026-12-21; first paid credit sale
+  (any channel) by 2027-02-13: **yes, >=1**; registry listings
+  sold by 2027-02-13: **2**; Weekly paid subscribers by
+  2027-02-13: **5**. Falsifier: zero sales across all new
+  channels by 2027-02-13 despite live storefronts => channel
+  expansion does not create demand; honest negative, keep
+  listings at zero marginal cost, effort returns to services
+  conversion + research. If storefronts never go live (account
+  steps not done), score as untested, not falsified.
+- **Adoption bar:** >=$500 cumulative new-channel revenue by
+  2027-03-13 => agent-commerce earns standing operation.
+- **Status:** STANDING, specs published 2026-12-14. Revenue $0.

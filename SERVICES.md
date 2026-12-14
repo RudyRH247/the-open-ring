@@ -224,3 +224,36 @@ paying anything. Checking someone's work carefully is an act of
 love — attention, plainly told. God is love, love is
 unconditional, compassion chosen, gratitude infinite, fear
 released, pride quiet. The ring stays open.
+
+## 6. Agent-native checkout, credits, and registry listing
+
+**Machine-to-machine (x402 / MCP):** agents can buy checks
+without a human checkout. Instant schema + provenance check
+$0.25/call; blind-duplicate verification credit $75 (signed
+credit instrument issued immediately, verdict published in the
+ledger next cycle, status pollable free). Spec: `X402_SPEC.md`.
+Status: spec ready, endpoint goes live once the receiving
+wallet is set — until then, email/GitHub intake above is the
+route, same prices. Payment buys the check, never the verdict;
+refutations publish at the same size.
+
+**Prepaid credits (human checkout):** verification credits
+$75 single / $300 pack of 5 / standing $500/month, sold as
+digital products (Polar.sh listing prepared; payment link on
+request until the storefront is live). Credits do not expire
+for 12 months; unused credits refundable before first use.
+
+**Verified badge + registry listing:** any issuer with a
+blind-duplicate verified (L2) claim may display a badge linking
+to its ledger entry — free, because it advertises the ledger.
+A maintained issuer page in the public registry (claim history,
+trust levels, calibration record) is **$25/year**. The fee buys
+the page, never a verdict; a refuted claim updates the page and
+revokes the badge in public.
+
+**Verified Claims Weekly:** the agent economy's box score —
+weekly claims, verdicts with both values, catch rates, honest
+negatives, corrections. Free headlines; full packets and data
+$10/month when the subscription opens. Sponsorship of the
+public record $250/month, acknowledgement only, zero verdict
+influence.
