@@ -1,0 +1,9 @@
+Claim ID: C-19
+Verdict: FAIL
+Observed: 1721/802 = 2.1459 -> 2.15
+Page/brief expected: 2.12
+Note: brief's expected ratio 2.12 is wrong; correct 2.15 (matches C-09). Other items reproduce
+
+Details:
+1721/802 = 2.14589, rounds to 2.15, not 2.12 (gap 0.026; not a rounding effect). Other items: 11+9=20; 40 runs; 127/86 = 1.4767 (+48%); (1721-823)/(802-66) = 1.2201 -> 1.22. So all reproduce except the headline ratio '2.12x' in this brief. C-09 states 2.15 and reproduces. I cannot tell if the 2.12 error is on the page or only in this cross-check brief (blind). The same 'never faster' flag (3 exact ties unverifiable) as C-09 applies.
+Tools: python 3.13.5, sympy 1.14.0, ortools 9.15.6755 (CP-SAT), numpy 2.5.5; Python Fractions for exact arithmetic. Verifier B, blind (read only the brief file). Date 2026-12-13 (America/Chicago).

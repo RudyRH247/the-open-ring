@@ -1,0 +1,13 @@
+Claim ID: C-08
+Verdict: PASS
+Observed: (a) 2.89998->2.900; (c) 84.98 doublings (multiplicative), 137.6 (additive); (d) 1.906 and 3.500; (b) 3.265; (e) 6.173 and 5.492
+Page/brief expected: 2.900; ~85; ~2; (b),(e) info only
+Note: graded items pass; informational: (b) 3.265 vs median 3.25; (e) 6.17x lies just outside the stated '~3-6x'
+
+Details:
+(a) 35809/12348 = 2.899984 -> 2.900 at 3 dp: PASS.
+(c) multiplicative reading: n = ln(1/2.4313)/ln(1-0.0104) = 84.98 ≈ 85: PASS (within 80-90). Additive reading: (2.4313-1)/0.0104 = 137.6: does NOT give ~85. Only the multiplicative (compound) reading reproduces '~85 doublings'.
+(d) 43.41/22.77 = 1.906 (within 1.8-2.2): PASS. Expensive band 27.16/7.76 = 3.500 (about 3.5x, not 'doubling', but not graded).
+(b) 40320/12348 = 3.265 (ratio of totals) vs page's median 3.25: close, different statistics, not graded; no tension.
+(e) 204539/33135 = 6.173; 181969/33135 = 5.492. One of the two (6.17x) is slightly above the page's '~3-6x' range; the lower end 3x is not approached by either figure (min 5.49). Mild tension in wording, not graded.
+Tools: python 3.13.5, sympy 1.14.0, ortools 9.15.6755 (CP-SAT), numpy 2.5.5; Python Fractions for exact arithmetic. Verifier B, blind (read only the brief file). Date 2026-12-13 (America/Chicago).

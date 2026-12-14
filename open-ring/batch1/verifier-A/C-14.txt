@@ -1,0 +1,9 @@
+Claim ID: C-14
+Verdict: PASS
+Observed: 4x2=8; 8-2=6; 5+1=6; 5+1+2=8; 5/6>=5/6; 124541-124444=97
+Expected (page/brief): as stated
+
+Details:
+Reading that makes [5,2,0] and 8/8 consistent: "false refutation" means refuting a claim that was correct as written. VL-002 was wrong as written (torsion-order component wrong), so refuting it was a correct verdict: 5 true confirmed + 1 correct refutation + 2 planted caught = 8/8 correct, false refutations 0. Under the other reading (counting it as a false refutation) the vector would be [5,2,1] and 8/8 correct would fail; the bar (false refutations <=1) would still pass. Also note the "true >= 5/6" bar is met exactly at the margin (5/6). Scores 93.33/64.44 not checked.
+
+Tools: python 3.13.5; web (where relevant). Verifier A, 2026-12-13, blind.

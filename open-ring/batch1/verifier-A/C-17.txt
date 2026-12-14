@@ -1,0 +1,10 @@
+Claim ID: C-17
+Verdict: PASS
+Observed: (a) peer-reviewed bounds [0,0.2] (Rodgers-Tao 2020; Platt-Trudgian 2021, Bull. LMS 53); CAVEAT: Lean-verified RH proof (Alpoge, 2026-11-20) implies Lambda=0 but is not journal-refereed. (b) erdosproblems.com/7: 'Is there a distinct covering system all of whose moduli are odd?', no solution, last edited 22 Jan 2026
+Expected (page/brief): (a) [0,0.2]; (b) open
+
+Details:
+(a) Lower bound Lambda>=0: Rodgers & Tao (2018 arXiv, Forum Math. Pi 2020), simplified by Dobner. Upper bound Lambda<=0.2: Platt & Trudgian, Bull. London Math. Soc. 53 (2021) 792-797 (MathWorld, Wikipedia, Cairn Commons agree). Search date 2026-12-13. Unrefereed 2026 claims: Lambda<0.156821 (Planat-Raymond arXiv 2611.06245), 0.174, 0.108 (conditional). MATERIAL CAVEAT: Cairn Commons (2026-12-05) and the Lean FRO/Mathlib statement (2026-11-21) report Alpoge's 17-million-line Lean proof of the Riemann hypothesis (released 2026-11-20), checked by multiple independent kernels; RH is equivalent to Lambda<=0, so Lambda=0 if it stands. I found no journal peer review of it (IEEE Spectrum 2026-12-02 says journal publication is not done), so by the literal "peer-reviewed" wording the record is still [0,0.2], but the true state of knowledge may be Lambda=0. I did not independently verify the Lean proof. Treat these as web-sourced leads, not my own verification.
+(b) Problem text on erdosproblems.com/7: "Is there a distinct covering system all of whose moduli are odd?" It records that the squarefree-odd version has answer no (Balister-Bollobas-Morris-Sahasrabudhe-Tiba 2022), Hough-Nielsen 2019 constraint, and unpaid prizes ($25 and $2000). The extracted page text has no explicit "solved" marker and the prizes are still described as offered; status "open" is inferred from that, not from a status badge I could see. Matches the brief's description (distinct odd moduli, open).
+
+Tools: python 3.13.5; web (where relevant). Verifier A, 2026-12-13, blind.

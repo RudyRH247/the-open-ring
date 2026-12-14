@@ -1,0 +1,13 @@
+Claim ID: C-01
+Verdict: PASS
+Observed: 10000/10000 n have a witness; 0 failures; 10/10 slices 1000 each; max 12 primes tried, max k=489
+Page/brief expected: all 10000 valid, 0 failures
+Note: Wilson-formula witness certificate built independently
+
+Details:
+Method: for each n in [1e15+1, 1e15+10000], scanned primes p>n (sympy.nextprime, 687 consecutive primes from 1000000000000037 to 1000000000026037), computed n! mod p by Wilson (n! = -inverse((-1)^k k!) mod p, k=p-1-n), a=(n!+1) mod p, accepted p only if a!=0 and a^((p-1)/2) = p-1 mod p. Cap 200 primes/n (never needed; retry at 2000 not required).
+Validation first: (1) n=10..300 with 6 primes each (1746 comparisons) Wilson formula vs math.factorial(n)%p: 0 mismatches. (2) negative control n=4,5,7 (n!+1 = 25,121,5041, asserted) with all primes p in (n,1000]: 0 non-residues found (as required).
+Results per slice (n-1e15-1)//1000: [1000,1000,1000,1000,1000,1000,1000,1000,1000,1000]. Witness found at 1st prime for 4802 n, 2nd for 2592, 3rd 1285, 4th 673, ... max 12th prime. Max k = p-1-n = 489. Failures: none. Run time 0.3 s.
+Caveat: I did not store/export the certificate (n,p) pairs; the brief only asked for the verdict. The primality of p relies on sympy.nextprime (deterministic BPSW-class test; no known counterexamples).
+Ambiguity: none material.
+Tools: python 3.13.5, sympy 1.14.0, ortools 9.15.6755 (CP-SAT), numpy 2.5.5; Python Fractions for exact arithmetic. Verifier B, blind (read only the brief file). Date 2026-12-13 (America/Chicago).

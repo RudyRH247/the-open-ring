@@ -1,0 +1,10 @@
+Claim ID: C-16
+Verdict: PASS
+Observed: LMFDB 1710.i1 (Cremona 1710h3): y^2+xy=x^3-x^2-5589x+161995, rank 1, torsion Z/2, Sha_an ≈ 1; (179/4,-179/8) lies on it
+Page/brief expected: exists curve with rank 1, Sha=1, torsion order 2, containing the point
+Note: unique match among all 54 conductor-1710 curves; Sha is analytic order (numerically ≈1, rounded)
+
+Details:
+Source: LMFDB search page https://www.lmfdb.org/EllipticCurve/Q/?conductor=1710 (54 curves, complete list per LMFDB; 19 of them have rank 1 and torsion exactly Z/2). For all 54 integral models I tested the point (179/4,-179/8) with exact Fractions in the model y^2+a1xy+a3y=x^3+a2x^2+a4x+a6. Exactly one model contains it: 1710.i1, a-invariants [1,-1,0,-5589,161995] (Cremona 1710h3, minimal model). Page https://www.lmfdb.org/EllipticCurve/Q/1710/i/1: analytic rank 1, torsion structure Z/2Z (intrinsic torsion order 2), analytic order of Sha ≈ 1 (rounded), conductor 2*3^2*5*19. The point satisfies y = -x/2 (a1=1,a3=0), so it is the 2-torsion point, consistent with the page.
+Caveats: Sha=1 is the LMFDB analytic (numerical) order; Sha is not individually proven trivial from the page I read (for rank 1 curves it is known finite and the BSD formula value is the analytic one; I did not verify proofs of the full BSD equality). Only the existence/point check was requested. Did not test the other 1710-class models for the same point under non-minimal models.
+Tools: python 3.13.5, sympy 1.14.0, ortools 9.15.6755 (CP-SAT), numpy 2.5.5; Python Fractions for exact arithmetic. Verifier B, blind (read only the brief file). Date 2026-12-13 (America/Chicago).

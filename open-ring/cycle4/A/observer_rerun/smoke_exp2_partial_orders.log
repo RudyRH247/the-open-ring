@@ -1,0 +1,8 @@
+seed  0 merge_anyway cons=0.000 largest=1.000 ncomp=  1 fid=0.818 leaks=0
+seed  0 repair       cons=1.000 largest=1.000 ncomp=  1 fid=0.839 leaks=0
+seed  0 oracle       cons=0.300 largest=0.300 ncomp=  5 fid=0.867 leaks=0
+seed  0 gate_0       cons=0.250 largest=0.250 ncomp=  5 fid=0.859 leaks=0
+seed  0 gate_0.05    cons=0.350 largest=0.350 ncomp=  6 fid=0.862 leaks=0
+seed  0 gate_0.15    cons=0.350 largest=0.350 ncomp=  5 fid=0.859 leaks=0
+wrote /workspace/open-ring/cycle4/A/observer_rerun/results/exp2_smoke.json in 0.0s
+SMOKE OK

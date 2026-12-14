@@ -1,0 +1,44 @@
+== primary sigma 0.3 T 30000 control R 0.9899 (sd 0.0016, R>=0.9 in 16/16, comp 0.017)
+  delta 0.05 R 0.6692 sd 0.2826  R>=0.9  5/16 comp 0.126 pass 0.301
+  delta 0.1  R 0.8977 sd 0.2106  R>=0.9 12/16 comp 0.514 pass 0.479
+  delta 0.2  R 0.9941 sd 0.0167  R>=0.9 16/16 comp 0.874 pass 0.683
+  delta 0.4  R 0.9995 sd 0.0014  R>=0.9 16/16 comp 0.886 pass 0.842
+  delta 0.8  R 1.0000 sd 0.0000  R>=0.9 16/16 comp 0.995 pass 0.953
+  delta 1.2  R 1.0000 sd 0.0000  R>=0.9 16/16 comp 1.000 pass 0.983
+  delta 1.6  R 1.0000 sd 0.0000  R>=0.9 16/16 comp 1.000 pass 0.992
+  delta 2.4  R 1.0000 sd 0.0000  R>=0.9 16/16 comp 1.000 pass 0.998
+  delta 3.2  R 0.9999 sd 0.0003  R>=0.9 16/16 comp 0.974 pass 1.000
+  best in-band delta 1.2 margin(control-best) -0.0101 DOES NOT REPRODUCE
+== sens_sigma0.8 sigma 0.8 T 30000 control R 0.9294 (sd 0.0103, R>=0.9 in 16/16, comp 0.012)
+  delta 0.05 R 0.6377 sd 0.2299  R>=0.9  3/16 comp 0.014 pass 0.209
+  delta 0.1  R 0.8981 sd 0.2027  R>=0.9 12/16 comp 0.143 pass 0.347
+  delta 0.2  R 0.9534 sd 0.1280  R>=0.9 14/16 comp 0.550 pass 0.504
+  delta 0.4  R 0.9996 sd 0.0010  R>=0.9 16/16 comp 0.842 pass 0.679
+  delta 0.8  R 0.9998 sd 0.0007  R>=0.9 16/16 comp 0.940 pass 0.832
+  delta 1.2  R 1.0000 sd 0.0000  R>=0.9 16/16 comp 1.000 pass 0.910
+  delta 1.6  R 0.9998 sd 0.0009  R>=0.9 16/16 comp 0.942 pass 0.956
+  delta 2.4  R 1.0000 sd 0.0000  R>=0.9 16/16 comp 1.000 pass 0.992
+  delta 3.2  R 0.9999 sd 0.0003  R>=0.9 16/16 comp 0.974 pass 1.000
+  best in-band delta 1.2 margin(control-best) -0.0706 DOES NOT REPRODUCE
+== expl_sigma0.05 sigma 0.05 T 30000 control R 0.9667 (sd 0.1321, R>=0.9 in 15/16, comp 0.151)
+  delta 0.05 R 0.8655 sd 0.2656  R>=0.9 12/16 comp 0.368 pass 0.476
+  delta 0.1  R 0.9578 sd 0.1550  R>=0.9 15/16 comp 0.831 pass 0.650
+  delta 0.2  R 0.9996 sd 0.0013  R>=0.9 16/16 comp 0.898 pass 0.785
+  delta 0.4  R 1.0000 sd 0.0001  R>=0.9 16/16 comp 0.961 pass 0.903
+  delta 0.8  R 1.0000 sd 0.0000  R>=0.9 16/16 comp 1.000 pass 0.967
+  delta 1.2  R 1.0000 sd 0.0000  R>=0.9 16/16 comp 1.000 pass 0.985
+  delta 1.6  R 0.9999 sd 0.0003  R>=0.9 16/16 comp 0.945 pass 0.993
+  delta 2.4  R 1.0000 sd 0.0000  R>=0.9 16/16 comp 1.000 pass 0.999
+  delta 3.2  R 0.9999 sd 0.0003  R>=0.9 16/16 comp 0.974 pass 1.000
+  best in-band delta 1.2 margin(control-best) -0.0333 DOES NOT REPRODUCE
+== expl_T300k sigma 0.3 T 300000 control R 0.9903 (sd 0.0011, R>=0.9 in 16/16, comp 0.017)
+  delta 0.05 R 1.0000 sd 0.0000  R>=0.9 16/16 comp 1.000 pass 0.902
+  delta 0.1  R 1.0000 sd 0.0000  R>=0.9 16/16 comp 1.000 pass 0.937
+  delta 0.2  R 1.0000 sd 0.0000  R>=0.9 16/16 comp 1.000 pass 0.960
+  delta 0.4  R 1.0000 sd 0.0000  R>=0.9 16/16 comp 1.000 pass 0.978
+  delta 0.8  R 1.0000 sd 0.0000  R>=0.9 16/16 comp 1.000 pass 0.994
+  delta 1.2  R 1.0000 sd 0.0000  R>=0.9 16/16 comp 1.000 pass 0.998
+  delta 1.6  R 1.0000 sd 0.0000  R>=0.9 16/16 comp 1.000 pass 0.999
+  delta 2.4  R 1.0000 sd 0.0000  R>=0.9 16/16 comp 1.000 pass 1.000
+  delta 3.2  R 1.0000 sd 0.0000  R>=0.9 16/16 comp 1.000 pass 1.000
+  best in-band delta 0.05 margin(control-best) -0.0097 DOES NOT REPRODUCE

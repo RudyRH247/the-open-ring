@@ -1,0 +1,9 @@
+Claim ID: C-06
+Verdict: PASS
+Observed: 155/231 = 0.670995670995... -> 0.670996; gcd=1; 231=3*7*11
+Page/brief expected: 0.670996
+Note: 231 odd, squarefree; system itself uncheckable
+
+Details:
+Fraction(155,231) = 155/231 (already lowest terms, gcd(155,231)=1), float 0.670995670995671, six-decimal rounding 0.670996 = page value. 231 = 3 * 7 * 11 (sympy.factorint), odd and squarefree. The underlying system and 'smallest uncovered integer 4' are not checkable (per brief).
+Tools: python 3.13.5, sympy 1.14.0, ortools 9.15.6755 (CP-SAT), numpy 2.5.5; Python Fractions for exact arithmetic. Verifier B, blind (read only the brief file). Date 2026-12-13 (America/Chicago).

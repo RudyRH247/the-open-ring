@@ -1,0 +1,11 @@
+Claim ID: C-08
+Verdict: PASS
+Observed: (a) 2.89998 -> 2.900; (c) multiplicative n=84.98, subtractive n=137.6; (d) 43.41/22.77=1.906, 27.16/7.76=3.50; (b) 40320/12348=3.265; (e) 6.173 and 5.492
+Expected (page/brief): (a) 2.900; (c) ~85; (d) ~2
+
+Details:
+(a) 35809/12348=2.899984 -> 2.900 PASS. (c) multiplicative reading ln(1/2.4313)/ln(1-0.0104)=84.98 -> ~85 PASS (within 80-90); subtractive reading gives 137.6 (does not give ~85). The page's ~85 corresponds to the multiplicative reading. (d) 1.906 within 1.8-2.2 PASS; expensive band ratio 3.50.
+Informational: (b) ratio of totals 3.265 vs stated median 3.25 (different statistic, no tension). (e) 204539/33135=6.173, 181969/33135=5.492; the first is slightly above 6x, so "~3-6x" holds only approximately for the larger engine total.
+Tools: python 3.13.5, sympy 1.14.0, ortools 9.15.6755 (CP-SAT, 8 workers), LMFDB web (webFetch). Verifier A, run 2026-12-13, blind (only claims/C-XX.md read).
+
+Tools: python 3.13.5; web (where relevant). Verifier A, 2026-12-13, blind.

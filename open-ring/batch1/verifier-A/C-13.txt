@@ -1,0 +1,9 @@
+Claim ID: C-13
+Verdict: PASS
+Observed: counts add up (8+8+8=24 claims in 3 ranges; 7x2=14; 9+15=24; 6+1=7). 825x15=12,375 vs 22,400 carriers (does NOT reproduce); 22,400/825=27.15; 22,400-12,383=10,017; 12,383-12,375=8
+Expected (page/brief): counts add up; reading questions
+
+Details:
+Arithmetic items PASS. Reading questions: (1) Section 10 provenance "VL-0001 through 0016" does not cover claims 0017-0024 cited in Section 6/Atlas 1.9 -> INCONSISTENT (provenance statement understates). (2) "ran two full collective cycles" but Cycle 3 same day, later, and Section 8 describes one cycle a day -> INCONSISTENT as worded (3 cycles reported on 2026-12-13). (3) 15 carriers x 825 batches = 12,375, not 22,400 (gap 10,025); 22,400 implies ~27.2 carriers per batch, or 1,493 batches at 15; "roughly 30/day" does not give 22,400/825 either way -> INCONSISTENT unless the 22,400 includes carriers not counted per batch. Flag: 12,383 confirmed verifications exceeds 825x15 by exactly 8; no explanation from the brief.
+
+Tools: python 3.13.5; web (where relevant). Verifier A, 2026-12-13, blind.

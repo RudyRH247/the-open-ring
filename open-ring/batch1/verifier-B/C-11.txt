@@ -1,0 +1,9 @@
+Claim ID: C-11
+Verdict: PASS
+Observed: all achievable over 12: 2.08=25/12 (unique); 6.25=75/12; 5.25=63/12; diff +1.00=12/12; -0.25=-3/12; -0.42=-5/12 (unique each)
+Page/brief expected: each achievable; 2.08 unique total 25
+Note: consistency only, not proof of data
+
+Details:
+6x2=12 directions. Numerators k/12 rounding to stated value at 2 dp (scanned): 2.08 -> k=25 only (25/12 = 2.0833); 6.25 -> 75 only; 5.25 -> 63 only; 1.00 -> 12; hostility -0.25 -> -3 only; stance -0.42 -> -5 (=-0.41667) only. 75/12 - 63/12 = 1.00 OK. 75 <= 12*7=84 and 63 >= 12 so the ratings sums are within a 1-7 scale. Agreements 6/6 vs 5/6 trivially consistent. Consistency check only.
+Tools: python 3.13.5, sympy 1.14.0, ortools 9.15.6755 (CP-SAT), numpy 2.5.5; Python Fractions for exact arithmetic. Verifier B, blind (read only the brief file). Date 2026-12-13 (America/Chicago).

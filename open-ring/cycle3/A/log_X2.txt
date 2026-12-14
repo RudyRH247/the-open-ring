@@ -1,0 +1,58 @@
+{
+ "tag": "X2_T300000",
+ "T": 300000,
+ "sigma": 0.3,
+ "nseeds": 24,
+ "gate_noisy_reconcile": false,
+ "control": {
+  "meanR": 0.972298962080008,
+  "sdR": 0.0038909123613200727,
+  "meanComp": 0.005,
+  "n_R>=0.9": 24
+ },
+ "delta_0.05": {
+  "meanR": 1.0,
+  "sdR": 7.320593835522382e-17,
+  "meanComp": 1.0,
+  "n_R>=0.9": 24,
+  "meanPassFrac": 0.8559091666666667,
+  "paired_diff_control_minus_gate_mean": -0.02770103791999193
+ },
+ "delta_0.2": {
+  "meanR": 1.0,
+  "sdR": 5.176441543410314e-17,
+  "meanComp": 1.0,
+  "n_R>=0.9": 24,
+  "meanPassFrac": 0.9518141666666667,
+  "paired_diff_control_minus_gate_mean": -0.027701037919991928
+ },
+ "delta_0.4": {
+  "meanR": 1.0,
+  "sdR": 0.0,
+  "meanComp": 1.0,
+  "n_R>=0.9": 24,
+  "meanPassFrac": 0.9763833333333333,
+  "paired_diff_control_minus_gate_mean": -0.027701037919991924
+ },
+ "delta_0.8": {
+  "meanR": 1.0,
+  "sdR": 4.629950069047756e-17,
+  "meanComp": 1.0,
+  "n_R>=0.9": 24,
+  "meanPassFrac": 0.9904959722222221,
+  "paired_diff_control_minus_gate_mean": -0.02770103791999193
+ },
+ "delta_1.6": {
+  "meanR": 1.0,
+  "sdR": 2.314975034523878e-17,
+  "meanComp": 1.0,
+  "n_R>=0.9": 24,
+  "meanPassFrac": 0.9966261111111111,
+  "paired_diff_control_minus_gate_mean": -0.027701037919991917
+ },
+ "best_delta": 0.05,
+ "best_gate_meanR": 1.0,
+ "margin_control_minus_bestgate": -0.02770103791999201,
+ "verdict": "DOES NOT REPRODUCE",
+ "elapsed_s": 2.6796743869781494
+}

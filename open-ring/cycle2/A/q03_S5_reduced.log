@@ -1,0 +1,4 @@
+alpha33 0 OPTIMAL min objective 11440.0 bound 11440.0 time 14.8
+alpha33 1 OPTIMAL min objective 10855.0 bound 10855.0 time 75.8
+alpha33 2 OPTIMAL min objective 10855.0 bound 10855.0 time 132.4
+BEST {'alpha33': 1, 'status': 'OPTIMAL', 'obj': 10855.0, 'bound': 10855.0, 'res': {3: 0, 5: 0, 7: 0, 9: 8, 15: 7, 21: 13, 25: 4, 27: 14, 35: 1, 45: 2}}

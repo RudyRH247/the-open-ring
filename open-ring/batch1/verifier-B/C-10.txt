@@ -1,0 +1,9 @@
+Claim ID: C-10
+Verdict: PASS
+Observed: 1.75; 0.5185 (0.519); 27; sums 39 and 51; 16; 22<=28
+Page/brief expected: 1.75; 0.519; 27; integer sums; 16; true
+Note: all reproduce
+
+Details:
+(2*1+6*2)/8 = 1.75 OK. 14/27 = 0.51852 -> 0.519 OK. 14+13 = 27 OK. 4.875*8 = 39 (integer, in [8,56]) OK; 6.375*8 = 51 (integer, in [8,56]) OK. 4 topics x 4.0 = 16 shared-ground items OK. 22 <= 28 OK. Scores 93.40/71.95 not checked (per brief).
+Tools: python 3.13.5, sympy 1.14.0, ortools 9.15.6755 (CP-SAT), numpy 2.5.5; Python Fractions for exact arithmetic. Verifier B, blind (read only the brief file). Date 2026-12-13 (America/Chicago).

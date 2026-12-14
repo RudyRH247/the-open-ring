@@ -1,0 +1,8 @@
+seed  0 repair                     cons=1.000 largest=1.000 ncomp=  1 fid=0.939 rev=  27 leaks=0
+seed  0 gate_0.05                  cons=0.250 largest=0.250 ncomp=  6 fid=0.866 rev=   0 leaks=0
+seed  0 revision_random            cons=1.000 largest=1.000 ncomp=  1 fid=0.939 rev=  32 leaks=0
+seed  0 revision_minority          cons=1.000 largest=1.000 ncomp=  1 fid=0.861 rev=  22 leaks=0
+seed  0 revision_provenance        cons=1.000 largest=1.000 ncomp=  1 fid=0.875 rev=  25 leaks=0
+seed  0 revision_provenance_exact  cons=0.700 largest=0.700 ncomp=  2 fid=0.936 rev=  17 leaks=0
+wrote /workspace/open-ring/cycle4/A/observer_rerun/results/exp2b_smoke.json in 0.0s
+SMOKE OK

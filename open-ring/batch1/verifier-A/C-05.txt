@@ -1,0 +1,11 @@
+Claim ID: C-05
+Verdict: PASS
+Observed: (i) full set L=675675: UNSAT, exact M=540075 (79.93%); (ii) core 9 moduli, L=4725: exact M=3595 (min uncovered 1130)
+Expected (page/brief): UNSAT, 'core coverage <= 4444/4725'
+
+Details:
+(ii) core={3,5,7,9,15,21,25,27,35}, L=4725 (confirmed): CP-SAT OPTIMAL, uncovered 1130, M=3595 <= 4444 PASS (4 s). Witness recounted by brute force: 3595.
+(i) Full E4 = core ∪ {11,13}; 11 and 13 coprime to all other moduli and each other, so by the CRT argument in C-04 uncovered(E4)=u(core)*(10/11)*(12/13) in density, i.e. 120*u(core) points of Z/675675. Minimum 120*1130=135600 uncovered, M=540075 < 675675 => UNSAT PASS. Brute-force recount of the core-optimal witness plus classes 11:0, 13:0 over 675675 points gives 540075 covered.
+Other readings of "core": page fraction 4444/4725=0.9405; the full-set coverage fraction 0.7993 and core fraction 0.7608 are both below it, so every reading tested is consistent with the stated bound. The page does not identify which reading is meant.
+Tools: python 3.13.5, sympy 1.14.0, ortools 9.15.6755 (CP-SAT, 8 workers), LMFDB web (webFetch). Verifier A, run 2026-12-13, blind (only claims/C-XX.md read).
+

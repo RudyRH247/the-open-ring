@@ -1,0 +1,2 @@
+{"tag": "E2_full_primes_fixed0", "mods": [3, 5, 7, 11, 13, 15, 21, 33, 35, 39], "P": 15015, "status": "OPTIMAL", "obj": 11094.0, "bound": 11094.0, "residues": [0, 0, 0, 0, 0, 13, 2, 8, 1, 38], "recount": 11094, "time": 2.275565723}
+{"tag": "E2_composites_only", "mods": [15, 21, 33, 35, 39], "P": 15015, "status": "OPTIMAL", "obj": 2927.0, "bound": 2927.0, "residues": [0, 2, 31, 13, 37], "recount": 2927, "time": 5.103201287}

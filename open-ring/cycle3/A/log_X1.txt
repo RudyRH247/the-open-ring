@@ -1,0 +1,58 @@
+{
+ "tag": "X1_noisy_reconcile",
+ "T": 30000,
+ "sigma": 0.3,
+ "nseeds": 24,
+ "gate_noisy_reconcile": true,
+ "control": {
+  "meanR": 0.9727503072797323,
+  "sdR": 0.004354358398804145,
+  "meanComp": 0.005,
+  "n_R>=0.9": 24
+ },
+ "delta_0.05": {
+  "meanR": 0.6248510837398451,
+  "sdR": 0.2143880543864196,
+  "meanComp": 0.005,
+  "n_R>=0.9": 0,
+  "meanPassFrac": 0.07363055555555556,
+  "paired_diff_control_minus_gate_mean": 0.34789922353988717
+ },
+ "delta_0.2": {
+  "meanR": 0.9543998296874796,
+  "sdR": 0.02845916065139493,
+  "meanComp": 0.005,
+  "n_R>=0.9": 23,
+  "meanPassFrac": 0.2972416666666667,
+  "paired_diff_control_minus_gate_mean": 0.018350477592252692
+ },
+ "delta_0.4": {
+  "meanR": 0.9680458978903589,
+  "sdR": 0.0044202192100996,
+  "meanComp": 0.005,
+  "n_R>=0.9": 24,
+  "meanPassFrac": 0.6468277777777779,
+  "paired_diff_control_minus_gate_mean": 0.004704409389373332
+ },
+ "delta_0.8": {
+  "meanR": 0.9721298314833352,
+  "sdR": 0.004060554912337442,
+  "meanComp": 0.005,
+  "n_R>=0.9": 24,
+  "meanPassFrac": 0.8740486111111111,
+  "paired_diff_control_minus_gate_mean": 0.0006204757963970455
+ },
+ "delta_1.6": {
+  "meanR": 0.9725903642654211,
+  "sdR": 0.004292242531815136,
+  "meanComp": 0.005,
+  "n_R>=0.9": 24,
+  "meanPassFrac": 0.9568694444444444,
+  "paired_diff_control_minus_gate_mean": 0.00015994301431127936
+ },
+ "best_delta": 1.6,
+ "best_gate_meanR": 0.9725903642654211,
+ "margin_control_minus_bestgate": 0.0001599430143112146,
+ "verdict": "DOES NOT REPRODUCE",
+ "elapsed_s": 0.3027231693267822
+}

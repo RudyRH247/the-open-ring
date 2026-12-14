@@ -1,0 +1,9 @@
+Claim ID: C-07
+Verdict: PASS
+Observed: (a) 97; (b) 2135; (c) 0.662314; (d) k=8423 (8423/12833=0.656354..., rounds to 0.656355)
+Expected (page/brief): 97; 2135; 0.662314; some k
+
+Details:
+(a) 124541-124444=97 matches. (b) 124493-122358=2135 matches. (c) 8471/12790=0.66231... prints 0.662314 matches. (d) unique k in [0,12833] with round(k/12833,6)=0.656355 is k=8423 (exact value 0.6563547105). Note k=8423 is an inferred count; the page does not state it.
+
+Tools: python 3.13.5; web (where relevant). Verifier A, 2026-12-13, blind.

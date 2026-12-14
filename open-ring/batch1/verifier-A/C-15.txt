@@ -1,0 +1,10 @@
+Claim ID: C-15
+Verdict: FAIL
+Observed: (a) 0.4565% (0.457 at 3 dp); (b) 2897/3072=94.30%; (c) decreasing, drop 0.030 then 0.003; (d) 12<=20<=53; (e) 44.681 GiB/file, 10 files=446.8 GiB; (f) no ratio near 130 (range 11.35 to 999.8; nearest 170.7); (g) diff 4
+Expected (page/brief): (f) ~130x
+
+Details:
+(a) 338/74038=0.456522% -> 0.457% at 3 dp PASS. (b) 94.303% PASS. (c) PASS (narrows then stalls). (d) PASS as arithmetic; note the two statements (12 never read; closure 20 of 53) are different metrics, not a contradiction. (e) 47,975,628,800 B = 44.6808 GiB per file (47.976 GB decimal). 447 GiB = 10.004 files, so "~447 GiB needed" is reproducible as 10 files (446.81 GiB); ~283 GiB free would hold about 6.3 files. The file count of 10 is my inference, not given in the brief. (g) 610-606=4.
+(f) All 10 ratios M33-P/M35-P with M35 in {2/931, 746/5220765}: vs 2/931: 1/9->51.72, 1/41->11.35, 1/24->19.40, 4/67->27.79, 1/7->66.5. vs 746/5220765 (=1.4289e-4): 1/9->777.6, 1/41->170.7, 1/24->291.6, 4/67->417.8, 1/7->999.8. None is about 130 (closest 170.7, 31% above). Page 130x: NOT reproduced from the numbers given. Possible cause: a margin not listed or a different definition; I did not guess.
+
+Tools: python 3.13.5; web (where relevant). Verifier A, 2026-12-13, blind.

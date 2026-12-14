@@ -1,0 +1,5 @@
+cut Q<=3 inc>=30 errV/V<0.1 minpts1: n 155 count 146 med_rar 0.088067 med_new 0.484675
+  RAR median / claimed = 1.0905469141811985  Newt median / claimed = 1.0000000893276657
+  mean per-galaxy errors RAR/Newt: 0.11993684352492431 0.4940549865667602
+  pooled points 2765 median pooled RAR 0.08133999370957733 median pooled Newt 0.4323418209478979
+  ties: 0

@@ -1,0 +1,12 @@
+Claim ID: C-02
+Verdict: PASS
+Observed: UNSAT; exact max coverage M=3685/4725 (L=4725 confirmed)
+Page/brief expected: UNSAT, coverage <= 4549/4725 (upper bound)
+Note: M=3685 <= 4549; page bound is valid but far from tight (864 above M)
+
+Details:
+L = lcm(3,5,7,9,15,21,25,27,35,45) = 4725 (confirmed). CP-SAT model: one bool per (modulus,residue), exactly one residue per modulus, a coverage bool per point of Z/4725 (point bool <= OR of its covering literals), maximise sum. Symmetry break: residue of 45 fixed to 0 (translation invariance of Z/L).
+Solver status OPTIMAL, objective = best bound = 3685 (93.2 s, 3 workers). Optimal residues {3:2,5:4,7:0,9:6,15:10,21:4,25:2,27:3,35:1,45:0}; I recomputed this solution's coverage independently by brute force over Z/4725: 3685. M=3685 < 4725 => no covering (UNSAT). 3685 <= 4549 so the page's upper bound holds.
+Page bound 4549/4725 is not tight: true max is 3685 (difference 864); the page calls it an upper bound so this is consistent, but the 'two exact methods' claim cannot be assessed (I used one exact method: CP-SAT optimality proof plus solution recomputation; proof of optimality rests on the solver).
+Ambiguity: none.
+Tools: python 3.13.5, sympy 1.14.0, ortools 9.15.6755 (CP-SAT), numpy 2.5.5; Python Fractions for exact arithmetic. Verifier B, blind (read only the brief file). Date 2026-12-13 (America/Chicago).

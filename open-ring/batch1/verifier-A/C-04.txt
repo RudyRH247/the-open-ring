@@ -1,0 +1,10 @@
+Claim ID: C-04
+Verdict: PASS
+Observed: L=51975; UNSAT; exact M=41575/51975 (uncovered 10400)
+Expected (page/brief): UNSAT, coverage <= 49,526/51,975
+
+Details:
+L=lcm=51975 (confirmed). Direct CP-SAT (500 s): feasible solution with 10400 uncovered (M=41575) but bound only reached uncovered>=1969 (UB M=50006 > 49526) => direct solve alone INCONCLUSIVE.
+Exact argument (checked in code for the optimum witness): E3 = E1 ∪ {11}; 11 is coprime to all other moduli, so the E1-uncovered set (periodic mod 4725, u points per period) meets every residue class mod 11 in exactly u points (CRT) and a class mod 11 removes exactly u of the 11u points. Hence uncovered(E3)=10*u(E1) for every choice, minimum 10*1040=10400 using the OPTIMAL E1 result (C-02). M=51975-10400=41575 <=49526, <L. The direct CP-SAT solution (10400 uncovered) matches this value and its coverage was brute-force recounted as 41575.
+Tools: python 3.13.5, sympy 1.14.0, ortools 9.15.6755 (CP-SAT, 8 workers), LMFDB web (webFetch). Verifier A, run 2026-12-13, blind (only claims/C-XX.md read).
+

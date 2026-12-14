@@ -1,0 +1,9 @@
+Claim ID: C-18
+Verdict: FAIL
+Observed: 155/231 = 0.670996 (6 dp; 0.670995670995...)
+Page/brief expected: 0.670969
+Note: brief's expected value is wrong: digits transposed (0.670969 vs 0.670996); actual error is 0.0000266
+
+Details:
+Fraction(155,231) = 0.670995670995671 -> 0.670996 at 6 dp. The brief/page value 0.670969 differs (by 2.7e-5). 0.670969 is not 155/231 at any 6-dp rounding. gcd(155,231)=1, 231=3*7*11, odd and squarefree. Note C-06 (same claim) gives 0.670996, which matches my computation, so this brief carries a digit-transposition error (…969 vs …996). I cannot tell whether the error is in the page or only in this cross-check brief (blind). Verdict FAIL as written (do not round in favour).
+Tools: python 3.13.5, sympy 1.14.0, ortools 9.15.6755 (CP-SAT), numpy 2.5.5; Python Fractions for exact arithmetic. Verifier B, blind (read only the brief file). Date 2026-12-13 (America/Chicago).

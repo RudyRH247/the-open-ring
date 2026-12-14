@@ -1,0 +1,9 @@
+Claim ID: C-19
+Verdict: FAIL
+Observed: 1721/802=2.1459 (2.15)
+Expected (page/brief): 2.12
+
+Details:
+1721/802=2.14589 -> 2.15, not 2.12. 2.12x would need arm B=1700 s or arm A=812 s. All other items reproduce as in C-09: 20/40, 127/86=1.4767 (+48%), 898/736=1.2201 (1.22). Per-task "17 of 20, never faster" is not checkable from the page. Observed 2.15 vs stated 2.12: mismatch.
+
+Tools: python 3.13.5; web (where relevant). Verifier A, 2026-12-13, blind.

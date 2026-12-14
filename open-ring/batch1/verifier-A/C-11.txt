@@ -1,0 +1,9 @@
+Claim ID: C-11
+Verdict: PASS
+Observed: 2.08=25/12 (unique); 6.25=75/12; 5.25=63/12; diff 12/12=+1.00; -0.25=-3/12; -0.42=-5/12 (all unique numerators)
+Expected (page/brief): as stated
+
+Details:
+6x2=12 directions. Numerator uniqueness at the stated rounding: 2.08 -> 25 only; 6.25 -> 75; 5.25 -> 63; -0.25 -> -3; -0.42 -> -5 (-0.41667 rounds to -0.42). Consistency check only; not proof of underlying data. Note agreements 6/6 vs 5/6 not further tested.
+
+Tools: python 3.13.5; web (where relevant). Verifier A, 2026-12-13, blind.

@@ -1,0 +1,11 @@
+Claim ID: C-14
+Verdict: PASS
+Observed: 4x2=8; 8-2=6; 5+1=6; 5+2+0 plus refutation = 8; 5/6>=5/6; 124541-124444=97
+Page/brief expected: tallies reproduce
+Note: vector [5,2,0] and 8/8 consistent iff a correct refutation of a claim found to be wrong is NOT a 'false refutation'
+
+Details:
+Tallies: 4 auditors x 2 = 8 claims; 8-2 planted = 6 true-labelled; 5 confirmed + 1 refuted = 6; 5+1+2 = 8 verdicts; 5/6 >= 5/6 meets the bar exactly (at threshold, no slack); 97 = 124541-124444.
+Reading: in [x,y,z] = [true confirmed, planted caught, false refutations], z should count refutations of claims that were actually correct. VL-002 was refuted as written because its torsion-order component was wrong, so the refutation was correct; it is therefore not a false refutation (z=0), and 8/8 verdicts correct requires exactly this reading. Under the opposite reading (any refutation of a design-'true' claim is a false refutation) the vector would be [5,2,1] and the 8/8 count would be 7/8: inconsistent with the page. So the page is internally consistent under the reading above.
+Flag: the prediction [6,2,0] counted VL-002 as true, but the audit found it wrong; 'true >= 5/6' is met only because the audit's finding is accepted as ground truth. Scores 93.33/64.44 not checked (per brief).
+Tools: python 3.13.5, sympy 1.14.0, ortools 9.15.6755 (CP-SAT), numpy 2.5.5; Python Fractions for exact arithmetic. Verifier B, blind (read only the brief file). Date 2026-12-13 (America/Chicago).

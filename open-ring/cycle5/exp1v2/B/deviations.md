@@ -1,0 +1,5 @@
+# Deviations — implementer B
+
+1. **CSV formatting bug (value-preserving, fixed by post-processing, not by editing sim.py).** sim.py's fmt() wrote 3,712 cells in the columns mean_absdiff_pass (1,920) and mean_absdiff_fail (1,792) as `np.float64(x)` instead of `x`. This happened because, before a node's first update, phases are numpy float64 from phi0, so circ_diff returned numpy scalars. The numbers are unchanged. analyze.py's float() parse failed on the first try, so nothing was computed from the bad file. Fix: fix_csv.py copies the original to results_v1_raw.csv and strips the wrapper, asserting the values are equal. sim.py and analyze.py are unchanged; their hashes still verify against code.sha256. Both versions of the output are kept: results_v1_raw.csv (as written) and results.csv (cleaned). No numeric output differs.
+2. **Sign convention of the S2 margin interval.** See ambiguities.md item 21. The check was done on gate minus control. A literal "control minus gate" check would have failed by sign alone.
+No other deviations. There was no tuning and no reruns; the sanity check passed on its first attempt.

@@ -1,0 +1,151 @@
+{
+ "ledger_hash_tries": [
+  "2f53d3e72741",
+  "d01453f8522d",
+  "d01453f8522d",
+  "2f53d3e72741",
+  "60326a9c43cd",
+  "94be7462c7f5"
+ ],
+ "ledger_0001_0016": {
+  "n": 16,
+  "ids": true
+ },
+ "missing_fields": [],
+ "status_checked": 16,
+ "ledger_all": [
+  24,
+  true
+ ],
+ "row_1440.h1": {
+  "verdict": "VERIFIED",
+  "all_checks": true,
+  "tam_match": true,
+  "omega_relerr": 0.0,
+  "c_raw_ratio_vs_lmfdb": 1.0,
+  "sha_implied": 1,
+  "sha_lmfdb": 1,
+  "tam_pari": 8,
+  "tam_lmfdb": 8,
+  "omega_pari": 2.902713463588318,
+  "omega_lmfdb": 2.902713463588318
+ },
+ "row_1602.c1": {
+  "verdict": "VERIFIED",
+  "all_checks": true,
+  "tam_match": true,
+  "omega_relerr": 0.0,
+  "c_raw_ratio_vs_lmfdb": 1.0,
+  "sha_implied": 1,
+  "sha_lmfdb": 1,
+  "tam_pari": 28,
+  "tam_lmfdb": 28,
+  "omega_pari": 0.5388811651971027,
+  "omega_lmfdb": 0.5388811651971027
+ },
+ "row_1602.c2": {
+  "verdict": "VERIFIED",
+  "all_checks": true,
+  "tam_match": true,
+  "omega_relerr": 0.0,
+  "c_raw_ratio_vs_lmfdb": 1.0,
+  "sha_implied": 1,
+  "sha_lmfdb": 1,
+  "tam_pari": 28,
+  "tam_lmfdb": 28,
+  "omega_pari": 1.0777623303942054,
+  "omega_lmfdb": 1.0777623303942054
+ },
+ "bsd_verdicts": {
+  "VERIFIED": 6195
+ },
+ "bsd_rows": 6195,
+ "bsd_not_all_checks": [],
+ "rank0_through_1320n5": 1044,
+ "rank1_through_1714b1": 2103,
+ "sha_ne1_upto": [
+  [
+   "1314.e1",
+   4
+  ],
+  [
+   "1314.e2",
+   4
+  ],
+  [
+   "1314.g1",
+   4
+  ],
+  [
+   "1320.d1",
+   4
+  ],
+  [
+   "1320.h1",
+   4
+  ],
+  [
+   "1320.n1",
+   16
+  ],
+  [
+   "1320.n2",
+   4
+  ],
+  [
+   "1320.n3",
+   16
+  ]
+ ],
+ "exp2b_tab": {
+  "repair": [
+   0.9769,
+   451,
+   886,
+   0.136,
+   5.1,
+   8
+  ],
+  "gate_0.05": [
+   0.9162,
+   95,
+   0,
+   0.0,
+   0.0,
+   0
+  ],
+  "revision_random": [
+   0.9733,
+   447,
+   894,
+   0.133,
+   5.1,
+   8
+  ],
+  "revision_minority": [
+   0.9654,
+   557,
+   746,
+   0.15,
+   3.9,
+   7.9
+  ],
+  "revision_provenance": [
+   0.9868,
+   531,
+   783,
+   0.159,
+   3.9,
+   7.8
+  ],
+  "revision_provenance_exact": [
+   0.9561,
+   262,
+   454,
+   0.188,
+   2.3,
+   6.8
+  ]
+ },
+ "exp2_repair_fid": 0.978
+}

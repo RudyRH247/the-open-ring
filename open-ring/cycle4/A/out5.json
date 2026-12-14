@@ -1,0 +1,37 @@
+{
+ "exp2": {
+  "score": 96.75,
+  "dumb_baseline": 74.36,
+  "mae": 0.03253472222222222,
+  "beats_baseline": true
+ },
+ "exp2b": {
+  "score": 96.14,
+  "dumb_baseline": 63.14,
+  "mae": 0.03513888888888889,
+  "beats_baseline": true
+ },
+ "tl8": {
+  "predicted": "[609.5, 604.9, 602.6, 598.0, 595.7, 588.8, 579.6, 577.3, 549.7, 547.4, 542.8, 533.6]",
+  "predicted_by_id": "{'scored_0183': 609.5, 'scored_0218': 604.9, 'scored_0069': 602.6, 'scored_0051': 598.0, 'scored_0774': 595.7, 'scored_0258': 588.8, 'scored_0762': 579.6, 'scored_0610': 577.3, 'scored_0581': 549.7, 'scored_0728': 547.4, 'scored_0094': 542.8, 'scored_0087': 533.6}",
+  "actual": "[]",
+  "verdict": "FALSIFIED - score 0.0 < threshold 50.0; substantive falsifier: COULD NOT FIRE AS STATED - no puzzle completed at both width 1 and width 32, so no aggregate ratios exist. Verdict recorded as NON-COMPLETION: the architecture, as implemented, produced no verified program on any subset puzzle at any wid",
+  "notes": "Completions: width 1: 0/12, width 8: 0/12, width 32: 0/12. Calculator score computed over the 0 width-32 completion(s) per the registered failure convention (zero completions => 0.0). Substantive falsifier: COULD NOT FIRE AS STATED - no puzzle completed at both width 1 and width 32, so no aggregate ",
+  "actual_by_id": "{}"
+ },
+ "E2": {
+  "uncov_by_primes": 5760,
+  "max_composite_union": 1839,
+  "max_total": 11094,
+  "arg": [
+   1,
+   1,
+   2,
+   1,
+   2,
+   2,
+   2,
+   2
+  ]
+ }
+}

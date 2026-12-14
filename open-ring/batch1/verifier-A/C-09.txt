@@ -1,0 +1,10 @@
+Claim ID: C-09
+Verdict: PASS
+Observed: 20 pairs, 40 runs; 1721/802=2.1459 (2.15); 127/86=1.4767 (+48%); (1721-823)/(802-66)=1.2201 (1.22)
+Expected (page/brief): 2.15; +48%; 1.22
+
+Details:
+11+9=20, 20x2=40. 1721/802=2.14589 -> 2.15 matches (arm B is +114.6% longer). 127/86=1.47674 -> +48% matches. (1721-823)/(802-66)=898/736=1.22011 -> 1.22 matches.
+Not checkable: "slower on 17 of 20, never faster" (needs per-task times; implies 3 exactly-equal wall times, plausible at 1 s resolution but unverified, flagged); median 1.33x; calibration scores 53.25 vs 50.5.
+
+Tools: python 3.13.5; web (where relevant). Verifier A, 2026-12-13, blind.

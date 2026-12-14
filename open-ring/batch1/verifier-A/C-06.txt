@@ -1,0 +1,9 @@
+Claim ID: C-06
+Verdict: PASS
+Observed: 155/231 = 0.670995670995... -> 0.670996; gcd(155,231)=1; 231=3*7*11 (odd, squarefree)
+Expected (page/brief): 0.670996
+
+Details:
+Exact Fraction 155/231, 6 d.p. 0.670996. Arithmetic only; underlying system and 'smallest uncovered integer 4' not checkable.
+
+Tools: python 3.13.5; web (where relevant). Verifier A, 2026-12-13, blind.

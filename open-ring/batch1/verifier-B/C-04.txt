@@ -1,0 +1,10 @@
+Claim ID: C-04
+Verdict: PASS
+Observed: UNSAT; exact max coverage M=41575/51975 (L=51975 confirmed)
+Page/brief expected: UNSAT, coverage <= 49,526/51,975
+Note: M=41575 <= 49526; page bound valid but loose (7951 above M); derived by exact CRT reduction to C-02
+
+Details:
+L = lcm(E3) = 51975 = 4725*11 (confirmed). E3 = E1 ∪ {11}, gcd(11,4725)=1, so Z/51975 = Z/4725 x Z/11 (CRT). A class mod 11 covers {x: x≡a}; uncovered set = U1 x (Z/11 \ {a}), where U1 is the E1-uncovered set. So uncovered count = 10*(4725 - cov_E1), independent of the mod-11 residue. Therefore M(E3) = 51975 - 10*(4725 - M(E1)) = 51975 - 10*(4725-3685) = 41575, using the proven M(E1)=3685 from C-02. Checked by code: E1-optimal solution plus each of the 11 residues mod 11 gives exactly 41575 covered points of Z/51975 (brute force). 41575 < 51975 => UNSAT; 41575 <= 49526 so the page's bound holds. Not tight (page 49526 vs true 41575).
+I did not run a separate CP-SAT on 51975 points; the CRT argument is exact.
+Tools: python 3.13.5, sympy 1.14.0, ortools 9.15.6755 (CP-SAT), numpy 2.5.5; Python Fractions for exact arithmetic. Verifier B, blind (read only the brief file). Date 2026-12-13 (America/Chicago).

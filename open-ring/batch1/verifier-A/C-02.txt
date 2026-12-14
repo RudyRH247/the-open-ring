@@ -1,0 +1,11 @@
+Claim ID: C-02
+Verdict: PASS
+Observed: L=4725; UNSAT (no covering); exact M=3685/4725 (min uncovered 1040), proven OPTIMAL
+Expected (page/brief): UNSAT, coverage <= 4549/4725
+
+Details:
+L=lcm(3,5,7,9,15,21,25,27,35,45)=4725 (confirmed). CP-SAT model: one-hot residue per modulus, bool u_x forced true if x uncovered, minimise sum u_x, symmetry-break a_45=0 (translation invariance). Status OPTIMAL, min uncovered 1040, bound 1040 => M=3685 (78.0%). 42 s.
+Witness residues (3:2,5:4,7:2,9:6,15:13,21:13,25:2,27:3,35:1,45:0) re-counted by brute force: 3685 covered. M<L => UNSAT PASS. M=3685 <= 4549 PASS.
+Note: the page's 4549 is a valid upper bound but not tight; the brief only asks M<=4549.
+Tools: python 3.13.5, sympy 1.14.0, ortools 9.15.6755 (CP-SAT, 8 workers), LMFDB web (webFetch). Verifier A, run 2026-12-13, blind (only claims/C-XX.md read).
+

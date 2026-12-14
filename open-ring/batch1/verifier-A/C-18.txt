@@ -1,0 +1,9 @@
+Claim ID: C-18
+Verdict: FAIL
+Observed: 155/231=0.670996 (0.670995670...)
+Expected (page/brief): 0.670969
+
+Details:
+Exact 155/231=0.6709956709..., rounds to 0.670996, not 0.670969. gcd=1; 231=3*7*11. The page value in this brief (0.670969) is wrong (digit transposition of 0.670996). Both values given as required: observed 0.670996, expected 0.670969, difference 0.000027. Likely a planted or transcription error in the brief or page.
+
+Tools: python 3.13.5; web (where relevant). Verifier A, 2026-12-13, blind.

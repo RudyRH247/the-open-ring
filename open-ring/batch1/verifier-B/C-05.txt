@@ -1,0 +1,11 @@
+Claim ID: C-05
+Verdict: PASS
+Observed: (i) full set: UNSAT, exact M=540075/675675 (L confirmed 675675); (ii) core {3,5,7,9,15,21,25,27,35}: exact max 3595/4725
+Page/brief expected: UNSAT; 'core coverage <= 4444/4725'
+Note: (ii) 3595 <= 4444 under the brief's stated 'core'; page's 'core' still undefined on page; bound is loose by 849
+
+Details:
+(ii) core: L=4725. CP-SAT (largest modulus residue fixed to 0) OPTIMAL 3595 = bound, 16.6 s, residues {3:2,5:3,7:2,9:6,15:7,21:1,25:1,27:0,35:0}; recomputed by brute force over Z/4725: 3595. 3595 <= 4444 => PASS under the brief's reading.
+(i) full set E4 = core ∪ {11,13}. L = 675675 = 4725*143 (confirmed). By CRT (11,13 coprime to 4725 and to each other) the uncovered set is U_core x (Z/11\{a}) x (Z/13\{b}), count = (4725 - cov_core)*10*12 = 120*(4725 - cov_core), regardless of a,b. So M(E4) = 675675 - 120*(4725-3595) = 540075 (fraction 0.7993). 540075 < 675675 => UNSAT. Verified by brute force over all 675675 points for 3 random (a,b) with the core optimum: coverage exactly 540075 each time.
+Ambiguity: the page never defines 'core'. I tested the brief's reading (E4 minus {11,13}); under it, the page's 4444/4725 is a valid but non-tight upper bound (true 3595). Since the brief itself fixed this reading, I graded PASS; however I cannot confirm that the page meant this reading. Note E4 core equals E1 minus 45, whose max is 3595 (vs E1's 3685).
+Tools: python 3.13.5, sympy 1.14.0, ortools 9.15.6755 (CP-SAT), numpy 2.5.5; Python Fractions for exact arithmetic. Verifier B, blind (read only the brief file). Date 2026-12-13 (America/Chicago).

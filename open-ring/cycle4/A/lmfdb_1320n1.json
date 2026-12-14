@@ -1,0 +1,234 @@
+{
+ "curvedata": {
+  "id": 7124,
+  "Ciso": "1320m",
+  "Clabel": "1320m5",
+  "Cnumber": 5,
+  "abc_quality": 1.0103259087215253,
+  "absD": 3717120,
+  "adelic_genus": 1,
+  "adelic_index": 192,
+  "adelic_level": 2640,
+  "ainvs": [
+   0,
+   1,
+   0,
+   -77440,
+   -8320480
+  ],
+  "analytic_rank": 0,
+  "bad_primes": [
+   2,
+   3,
+   5,
+   11
+  ],
+  "class_deg": 8,
+  "class_size": 6,
+  "cm": 0,
+  "conductor": 1320,
+  "degree": 2048,
+  "elladic_images": [
+   "8.24.0.55"
+  ],
+  "faltings_height": {
+   "__RealLiteral__": 0,
+   "data": "1.1583148122199085946709227650",
+   "prec": 97
+  },
+  "faltings_index": 4,
+  "faltings_ratio": 8,
+  "intrinsic_torsion": 2,
+  "iso_nlabel": 13,
+  "isogeny_degrees": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "jinv": [
+   25078144523224320,
+   1815
+  ],
+  "lmfdb_iso": "1320.n",
+  "lmfdb_label": "1320.n1",
+  "lmfdb_number": 1,
+  "manin_constant": 1,
+  "min_quad_twist_ainvs": [
+   0,
+   1,
+   0,
+   -77440,
+   -8320480
+  ],
+  "min_quad_twist_disc": 1,
+  "modell_images": [
+   "2B"
+  ],
+  "modm_images": [
+   "2.3.0.a.1",
+   "4.12.0-4.c.1.2",
+   "8.24.0-8.n.1.6",
+   "48.48.0-48.f.2.7",
+   "80.48.0.?",
+   "120.48.0.?",
+   "176.48.0.?",
+   "240.96.0.?",
+   "264.48.0.?",
+   "440.48.0.?",
+   "528.96.0.?",
+   "880.96.0.?",
+   "1320.96.0.?",
+   "2640.192.1.?"
+  ],
+  "nonmax_primes": [
+   2
+  ],
+  "nonmax_rad": 2,
+  "num_bad_primes": 4,
+  "num_int_pts": 1,
+  "optimality": 0,
+  "potential_good_reduction": false,
+  "rank": 0,
+  "regulator": 1,
+  "semistable": false,
+  "serre_invariants": [
+   [
+    2,
+    4,
+    15
+   ],
+   [
+    3,
+    4,
+    440
+   ],
+   [
+    5,
+    6,
+    264
+   ],
+   [
+    11,
+    12,
+    120
+   ]
+  ],
+  "sha": 16,
+  "sha_primes": [
+   2
+  ],
+  "signD": 1,
+  "stable_faltings_height": {
+   "__RealLiteral__": 0,
+   "data": "0.52292989670662539437179332033",
+   "prec": 97
+  },
+  "szpiro_ratio": 6.316346219536831,
+  "torsion": 2,
+  "torsion_primes": [
+   2
+  ],
+  "torsion_structure": [
+   2
+  ]
+ },
+ "mwbsd": {
+  "id": 7124,
+  "area": {
+   "__RealLiteral__": 0,
+   "data": "0.098605363289126983520927545242",
+   "prec": 97
+  },
+  "conductor": 1320,
+  "gens": [],
+  "heights": [],
+  "lmfdb_label": "1320.n1",
+  "ngens": 0,
+  "rank_bounds": [
+   0,
+   0
+  ],
+  "real_period": {
+   "__RealLiteral__": 0,
+   "data": "0.28619217239944555913943020339",
+   "prec": 97
+  },
+  "sha_an": {
+   "__RealLiteral__": 0,
+   "data": "16.000000000000000000000000000",
+   "prec": 97
+  },
+  "special_value": {
+   "__RealLiteral__": 0,
+   "data": "2.2895373791955644731154416271465143151",
+   "prec": 127
+  },
+  "tamagawa_product": 2,
+  "torsion_generators": [
+   [
+    -161,
+    0,
+    1
+   ]
+  ],
+  "xcoord_integral_points": [
+   -161
+  ]
+ },
+ "localdata": [
+  {
+   "id": 19960,
+   "conductor": 1320,
+   "conductor_valuation": 3,
+   "discriminant_valuation": 11,
+   "j_denominator_valuation": 0,
+   "kodaira_symbol": -2,
+   "lmfdb_label": "1320.n1",
+   "prime": 2,
+   "reduction_type": 0,
+   "root_number": -1,
+   "tamagawa_number": 1
+  },
+  {
+   "id": 19961,
+   "conductor": 1320,
+   "conductor_valuation": 1,
+   "discriminant_valuation": 1,
+   "j_denominator_valuation": 1,
+   "kodaira_symbol": 5,
+   "lmfdb_label": "1320.n1",
+   "prime": 3,
+   "reduction_type": 1,
+   "root_number": -1,
+   "tamagawa_number": 1
+  },
+  {
+   "id": 19962,
+   "conductor": 1320,
+   "conductor_valuation": 1,
+   "discriminant_valuation": 1,
+   "j_denominator_valuation": 1,
+   "kodaira_symbol": 5,
+   "lmfdb_label": "1320.n1",
+   "prime": 5,
+   "reduction_type": 1,
+   "root_number": -1,
+   "tamagawa_number": 1
+  },
+  {
+   "id": 19963,
+   "conductor": 1320,
+   "conductor_valuation": 1,
+   "discriminant_valuation": 2,
+   "j_denominator_valuation": 2,
+   "kodaira_symbol": 6,
+   "lmfdb_label": "1320.n1",
+   "prime": 11,
+   "reduction_type": -1,
+   "root_number": 1,
+   "tamagawa_number": 2
+  }
+ ],
+ "fetched": "2026-12-13 ~7:55 PM CST"
+}

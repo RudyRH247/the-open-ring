@@ -1,0 +1,9 @@
+Claim ID: C-16
+Verdict: PASS
+Observed: LMFDB 1710.i1 (Cremona 1710h3): [1,-1,0,-5589,161995], rank 1, torsion Z/2, Sha_an ~ 1; MW generators list (179/4,-179/8) of order 2
+Expected (page/brief): exists
+
+Details:
+Listed all 50 LMFDB curves of conductor 1710 (list stated complete). 21 have rank 1 and torsion Z/2. I tested (179/4,-179/8) on every model by exact fractions (a3=0 and a3=1 forms): it lies on exactly one, 1710.i1 y^2+xy=x^3-x^2-5589x+161995 (my own check: y^2+xy = x^3-x^2-5589x+161995 holds exactly). The LMFDB page also lists the point as the order-2 generator and the free generator (41,2), regulator 0.2424..., Sha_an ~ 1 (rounded; analytic value, Sha=1 itself is a BSD-conditional statement but standard for rank 1). Did not compute Sha for the other curves.
+
+Tools: python 3.13.5; web (where relevant). Verifier A, 2026-12-13, blind.

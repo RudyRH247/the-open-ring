@@ -1,0 +1,9 @@
+Claim ID: C-07
+Verdict: PASS
+Observed: (a) 97 (b) 2135 (c) 0.662314 (d) k=8423 (8423/12833=0.6563547...)
+Page/brief expected: 97; 2135; 0.662314; some k
+Note: all four reproduce; k unique
+
+Details:
+(a) 124541-124444 = 97 matches. (b) 124493-122358 = 2135 matches. (c) 8471/12790 = 0.662314 (6 dp) matches. (d) scanning k in [0,12833], the only k with round(k/12833,6)=0.656355 is k=8423 (8423/12833 = 0.65635471...). Each of (a)-(d) PASS. Caveat: (d) only shows the fraction is achievable, not that 8423 is the true count.
+Tools: python 3.13.5, sympy 1.14.0, ortools 9.15.6755 (CP-SAT), numpy 2.5.5; Python Fractions for exact arithmetic. Verifier B, blind (read only the brief file). Date 2026-12-13 (America/Chicago).

@@ -1,0 +1,12 @@
+Claim ID: C-13
+Verdict: PASS
+Observed: arithmetic OK (8,8,8 claims per range; 7x2=14; 9+15=24; 6+1=7); 825x15=12375 vs 22400 (MISMATCH); 22400/825=27.15; 22400-12383=10017; 12383-12375=8
+Page/brief expected: counts add up; no page value for spread relationship
+Note: arithmetic PASS; reading items: (1) INCONSISTENT (2) INCONSISTENT (3) INCONSISTENT
+
+Details:
+Counts: 0001-0008 = 8, 0009-0016 = 8, 0017-0024 = 8 claims; 7x2 = 14; 9+15 = 24; 6+1 = 7; 9 slices (2-10) = 9. All add up as stated.
+Spread: 825 x 15 = 12,375, which is NOT 22,400 (difference 10,025). 22,400/825 = 27.15 carriers per batch (about 'roughly 30/day' only if 'per batch' = 'per day' and 15/batch is wrong or there are ~2 batches/day: 22400/15 = 1493.3, not an integer number of 15-batches). 22,400 - 12,383 = 10,017 carriers without a counted confirmed verification (consistent with rule 'carrier w/o report not counted' in direction, i.e. confirmed < carriers). 12,383 vs 825x15 = 12,375: confirmed verifications exceed the 15-per-batch total by 8, so if each batch only had 15 carriers each re-verifying one row, 12,383 would be impossible; confirmed counts are consistent with carriers-per-batch ≈ 27, not 15.
+Reading items (from brief's quotations only; I could not read the page): (1) Section 10 range 0001-0016 does not cover 0017-0024, and Section 6 cites 0017-0024 and Atlas 1.9 cites 0024: provenance statement as quoted does NOT cover those -> INCONSISTENT. (2) 'two full collective cycles' plus Cycle 3 'same day, later' = three cycles that day vs Section 8's one cycle/day: INCONSISTENT as quoted (unless Cycle 3 is explicitly partial). (3) 15 x 825 = 12,375 ≠ 22,400 -> INCONSISTENT.
+Overall verdict PASS applies to the arithmetic items only (as the brief frames them); the three reading items are flagged.
+Tools: python 3.13.5, sympy 1.14.0, ortools 9.15.6755 (CP-SAT), numpy 2.5.5; Python Fractions for exact arithmetic. Verifier B, blind (read only the brief file). Date 2026-12-13 (America/Chicago).

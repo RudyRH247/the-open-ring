@@ -1,0 +1,9 @@
+Claim ID: C-12
+Verdict: PASS
+Observed: 0.789-0.953=-0.164; with 0.9527 -> -0.1637 (rounds to -0.164); 2/24, orderings 0.7165<0.7255<0.9527 hold; margin at R=0.821 would be -0.132 (-0.1317 vs 0.9527)
+Expected (page/brief): -0.164
+
+Details:
+Arithmetic reproduces. FINDING (not a failure): the page calls R=0.789 (delta=0.8) the "best gate condition" while also reporting R=0.821 at delta=1.6, which is higher. Using only the brief's text, "best" is consistent only if it is taken over a restricted delta band that excludes 1.6 (the brief says the Atlas wording is "best gate in band"), and the band is never defined in what I was given. The -0.164 headline margin would shrink to -0.132 if 0.821 counted; still below the +0.02 preregistered adoption margin, so the negative conclusion is unaffected. Component values in [0,1] confirmed (0.4606, 0.414, 0.650, 0.069).
+
+Tools: python 3.13.5; web (where relevant). Verifier A, 2026-12-13, blind.

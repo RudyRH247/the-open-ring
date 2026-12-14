@@ -1,0 +1,1 @@
+{"set": "S5", "mods": [3, 5, 7, 9, 15, 21, 25, 27, 33, 35, 45], "L": 51975, "status": "FEASIBLE", "residues": [2, 4, 0, 6, 7, 4, 0, 0, 22, 1, 3], "cp_obj": 41120, "upper": 48245, "brute": 41120, "reduced_value": 41120, "full_covering": false}

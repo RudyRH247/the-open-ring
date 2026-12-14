@@ -1,0 +1,12 @@
+Claim ID: C-01
+Verdict: PASS
+Observed: 10000/10000 n have a witness prime; 0 failures; max candidates used 12
+Expected (page/brief): all 10000 valid, 0 failures
+
+Details:
+Validation 1 (n=10..300, 4 primes each, Wilson formula vs brute-force n! mod p): all equal. Validation 2 (negative control n=4,5,7, all primes p<1000): no non-residue found (as required).
+Main run: n=10^15+1..10^15+10000, p=nextprime chain, k=p-1-n, n! = -inverse((-1)^k k!) mod p, a=(n!+1) mod p, non-residue iff a^((p-1)/2)=p-1 (a=0 excluded).
+Per-slice witnesses found (10 slices of 1000): 1000,1000,1000,1000,1000,1000,1000,1000,1000,1000. Failures: 0. Witness found at candidate #1 for 4802 n, #2 for 2592, #3 for 1285, ... max candidate index used 12 (limit 200, no retry needed).
+Runtime ~1.7 s. Caveat: relies on sympy.nextprime/isprime (BPSW, no known counterexample) for primality of the witness p; the only certificate checked is the quadratic non-residue test, which is valid for prime p only.
+Ambiguity: none material.
+

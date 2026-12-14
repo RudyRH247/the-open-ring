@@ -1,0 +1,271 @@
+{
+ "closures": {
+  "c1": {
+   "score": 98.21,
+   "dumb_baseline": 75.0,
+   "mae": 0.25,
+   "beats_baseline": true
+  },
+  "c2": {
+   "score": 98.81,
+   "dumb_baseline": 77.38,
+   "mae": 0.16666666666666666,
+   "beats_baseline": true
+  },
+  "c3": {
+   "score": 96.43,
+   "dumb_baseline": 73.81,
+   "mae": 0.5,
+   "beats_baseline": true
+  },
+  "vl_ref": {
+   "score": 93.33,
+   "dumb_baseline": 64.44,
+   "mae": 0.3333333333333333,
+   "beats_baseline": true
+  }
+ },
+ "exp1": {
+  "score": 49.98,
+  "dumb_baseline": 78.27,
+  "mae": 0.22581851394305824,
+  "beats_baseline": false
+ },
+ "theory_log": [
+  [
+   0,
+   92.12,
+   81.35,
+   "('len mismatch 200 vs 193', {'score': 92.12, 'dumb_baseline': 81.35, 'mae': 151.23523316062176, 'beats_baseline': True}, 193)",
+   {
+    "predicted": "list",
+    "actual": "list",
+    "predicted_by_id": "dict"
+   }
+  ],
+  [
+   1,
+   92.31,
+   72.59,
+   "{'score': 92.31, 'dumb_baseline': 72.59, 'mae': 142.25538461538463, 'beats_baseline': True}",
+   {
+    "predicted": "list",
+    "predicted_by_id": "dict",
+    "actual": "list"
+   }
+  ],
+  [
+   2,
+   85.55,
+   75.38,
+   "{'score': 85.55, 'dumb_baseline': 75.38, 'mae': 287.9276923076923, 'beats_baseline': True}",
+   {
+    "predicted": "list",
+    "predicted_by_id": "dict",
+    "actual": "list"
+   }
+  ],
+  [
+   3,
+   100.0,
+   73.56,
+   "{'score': 100.0, 'dumb_baseline': 73.56, 'mae': 0.0, 'beats_baseline': True}",
+   {
+    "predicted": "list",
+    "predicted_by_id": "dict",
+    "actual": "list"
+   }
+  ],
+  [
+   4,
+   100.0,
+   81.43,
+   "{'score': 100.0, 'dumb_baseline': 81.43, 'mae': 0.0, 'beats_baseline': True}",
+   {
+    "predicted": "list",
+    "predicted_by_id": "dict",
+    "actual": "list"
+   }
+  ],
+  [
+   5,
+   99.53,
+   81.44,
+   "{'score': 99.53, 'dumb_baseline': 81.44, 'mae': 1.249, 'beats_baseline': True}",
+   {
+    "predicted": "list",
+    "predicted_by_id": "dict",
+    "actual": "list"
+   }
+  ],
+  [
+   6,
+   100.0,
+   74.67,
+   "{'score': 100.0, 'dumb_baseline': 74.67, 'mae': 0, 'beats_baseline': True}",
+   {
+    "predicted": "list",
+    "predicted_by_id": "dict",
+    "actual": "list"
+   }
+  ],
+  [
+   7,
+   42.16,
+   77.08,
+   "{'score': 42.16, 'dumb_baseline': 77.08, 'mae': 86.758, 'beats_baseline': False}",
+   {
+    "predicted": "list",
+    "predicted_by_id": "dict",
+    "actual": "list",
+    "actual_by_id": "dict"
+   }
+  ],
+  [
+   8,
+   0.0,
+   null,
+   "no common ids",
+   {
+    "predicted": "list",
+    "predicted_by_id": "dict",
+    "actual": "list",
+    "actual_by_id": "dict"
+   }
+  ],
+  [
+   9,
+   60.34,
+   68.44,
+   "('len mismatch 12 vs 11', {'score': 60.34, 'dumb_baseline': 68.44, 'mae': 29.74545454545454, 'beats_baseline': False}, 11)",
+   {
+    "predicted": "list",
+    "predicted_by_id": "dict",
+    "actual": "list"
+   }
+  ],
+  [
+   10,
+   94.09,
+   71.46,
+   "{'score': 94.09, 'dumb_baseline': 71.46, 'mae': 39.434999999999995, 'beats_baseline': True}",
+   {
+    "predicted_by_id": "dict",
+    "predicted": "list",
+    "actual": "list"
+   }
+  ],
+  [
+   11,
+   91.13,
+   77.13,
+   "{'score': 91.13, 'dumb_baseline': 77.13, 'mae': 51.36222222222222, 'beats_baseline': True}",
+   {
+    "predicted_by_id": "dict",
+    "predicted": "list",
+    "actual": "list"
+   }
+  ],
+  [
+   12,
+   71.47,
+   75.92,
+   "{'score': 71.47, 'dumb_baseline': 75.92, 'mae': 656.2816666666666, 'beats_baseline': False}",
+   {
+    "predicted_by_id": "dict",
+    "predicted": "list",
+    "actual": "list"
+   }
+  ]
+ ],
+ "exp2_scoring": {
+  "predicted_largest_consistent_frac": {
+   "merge_anyway": 0.02,
+   "repair": 0.98,
+   "oracle": 0.08,
+   "gate_0": 0.04,
+   "gate_0.05": 0.06,
+   "gate_0.15": 0.05
+  },
+  "actual_mean_largest_consistent_frac": {
+   "merge_anyway": 0.0,
+   "repair": 1.0,
+   "oracle": 0.10833333333333334,
+   "gate_0": 0.093125,
+   "gate_0.05": 0.094375,
+   "gate_0.15": 0.089375
+  },
+  "calculator": {
+   "score_0_100": 96.75,
+   "mae": 0.0325,
+   "mean_rel_error": 0.0325,
+   "correlation": 0.9978,
+   "n": 6
+  },
+  "dumb_baseline": {
+   "score_0_100": 74.36,
+   "mae": 0.2564,
+   "mean_rel_error": 0.2564,
+   "correlation": 0.0,
+   "n": 6
+  },
+  "falsifier_threshold": 50,
+  "falsifier_verdict": "SURVIVED",
+  "beats_baseline": true
+ },
+ "exp2_summary_vs_raw_bad": [],
+ "exp2_n_checked": 42,
+ "exp2_fid": {
+  "merge_anyway": 0.8874,
+  "repair": 0.9783,
+  "oracle": 0.916,
+  "gate_0": 0.9162,
+  "gate_0.05": 0.9162,
+  "gate_0.15": 0.9162
+ },
+ "exp2b_scoring": {
+  "predicted_largest_consistent_frac": {
+   "repair": 1.0,
+   "gate_0.05": 0.09,
+   "revision_random": 0.99,
+   "revision_minority": 0.99,
+   "revision_provenance": 0.99,
+   "revision_provenance_exact": 0.22
+  },
+  "actual_mean_largest_consistent_frac": {
+   "repair": 1.0,
+   "gate_0.05": 0.08895833333333333,
+   "revision_random": 1.0,
+   "revision_minority": 1.0,
+   "revision_provenance": 1.0,
+   "revision_provenance_exact": 0.39979166666666666
+  },
+  "calculator": {
+   "score_0_100": 96.14,
+   "mae": 0.0351,
+   "mean_rel_error": 0.0386,
+   "correlation": 0.9884,
+   "n": 6
+  },
+  "dumb_baseline": {
+   "score_0_100": 63.14,
+   "mae": 0.3358,
+   "mean_rel_error": 0.3686,
+   "correlation": 0.0,
+   "n": 6
+  },
+  "falsifier_threshold": 50,
+  "falsifier_verdict": "SURVIVED",
+  "beats_baseline": true
+ },
+ "exp2b_summary_vs_raw_bad": [],
+ "exp2b_n_checked": 78,
+ "exp2b_fid": {
+  "repair": 0.9769,
+  "gate_0.05": 0.9162,
+  "revision_random": 0.9733,
+  "revision_minority": 0.9654,
+  "revision_provenance": 0.9868,
+  "revision_provenance_exact": 0.9561
+ }
+}

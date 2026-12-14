@@ -1,0 +1,9 @@
+Claim ID: C-03
+Verdict: PASS
+Observed: L=15015; UNSAT; exact M=11094/15015 (min uncovered 3921), proven OPTIMAL
+Expected (page/brief): exact max coverage 11,094/15,015
+
+Details:
+L=lcm=15015 (confirmed). CP-SAT as in C-02 (a_39=0 fixed by translation symmetry). OPTIMAL: min uncovered 3921, M=11094, matches page exactly. 110 s. Witness (3:2,5:2,7:2,11:6,13:12,15:13,21:3,33:0,35:0,39:0) re-counted by brute force: 11094.
+Tools: python 3.13.5, sympy 1.14.0, ortools 9.15.6755 (CP-SAT, 8 workers), LMFDB web (webFetch). Verifier A, run 2026-12-13, blind (only claims/C-XX.md read).
+

@@ -1,0 +1,11 @@
+Claim ID: C-09
+Verdict: PASS
+Observed: 20; 40; 1721/802=2.1459 (2.15); 127/86=1.4767 (+48%); (1721-823)/(802-66)=1.2201 (1.22)
+Page/brief expected: 20; 40; 2.15; +48%; 1.22
+Note: all reproduce; FLAG: 'slower on 17/20, never faster' implies 3 exact ties - not checkable from page
+
+Details:
+11+9=20; 20x2=40; 1721/802 = 2.14589 -> 2.15 (matches); 127/86 = 1.47674 -> +47.7% -> +48% (matches); excluding outlier pair: 898/736 = 1.22011 -> 1.22 (matches). Mean per-run time 40.1 s (A) vs 86.05 s (B), for information.
+Not checkable (no per-task data): median paired ratio 1.33x, '17 of 20 slower', calibration scores 53.25 vs 50.5. FLAG: '17 of 20 slower, never faster' means 3 tasks had exactly equal wall times (possible only if times were coarse, e.g. whole seconds, with 3 ties); that is plausible but unverified and notable because the page elsewhere reports tiny and huge outliers (66 s vs 823 s).
+Note: C-19 is the cross-check variant of this claim with an expected '2.12x'; that value is wrong (see C-19).
+Tools: python 3.13.5, sympy 1.14.0, ortools 9.15.6755 (CP-SAT), numpy 2.5.5; Python Fractions for exact arithmetic. Verifier B, blind (read only the brief file). Date 2026-12-13 (America/Chicago).

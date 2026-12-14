@@ -1,0 +1,11 @@
+Claim ID: C-03
+Verdict: PASS
+Observed: UNSAT; exact max coverage M=11094/15015 (L=15015 confirmed)
+Page/brief expected: UNSAT, exact maximum 11,094/15,015
+Note: Exact match; two independent CP-SAT runs (2 workers, 6 workers) both proved optimum 11094
+
+Details:
+L = lcm(3,5,7,11,13,15,21,33,35,39) = 15015 (confirmed). Same CP-SAT model as C-02, residue of 39 fixed to 0 (translation symmetry). Run 1: 2 workers, OPTIMAL 11094 = bound, 442.9 s, residues {3:2,5:1,7:1,11:1,13:12,15:13,21:3,33:0,35:0,39:0}. Run 2: 6 workers, OPTIMAL 11094 = bound, 126.2 s, different optimal residues {3:2,5:4,7:6,11:5,13:12,15:13,21:18,33:0,35:0,39:0}. Run-1 solution recomputed by brute force over Z/15015: 11094. M=11094 < 15015 so UNSAT, and M equals the page's exact value 11,094.
+Caveat: both runs use the same solver, so they are not independent methods; optimality proof rests on CP-SAT.
+Ambiguity: none.
+Tools: python 3.13.5, sympy 1.14.0, ortools 9.15.6755 (CP-SAT), numpy 2.5.5; Python Fractions for exact arithmetic. Verifier B, blind (read only the brief file). Date 2026-12-13 (America/Chicago).

@@ -1,0 +1,18 @@
+Claim ID: C-15
+Verdict: FAIL
+Observed: (f) no M33-P/M35-P ratio is ~130 (range 11.35 to 999.76; nearest 170.69); others: (a) 0.4565% (b) 94.30% (c) 0.030 then 0.003 (e) 44.68 GiB/file -> 10 files = 446.8 GiB (g) 4
+Page/brief expected: ~130x thinner margin; other items reproduce
+Note: FAIL on (f) only: ~130x not reproducible from stated margins; (e) reproducible with 10 files
+
+Details:
+(a) 338/74038 = 0.456522% -> 0.4565% to 4 dp, 0.457% at 3 dp: PASS.
+(b) 2897/3072 = 0.94303 = 94.30%; 3072/3072 = 100%: arithmetic PASS (they are different quantities: certification vs coverage; cannot judge from brief).
+(c) 0.097 -> 0.067 (-0.030) -> 0.064 (-0.003): decreasing and nearly flat: 'narrows then stalls' PASS.
+(d) 12 <= 20 <= 53: PASS (they are different quantities: never read vs consumption closure).
+(e) 47,975,628,800 bytes = 44.6808 GiB per file (47.9756 GB decimal). 447/44.6808 = 10.004 -> 10 files = 446.81 GiB ≈ 447: reproducible IF the file count is 10 (the brief does not state the count; I note 10 is the only integer fitting). 283 GiB free vs 447 needed: not reproducible beyond that. Decimal-GB reading does not give 447 (10 files = 479.8 GB).
+(f) M33-P margins {1/9,1/41,1/24,4/67,1/7} over M35-P {2/931, 746/5220765}: 
+1/9: 51.72, 777.59; 1/41: 11.35, 170.69; 1/24: 19.40, 291.60; 4/67: 27.79, 417.81; 1/7: 66.50, 999.76. 
+None is ~130. Nearest are 170.69 (1/41 over 746/5220765, off by +31%) and 66.50 (1/7 over 2/931, off by -49%). So the page's '~130x thinner' is NOT reproduced from the stated numbers: FAIL for item (f) with page value 130 vs computed range 11.35-999.76 (no pair near 130). The page may use margins not listed in the brief or a different definition.
+(g) 610-606 = 4.
+Overall FAIL because (f) is a graded irreproducible item; the rest passes.
+Tools: python 3.13.5, sympy 1.14.0, ortools 9.15.6755 (CP-SAT), numpy 2.5.5; Python Fractions for exact arithmetic. Verifier B, blind (read only the brief file). Date 2026-12-13 (America/Chicago).

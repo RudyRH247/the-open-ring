@@ -1,0 +1,10 @@
+Claim ID: C-12
+Verdict: PASS
+Observed: 0.789-0.953 = -0.164; with 0.9527: -0.1637 (-0.164); ordering 0.7165<0.7255<0.9527 holds; 0.821 would give -0.132 (vs 0.953) / -0.1317 (vs 0.9527)
+Page/brief expected: -0.164; orderings hold
+Note: arithmetic PASS. FINDING: 'best gate' at 0.789 is only consistent if the band excludes delta=1.6 (R=0.821); band undefined in the brief/page excerpt
+
+Details:
+Margin: 0.789-0.953 = -0.164 exactly; with the precise control 0.9527: -0.1637 -> -0.164 at 3 dp (both agree). Orderings 0.7165 < 0.7255 < 0.9527 hold; 2/24 and 24/24 are valid counts; component fractions 0.4606, 0.414, 0.650, 0.069 are all in [0,1]. Preregistered adoption margin +0.02 is missed by 0.184 (to -0.164).
+FINDING (separate): 0.821 (delta=1.6) > 0.789 (delta=0.8), so '0.789 is the best gate condition' holds only if 'best' is restricted to a band of delta that excludes 1.6 (the brief says the Atlas says 'best gate in band'; the band is not defined in the brief). With 0.821 the margin would be -0.132 (vs 0.953) or -0.1317 (vs 0.9527): still negative, i.e. still far below the +0.02 bar, so the conclusion (adoption margin not met) is unaffected, but the headline margin -0.164 would overstate the shortfall relative to the best observed gate value. I could not check the page's text for the band definition (blind).
+Tools: python 3.13.5, sympy 1.14.0, ortools 9.15.6755 (CP-SAT), numpy 2.5.5; Python Fractions for exact arithmetic. Verifier B, blind (read only the brief file). Date 2026-12-13 (America/Chicago).

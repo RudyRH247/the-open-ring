@@ -1,0 +1,9 @@
+Claim ID: C-10
+Verdict: PASS
+Observed: (2*1+6*2)/8=1.75; 14/27=0.5185 (0.519); 14+13=27; 4.875=39/8; 6.375=51/8; 4*4.0=16; 22<=28
+Expected (page/brief): as stated
+
+Details:
+Sums: 39 and 51, both in [8,56]. All consistent. Scores 93.40 vs 71.95 not checked (per brief).
+
+Tools: python 3.13.5; web (where relevant). Verifier A, 2026-12-13, blind.
