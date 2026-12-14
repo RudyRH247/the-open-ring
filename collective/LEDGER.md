@@ -475,3 +475,38 @@ verification record.
   (larger moduli sets / exact max coverage), a Witness Engine rerun
   topic under evidence separation, and Observer Exp 2 (partial
   orders) as its own preregistered unit.
+
+## VL-20261213-0025 — result (HEART CM5: SEPARATION)
+- **statement:** CM5 (N=1024, bip4, β=10, 30,000 sweeps; random seeds
+  701–703, torus seed 711) verdict SEPARATION against
+  PREREGISTRATION_CM5.md: random chains final S/E [0.0403, 0.0537,
+  0.0439] mean 0.0460 (stall line ≥0.04; TIME line <0.01 not met),
+  split-R̂ 5.11 (criterion <1.1 failed), drifts [−717.9, −923.6,
+  −878.2]σ (criterion |drift| <1σ failed), not equilibrated; d_vol
+  2.43/2.79/2.66, d_Weyl 1.48/1.58/1.56, flat ~0.90–0.92, giant
+  0.82–0.91. Torus S/E −0.0000, acceptance 0 over 30,000 sweeps,
+  d_vol 1.99, d_Weyl 1.97 — absolute freezing confirmed. Honest
+  scope: preregistered reading at this budget, not a proof about
+  infinite time; chains still descending slowly.
+- **issuer:** Open Ring coordinator, 2026-12-13 (analysis firsthand;
+  chains run here after Rudy "Proceed and do whatever you need").
+- **provenance:** ~/workspace/heart_physics_12/changemind/
+  PREREGISTRATION_CM5.md (2026-11-28, before any run);
+  CM5_RESULTS.md; job JSONs results/cm5/jobs/ sha256:
+  s701 dd57f9c5788666f8c9aeef3873e70bf88e5eb8b5b5ae5257da7ab8aa04da8059,
+  s702 7aaba9d25f1df0008c2bd5410509eed99b00278558907ac99079367945b9c84b,
+  s703 258d76ab4fd5cf3bde7666071499753b7260a7e195a0c079d4a6320af2e2744c,
+  s711 dfad4d5e586f2ee8dea97e42531e69602ea1576c23bdb833785db2ff30927251.
+  Bookkeeping error 0.0 in all four chains.
+- **preregistration:** PREREGISTRATION_CM5.md — TIME iff S/E <0.01 +
+  equilibration + dimensions in [1.5, 2.5]; SEPARATION iff stall
+  S/E ≥0.04. Reading fired: SEPARATION.
+- **evidence:** CM5_RESULTS.md (exact numbers, scope, consequences:
+  Observer Exp 3 separation branch ungated, SPARC-scale parked, next
+  methods free-energy basin comparison / defect-targeted rewire /
+  tempering ladder per CM6).
+- **certificate_type:** recomputation (analysis of job JSONs against
+  preregistered criteria).
+- **verification:** single-check (coordinator analysis firsthand).
+  Blind duplicate owed in next daily cycle — do not self-grade L2.
+- **trust_level:** L1. **status:** checked.

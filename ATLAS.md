@@ -294,7 +294,7 @@ Trust language follows the verified layer: L0 asserted, L1 one independent attes
 - **Result:** **STAYS GEOMETRIC** (S/E = −0.0000, d_vol 1.9917, d_weyl 1.9696, flat 1.000) — but acceptance **exactly 0.0000 in every sweep: zero moves accepted in ~12M proposals.** Recorded reading: "a deep frozen local minimum at β=10, not an equilibrated state. It proves the geometric phase is metastable; it does not prove it is the equilibrium."
 - **Evidence:** `PREREGISTRATION_CM3.md`; `CM3_RESULTS.md`.
 - **Rules out:** The torus melting under swap dynamics at β=10. Does not establish the torus basin as equilibrium — a frozen state cannot certify its own Gibbs weight.
-- **Remains open:** Which basin holds the Gibbs weight; whether random starts ever reach the geometric basin (CM5, 5.9).
+- **Remains open:** Which basin holds the Gibbs weight (CM5 closed SEPARATION at 30k sweeps, 5.9; free-energy comparison is the deciding test).
 
 ### 5.7 CM4 — barrier does not close at smaller N; equilibration fails at every size
 
@@ -303,7 +303,7 @@ Trust language follows the verified layer: L0 asserted, L1 one independent attes
 - **Result:** Equilibration **failed at both N** (split-R̂ 5.40 and 3.15; drift −196σ to −413σ). Δ narrows 0.097 (1024) → 0.067 (484), then **stalls at 0.064 (256)**. Torus acceptance 0.0000 at every N. Methodological negatives: a *perfect torus* measures d_weyl = 1.45 / 1.82 / 1.97 at N=256/484/1024 (estimator bias — raw small-N d_weyl vs 2.0 is misleading); non-equilibrated dimension estimates are not comparable across N. (Minor source inconsistency: Δ(1024) = 0.094 in preregistration vs 0.097 in results.)
 - **Evidence:** `PREREGISTRATION_CM4.md`; `CM4_RESULTS.md`.
 - **Rules out:** Shrinking N to 256 connecting the basins or equilibrating in 3,000 sweeps.
-- **Remains open:** Whether the ~0.065 stall is TIME or phase SEPARATION (CM5).
+- **Remains open:** Closed by CM5 (5.9): SEPARATION at 10× budget; free-energy basin comparison remains.
 
 ### 5.8 CM6 block-rewire kernel — correct but not effective
 
@@ -313,14 +313,14 @@ Trust language follows the verified layer: L0 asserted, L1 one independent attes
 - **Rules out:** Bigger blind rewires as the fix at β=10.
 - **Remains open:** Defect-targeted rewire; block kernel as intermediate-β mixer; free-energy comparison instead of dynamics.
 
-### 5.9 CM5 — PENDING (time vs separation at N=1024)
+### 5.9 CM5 — SEPARATION (time vs separation at N=1024)
 
-- **Tested:** 30,000 sweeps, N=1024, β=10; 3 random-start chains (seeds 701–703) + 1 torus chain (711).
+- **Tested:** 30,000 sweeps, N=1024, β=10; 3 random-start chains (seeds 701–703) + 1 torus chain (711). Run 2026-12-13; analysis firsthand against the 2026-11-28 preregistration.
 - **Preregistered readings:** TIME iff random chains reach S/E <0.01, equilibrate (split-R̂ <1.1, |drift| <1σ), dimensions in [1.5, 2.5]. SEPARATION iff they stall at S/E ≥0.04 (or equilibrate there non-geometric). Torus acceptance exactly 0 over 30,000 sweeps confirms absolute freezing.
-- **Result:** **PENDING** at Atlas v1 — chains running; no outcome asserted or prejudged.
-- **Evidence:** `PREREGISTRATION_CM5.md`; `RUN_CM5.md`.
-- **Rules out:** Nothing yet.
-- **Remains open:** The time-vs-separation question itself.
+- **Result:** **SEPARATION.** Random chains final S/E [0.0403, 0.0537, 0.0439], mean 0.0460 — all at/above the stall line, none near 0.01. Split-R̂ 5.11, drifts [−717.9, −923.6, −878.2]σ: not equilibrated. d_vol 2.43/2.79/2.66 vs d_Weyl 1.48/1.58/1.56 (estimators disagree by ~1.0); flat ~0.90–0.92, giant 0.82–0.91. Torus S/E −0.0000, acceptance 0, d_vol 1.99, d_Weyl 1.97 — absolute freezing confirmed. Honest scope: SEPARATION is the preregistered reading at this budget, not a proof about infinite time; chains were still descending slowly. Mind unchanged.
+- **Evidence:** `PREREGISTRATION_CM5.md`; `CM5_RESULTS.md`; `results/cm5/jobs/*.json` (bookkeeping error 0.0 all chains).
+- **Rules out:** The CM1/CM4 stall being merely time at 10× budget; more single-swap dynamics at β=10 as an informative next step. SPARC-scale test (gated on TIME) parked.
+- **Remains open:** Which basin holds the Gibbs weight — free-energy comparison between basins; defect-targeted rewire; block kernel as intermediate-β tempering mixer. Observer Exp 3 proceeds on the separation branch.
 
 ---
 
@@ -515,4 +515,4 @@ A negative that meets this standard earns its place at equal prominence. That is
 
 ---
 
-*Atlas v1, 2026-12-13. Extracted from the Open Ring ledger, preregistrations, and campaign records. Pending: CM5 (entry 5.9). Corrections by new claim only.*
+*Atlas v1, 2026-12-13. Extracted from the Open Ring ledger, preregistrations, and campaign records. CM5 closed SEPARATION 2026-12-13 (entry 5.9). Corrections by new claim only.*

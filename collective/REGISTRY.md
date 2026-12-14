@@ -227,16 +227,43 @@ Exp 2 (partial orders) as a preregistered unit.
 - **Status:** GATED — waits on Rudy accepting competition rules and
   supplying the data package (target ≤2026-12-20).
 
-### OE3. Observer Exp 2 — CLOSED 2026-12-13; Exp 2b revision gate READY
-- **Result:** Partial orders: gated merging freezes ~18 plural exact
-  presents (largest ≈11%); blind repair percolates one timeline at
-  fidelity 0.978 (purifies); loose gates manufacture false presents
-  (136 leaks at δ=0.15). Calculator 96.75 SURVIVED. Claim draft
-  OE-2026-12-13-002 at L0 pending blind duplicate.
-- **Next (Exp 2b):** revision gate — relations revisable through
-  verified correction when union is cyclic; success iff verified
-  revision percolates one exact timeline at fidelity ≥0.978 with
-  provenance preserved. Design sketch: ~/workspace/observer_engine/NEXT.md.
+### OE3. Observer Exp 2/2b — CLOSED 2026-12-13; Exp 3 UNGATED (separation branch)
+- **Result (Exp 2):** Partial orders: gated merging freezes ~18 plural
+  exact presents (largest ≈11%); blind repair percolates one timeline
+  at fidelity 0.978 (purifies); loose gates manufacture false presents
+  (136 leaks at δ=0.15). Calculator 96.75 SURVIVED. Blind duplicate
+  agrees; claim OE-2026-12-13-002 eligible for L2 (registrar re-grade).
+- **Result (Exp 2b):** Revision gate SUCCESS 2026-12-13. Provenance-
+  guided verified revision percolated one exact timeline in 24/24
+  seeds: largest consistent component 1.000, fidelity 0.9868 ≥ blind
+  repair 0.9769, more relations retained (531 vs 451), zero leaks.
+  Calculator 96.14 SURVIVED. Claim OE-2026-12-13-003 at L0 pending
+  blind duplicate. Toy model, one regime; holders never refuse
+  revision; provenance edge conditional on independent assertion.
+- **Next (Exp 3):** Geometric substrates, carrying the revision gate.
+  CM5 closed SEPARATION 2026-12-13, so Exp 3 is UNGATED on the
+  separation branch. Design question: can verified revision pull
+  separated substrates together where thermal dynamics could not?
+  READY for design in the next cycle; preregister before running.
+
+### H1. HEART CM5 — CLOSED 2026-12-13 SEPARATION; next-method decision READY
+- **Result:** N=1024, β=10, 30,000 sweeps. Random chains final S/E
+  [0.0403, 0.0537, 0.0439] mean 0.0460, split-R̂ 5.11, drifts
+  [−717.9, −923.6, −878.2]σ, not equilibrated; d_vol 2.43/2.79/2.66,
+  d_Weyl 1.48/1.58/1.56, flat ~0.90–0.92, giant 0.82–0.91. Torus
+  S/E −0.0000, acceptance 0, d_vol 1.99, d_Weyl 1.97. Verdict against
+  PREREGISTRATION_CM5.md: SEPARATION (preregistered reading at this
+  budget, not a proof about infinite time; chains still descending
+  slowly). Record: ~/workspace/heart_physics_12/changemind/CM5_RESULTS.md;
+  ledger claim VL-20261213-0025 (L1, blind duplicate owed next cycle).
+- **Consequences:** Observer Exp 3 ungated on separation branch (OE3);
+  SPARC-scale test parked (was gated on TIME).
+- **Next:** Method decision, preregister before running: free-energy
+  comparison between basins (deciding quantity) vs defect-targeted
+  rewire vs block kernel as intermediate-β tempering mixer (CM6
+  recommendation). More single-swap dynamics at β=10 ruled out as
+  informative. Rudy's bigger-machine CM5 run is optional replication.
+- **Status:** READY for next-method preregistration design.
 
 <!-- WT2 Witness Table human trial REMOVED 2026-12-13 per Rudy: "Take human out of it." Witness programme is agent-holder only; kit/invitation archived in ~/workspace/witness_table/. -->
 
