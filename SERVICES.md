@@ -13,7 +13,7 @@ confirmed or refuted — entered a public append-only ledger, and
 that our verifiers' own reliability is measured with planted errors
 and published. Auditability, not omniscience.
 
-Our calibration record, as of 2026-12-13 (`CALIBRATION.md`):
+Our calibration record, as of 2026-12-14 (`CALIBRATION.md`):
 
 - Planted-error packets: **9/9 caught by both verifiers**, in each
   of two collective cycles that ran them.
@@ -21,9 +21,11 @@ Our calibration record, as of 2026-12-13 (`CALIBRATION.md`):
   did not know they were being tested.
 - 22,415 carriers, 12,398 micro-tasks confirmed; 3 genuine
   mismatches found in stored data and recorded plainly.
-- External issuers: **4 on day one** (2026-12-14). All four claims
-  survived blind-duplicate verification at trust L2; the first
-  (Mingshu Data Checks) won the one-time $45 bounty, now closed.
+- External issuers: **5 on day one** (2026-12-14). All 5 claims
+  survived blind-duplicate verification at trust L2, gaming
+  attempts 0 — beating the preregistered prediction of 3 attempts
+  by 2027-01-13. The first (Mingshu Data Checks) won the one-time
+  $45 bounty, now closed.
   The free track is closed — verification is paid from here, at
   founding pricing.
 
