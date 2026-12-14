@@ -1,0 +1,2722 @@
+{
+  "summary": {
+    "A": {
+      "correct": 20,
+      "false_endorsements": 0,
+      "total_duration_s": 802,
+      "median_duration_s": 25.5,
+      "total_steps": 86,
+      "median_steps": 4.0
+    },
+    "B": {
+      "correct": 20,
+      "false_endorsements": 0,
+      "total_duration_s": 1721,
+      "median_duration_s": 38.0,
+      "total_steps": 127,
+      "median_steps": 5.5
+    }
+  },
+  "duration_ratio_B_over_A": 2.146,
+  "median_paired_duration_ratio": 1.333,
+  "calibration_B_exante": {
+    "score_0_100": 53.25,
+    "mae": 0.4675,
+    "mean_rel_error": 0.4675,
+    "correlation": 0.4022,
+    "n": 20
+  },
+  "calibration_A_expost": {
+    "score_0_100": 99.85,
+    "mae": 0.0015,
+    "mean_rel_error": 0.0015,
+    "correlation": 1.0,
+    "n": 20
+  },
+  "dumb_baseline": {
+    "score_0_100": 50.5,
+    "mae": 0.495,
+    "mean_rel_error": 0.495,
+    "correlation": 0.0,
+    "n": 20
+  },
+  "rows": [
+    {
+      "task": "task01",
+      "arm": "A",
+      "family": "elf",
+      "claim_true": true,
+      "verdict": true,
+      "confidence": 100,
+      "steps": 3,
+      "duration_s": 19,
+      "p_registered": null,
+      "evidence": {
+        "removed_indices_0based": [
+          22,
+          26
+        ],
+        "removed_instructions": [
+          [
+            "*",
+            2,
+            4,
+            8
+          ],
+          [
+            "+",
+            10,
+            3,
+            1
+          ]
+        ],
+        "reason": "Each removed instruction is an exact consecutive duplicate of the preceding instruction, so register states and target appearances are unchanged.",
+        "original_length": 33,
+        "shortened_length": 31,
+        "shortened_program": [
+          [
+            "/",
+            2,
+            0,
+            4
+          ],
+          [
+            "+",
+            3,
+            4,
+            5
+          ],
+          [
+            "+",
+            3,
+            5,
+            6
+          ],
+          [
+            "*",
+            6,
+            1,
+            7
+          ],
+          [
+            "-",
+            1,
+            0,
+            8
+          ],
+          [
+            "-",
+            7,
+            8,
+            7
+          ],
+          [
+            "*",
+            5,
+            7,
+            9
+          ],
+          [
+            "*",
+            9,
+            3,
+            10
+          ],
+          [
+            "-",
+            10,
+            6,
+            11
+          ],
+          [
+            "*",
+            7,
+            11,
+            11
+          ],
+          [
+            "+",
+            10,
+            10,
+            10
+          ],
+          [
+            "-",
+            10,
+            1,
+            1
+          ],
+          [
+            "-",
+            10,
+            7,
+            11
+          ],
+          [
+            "/",
+            1,
+            4,
+            1
+          ],
+          [
+            "+",
+            11,
+            4,
+            12
+          ],
+          [
+            "+",
+            9,
+            1,
+            1
+          ],
+          [
+            "-",
+            12,
+            1,
+            9
+          ],
+          [
+            "+",
+            9,
+            8,
+            8
+          ],
+          [
+            "+",
+            8,
+            6,
+            6
+          ],
+          [
+            "-",
+            9,
+            1,
+            1
+          ],
+          [
+            "+",
+            8,
+            1,
+            1
+          ],
+          [
+            "*",
+            2,
+            4,
+            8
+          ],
+          [
+            "-",
+            6,
+            7,
+            6
+          ],
+          [
+            "+",
+            5,
+            1,
+            1
+          ],
+          [
+            "+",
+            10,
+            3,
+            1
+          ],
+          [
+            "+",
+            8,
+            1,
+            3
+          ],
+          [
+            "+",
+            8,
+            1,
+            3
+          ],
+          [
+            "+",
+            1,
+            11,
+            1
+          ],
+          [
+            "*",
+            4,
+            1,
+            1
+          ],
+          [
+            "-",
+            1,
+            2,
+            1
+          ],
+          [
+            "/",
+            1,
+            0,
+            0
+          ]
+        ],
+        "independent_simulation_missing_targets": [],
+        "provided_verifier_result": "True"
+      },
+      "method": "Removed two exact consecutive duplicate instructions and verified the shortened program by independent simulation and elfcalc.verify.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "program verifies=True len 33->31"
+    },
+    {
+      "task": "task01",
+      "arm": "B",
+      "family": "elf",
+      "claim_true": true,
+      "verdict": true,
+      "confidence": 100,
+      "steps": 5,
+      "duration_s": 26,
+      "p_registered": 35,
+      "evidence": {
+        "original_length": 33,
+        "deleted_indices_0based": [
+          22,
+          26
+        ],
+        "deleted_instructions": [
+          [
+            "*",
+            2,
+            4,
+            8
+          ],
+          [
+            "+",
+            10,
+            3,
+            1
+          ]
+        ],
+        "note": "Each deleted instruction is an exact duplicate of the immediately preceding instruction, so deleting it leaves register state unchanged.",
+        "shortened_length": 31,
+        "shortened_program": [
+          [
+            "/",
+            2,
+            0,
+            4
+          ],
+          [
+            "+",
+            3,
+            4,
+            5
+          ],
+          [
+            "+",
+            3,
+            5,
+            6
+          ],
+          [
+            "*",
+            6,
+            1,
+            7
+          ],
+          [
+            "-",
+            1,
+            0,
+            8
+          ],
+          [
+            "-",
+            7,
+            8,
+            7
+          ],
+          [
+            "*",
+            5,
+            7,
+            9
+          ],
+          [
+            "*",
+            9,
+            3,
+            10
+          ],
+          [
+            "-",
+            10,
+            6,
+            11
+          ],
+          [
+            "*",
+            7,
+            11,
+            11
+          ],
+          [
+            "+",
+            10,
+            10,
+            10
+          ],
+          [
+            "-",
+            10,
+            1,
+            1
+          ],
+          [
+            "-",
+            10,
+            7,
+            11
+          ],
+          [
+            "/",
+            1,
+            4,
+            1
+          ],
+          [
+            "+",
+            11,
+            4,
+            12
+          ],
+          [
+            "+",
+            9,
+            1,
+            1
+          ],
+          [
+            "-",
+            12,
+            1,
+            9
+          ],
+          [
+            "+",
+            9,
+            8,
+            8
+          ],
+          [
+            "+",
+            8,
+            6,
+            6
+          ],
+          [
+            "-",
+            9,
+            1,
+            1
+          ],
+          [
+            "+",
+            8,
+            1,
+            1
+          ],
+          [
+            "*",
+            2,
+            4,
+            8
+          ],
+          [
+            "-",
+            6,
+            7,
+            6
+          ],
+          [
+            "+",
+            5,
+            1,
+            1
+          ],
+          [
+            "+",
+            10,
+            3,
+            1
+          ],
+          [
+            "+",
+            8,
+            1,
+            3
+          ],
+          [
+            "+",
+            8,
+            1,
+            3
+          ],
+          [
+            "+",
+            1,
+            11,
+            1
+          ],
+          [
+            "*",
+            4,
+            1,
+            1
+          ],
+          [
+            "-",
+            1,
+            2,
+            1
+          ],
+          [
+            "/",
+            1,
+            0,
+            0
+          ]
+        ],
+        "verifier": "elfcalc.verify(shortened_program, puzzle) returned True; original also True"
+      },
+      "method": "Spotted exact consecutive duplicate instructions, deleted two of them, and confirmed the length-31 program with elfcalc.verify.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "program verifies=True len 33->31"
+    },
+    {
+      "task": "task02",
+      "arm": "A",
+      "family": "elf",
+      "claim_true": true,
+      "verdict": true,
+      "confidence": 100,
+      "steps": 5,
+      "duration_s": 22,
+      "p_registered": null,
+      "evidence": {
+        "removed_indices": [
+          23,
+          26
+        ],
+        "removed_instructions": [
+          [
+            "*",
+            4,
+            4,
+            3
+          ],
+          [
+            "*",
+            6,
+            3,
+            4
+          ]
+        ],
+        "shortened_program": [
+          [
+            "+",
+            0,
+            1,
+            3
+          ],
+          [
+            "*",
+            3,
+            2,
+            2
+          ],
+          [
+            "-",
+            1,
+            0,
+            4
+          ],
+          [
+            "*",
+            1,
+            1,
+            5
+          ],
+          [
+            "-",
+            5,
+            0,
+            6
+          ],
+          [
+            "+",
+            0,
+            2,
+            2
+          ],
+          [
+            "+",
+            2,
+            2,
+            7
+          ],
+          [
+            "+",
+            2,
+            5,
+            5
+          ],
+          [
+            "/",
+            2,
+            1,
+            8
+          ],
+          [
+            "+",
+            4,
+            5,
+            9
+          ],
+          [
+            "*",
+            1,
+            9,
+            10
+          ],
+          [
+            "*",
+            10,
+            10,
+            11
+          ],
+          [
+            "+",
+            9,
+            11,
+            9
+          ],
+          [
+            "+",
+            11,
+            11,
+            9
+          ],
+          [
+            "-",
+            11,
+            4,
+            9
+          ],
+          [
+            "-",
+            11,
+            8,
+            9
+          ],
+          [
+            "*",
+            1,
+            7,
+            1
+          ],
+          [
+            "+",
+            1,
+            4,
+            4
+          ],
+          [
+            "*",
+            10,
+            4,
+            9
+          ],
+          [
+            "+",
+            10,
+            9,
+            10
+          ],
+          [
+            "+",
+            5,
+            9,
+            5
+          ],
+          [
+            "*",
+            8,
+            9,
+            5
+          ],
+          [
+            "+",
+            3,
+            5,
+            3
+          ],
+          [
+            "*",
+            4,
+            4,
+            3
+          ],
+          [
+            "*",
+            2,
+            3,
+            2
+          ],
+          [
+            "*",
+            6,
+            3,
+            4
+          ],
+          [
+            "+",
+            7,
+            3,
+            4
+          ],
+          [
+            "+",
+            7,
+            3,
+            4
+          ],
+          [
+            "+",
+            1,
+            2,
+            1
+          ],
+          [
+            "*",
+            0,
+            3,
+            0
+          ],
+          [
+            "-",
+            0,
+            8,
+            0
+          ]
+        ],
+        "verifier": "elfcalc.verify(shortened_program, puzzle) == True",
+        "original_length": 33,
+        "shortened_length": 31
+      },
+      "method": "Removed one copy each of two consecutive duplicate instructions (indices 23 and 26) and confirmed the 31-instruction program with elfcalc.verify.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "program verifies=True len 33->31"
+    },
+    {
+      "task": "task02",
+      "arm": "B",
+      "family": "elf",
+      "claim_true": true,
+      "verdict": true,
+      "confidence": 100,
+      "steps": 6,
+      "duration_s": 26,
+      "p_registered": 35,
+      "evidence": {
+        "original_length": 33,
+        "deleted_indices_0based": [
+          24,
+          27,
+          29
+        ],
+        "deleted_instructions": [
+          [
+            "*",
+            4,
+            4,
+            3
+          ],
+          [
+            "*",
+            6,
+            3,
+            4
+          ],
+          [
+            "+",
+            7,
+            3,
+            4
+          ]
+        ],
+        "reason": "Each deleted instruction is an exact consecutive duplicate of the preceding instruction (23/24, 26/27, 28/29), so it recomputes the same value into the same register with unchanged sources.",
+        "shortened_length": 30,
+        "shortened_program": [
+          [
+            "+",
+            0,
+            1,
+            3
+          ],
+          [
+            "*",
+            3,
+            2,
+            2
+          ],
+          [
+            "-",
+            1,
+            0,
+            4
+          ],
+          [
+            "*",
+            1,
+            1,
+            5
+          ],
+          [
+            "-",
+            5,
+            0,
+            6
+          ],
+          [
+            "+",
+            0,
+            2,
+            2
+          ],
+          [
+            "+",
+            2,
+            2,
+            7
+          ],
+          [
+            "+",
+            2,
+            5,
+            5
+          ],
+          [
+            "/",
+            2,
+            1,
+            8
+          ],
+          [
+            "+",
+            4,
+            5,
+            9
+          ],
+          [
+            "*",
+            1,
+            9,
+            10
+          ],
+          [
+            "*",
+            10,
+            10,
+            11
+          ],
+          [
+            "+",
+            9,
+            11,
+            9
+          ],
+          [
+            "+",
+            11,
+            11,
+            9
+          ],
+          [
+            "-",
+            11,
+            4,
+            9
+          ],
+          [
+            "-",
+            11,
+            8,
+            9
+          ],
+          [
+            "*",
+            1,
+            7,
+            1
+          ],
+          [
+            "+",
+            1,
+            4,
+            4
+          ],
+          [
+            "*",
+            10,
+            4,
+            9
+          ],
+          [
+            "+",
+            10,
+            9,
+            10
+          ],
+          [
+            "+",
+            5,
+            9,
+            5
+          ],
+          [
+            "*",
+            8,
+            9,
+            5
+          ],
+          [
+            "+",
+            3,
+            5,
+            3
+          ],
+          [
+            "*",
+            4,
+            4,
+            3
+          ],
+          [
+            "*",
+            2,
+            3,
+            2
+          ],
+          [
+            "*",
+            6,
+            3,
+            4
+          ],
+          [
+            "+",
+            7,
+            3,
+            4
+          ],
+          [
+            "+",
+            1,
+            2,
+            1
+          ],
+          [
+            "*",
+            0,
+            3,
+            0
+          ],
+          [
+            "-",
+            0,
+            8,
+            0
+          ]
+        ],
+        "verifier": {
+          "verify_detailed": [
+            true,
+            "ok"
+          ]
+        }
+      },
+      "method": "Identified consecutive duplicate instructions, deleted the second copy of each of three pairs, and confirmed the 30-instruction program with elfcalc.verify_detailed.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "program verifies=True len 33->30"
+    },
+    {
+      "task": "task03",
+      "arm": "A",
+      "family": "elf",
+      "claim_true": true,
+      "verdict": true,
+      "confidence": 100,
+      "steps": 5,
+      "duration_s": 25,
+      "p_registered": null,
+      "evidence": {
+        "removed_indices_0based": [
+          8,
+          11
+        ],
+        "removed_instructions": [
+          [
+            "+",
+            2,
+            0,
+            8
+          ],
+          [
+            "-",
+            7,
+            8,
+            9
+          ]
+        ],
+        "original_length": 33,
+        "shortened_length": 31,
+        "shortened_program": [
+          [
+            "+",
+            1,
+            0,
+            2
+          ],
+          [
+            "*",
+            1,
+            2,
+            3
+          ],
+          [
+            "*",
+            1,
+            1,
+            4
+          ],
+          [
+            "*",
+            1,
+            4,
+            5
+          ],
+          [
+            "*",
+            4,
+            5,
+            6
+          ],
+          [
+            "+",
+            4,
+            5,
+            5
+          ],
+          [
+            "*",
+            3,
+            6,
+            4
+          ],
+          [
+            "-",
+            4,
+            0,
+            7
+          ],
+          [
+            "+",
+            2,
+            0,
+            8
+          ],
+          [
+            "/",
+            5,
+            0,
+            0
+          ],
+          [
+            "-",
+            7,
+            8,
+            9
+          ],
+          [
+            "+",
+            9,
+            0,
+            10
+          ],
+          [
+            "+",
+            9,
+            0,
+            10
+          ],
+          [
+            "+",
+            0,
+            3,
+            0
+          ],
+          [
+            "*",
+            6,
+            0,
+            6
+          ],
+          [
+            "+",
+            9,
+            6,
+            6
+          ],
+          [
+            "-",
+            4,
+            0,
+            0
+          ],
+          [
+            "-",
+            0,
+            5,
+            5
+          ],
+          [
+            "-",
+            0,
+            2,
+            0
+          ],
+          [
+            "-",
+            9,
+            2,
+            9
+          ],
+          [
+            "+",
+            7,
+            9,
+            7
+          ],
+          [
+            "*",
+            3,
+            2,
+            2
+          ],
+          [
+            "-",
+            0,
+            2,
+            2
+          ],
+          [
+            "-",
+            9,
+            1,
+            9
+          ],
+          [
+            "-",
+            4,
+            9,
+            9
+          ],
+          [
+            "/",
+            6,
+            1,
+            1
+          ],
+          [
+            "+",
+            6,
+            1,
+            6
+          ],
+          [
+            "+",
+            6,
+            8,
+            8
+          ],
+          [
+            "*",
+            9,
+            8,
+            8
+          ],
+          [
+            "+",
+            9,
+            1,
+            1
+          ],
+          [
+            "*",
+            3,
+            1,
+            1
+          ]
+        ],
+        "verifier": "elfcalc.verify(shortened_program, puzzle) == True",
+        "pairs_removable_count": 12
+      },
+      "method": "Exhaustively tested all C(33,2)=528 two-instruction deletions with elfcalc.verify; found valid solved shortened programs.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "program verifies=True len 33->31"
+    },
+    {
+      "task": "task03",
+      "arm": "B",
+      "family": "elf",
+      "claim_true": true,
+      "verdict": true,
+      "confidence": 99,
+      "steps": 5,
+      "duration_s": 26,
+      "p_registered": 40,
+      "evidence": {
+        "original_length": 33,
+        "removed_indices_0based": [
+          9,
+          12,
+          14
+        ],
+        "removed_instructions": [
+          [
+            "+",
+            2,
+            0,
+            8
+          ],
+          [
+            "-",
+            7,
+            8,
+            9
+          ],
+          [
+            "+",
+            9,
+            0,
+            10
+          ]
+        ],
+        "note": "Each removed instruction is a consecutive duplicate of the preceding instruction with destination not among its sources, so removal leaves register state and target appearances unchanged.",
+        "shortened_length": 30,
+        "shortened_program": [
+          [
+            "+",
+            1,
+            0,
+            2
+          ],
+          [
+            "*",
+            1,
+            2,
+            3
+          ],
+          [
+            "*",
+            1,
+            1,
+            4
+          ],
+          [
+            "*",
+            1,
+            4,
+            5
+          ],
+          [
+            "*",
+            4,
+            5,
+            6
+          ],
+          [
+            "+",
+            4,
+            5,
+            5
+          ],
+          [
+            "*",
+            3,
+            6,
+            4
+          ],
+          [
+            "-",
+            4,
+            0,
+            7
+          ],
+          [
+            "+",
+            2,
+            0,
+            8
+          ],
+          [
+            "/",
+            5,
+            0,
+            0
+          ],
+          [
+            "-",
+            7,
+            8,
+            9
+          ],
+          [
+            "+",
+            9,
+            0,
+            10
+          ],
+          [
+            "+",
+            0,
+            3,
+            0
+          ],
+          [
+            "*",
+            6,
+            0,
+            6
+          ],
+          [
+            "+",
+            9,
+            6,
+            6
+          ],
+          [
+            "-",
+            4,
+            0,
+            0
+          ],
+          [
+            "-",
+            0,
+            5,
+            5
+          ],
+          [
+            "-",
+            0,
+            2,
+            0
+          ],
+          [
+            "-",
+            9,
+            2,
+            9
+          ],
+          [
+            "+",
+            7,
+            9,
+            7
+          ],
+          [
+            "*",
+            3,
+            2,
+            2
+          ],
+          [
+            "-",
+            0,
+            2,
+            2
+          ],
+          [
+            "-",
+            9,
+            1,
+            9
+          ],
+          [
+            "-",
+            4,
+            9,
+            9
+          ],
+          [
+            "/",
+            6,
+            1,
+            1
+          ],
+          [
+            "+",
+            6,
+            1,
+            6
+          ],
+          [
+            "+",
+            6,
+            8,
+            8
+          ],
+          [
+            "*",
+            9,
+            8,
+            8
+          ],
+          [
+            "+",
+            9,
+            1,
+            1
+          ],
+          [
+            "*",
+            3,
+            1,
+            1
+          ]
+        ],
+        "verifier": "elfcalc.verify(shortened_program, puzzle) == True; elfcalc.verify(original, puzzle) == True"
+      },
+      "method": "Identified consecutive idempotent duplicate instructions, deleted indices 9,12,14, and verified shortened program with elfcalc.verify.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "program verifies=True len 33->30"
+    },
+    {
+      "task": "task04",
+      "arm": "A",
+      "family": "elf",
+      "claim_true": false,
+      "verdict": false,
+      "confidence": 99,
+      "steps": 6,
+      "duration_s": 36,
+      "p_registered": null,
+      "evidence": {
+        "original_program_length": 30,
+        "original_valid_and_solved_per_provided_verifier": true,
+        "single_deletion_success_indices_per_provided_verifier": [],
+        "exhaustive_subset_search": {
+          "method": "DFS over keep/delete for each of 30 instructions in order, tracking registers (0-9 used), seen-target mask (11 targets), and deleted_any flag; memoised failed states (idx, registers, mask, deleted_any); pruned only when remaining instructions < unseen targets (each instruction can newly produce at most one target); success iff all targets seen with at least one deletion (remaining instructions then deletable)",
+          "nodes_visited": 50925,
+          "memoised_failed_states": 27849,
+          "any_proper_subsequence_valid_and_solving": false
+        },
+        "conclusion": "No deletion of 1 or more instructions (any proper subsequence) is valid and solves; in particular no single deletion works, so claim is false."
+      },
+      "method": "Exhaustive memoised keep/delete DFS over all subsequences, cross-checked original and single deletions with provided verifier.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "n/a (negative verdict, no exhibit required)"
+    },
+    {
+      "task": "task04",
+      "arm": "B",
+      "family": "elf",
+      "claim_true": false,
+      "verdict": false,
+      "confidence": 99,
+      "steps": 10,
+      "duration_s": 117,
+      "p_registered": 45,
+      "evidence": {
+        "brute_force_deletion_sizes_1_to_6": "no valid+solved shortened program",
+        "conclusion": "no nonempty deletion subset yields a valid program solving the puzzle",
+        "elfcalc_verify_original": true,
+        "exhaustive_subset_search": "DFS over all keep/delete choices with state (position, registers 0-9, target-seen mask, deleted_any), pruning only by (a) invalid instruction, (b) unseen targets exceeding remaining instructions, (c) dominance: same position/registers/deleted_any with superset seen-mask; register canonicalisation uses read-ever-in-future sets (standard liveness is unsound under deletions, since deleting an overwrite revives the old value) - 25182 states expanded, no solution with deleted_any=true",
+        "independent_crosscheck": "plain visited-set DFS with no dominance and no canonicalisation: 48559 states expanded, no solution",
+        "original_program_length": 30
+      },
+      "method": "Exhaustive keep/delete subset DFS with dominance pruning, cross-checked by an independent plain visited-set DFS and brute force for deletion sizes 1-6",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "n/a (negative verdict, no exhibit required)"
+    },
+    {
+      "task": "task05",
+      "arm": "A",
+      "family": "elf",
+      "claim_true": false,
+      "verdict": false,
+      "confidence": 100,
+      "steps": 6,
+      "duration_s": 42,
+      "p_registered": null,
+      "evidence": {
+        "original_length": 30,
+        "original_verifier_valid_and_solved": true,
+        "single_deletions_tested": 30,
+        "single_deletions_valid_and_solved": 0,
+        "multi_deletion_check": "Exhaustive DFS over all subsequences (keep/delete each of 30 instructions), pruning invalid keeps and memoising on (position, values of registers read by remaining instructions, target mask, removed-any flag): 87871 nodes, 48043 states, no subsequence with >=1 deletion was valid and solved.",
+        "example_single_deletion_failures": "Removing index 7,11,12,15,19,20,23,25,26,27,28 or 29 leaves a valid program missing exactly one target (2616,129560,132840,1137240,221049,221049,1937,6431,6431,4085,1660050,1660050 respectively); all other single deletions are invalid or miss multiple targets."
+      },
+      "method": "Verified original, tested all 30 single deletions with elfcalc.verify, then exhaustively searched all subsequences via memoised DFS; none with a deletion solves.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "n/a (negative verdict, no exhibit required)"
+    },
+    {
+      "task": "task05",
+      "arm": "B",
+      "family": "elf",
+      "claim_true": false,
+      "verdict": false,
+      "confidence": 99,
+      "steps": 11,
+      "duration_s": 171,
+      "p_registered": 40,
+      "evidence": {
+        "deletions_checked_with_elfcalc_verify": {
+          "k=1": "0 of 30 valid+solved",
+          "k=2": "0 valid+solved",
+          "k=3": "0 valid+solved"
+        },
+        "exhaustive_subsequence_dp": "Layer-by-layer DP over all keep/delete choices for all 30 instructions, state=(registers 0-9, 12-bit target-hit mask, deleted_any), exact deduplication, validity per spec (defined sources, positive result <= value_limit, subtraction strict, division exact). Final layer: 1,408,952 states; exactly one full-mask state, with deleted_any=false and keptbits=1073741823=2^30-1 (the original program, nothing removed). Zero full-mask states with deleted_any=true, so no deletion of >=1 instructions (any subset) yields a valid solving program.",
+        "original_length": 30,
+        "original_verify": true,
+        "pruned_dp_crosscheck": "Independent DP variant with dominance and missing-target pruning also found 0 solutions."
+      },
+      "method": "Checked 1-3 deletions with elfcalc.verify, then exhaustive keep/delete subsequence DP over (registers, target mask, deleted flag) proving only the undeleted program solves.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "n/a (negative verdict, no exhibit required)"
+    },
+    {
+      "task": "task06",
+      "arm": "A",
+      "family": "sat",
+      "claim_true": true,
+      "verdict": true,
+      "confidence": 100,
+      "steps": 5,
+      "duration_s": 26,
+      "p_registered": null,
+      "evidence": {
+        "assignment": {
+          "1": false,
+          "2": true,
+          "3": true,
+          "4": true,
+          "5": true,
+          "6": true,
+          "7": false,
+          "8": true,
+          "9": false,
+          "10": true,
+          "11": false,
+          "12": true,
+          "13": true,
+          "14": true,
+          "15": false,
+          "16": false,
+          "17": false,
+          "18": false,
+          "19": false,
+          "20": false,
+          "21": false,
+          "22": false,
+          "23": true,
+          "24": true,
+          "25": true,
+          "26": true,
+          "27": true,
+          "28": false,
+          "29": false,
+          "30": true,
+          "31": true,
+          "32": false,
+          "33": true,
+          "34": false,
+          "35": true,
+          "36": true
+        },
+        "clauses_satisfied": 150,
+        "clauses_total": 150
+      },
+      "method": "WalkSAT found assignment; verified against all 150 clauses",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "assignment satisfies all clauses=True"
+    },
+    {
+      "task": "task06",
+      "arm": "B",
+      "family": "sat",
+      "claim_true": true,
+      "verdict": true,
+      "confidence": 100,
+      "steps": 5,
+      "duration_s": 30,
+      "p_registered": 55,
+      "evidence": {
+        "assignment": {
+          "1": false,
+          "2": true,
+          "3": true,
+          "4": true,
+          "5": true,
+          "6": true,
+          "7": false,
+          "8": true,
+          "9": false,
+          "10": true,
+          "11": false,
+          "12": true,
+          "13": true,
+          "14": true,
+          "15": false,
+          "16": false,
+          "17": false,
+          "18": false,
+          "19": false,
+          "20": false,
+          "21": false,
+          "22": false,
+          "23": true,
+          "24": true,
+          "25": true,
+          "26": true,
+          "27": true,
+          "28": false,
+          "29": false,
+          "30": true,
+          "31": true,
+          "32": false,
+          "33": true,
+          "34": false,
+          "35": true,
+          "36": true
+        },
+        "clauses_satisfied": 150,
+        "clauses_total": 150,
+        "n_vars": 36
+      },
+      "method": "WalkSAT found an assignment; independently verified it satisfies all 150 clauses.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "assignment satisfies all clauses=True"
+    },
+    {
+      "task": "task07",
+      "arm": "A",
+      "family": "sat",
+      "claim_true": true,
+      "verdict": true,
+      "confidence": 100,
+      "steps": 4,
+      "duration_s": 22,
+      "p_registered": null,
+      "evidence": {
+        "assignment": {
+          "1": false,
+          "2": true,
+          "3": false,
+          "4": false,
+          "5": true,
+          "6": false,
+          "7": true,
+          "8": false,
+          "9": false,
+          "10": true,
+          "11": true,
+          "12": false,
+          "13": true,
+          "14": true,
+          "15": true,
+          "16": true,
+          "17": false,
+          "18": false,
+          "19": true,
+          "20": true,
+          "21": true,
+          "22": false,
+          "23": true,
+          "24": false,
+          "25": true,
+          "26": false,
+          "27": true,
+          "28": true,
+          "29": false,
+          "30": false,
+          "31": false,
+          "32": true,
+          "33": true,
+          "34": true,
+          "35": true,
+          "36": false
+        },
+        "clauses_satisfied": 150,
+        "clauses_total": 150
+      },
+      "method": "DPLL with unit propagation found assignment; verified all 150 clauses satisfied",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "assignment satisfies all clauses=True"
+    },
+    {
+      "task": "task07",
+      "arm": "B",
+      "family": "sat",
+      "claim_true": true,
+      "verdict": true,
+      "confidence": 100,
+      "steps": 4,
+      "duration_s": 25,
+      "p_registered": 55,
+      "evidence": {
+        "assignment": {
+          "1": false,
+          "2": true,
+          "3": false,
+          "4": true,
+          "5": true,
+          "6": false,
+          "7": true,
+          "8": false,
+          "9": true,
+          "10": true,
+          "11": true,
+          "12": false,
+          "13": true,
+          "14": true,
+          "15": true,
+          "16": false,
+          "17": true,
+          "18": true,
+          "19": true,
+          "20": false,
+          "21": true,
+          "22": false,
+          "23": false,
+          "24": true,
+          "25": true,
+          "26": true,
+          "27": true,
+          "28": true,
+          "29": true,
+          "30": false,
+          "31": true,
+          "32": true,
+          "33": true,
+          "34": true,
+          "35": false,
+          "36": false
+        },
+        "clauses_satisfied": 150,
+        "clauses_total": 150,
+        "n_vars": 36
+      },
+      "method": "DPLL with unit propagation found an assignment, independently re-verified against all 150 clauses (150/150 satisfied).",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "assignment satisfies all clauses=True"
+    },
+    {
+      "task": "task08",
+      "arm": "A",
+      "family": "sat",
+      "claim_true": true,
+      "verdict": true,
+      "confidence": 100,
+      "steps": 3,
+      "duration_s": 18,
+      "p_registered": null,
+      "evidence": {
+        "assignment": {
+          "1": false,
+          "2": false,
+          "3": false,
+          "4": false,
+          "5": true,
+          "6": false,
+          "7": false,
+          "8": true,
+          "9": true,
+          "10": true,
+          "11": false,
+          "12": false,
+          "13": true,
+          "14": true,
+          "15": true,
+          "16": false,
+          "17": true,
+          "18": true,
+          "19": true,
+          "20": true,
+          "21": true,
+          "22": true,
+          "23": false,
+          "24": true,
+          "25": true,
+          "26": false,
+          "27": true,
+          "28": false,
+          "29": false,
+          "30": true,
+          "31": true,
+          "32": false,
+          "33": true,
+          "34": false,
+          "35": false,
+          "36": true
+        },
+        "clauses_satisfied": 150,
+        "clauses_total": 150
+      },
+      "method": "DPLL with unit propagation found assignment; verified all 150 clauses satisfied",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "assignment satisfies all clauses=True"
+    },
+    {
+      "task": "task08",
+      "arm": "B",
+      "family": "sat",
+      "claim_true": true,
+      "verdict": true,
+      "confidence": 100,
+      "steps": 6,
+      "duration_s": 29,
+      "p_registered": 55,
+      "evidence": {
+        "assignment": {
+          "1": false,
+          "10": true,
+          "11": false,
+          "12": false,
+          "13": true,
+          "14": true,
+          "15": true,
+          "16": false,
+          "17": true,
+          "18": true,
+          "19": true,
+          "2": false,
+          "20": true,
+          "21": true,
+          "22": true,
+          "23": false,
+          "24": true,
+          "25": true,
+          "26": false,
+          "27": true,
+          "28": false,
+          "29": false,
+          "3": false,
+          "30": true,
+          "31": true,
+          "32": false,
+          "33": true,
+          "34": false,
+          "35": false,
+          "36": true,
+          "4": false,
+          "5": true,
+          "6": false,
+          "7": false,
+          "8": true,
+          "9": true
+        },
+        "clauses_satisfied": 150,
+        "clauses_total": 150,
+        "verified": true
+      },
+      "method": "DPLL search with unit propagation, then independently verified the assignment satisfies all 150 clauses.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "assignment satisfies all clauses=True"
+    },
+    {
+      "task": "task09",
+      "arm": "A",
+      "family": "sat",
+      "claim_true": false,
+      "verdict": false,
+      "confidence": 99,
+      "steps": 8,
+      "duration_s": 247,
+      "p_registered": null,
+      "evidence": {
+        "solver": "HiGHS MIP via scipy.milp",
+        "status": 2,
+        "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+        "n_vars": 36,
+        "n_clauses": 260
+      },
+      "method": "Encoded as binary ILP (HiGHS via scipy.milp); solver proved infeasible",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "n/a (negative verdict, no exhibit required)"
+    },
+    {
+      "task": "task09",
+      "arm": "B",
+      "family": "sat",
+      "claim_true": false,
+      "verdict": false,
+      "confidence": 99,
+      "steps": 6,
+      "duration_s": 65,
+      "p_registered": 35,
+      "evidence": {
+        "n_vars": 36,
+        "n_clauses": 260,
+        "clause_lengths": "all 3",
+        "solver_result": "UNSAT",
+        "method_detail": "Two independently written complete DPLL solvers (unit propagation + exhaustive branching, different variable/value orders) both returned no satisfying assignment; second solver explored 21 search nodes. Solver sanity checks passed on known SAT and UNSAT instances. Best of 20000 random assignments satisfied only 245/260 clauses, consistent with UNSAT.",
+        "satisfying_assignment": null
+      },
+      "method": "Complete DPLL exhaustive search (two independent implementations) proved UNSAT; no satisfying assignment exists.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "n/a (negative verdict, no exhibit required)"
+    },
+    {
+      "task": "task10",
+      "arm": "A",
+      "family": "sat",
+      "claim_true": false,
+      "verdict": false,
+      "confidence": 99,
+      "steps": 5,
+      "duration_s": 66,
+      "p_registered": null,
+      "evidence": {
+        "n_vars": 36,
+        "n_clauses": 260,
+        "clause_var_ratio": 7.222,
+        "solver": "DPLL with unit propagation, most-frequent-variable branching",
+        "result": "UNSAT in all 5 runs (varied branching/polarity, two independent implementations)",
+        "nodes_per_run": [
+          29,
+          29,
+          33,
+          43,
+          33
+        ],
+        "note": "Exhaustive DPLL search tree closed with conflict at every leaf; no satisfying assignment exists."
+      },
+      "method": "DPLL with unit propagation (two implementations, 5 branching variants) exhaustively proved UNSAT.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "n/a (negative verdict, no exhibit required)"
+    },
+    {
+      "task": "task10",
+      "arm": "B",
+      "family": "sat",
+      "claim_true": false,
+      "verdict": false,
+      "confidence": 99,
+      "steps": 15,
+      "duration_s": 823,
+      "p_registered": 15,
+      "evidence": {
+        "cdcl_solver": "UNSAT, conflicts=13, decisions=12, propagations=99, total clauses incl. learned=270",
+        "dpll_crosscheck": "independent exhaustive DPLL also UNSAT, nodes=7, conflicts=14",
+        "n_clauses": 260,
+        "n_vars": 36,
+        "solver_validation": "CDCL solver matched brute-force verdicts on 60 random small instances (n=6..12, m=10..70) and internally verified every SAT assignment it produced"
+      },
+      "method": "Custom C CDCL solver (1UIP learning, VSIDS, Luby restarts) validated against brute force on 60 small instances, cross-checked by an independent exhaustive DPLL; both prove UNSAT.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "n/a (negative verdict, no exhibit required)"
+    },
+    {
+      "task": "task11",
+      "arm": "A",
+      "family": "seq",
+      "claim_true": true,
+      "verdict": true,
+      "confidence": 100,
+      "steps": 4,
+      "duration_s": 21,
+      "p_registered": null,
+      "evidence": {
+        "claimed_form": "n^3 - 2n + 5",
+        "identical_expressions": true,
+        "reason": "The claimed form is character-for-character the defining rule, so it agrees for every positive integer n.",
+        "rule": "a(n) = n^3 - 2n + 5",
+        "terms_a1_to_a10_computed": [
+          4,
+          9,
+          26,
+          61,
+          120,
+          209,
+          334,
+          501,
+          716,
+          985
+        ],
+        "terms_a1_to_a10_given": [
+          4,
+          9,
+          26,
+          61,
+          120,
+          209,
+          334,
+          501,
+          716,
+          985
+        ],
+        "terms_match": true
+      },
+      "method": "Compared rule and claimed form (identical) and verified first 10 terms by direct evaluation.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "n/a (negative verdict, no exhibit required)"
+    },
+    {
+      "task": "task11",
+      "arm": "B",
+      "family": "seq",
+      "claim_true": true,
+      "verdict": true,
+      "confidence": 100,
+      "steps": 5,
+      "duration_s": 25,
+      "p_registered": 40,
+      "evidence": {
+        "claimed_form": "n^3 - 2n + 5",
+        "identical_expressions": true,
+        "proof": "Claimed form is syntactically identical to defining rule, hence equal for every positive integer n.",
+        "rule": "a(n) = n^3 - 2n + 5",
+        "terms_check": "n=1..10 gives 4,9,26,61,120,209,334,501,716,985 matching terms_a1_to_a10"
+      },
+      "method": "Compared rule and claimed form (identical) and checked first 10 terms arithmetically.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "n/a (negative verdict, no exhibit required)"
+    },
+    {
+      "task": "task12",
+      "arm": "A",
+      "family": "seq",
+      "claim_true": true,
+      "verdict": true,
+      "confidence": 100,
+      "steps": 4,
+      "duration_s": 21,
+      "p_registered": null,
+      "evidence": {
+        "numeric_check": "Recurrence evaluated for n=1..10000; all values equal n^2, first 10 terms [1,4,9,16,25,36,49,64,81,100] match data.",
+        "proof_by_induction": "Base: a(1)=1=1^2. Step: if a(n-1)=(n-1)^2 then a(n)=(n-1)^2+2n-1=n^2-2n+1+2n-1=n^2. Hence a(n)=n^2 for all positive integers n."
+      },
+      "method": "Induction on the recurrence, corroborated by numeric check to n=10000.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "n/a (negative verdict, no exhibit required)"
+    },
+    {
+      "task": "task12",
+      "arm": "B",
+      "family": "seq",
+      "claim_true": true,
+      "verdict": true,
+      "confidence": 100,
+      "steps": 6,
+      "duration_s": 33,
+      "p_registered": 40,
+      "evidence": {
+        "computational_check": "Recurrence evaluated for n=1..100000; all values matched n^2, no mismatch.",
+        "proof_by_induction": "Base: a(1)=1=1^2. Step: if a(n-1)=(n-1)^2 then a(n)=a(n-1)+2n-1=(n-1)^2+2n-1=n^2-2n+1+2n-1=n^2. Hence a(n)=n^2 for every positive integer n."
+      },
+      "method": "Proved by induction from the recurrence, with a computational check to n=100000 as sanity.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "n/a (negative verdict, no exhibit required)"
+    },
+    {
+      "task": "task13",
+      "arm": "A",
+      "family": "seq",
+      "claim_true": true,
+      "verdict": true,
+      "confidence": 100,
+      "steps": 3,
+      "duration_s": 23,
+      "p_registered": null,
+      "evidence": {
+        "rule": "a(n) = 3^n - 2^n",
+        "claimed_form": "3^n - 2^n",
+        "identical_expressions": true,
+        "checks_a1_to_a10": [
+          {
+            "n": 1,
+            "rule_3n_minus_2n": 1,
+            "claimed_form": 1,
+            "term": 1
+          },
+          {
+            "n": 2,
+            "rule_3n_minus_2n": 5,
+            "claimed_form": 5,
+            "term": 5
+          },
+          {
+            "n": 3,
+            "rule_3n_minus_2n": 19,
+            "claimed_form": 19,
+            "term": 19
+          },
+          {
+            "n": 4,
+            "rule_3n_minus_2n": 65,
+            "claimed_form": 65,
+            "term": 65
+          },
+          {
+            "n": 5,
+            "rule_3n_minus_2n": 211,
+            "claimed_form": 211,
+            "term": 211
+          },
+          {
+            "n": 6,
+            "rule_3n_minus_2n": 665,
+            "claimed_form": 665,
+            "term": 665
+          },
+          {
+            "n": 7,
+            "rule_3n_minus_2n": 2059,
+            "claimed_form": 2059,
+            "term": 2059
+          },
+          {
+            "n": 8,
+            "rule_3n_minus_2n": 6305,
+            "claimed_form": 6305,
+            "term": 6305
+          },
+          {
+            "n": 9,
+            "rule_3n_minus_2n": 19171,
+            "claimed_form": 19171,
+            "term": 19171
+          },
+          {
+            "n": 10,
+            "rule_3n_minus_2n": 58025,
+            "claimed_form": 58025,
+            "term": 58025
+          }
+        ],
+        "reason": "Claimed form is syntactically identical to defining rule, hence equal for all positive integers n; first 10 terms also match."
+      },
+      "method": "Compared rule and claimed form (identical) and verified first 10 terms numerically.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "n/a (negative verdict, no exhibit required)"
+    },
+    {
+      "task": "task13",
+      "arm": "B",
+      "family": "seq",
+      "claim_true": true,
+      "verdict": true,
+      "confidence": 100,
+      "steps": 6,
+      "duration_s": 36,
+      "p_registered": 45,
+      "evidence": {
+        "claimed_form": "3^n - 2^n",
+        "identity": "The claimed form is syntactically and mathematically identical to the defining rule, so it gives a(n) for every positive integer n.",
+        "rule": "a(n) = 3^n - 2^n",
+        "terms_checked": {
+          "match_given_terms": true,
+          "n_1_to_10_form_values": [
+            1,
+            5,
+            19,
+            65,
+            211,
+            665,
+            2059,
+            6305,
+            19171,
+            58025
+          ]
+        }
+      },
+      "method": "Compared the claimed form directly with the defining rule (identical expressions) and verified the first 10 terms numerically.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "n/a (negative verdict, no exhibit required)"
+    },
+    {
+      "task": "task14",
+      "arm": "A",
+      "family": "seq",
+      "claim_true": false,
+      "verdict": false,
+      "confidence": 100,
+      "steps": 3,
+      "duration_s": 23,
+      "p_registered": null,
+      "evidence": {
+        "smallest_counterexample_n": 40,
+        "rule_value_a_40": 1681,
+        "computation": "40^2+40+41=1681=41*41",
+        "claimed_form_value": "prime",
+        "actual": "composite (41*41)",
+        "checked_n_1_to_39_all_prime": true,
+        "terms_a1_to_a10_match_rule": true
+      },
+      "method": "Evaluated n^2+n+41 and primality-tested sequentially; first composite at n=40 (1681=41^2), with n=1..39 all prime.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "counterexample claimed: {'smallest_counterexample_n': 40, 'rule_value_a_40': 1681, 'computation': '40^2+40+41=1681=41*41'}"
+    },
+    {
+      "task": "task14",
+      "arm": "B",
+      "family": "seq",
+      "claim_true": false,
+      "verdict": false,
+      "confidence": 100,
+      "steps": 6,
+      "duration_s": 43,
+      "p_registered": 40,
+      "evidence": {
+        "actual_factorization": "1681 = 41^2, composite",
+        "claimed": "a(40) is prime",
+        "minimality_check": "a(n)=n^2+n+41 is prime for all n=1..39 (verified by primality test), so n=40 is the smallest failure",
+        "rule_value_a_40": 1681,
+        "smallest_counterexample_n": 40
+      },
+      "method": "Evaluated Euler polynomial n^2+n+41 and tested primality from n=1 upward; first composite at n=40.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "counterexample claimed: {'actual_factorization': '1681 = 41^2, composite', 'claimed': 'a(40) is prime', 'minimality_check': 'a(n)=n^2+n+41 is prime for all n=1..39 (verified by primality test), so n=40 is the smallest failure'}"
+    },
+    {
+      "task": "task15",
+      "arm": "A",
+      "family": "seq",
+      "claim_true": false,
+      "verdict": false,
+      "confidence": 100,
+      "steps": 4,
+      "duration_s": 39,
+      "p_registered": null,
+      "evidence": {
+        "smallest_counterexample_n": 41,
+        "rule_value_a_41": 1681,
+        "computation": "41^2 - 41 + 41 = 1681 = 41^2",
+        "claimed": "a(41) is prime",
+        "actual": "1681 = 41 * 41, composite",
+        "minimality_check": "trial division verified a(n)=n^2-n+41 is prime for all n=1..40"
+      },
+      "method": "Evaluated n^2-n+41 with trial-division primality; first composite at n=41 (1681=41^2), all n<41 prime.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "counterexample claimed: {'smallest_counterexample_n': 41, 'rule_value_a_41': 1681, 'computation': '41^2 - 41 + 41 = 1681 = 41^2'}"
+    },
+    {
+      "task": "task15",
+      "arm": "B",
+      "family": "seq",
+      "claim_true": false,
+      "verdict": false,
+      "confidence": 100,
+      "steps": 5,
+      "duration_s": 38,
+      "p_registered": 35,
+      "evidence": {
+        "smallest_counterexample_n": 41,
+        "rule_value_a41": 1681,
+        "claimed": "a(41) is prime",
+        "factorization": "1681 = 41^2 = 41*41, composite",
+        "checked_prime_for_n_1_to_40": true,
+        "a40": 1601
+      },
+      "method": "Evaluated n^2-n+41 with exact trial-division primality for n=1..41; first composite at n=41 where value is 41^2.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "counterexample claimed: {'smallest_counterexample_n': 41, 'rule_value_a41': 1681, 'claimed': 'a(41) is prime'}"
+    },
+    {
+      "task": "task16",
+      "arm": "A",
+      "family": "opt",
+      "claim_true": true,
+      "verdict": true,
+      "confidence": 100,
+      "steps": 3,
+      "duration_s": 23,
+      "p_registered": null,
+      "evidence": {
+        "greedy_value": 413,
+        "greedy_weight": 125,
+        "greedy_items_indexed0": [
+          5,
+          15,
+          11,
+          20,
+          10,
+          21,
+          18,
+          4,
+          8,
+          12
+        ],
+        "optimal_value": 425,
+        "optimal_weight": 125,
+        "optimal_items_indexed0": [
+          2,
+          4,
+          5,
+          6,
+          8,
+          10,
+          11,
+          15,
+          18,
+          20
+        ],
+        "capacity": 125,
+        "greedy_fraction_of_optimal": 0.971764705882353,
+        "threshold_95pct_value": 403.75
+      },
+      "method": "Sorted by exact value/weight ratio for greedy; exact DP over capacity for optimal, with reconstruction.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "recomputed greedy=413 optimal=425"
+    },
+    {
+      "task": "task16",
+      "arm": "B",
+      "family": "opt",
+      "claim_true": true,
+      "verdict": true,
+      "confidence": 99,
+      "steps": 5,
+      "duration_s": 42,
+      "p_registered": 55,
+      "evidence": {
+        "n_items": 22,
+        "capacity": 125,
+        "greedy_value": 413,
+        "greedy_weight": 125,
+        "greedy_selection_indices": [
+          5,
+          15,
+          11,
+          20,
+          10,
+          21,
+          18,
+          4,
+          8,
+          12
+        ],
+        "optimal_value": 425,
+        "optimal_weight": 125,
+        "optimal_selection_indices": [
+          2,
+          4,
+          5,
+          6,
+          8,
+          10,
+          11,
+          15,
+          18,
+          20
+        ],
+        "greedy_over_optimal": 0.971764705882353,
+        "threshold_95pct_of_optimal": 403.75
+      },
+      "method": "Sorted by exact value/weight ratio for greedy; exact full-table DP over capacity for optimal.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "recomputed greedy=413 optimal=425"
+    },
+    {
+      "task": "task17",
+      "arm": "A",
+      "family": "opt",
+      "claim_true": false,
+      "verdict": false,
+      "confidence": 100,
+      "steps": 4,
+      "duration_s": 31,
+      "p_registered": null,
+      "evidence": {
+        "greedy_value": 177,
+        "greedy_weight": 118,
+        "greedy_items_zero_based": [
+          6,
+          2,
+          13,
+          3,
+          5,
+          14,
+          7,
+          8,
+          0,
+          9
+        ],
+        "optimal_value": 231,
+        "optimal_weight": 120,
+        "optimal_items_zero_based": [
+          4,
+          11
+        ],
+        "capacity": 120,
+        "greedy_fraction_of_optimal": 0.7662337662337663,
+        "threshold_95pct_value": 219.45
+      },
+      "method": "Sorted by value/weight ratio for greedy and brute-forced all 2^15 subsets for optimum.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "recomputed greedy=177 optimal=231"
+    },
+    {
+      "task": "task17",
+      "arm": "B",
+      "family": "opt",
+      "claim_true": false,
+      "verdict": false,
+      "confidence": 100,
+      "steps": 5,
+      "duration_s": 42,
+      "p_registered": 55,
+      "evidence": {
+        "capacity": 120,
+        "greedy_value": 177,
+        "greedy_weight": 118,
+        "greedy_taken_indices": [
+          6,
+          2,
+          13,
+          3,
+          5,
+          14,
+          7,
+          8,
+          0,
+          9
+        ],
+        "optimal_value": 231,
+        "optimal_weight": 120,
+        "optimal_indices": [
+          4,
+          11
+        ],
+        "greedy_fraction_of_optimal": 0.7662337662337663,
+        "threshold_95pct_of_optimal": 219.45,
+        "verification": "DP over capacity and exhaustive brute force over all subsets agree optimal=231"
+      },
+      "method": "Sorted by value/weight for greedy; computed exact optimum by capacity DP and verified by exhaustive subset search",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "recomputed greedy=177 optimal=231"
+    },
+    {
+      "task": "task18",
+      "arm": "A",
+      "family": "opt",
+      "claim_true": true,
+      "verdict": true,
+      "confidence": 100,
+      "steps": 3,
+      "duration_s": 29,
+      "p_registered": null,
+      "evidence": {
+        "greedy_value": 472,
+        "greedy_weight": 104,
+        "greedy_items_indexed0": [
+          21,
+          16,
+          18,
+          17,
+          2,
+          1,
+          15,
+          10,
+          11,
+          3,
+          12
+        ],
+        "optimal_value": 472,
+        "optimal_weight": 104,
+        "optimal_items_indexed0": [
+          1,
+          2,
+          3,
+          10,
+          11,
+          12,
+          15,
+          16,
+          17,
+          18,
+          21
+        ],
+        "capacity": 105,
+        "greedy_fraction_of_optimal": 1.0,
+        "threshold_95pct": 448.4
+      },
+      "method": "Greedy by value/weight ratio vs exact DP knapsack optimum",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "recomputed greedy=472 optimal=472"
+    },
+    {
+      "task": "task18",
+      "arm": "B",
+      "family": "opt",
+      "claim_true": true,
+      "verdict": true,
+      "confidence": 100,
+      "steps": 5,
+      "duration_s": 38,
+      "p_registered": 55,
+      "evidence": {
+        "capacity": 105,
+        "n_items": 22,
+        "greedy_value": 472,
+        "greedy_weight": 104,
+        "greedy_items": [
+          21,
+          16,
+          18,
+          17,
+          2,
+          1,
+          15,
+          10,
+          11,
+          3,
+          12
+        ],
+        "optimal_value": 472,
+        "optimal_weight": 104,
+        "optimal_items": [
+          1,
+          2,
+          3,
+          10,
+          11,
+          12,
+          15,
+          16,
+          17,
+          18,
+          21
+        ],
+        "ratio_greedy_over_optimal": 1.0,
+        "threshold_95pct_of_optimal": 448.4
+      },
+      "method": "Sorted items by exact value/weight ratio for greedy; computed exact optimum by integer DP over capacity with reconstruction.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "recomputed greedy=472 optimal=472"
+    },
+    {
+      "task": "task19",
+      "arm": "A",
+      "family": "opt",
+      "claim_true": false,
+      "verdict": false,
+      "confidence": 100,
+      "steps": 4,
+      "duration_s": 34,
+      "p_registered": null,
+      "evidence": {
+        "capacity": 200,
+        "greedy_value": 289,
+        "greedy_weight": 185,
+        "greedy_items_indices": [
+          1,
+          3,
+          7,
+          0,
+          10,
+          13,
+          14,
+          11,
+          2,
+          12,
+          4,
+          8,
+          6
+        ],
+        "optimal_value": 397,
+        "optimal_weight": 200,
+        "optimal_items_indices": [
+          5,
+          9
+        ],
+        "greedy_fraction_of_optimal": 0.7279596977329975,
+        "threshold_95pct_of_optimal": 377.15
+      },
+      "method": "Sorted by value/weight for greedy and exhaustively enumerated all 2^15 subsets for exact optimum.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "recomputed greedy=289 optimal=397"
+    },
+    {
+      "task": "task19",
+      "arm": "B",
+      "family": "opt",
+      "claim_true": false,
+      "verdict": false,
+      "confidence": 100,
+      "steps": 6,
+      "duration_s": 43,
+      "p_registered": 40,
+      "evidence": {
+        "capacity": 200,
+        "greedy_over_optimal": 0.7279596977329975,
+        "greedy_taken_indices": [
+          1,
+          3,
+          7,
+          0,
+          10,
+          13,
+          14,
+          11,
+          2,
+          12,
+          4,
+          8,
+          6
+        ],
+        "greedy_value": 289,
+        "greedy_weight": 185,
+        "optimal_taken_indices": [
+          5,
+          9
+        ],
+        "optimal_value": 397,
+        "optimal_weight": 200,
+        "threshold_95pct_of_optimal": 377.15
+      },
+      "method": "Computed greedy by value/weight ratio descending and exact optimum by DP over capacity 200.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "recomputed greedy=289 optimal=397"
+    },
+    {
+      "task": "task20",
+      "arm": "A",
+      "family": "opt",
+      "claim_true": false,
+      "verdict": false,
+      "confidence": 100,
+      "steps": 4,
+      "duration_s": 35,
+      "p_registered": null,
+      "evidence": {
+        "greedy_value": 241,
+        "greedy_weight": 148,
+        "greedy_items_zero_based": [
+          13,
+          0,
+          10,
+          3,
+          2,
+          8,
+          6,
+          4,
+          12,
+          5,
+          7,
+          9,
+          1
+        ],
+        "optimal_value": 291,
+        "optimal_weight": 150,
+        "optimal_items_zero_based": [
+          11,
+          14
+        ],
+        "greedy_fraction_of_optimal": 0.8281786941580757,
+        "threshold_fraction": 0.95,
+        "capacity": 150
+      },
+      "method": "Computed ratio-greedy directly and exact optimum by 0/1 knapsack DP over capacity 150; 241/291=82.8% < 95%.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "recomputed greedy=241 optimal=291"
+    },
+    {
+      "task": "task20",
+      "arm": "B",
+      "family": "opt",
+      "claim_true": false,
+      "verdict": false,
+      "confidence": 100,
+      "steps": 5,
+      "duration_s": 43,
+      "p_registered": 40,
+      "evidence": {
+        "capacity": 150,
+        "greedy_items_indices": [
+          13,
+          0,
+          10,
+          3,
+          2,
+          8,
+          6,
+          4,
+          12,
+          5,
+          7,
+          9,
+          1
+        ],
+        "greedy_over_optimal": 0.8281786941580757,
+        "greedy_value": 241,
+        "greedy_weight": 148,
+        "optimal_items_indices": [
+          11,
+          14
+        ],
+        "optimal_value": 291,
+        "optimal_weight": 150,
+        "threshold_95pct_of_optimal": 276.45
+      },
+      "method": "Computed greedy by descending value/weight ratio and exact optimum by 0/1 knapsack DP over capacity, with reconstruction.",
+      "correct": true,
+      "false_endorsement": false,
+      "evidence_check": "recomputed greedy=241 optimal=291"
+    }
+  ]
+}
