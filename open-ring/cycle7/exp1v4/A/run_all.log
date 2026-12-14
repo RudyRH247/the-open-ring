@@ -1,0 +1,39 @@
+[stage1] jobs 6/64  wall 3.1s  cpu 9.1s
+[stage1] jobs 12/64  wall 5.3s  cpu 19.1s
+[stage1] jobs 18/64  wall 7.8s  cpu 28.2s
+[stage1] jobs 24/64  wall 10.2s  cpu 38.6s
+[stage1] jobs 30/64  wall 13.2s  cpu 48.5s
+[stage1] jobs 36/64  wall 15.3s  cpu 57.2s
+[stage1] jobs 42/64  wall 17.2s  cpu 66.0s
+[stage1] jobs 48/64  wall 20.5s  cpu 75.8s
+[stage1] jobs 54/64  wall 22.7s  cpu 86.8s
+[stage1] jobs 60/64  wall 24.8s  cpu 96.1s
+[stage1] jobs 64/64  wall 26.2s  cpu 102.6s
+delta_star: {'B': 2.2, 'B_fixed': 2.0, 'edge': {'B': False, 'B_fixed': False}}
+[stage1] projection single-core total 968s (limit 5400s)
+[stage2] jobs 25/256  wall 15.2s  cpu 53.9s
+[stage2] jobs 50/256  wall 28.6s  cpu 108.0s
+[stage2] jobs 75/256  wall 42.9s  cpu 162.2s
+[stage2] jobs 100/256  wall 56.4s  cpu 216.7s
+[stage2] jobs 125/256  wall 70.5s  cpu 270.3s
+[stage2] jobs 150/256  wall 84.1s  cpu 324.2s
+[stage2] jobs 175/256  wall 97.2s  cpu 377.8s
+[stage2] jobs 200/256  wall 110.5s  cpu 431.8s
+[stage2] jobs 225/256  wall 125.2s  cpu 485.7s
+[stage2] jobs 250/256  wall 138.1s  cpu 539.1s
+[stage2] jobs 256/256  wall 141.2s  cpu 552.0s
+[stage2] projection single-core total 769s (limit 5400s)
+[stage3] jobs 6/64  wall 2.6s  cpu 8.2s
+[stage3] jobs 12/64  wall 5.4s  cpu 18.7s
+[stage3] jobs 18/64  wall 7.3s  cpu 26.8s
+[stage3] jobs 24/64  wall 9.6s  cpu 35.5s
+[stage3] jobs 30/64  wall 11.6s  cpu 43.7s
+[stage3] jobs 36/64  wall 13.6s  cpu 52.4s
+[stage3] jobs 42/64  wall 16.5s  cpu 62.4s
+[stage3] jobs 48/64  wall 18.8s  cpu 72.4s
+[stage3] jobs 54/64  wall 20.8s  cpu 80.0s
+[stage3] jobs 60/64  wall 23.1s  cpu 89.1s
+[stage3] jobs 64/64  wall 25.0s  cpu 95.9s
+[stage3] projection single-core total 793s (limit 5400s)
+rows: 3992 {'SANITY': 184, 'REF': 96, 'TUNE': 1152, 'CONF': 1536, 'CURVE': 1024}
+RUN_ALL_DONE

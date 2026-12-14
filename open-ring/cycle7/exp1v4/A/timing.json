@@ -1,0 +1,64 @@
+{
+ "stage0": {
+  "cpu_s": 42.55961130300002,
+  "wall_s": 10.758739233016968,
+  "steps": 34656733,
+  "us_per_step": 1.228032985769317
+ },
+ "projections": [
+  {
+   "after": "stage0",
+   "used_cpu_s": 42.55961130300002,
+   "rate_us_per_step": 1.228032985769317,
+   "remaining_steps_est": 577600000.0,
+   "projected_single_core_total_s": 751.8714638833576,
+   "limit_s": 5400.0,
+   "stop": false
+  },
+  {
+   "after": "stage1",
+   "used_cpu_s": 145.131388396,
+   "rate_us_per_step": 1.589652171988139,
+   "remaining_steps_est": 517800000.0,
+   "projected_single_core_total_s": 968.2532830514584,
+   "limit_s": 5400.0,
+   "stop": false
+  },
+  {
+   "after": "stage2",
+   "used_cpu_s": 697.101242718,
+   "rate_us_per_step": 1.2626413776912533,
+   "remaining_steps_est": 57000000.0,
+   "projected_single_core_total_s": 769.0718012464014,
+   "limit_s": 5400.0,
+   "stop": false
+  },
+  {
+   "after": "stage3",
+   "used_cpu_s": 792.9842862539999,
+   "rate_us_per_step": 1.3120644729390893,
+   "remaining_steps_est": 0,
+   "projected_single_core_total_s": 792.9842862539999,
+   "limit_s": 5400.0,
+   "stop": false
+  }
+ ],
+ "stage1": {
+  "cpu_s": 102.57177709299998,
+  "wall_s": 26.24393630027771,
+  "steps": 56640842,
+  "us_per_step": 1.8109154714366706
+ },
+ "stage2": {
+  "cpu_s": 551.969854322,
+  "wall_s": 141.22339797019958,
+  "steps": 460800000,
+  "us_per_step": 1.197851246358507
+ },
+ "stage3": {
+  "cpu_s": 95.883043536,
+  "wall_s": 24.986636638641357,
+  "steps": 52281480,
+  "us_per_step": 1.8339772235981078
+ }
+}

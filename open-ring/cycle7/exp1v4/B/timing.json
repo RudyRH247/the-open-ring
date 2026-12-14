@@ -1,0 +1,35 @@
+{
+ "stage0": {
+  "cpu_s": 39.84362035299999,
+  "wall_s": 10.232745885848999,
+  "steps": 34656733,
+  "us_per_step": 1.1496646366811318,
+  "projected_total_single_core_s": 703.8899145000217,
+  "projected_total_worst_case_s": 1320.1101597611084,
+  "budget_ok": true
+ },
+ "stage1": {
+  "cpu_s": 100.95369867100001,
+  "wall_s": 28.191241979599,
+  "steps": 56640842,
+  "us_per_step": 1.7823481273636437,
+  "projected_total_single_core_s": 939.3382637383278,
+  "budget_ok": true
+ },
+ "stage2": {
+  "cpu_s": 504.36134994599973,
+  "wall_s": 131.6047728061676,
+  "steps": 460800000,
+  "us_per_step": 1.0945341795703118,
+  "projected_total_single_core_s": 711.7665401081587,
+  "budget_ok": true
+ },
+ "stage3": {
+  "cpu_s": 92.52570951899997,
+  "wall_s": 25.89483642578125,
+  "steps": 52281480,
+  "us_per_step": 1.769760716777719,
+  "projected_total_single_core_s": 737.6843784889998,
+  "budget_ok": true
+ }
+}
