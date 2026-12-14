@@ -43,11 +43,12 @@ Paths are relative to the repo's `open-ring/` folder (in the working copy, `/wor
 - State on the box (verified by file listing): `PREREG.md` (sha256 4bf6b47b…c146), `SPEC.md` (sha256 7892da67…ce5f), `tools/AuditConsts.lean`, `tools/AuditConsts_selftest.lean`, `design/feasibility_log.txt`. These are committed in freeze commit fd4c69d ("cycle9/isp: freeze PREREG"), which follows this handoff. The designer's own scratch `/workspace/isp-audit-design/` is not committed.
 - Next steps: launch two blind auditors A and B (auditor directories `/workspace/isp-audit/X/` and `cycle9/isp/X/`, per SPEC 0.4); they follow SPEC commands, including running target builds with tokens unset (PREREG 6.4). No results and no verdicts exist yet.
 
-### 3.2 Erdős "open (Lean)" statement-fidelity pilot — IN PROGRESS: preregistration being designed, no results, no verdicts
+### 3.2 Erdős "open (Lean)" statement-fidelity pilot — PREREG frozen; auditors not yet started
 - Target: the 63 problems in state "open (Lean)" in https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml, compared with the formal statements in https://github.com/google-deepmind/formal-conjectures; pilot n ≤ 10, seeded sample (seed 20261214 in `select_sample.py`).
 - Output directory: `cycle9/erdos_fidelity/`
-- State on the box (verified): `select_sample.py` and a `work/` folder of downloaded pages, Lean files and pins. `work/` holds third-party copies and is not committed with this handoff. No PREREG.md yet.
-- Next steps: finish the seeded selection and eligibility rule, write and freeze the PREREG (fixed rubric, planted-mismatch calibration), push it, then run two blind readers.
+- State on the box (verified): `select_sample.py` and a `work/` folder of downloaded pages, Lean files and pins. `work/` holds third-party copies and is not committed (`.gitignore` ignores `work/`).
+- Frozen files: `PREREG.md` (sha256 38fec8c9167680c5bf6b9d9ae60870af8ff0ef946dfcee0831c18d293a8b1b9b), `SPEC.md` (sha256 d4183974dadd547ad0e558e134f588c4ad441e737c1c754c9dc352db61f310a5), `select_sample.py` (sha256 fe62f2d03c083438c606b0f9499e1834a1817457ca7ca7675d6c036c907f4143) and `.gitignore`, listed in `cycle9/erdos_fidelity/FROZEN.sha256`, committed in "cycle9/erdos_fidelity: freeze PREREG".
+- Next steps: run two blind readers under the frozen PREREG and SPEC. No results and no verdicts exist yet.
 
 ### 3.3 Chowla #510 status discrepancy — PREREG frozen (sha256 bd0e66a3…); note the claim is a non-constructive Lean proof with no explicit set, so Q1 is a certificate check, not a recomputation; auditors not yet started
 - Target: https://github.com/shengtongz/chowla-cosine-counterexample
