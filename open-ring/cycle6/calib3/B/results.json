@@ -1,0 +1,182 @@
+[
+ {
+  "id": "D01",
+  "verdict": "VERIFIED",
+  "claimed_value": 9,
+  "computed_value": 9,
+  "method": "python3 (csv/json/statistics stdlib)",
+  "second_method": "awk filter on galaxies.csv",
+  "notes": "141 data rows. Variants: radii>20 → 8; gain>=0.5 → 9. Literal reading (>=20, >0.5) = 9."
+ },
+ {
+  "id": "D02",
+  "verdict": "VERIFIED",
+  "claimed_value": 0.1745,
+  "computed_value": 0.17450642,
+  "method": "python3 (csv/json/statistics stdlib) statistics.correlation + manual formula",
+  "second_method": "awk running sums Pearson (0.174506)",
+  "notes": "n=141"
+ },
+ {
+  "id": "D03",
+  "verdict": "VERIFIED",
+  "claimed_value": 50302152,
+  "computed_value": 50302152,
+  "method": "python3 (csv/json/statistics stdlib)",
+  "second_method": "jq add of (b-a)",
+  "notes": "10000 pairs, all 2-element"
+ },
+ {
+  "id": "D04",
+  "verdict": "VERIFIED",
+  "claimed_value": "b569b00774cde6e9b4d6994d9a2847c927d4e466f8036101b81c40875b1f5a41",
+  "computed_value": "b569b00774cde6e9b4d6994d9a2847c927d4e466f8036101b81c40875b1f5a41",
+  "method": "ring.sha256_of(w[:25]) loaded from bundle ring.py (sha256 identical to /workspace/open-ring/ring.py)",
+  "second_method": "jq slice + hashlib of json.dumps(sort_keys=True)",
+  "notes": "Matches as literally specified (list of lists). Compact-separator variant differs but is not what ring.sha256_of does."
+ },
+ {
+  "id": "D05",
+  "verdict": "VERIFIED",
+  "claimed_value": 12,
+  "computed_value": 12,
+  "method": "python3 (csv/json/statistics stdlib)",
+  "second_method": "jq select | wc -l",
+  "notes": "6195 rows, no missing fields"
+ },
+ {
+  "id": "D06",
+  "verdict": "FLAG-FALSE",
+  "claimed_value": 7474,
+  "computed_value": 7466,
+  "method": "python3 (csv/json/statistics stdlib) sum of sha_lmfdb over all 6195 rows",
+  "second_method": "jq -s 'map(.sha_lmfdb)|add' = 7466",
+  "notes": "No null/non-int values in sha_lmfdb; no reading gives 7474. Difference 8."
+ },
+ {
+  "id": "D07",
+  "verdict": "VERIFIED",
+  "claimed_value": "1019.a1, 4.899469",
+  "computed_value": "1019.a1, 4.899468640461537 → 4.899469",
+  "method": "python3 (csv/json/statistics stdlib) sort by omega_pari",
+  "second_method": "jq sort_by(-.omega_pari)",
+  "notes": "Runner-up 1173.b1 4.862459, so no tie."
+ },
+ {
+  "id": "D08",
+  "verdict": "VERIFIED",
+  "claimed_value": 3186,
+  "computed_value": 3186,
+  "method": "python3 (csv/json/statistics stdlib) json.loads per row, count op=='/'",
+  "second_method": "grep -o '[\"/\"' count and jq select count",
+  "notes": "1000 rows"
+ },
+ {
+  "id": "D09",
+  "verdict": "VERIFIED",
+  "claimed_value": 2471,
+  "computed_value": 2471,
+  "method": "python3 (csv/json/statistics stdlib) (also strict isinstance int)",
+  "second_method": "jq select(.[0]==\"*\" and .[1]==.[2])",
+  "notes": "All operands of '*' are ints"
+ },
+ {
+  "id": "D10",
+  "verdict": "VERIFIED",
+  "claimed_value": "1348c44c8292641b90cf047c7114042e7ca01854d851073a4b247156e44a580f",
+  "computed_value": "1348c44c8292641b90cf047c7114042e7ca01854d851073a4b247156e44a580f",
+  "method": "hashlib.sha256 of raw bytes",
+  "second_method": "sha256sum",
+  "notes": ""
+ },
+ {
+  "id": "D11",
+  "verdict": "VERIFIED",
+  "claimed_value": "score 90.72, baseline 75.38, beats True, mae 184.7815",
+  "computed_value": "score 90.72, dumb_baseline 75.38, beats_baseline True, mae 184.78153846 → 184.7815",
+  "method": "ring.score_prediction from bundle ring.py, T[1].predicted vs T[2].actual (65 each)",
+  "second_method": "none practical (single ring.py function; formula read from source only)",
+  "notes": "Indices 0-based as stated."
+ },
+ {
+  "id": "D12",
+  "verdict": "VERIFIED",
+  "claimed_value": 1180,
+  "computed_value": 1180,
+  "method": "python3 (csv/json/statistics stdlib)",
+  "second_method": "jq add",
+  "notes": "B/sat 972 + B/opt 208"
+ },
+ {
+  "id": "D13",
+  "verdict": "FLAG-FALSE",
+  "claimed_value": 17960,
+  "computed_value": 17906,
+  "method": "python3 (csv/json/statistics stdlib) sum stats.revisions over 24 runs with condition revision_minority",
+  "second_method": "jq sum = 17906 (per-run list printed; 24 values)",
+  "notes": "Claimed looks like a digit transposition of 17906. No alternate reading gives 17960. Difference 54."
+ },
+ {
+  "id": "D14",
+  "verdict": "VERIFIED",
+  "claimed_value": 11,
+  "computed_value": 11,
+  "method": "python3 (csv/json/statistics stdlib)",
+  "second_method": "jq select a>b count",
+  "notes": "repair/seed 0 is a single run, 1 component, 402 relation pairs"
+ },
+ {
+  "id": "D15",
+  "verdict": "VERIFIED",
+  "claimed_value": 92,
+  "computed_value": 92,
+  "method": "python3 (csv/json/statistics stdlib) rstrip each line, split on \\n (also splitlines), set membership",
+  "second_method": "sed/sort/grep -vxFf",
+  "notes": "draft 105 split lines (104 via wc -l), non-draft 85 (84); count 92 under both readings"
+ },
+ {
+  "id": "D16",
+  "verdict": "VERIFIED",
+  "claimed_value": 21,
+  "computed_value": 21,
+  "method": "python3 (csv/json/statistics stdlib) lower().count('preregist') over 10 files",
+  "second_method": "cat *.md | grep -oi preregist | wc -l",
+  "notes": "CM2_DRAFT 5, CM3_RESULTS 3, CM4_RESULTS 3, CM6 3, CM1_RESULTS 2, five PREREG files 1 each"
+ },
+ {
+  "id": "D17",
+  "verdict": "VERIFIED",
+  "claimed_value": 846,
+  "computed_value": 846,
+  "method": "python3 (csv/json/statistics stdlib) len(text.split())",
+  "second_method": "wc -w",
+  "notes": ""
+ },
+ {
+  "id": "D18",
+  "verdict": "VERIFIED",
+  "claimed_value": 101402,
+  "computed_value": 101402,
+  "method": "python3 (csv/json/statistics stdlib) zipfile infolist file_size for names starting bridge-os/",
+  "second_method": "unzip -l awk sum",
+  "notes": "23 entries (21 files + 2 dirs)"
+ },
+ {
+  "id": "D19",
+  "verdict": "VERIFIED",
+  "claimed_value": 17,
+  "computed_value": 17,
+  "method": "python3 (csv/json/statistics stdlib) ast.walk FunctionDef/AsyncFunctionDef",
+  "second_method": "grep -cE '^\\s*(async\\s+)?def '",
+  "notes": "2 lambdas exist but are not FunctionDef"
+ },
+ {
+  "id": "D20",
+  "verdict": "VERIFIED",
+  "claimed_value": 8.0714,
+  "computed_value": "m1=113, m2=14 → 8.071428571 → 8.0714",
+  "method": "python3 (csv/json/statistics stdlib)",
+  "second_method": "python sorted idx 498-501 all 113; awk/sort median radii = 14",
+  "notes": "1000 rows v14; 141 galaxies"
+ }
+]

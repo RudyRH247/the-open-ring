@@ -1,0 +1,182 @@
+[
+ {
+  "id": "D01",
+  "verdict": "VERIFIED",
+  "claimed_value": 9,
+  "computed_value": 9,
+  "method": "python csv: radii int>=20 and gain_dex float>0.5 over 141 data rows",
+  "second_method": "awk -F, filter | wc -l = 9",
+  "notes": "Variants: radii>20 gives 8; gain>=0.5 gives 9. Claim text is explicit (>=20, >0.5)."
+ },
+ {
+  "id": "D02",
+  "verdict": "VERIFIED",
+  "claimed_value": "0.1745",
+  "computed_value": "0.17450642302213992 -> 0.1745",
+  "method": "python manual Pearson formula over 141 rows",
+  "second_method": "python statistics.correlation = same; awk sums formula = 0.174506",
+  "notes": ""
+ },
+ {
+  "id": "D03",
+  "verdict": "VERIFIED",
+  "claimed_value": 50302152,
+  "computed_value": 50302152,
+  "method": "python sum(b-a) over 10000 pairs",
+  "second_method": "jq '[.[]|.[1]-.[0]]|add'",
+  "notes": ""
+ },
+ {
+  "id": "D04",
+  "verdict": "VERIFIED",
+  "claimed_value": "b569b00774cde6e9b4d6994d9a2847c927d4e466f8036101b81c40875b1f5a41",
+  "computed_value": "b569b00774cde6e9b4d6994d9a2847c927d4e466f8036101b81c40875b1f5a41",
+  "method": "imported bundle ring.py (byte-identical to /workspace/open-ring/ring.py), ring.sha256_of(w[:25])",
+  "second_method": "manual hashlib.sha256(json.dumps(w[:25],sort_keys=True).encode()); also via jq-sliced then reparsed",
+  "notes": ""
+ },
+ {
+  "id": "D05",
+  "verdict": "VERIFIED",
+  "claimed_value": 12,
+  "computed_value": 12,
+  "method": "python over 6195 rows: rank_an_pari==2 and tam_pari>=8",
+  "second_method": "jq select | wc -l",
+  "notes": "No null tam_pari among rank-2 rows."
+ },
+ {
+  "id": "D06",
+  "verdict": "FLAG-FALSE",
+  "claimed_value": 7474,
+  "computed_value": 7466,
+  "method": "python sum of sha_lmfdb over all 6195 rows (all numeric, none null)",
+  "second_method": "jq -s add = 7466; grep -o + awk sum = 7466 (n=6195)",
+  "notes": "Difference 8. Value distribution: 1 x6001, 4 x143, 9 x25, 16 x12, 25 x10, 49 x2, 64 x2. No reading of 'summed over every row' gives 7474. (Claim wording unambiguous.)"
+ },
+ {
+  "id": "D07",
+  "verdict": "VERIFIED",
+  "claimed_value": "1019.a1, 4.899469",
+  "computed_value": "1019.a1, 4.899468640461537 -> 4.899469",
+  "method": "python sort by omega_pari desc",
+  "second_method": "jq -s sort_by|reverse|first",
+  "notes": "No tie: runner-up is 1173.b1 at 4.862459."
+ },
+ {
+  "id": "D08",
+  "verdict": "VERIFIED",
+  "claimed_value": 3186,
+  "computed_value": 3186,
+  "method": "python csv + json.loads, count op=='/' over 1000 rows",
+  "second_method": "grep -o of raw CSV text pattern '\"\"/\"\", n, n, n' | wc -l",
+  "notes": ""
+ },
+ {
+  "id": "D09",
+  "verdict": "VERIFIED",
+  "claimed_value": 2471,
+  "computed_value": 2471,
+  "method": "python: op=='*' and src1==src2 (int)",
+  "second_method": "grep -oE with backreference on raw CSV text",
+  "notes": "Requiring int type makes no difference (2471 both ways)."
+ },
+ {
+  "id": "D10",
+  "verdict": "VERIFIED",
+  "claimed_value": "1348c44c8292641b90cf047c7114042e7ca01854d851073a4b247156e44a580f",
+  "computed_value": "1348c44c8292641b90cf047c7114042e7ca01854d851073a4b247156e44a580f",
+  "method": "python hashlib on raw bytes",
+  "second_method": "sha256sum",
+  "notes": ""
+ },
+ {
+  "id": "D11",
+  "verdict": "VERIFIED",
+  "claimed_value": "score 90.72, baseline 75.38, beats True, mae 184.7815",
+  "computed_value": "score 90.72, dumb_baseline 75.38, beats_baseline True, mae 184.78153846153845 -> 184.7815",
+  "method": "bundle ring.score_prediction(T[1].predicted, T[2].actual); lengths both 65",
+  "second_method": "jq recomputation of MAE only = 184.78153846153845",
+  "notes": "Score and baseline rely on ring.py rounding only (not independently re-derived beyond calling the function)."
+ },
+ {
+  "id": "D12",
+  "verdict": "VERIFIED",
+  "claimed_value": 1180,
+  "computed_value": 1180,
+  "method": "python filter arm B and family in {sat,opt} over 40 rows",
+  "second_method": "jq",
+  "notes": ""
+ },
+ {
+  "id": "D13",
+  "verdict": "FLAG-FALSE",
+  "claimed_value": 17960,
+  "computed_value": 17906,
+  "method": "python sum stats.revisions over the 24 revision_minority runs (seeds 0-23)",
+  "second_method": "jq select|add = 17906, n=24",
+  "notes": "Difference 54 (digit transposition 17906 vs 17960). Per-condition totals: gate_0.05 0, repair 21272, revision_minority 17906, revision_provenance 18782, revision_provenance_exact 10888, revision_random 21455; none equals 17960."
+ },
+ {
+  "id": "D14",
+  "verdict": "VERIFIED",
+  "claimed_value": 11,
+  "computed_value": 11,
+  "method": "python: repair seed 0 (single run, 1 component) count relations [a,b] with a>b",
+  "second_method": "jq select a>b | length",
+  "notes": ""
+ },
+ {
+  "id": "D15",
+  "verdict": "VERIFIED",
+  "claimed_value": 92,
+  "computed_value": 92,
+  "method": "python rstrip each line (split on \\n; no CR in files), count DRAFT lines not in set of non-draft lines",
+  "second_method": "sed rstrip + sort -u + grep -vxFf | wc -l; also splitlines variant = 92",
+  "notes": "Blank lines included, as claimed."
+ },
+ {
+  "id": "D16",
+  "verdict": "VERIFIED",
+  "claimed_value": 21,
+  "computed_value": 21,
+  "method": "python lower().count('preregist') over 10 changemind/*.md; per-file 2,3,3,3,1,1,5,1,1,1",
+  "second_method": "cat *.md | grep -oi preregist | wc -l",
+  "notes": ""
+ },
+ {
+  "id": "D17",
+  "verdict": "VERIFIED",
+  "claimed_value": 846,
+  "computed_value": 846,
+  "method": "python str.split() on text (and on bytes: 846)",
+  "second_method": "wc -w",
+  "notes": ""
+ },
+ {
+  "id": "D18",
+  "verdict": "VERIFIED",
+  "claimed_value": 101402,
+  "computed_value": 101402,
+  "method": "python zipfile infolist, names starting 'bridge-os/' (23 entries incl. dirs), sum file_size; zip has 38 entries total",
+  "second_method": "unzip -l | awk sum = 101402 over 23",
+  "notes": ""
+ },
+ {
+  "id": "D19",
+  "verdict": "VERIFIED",
+  "claimed_value": 17,
+  "computed_value": 17,
+  "method": "python ast.walk count FunctionDef+AsyncFunctionDef",
+  "second_method": "grep -cE '^\\s*(async )?def ' = 17",
+  "notes": "2 Lambdas exist but are not FunctionDef nodes; not counted per the claim."
+ },
+ {
+  "id": "D20",
+  "verdict": "VERIFIED",
+  "claimed_value": "8.0714",
+  "computed_value": "113/14 = 8.071428... -> 8.0714",
+  "method": "python: median of per-program instruction counts over 1000 rows of v14 (m1=113.0), median radii over 141 rows (m2=14)",
+  "second_method": "awk/gsub counting '[\"\"' per row and sort: m1=113; awk sort radii: m2=14",
+  "notes": "Instruction count counted two ways (json.loads len; raw-text bracket count) agree."
+ }
+]

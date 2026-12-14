@@ -1,0 +1,146 @@
+[
+ {
+  "id": "D01",
+  "claim": "In open_equations/galaxies.csv (header row excluded), exactly 9 data rows satisfy both radii >= 20 and gain_dex > 0.5 (strictly greater; radii compared as integers).",
+  "inputs": [
+   "/workspace/open-ring/sources/upload1/evidence_bundle/open_equations/galaxies.csv"
+  ]
+ },
+ {
+  "id": "D02",
+  "claim": "The Pearson product-moment correlation coefficient between the columns baryons_abs_dex and rar_abs_dex, taken over all data rows of open_equations/galaxies.csv, is 0.1745 when rounded to 4 decimal places.",
+  "inputs": [
+   "/workspace/open-ring/sources/upload1/evidence_bundle/open_equations/galaxies.csv"
+  ]
+ },
+ {
+  "id": "D03",
+  "claim": "open_equations/witnesses.json is a JSON list of two-integer lists [a, b]; summed over every pair in the file, (b - a) totals 50,302,152.",
+  "inputs": [
+   "/workspace/open-ring/sources/upload1/evidence_bundle/open_equations/witnesses.json"
+  ]
+ },
+ {
+  "id": "D04",
+  "claim": "Let w be the parsed content of open_equations/witnesses.json and ring be the bundle's ring.py; ring.sha256_of(w[:25]) (the first 25 pairs, passed as a Python list of lists) returns b569b00774cde6e9b4d6994d9a2847c927d4e466f8036101b81c40875b1f5a41.",
+  "inputs": [
+   "/workspace/open-ring/sources/upload1/evidence_bundle/open_equations/witnesses.json",
+   "/workspace/open-ring/sources/upload1/evidence_bundle/ring.py"
+  ]
+ },
+ {
+  "id": "D05",
+  "claim": "In bsd/bsd_v2_N1001_2000.json.jsonl (one JSON object per line), exactly 12 rows have rank_an_pari == 2 and tam_pari >= 8.",
+  "inputs": [
+   "/workspace/open-ring/sources/upload1/evidence_bundle/bsd/bsd_v2_N1001_2000.json.jsonl"
+  ]
+ },
+ {
+  "id": "D06",
+  "claim": "Summed over every row of bsd/bsd_v2_N1001_2000.json.jsonl, the field sha_lmfdb totals 7,474.",
+  "inputs": [
+   "/workspace/open-ring/sources/upload1/evidence_bundle/bsd/bsd_v2_N1001_2000.json.jsonl"
+  ]
+ },
+ {
+  "id": "D07",
+  "claim": "In bsd/bsd_v2_N1001_2000.json.jsonl the single row with the largest omega_pari value (no ties) has label 1019.a1, and that omega_pari value rounded to 6 decimal places is 4.899469.",
+  "inputs": [
+   "/workspace/open-ring/sources/upload1/evidence_bundle/bsd/bsd_v2_N1001_2000.json.jsonl"
+  ]
+ },
+ {
+  "id": "D08",
+  "claim": "In elf/submission_v13.csv, JSON-decoding each row's program column (a list of [op, src1, src2, dest] instructions) and counting every instruction across all rows whose op is the string \"/\" gives 3,186.",
+  "inputs": [
+   "/workspace/open-ring/sources/upload1/evidence_bundle/elf/submission_v13.csv"
+  ]
+ },
+ {
+  "id": "D09",
+  "claim": "In elf/submission_v13.csv, counting across all rows every instruction in the decoded program column whose op is \"*\" and whose second and third elements (the two source operands) are equal integers gives 2,471.",
+  "inputs": [
+   "/workspace/open-ring/sources/upload1/evidence_bundle/elf/submission_v13.csv"
+  ]
+ },
+ {
+  "id": "D10",
+  "claim": "The SHA-256 digest of the raw bytes of elf/submission_v13.csv is 1348c44c8292641b90cf047c7114042e7ca01854d851073a4b247156e44a580f.",
+  "inputs": [
+   "/workspace/open-ring/sources/upload1/evidence_bundle/elf/submission_v13.csv"
+  ]
+ },
+ {
+  "id": "D11",
+  "claim": "Using the bundle's ring.py, ring.score_prediction(predicted=T[1]['predicted'], actual=T[2]['actual']), where T is the parsed JSON list in elf/theory_log.json (0-based indices; both lists have the same length), returns score 90.72, dumb_baseline 75.38, beats_baseline True, and mae 184.7815 when rounded to 4 decimal places.",
+  "inputs": [
+   "/workspace/open-ring/sources/upload1/evidence_bundle/elf/theory_log.json",
+   "/workspace/open-ring/sources/upload1/evidence_bundle/ring.py"
+  ]
+ },
+ {
+  "id": "D12",
+  "claim": "In ledger_ab/results.json, summing duration_s over the entries of the top-level 'rows' list whose arm is \"B\" and whose family is either \"sat\" or \"opt\" gives 1,180.",
+  "inputs": [
+   "/workspace/open-ring/sources/upload1/evidence_bundle/ledger_ab/results.json"
+  ]
+ },
+ {
+  "id": "D13",
+  "claim": "In observer/exp2b_raw.json, summing stats.revisions over every entry of the 'runs' list whose condition is \"revision_minority\" (all seeds) gives 17,960.",
+  "inputs": [
+   "/workspace/open-ring/sources/upload1/evidence_bundle/observer/exp2b_raw.json"
+  ]
+ },
+ {
+  "id": "D14",
+  "claim": "In observer/exp2b_raw.json, the run with condition \"repair\" and seed 0 has a final_components list; across all components in it, exactly 11 pairs [a, b] in the 'relations' lists have a > b (first index numerically greater than second).",
+  "inputs": [
+   "/workspace/open-ring/sources/upload1/evidence_bundle/observer/exp2b_raw.json"
+  ]
+ },
+ {
+  "id": "D15",
+  "claim": "Strip trailing whitespace from every line of changemind/PREREGISTRATION_CM2.md and changemind/PREREGISTRATION_CM2_DRAFT.md; exactly 92 line occurrences in the _DRAFT file (blank lines included) equal no line of the non-draft file.",
+  "inputs": [
+   "/workspace/open-ring/sources/upload1/evidence_bundle/changemind/PREREGISTRATION_CM2.md",
+   "/workspace/open-ring/sources/upload1/evidence_bundle/changemind/PREREGISTRATION_CM2_DRAFT.md"
+  ]
+ },
+ {
+  "id": "D16",
+  "claim": "Across the contents of the 10 files matching changemind/*.md, the case-insensitive substring \"preregist\" occurs 21 times in total (non-overlapping matches; file names are not counted).",
+  "inputs": [
+   "/workspace/open-ring/sources/upload1/evidence_bundle/changemind/*.md"
+  ]
+ },
+ {
+  "id": "D17",
+  "claim": "Splitting collective/CONSTITUTION.md on runs of whitespace (as wc -w does) yields 846 tokens.",
+  "inputs": [
+   "/workspace/open-ring/sources/upload1/evidence_bundle/collective/CONSTITUTION.md"
+  ]
+ },
+ {
+  "id": "D18",
+  "claim": "The zip open_equations/Open_Equations__Reproducible_Evidence_Package.zip contains entries whose names begin with \"bridge-os/\"; their uncompressed sizes (file_size in the zip directory; directory entries are 0) total 101,402 bytes.",
+  "inputs": [
+   "/workspace/open-ring/sources/upload1/evidence_bundle/open_equations/Open_Equations__Reproducible_Evidence_Package.zip"
+  ]
+ },
+ {
+  "id": "D19",
+  "claim": "Parsing observer/exp2b_revision.py with Python's ast module, the number of function definitions (FunctionDef or AsyncFunctionDef nodes anywhere in the tree, including nested functions and methods) is 17.",
+  "inputs": [
+   "/workspace/open-ring/sources/upload1/evidence_bundle/observer/exp2b_revision.py"
+  ]
+ },
+ {
+  "id": "D20",
+  "claim": "Let m1 be the median number of instructions per program over the 1000 rows of elf/submission_v14.csv (mean of the 500th and 501st sorted values) and m2 be the median of the radii column over the data rows of open_equations/galaxies.csv; m1 / m2 is 8.0714 when rounded to 4 decimal places.",
+  "inputs": [
+   "/workspace/open-ring/sources/upload1/evidence_bundle/elf/submission_v14.csv",
+   "/workspace/open-ring/sources/upload1/evidence_bundle/open_equations/galaxies.csv"
+  ]
+ }
+]

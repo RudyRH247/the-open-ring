@@ -1,0 +1,2 @@
+rows 96 max |A-B| v3 4.440892098500626e-16 max |designer-A| 0
+rng seed value collisions 0

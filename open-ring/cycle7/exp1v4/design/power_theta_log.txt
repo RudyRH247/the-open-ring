@@ -1,0 +1,12 @@
+theta=ln(1.5)=0.405465
+B2.4 vs open                         n 256 SE 0.0289 P(SUPPORTED)~1.0000 P(FALSIFIED)~0.00e+00 min-detectable(80%) 0.430
+B2.2 vs open                         n 256 SE 0.0319 P(SUPPORTED)~1.0000 P(FALSIFIED)~0.00e+00 min-detectable(80%) 0.432
+B2.0 vs open                         n 256 SE 0.0401 P(SUPPORTED)~0.9943 P(FALSIFIED)~3.55e-06 min-detectable(80%) 0.439
+B2.6 vs open                         n 256 SE 0.0269 P(SUPPORTED)~1.0000 P(FALSIFIED)~0.00e+00 min-detectable(80%) 0.428
+B2.4 vs null                         n 256 SE 0.0279 P(SUPPORTED)~1.0000 P(FALSIFIED)~0.00e+00 min-detectable(80%) 0.429
+B2.0 vs null                         n 256 SE 0.0444 P(SUPPORTED)~0.9999 P(FALSIFIED)~3.84e-09 min-detectable(80%) 0.443
+Bf2.0 vs open                        n 256 SE 0.0318 P(SUPPORTED)~1.0000 P(FALSIFIED)~0.00e+00 min-detectable(80%) 0.432
+Bf2.4 vs open                        n 256 SE 0.0287 P(SUPPORTED)~1.0000 P(FALSIFIED)~0.00e+00 min-detectable(80%) 0.430
+Bf2.0 vs null                        n 256 SE 0.0289 P(SUPPORTED)~1.0000 P(FALSIFIED)~0.00e+00 min-detectable(80%) 0.430
+B2.4 vs ctrl                         n 256 SE 0.0179 P(SUPPORTED)~1.0000 P(FALSIFIED)~0.00e+00 min-detectable(80%) 0.421
+half pilot effect, sd x1.5 (B2.0)    n 256 SE 0.0602 P(SUPPORTED)~0.0058 P(FALSIFIED)~7.14e-01 min-detectable(80%) 0.456

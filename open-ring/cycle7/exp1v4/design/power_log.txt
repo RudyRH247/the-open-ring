@@ -1,0 +1,21 @@
+pilot early-stop steps per seed (18 cells): 933953.171875
+B J {1.4: 12.132, 1.6: 11.8852, 1.8: 10.962, 2.0: 9.9873, 2.2: 9.8444, 2.4: 9.7695, 2.6: 9.9001, 2.8: 10.0531, 3.0: 10.3174} star 2.4
+B_fixed J {1.4: 10.2678, 1.6: 9.9615, 1.8: 9.8518, 2.0: 9.7948, 2.2: 9.8345, 2.4: 9.8125, 2.6: 9.8935, 2.8: 10.08, 3.0: 10.3094} star 2.0
+B delta* stability {2.2: 30, 2.4: 1970}
+B_fixed delta* stability {1.8: 18, 2.0: 1320, 2.2: 96, 2.4: 559, 2.6: 7}
+B2.4 vs open n 128 SE 0.0408 P(D>=theta) 1.0000 minimal detectable mu (80%) 0.258 P(FALSIFIED) 0.00e+00
+B2.4 vs open n 256 SE 0.0289 P(D>=theta) 1.0000 minimal detectable mu (80%) 0.247 P(FALSIFIED) 0.00e+00
+B2.2 vs open n 128 SE 0.0452 P(D>=theta) 1.0000 minimal detectable mu (80%) 0.261 P(FALSIFIED) 0.00e+00
+B2.2 vs open n 256 SE 0.0319 P(D>=theta) 1.0000 minimal detectable mu (80%) 0.250 P(FALSIFIED) 0.00e+00
+B2.0 vs open n 128 SE 0.0567 P(D>=theta) 1.0000 minimal detectable mu (80%) 0.271 P(FALSIFIED) 1.67e-12
+B2.0 vs open n 256 SE 0.0401 P(D>=theta) 1.0000 minimal detectable mu (80%) 0.257 P(FALSIFIED) 0.00e+00
+B2.4 vs null n 128 SE 0.0395 P(D>=theta) 1.0000 minimal detectable mu (80%) 0.256 P(FALSIFIED) 0.00e+00
+B2.4 vs null n 256 SE 0.0279 P(D>=theta) 1.0000 minimal detectable mu (80%) 0.247 P(FALSIFIED) 0.00e+00
+B2.0 vs null n 128 SE 0.0628 P(D>=theta) 1.0000 minimal detectable mu (80%) 0.276 P(FALSIFIED) 2.03e-14
+B2.0 vs null n 256 SE 0.0444 P(D>=theta) 1.0000 minimal detectable mu (80%) 0.261 P(FALSIFIED) 0.00e+00
+Bf2.0 vs open n 128 SE 0.0450 P(D>=theta) 1.0000 minimal detectable mu (80%) 0.261 P(FALSIFIED) 0.00e+00
+Bf2.0 vs open n 256 SE 0.0318 P(D>=theta) 1.0000 minimal detectable mu (80%) 0.250 P(FALSIFIED) 0.00e+00
+Bf2.0 vs null n 128 SE 0.0408 P(D>=theta) 1.0000 minimal detectable mu (80%) 0.258 P(FALSIFIED) 0.00e+00
+Bf2.0 vs null n 256 SE 0.0289 P(D>=theta) 1.0000 minimal detectable mu (80%) 0.247 P(FALSIFIED) 0.00e+00
+worst-case half effect n 128 SE 0.0628 P(D>=theta) 0.9854 minimal detectable mu (80%) 0.276 P(FALSIFIED) 1.73e-05
+worst-case half effect n 256 SE 0.0444 P(D>=theta) 0.9990 minimal detectable mu (80%) 0.260 P(FALSIFIED) 2.28e-07

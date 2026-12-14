@@ -1,0 +1,47 @@
+control maxR max 0.9754821664737314
+('B', 1.4) cens99 47 med99 300000 max99 300000 meanln99 12.132 med09 54935 R 0.84495 min 0.0642 nf0 0
+('B', 1.6) cens99 43 med99 300000 max99 300000 meanln99 11.885 med09 24013 R 0.94585 min 0.6907 nf0 0
+('B', 1.8) cens99 22 med99 27971 max99 300000 meanln99 10.962 med09 17090 R 0.98110 min 0.8001 nf0 0
+('B', 2.0) cens99 3 med99 18287 max99 300000 meanln99 9.987 med09 13988 R 0.99864 min 0.9703 nf0 0
+('B', 2.2) cens99 0 med99 18038 max99 50983 meanln99 9.844 med09 14192 R 0.99984 min 0.9900 nf0 0
+('B', 2.4) cens99 0 med99 17249 max99 30106 meanln99 9.769 med09 13456 R 1.00000 min 1.0000 nf0 0
+('B', 2.6) cens99 0 med99 20333 max99 55775 meanln99 9.900 med09 15926 R 1.00000 min 1.0000 nf0 0
+('B', 2.8) cens99 0 med99 23014 max99 80916 meanln99 10.053 med09 18696 R 1.00000 min 1.0000 nf0 0
+('B', 3.0) cens99 0 med99 27232 max99 131044 meanln99 10.317 med09 20946 R 1.00000 min 1.0000 nf0 0
+('B_fixed', 1.4) cens99 0 med99 27839 max99 85750 meanln99 10.268 med09 20869 R 1.00000 min 1.0000 nf0 0
+('B_fixed', 1.6) cens99 0 med99 21330 max99 41405 meanln99 9.961 med09 15886 R 1.00000 min 1.0000 nf0 0
+('B_fixed', 1.8) cens99 0 med99 18096 max99 44617 meanln99 9.852 med09 13729 R 1.00000 min 1.0000 nf0 0
+('B_fixed', 2.0) cens99 0 med99 17058 max99 48748 meanln99 9.795 med09 12794 R 1.00000 min 1.0000 nf0 0
+('B_fixed', 2.2) cens99 0 med99 18093 max99 41784 meanln99 9.835 med09 14125 R 1.00000 min 1.0000 nf0 0
+('B_fixed', 2.4) cens99 0 med99 18885 max99 39411 meanln99 9.813 med09 14309 R 1.00000 min 1.0000 nf0 0
+('B_fixed', 2.6) cens99 0 med99 18618 max99 130760 meanln99 9.893 med09 15212 R 1.00000 min 1.0000 nf0 0
+('B_fixed', 2.8) cens99 0 med99 23821 max99 74995 meanln99 10.080 med09 19137 R 1.00000 min 1.0000 nf0 0
+('B_fixed', 3.0) cens99 0 med99 28834 max99 99208 meanln99 10.309 med09 23473 R 1.00000 min 1.0000 nf0 0
+('N_B', 2.0) cens99 0 med99 36327 max99 268593 meanln99 10.562 med09 29936 R 1.00000 min 0.9998 nf0 0
+('N_B', 2.4) cens99 0 med99 36421 max99 120639 meanln99 10.484 med09 29209 R 1.00000 min 1.0000 nf0 0
+('N_Bf', 2.0) cens99 0 med99 36879 max99 188228 meanln99 10.561 med09 30971 R 1.00000 min 1.0000 nf0 0
+('control', None) cens99 64 med99 300000 max99 300000 meanln99 12.612 med09 6557 R 0.95040 min 0.9459 nf0 None
+('open', None) cens99 0 med99 36153 max99 169890 meanln99 10.494 med09 29663 R 1.00000 min 1.0000 nf0 64
+
+B 1.6 vsOpen L -1.391 sd 1.252 vsCtrl L 0.726 sd 1.073  lvl-open -0.05415 min -0.3093
+B_fixed 1.6 vsOpen L 0.533 sd 0.485 vsCtrl L 2.650 sd 0.215  lvl-open 0.00000 min -0.0000
+B 1.8 vsOpen L -0.468 sd 1.334 vsCtrl L 1.650 sd 1.237  lvl-open -0.01890 min -0.1999
+B_fixed 1.8 vsOpen L 0.643 sd 0.500 vsCtrl L 2.760 sd 0.291  lvl-open 0.00000 min -0.0000
+B 2.0 vsOpen L 0.507 sd 0.642 vsCtrl L 2.624 sd 0.666 vsNull 0.575 sd 0.711 lvl-open -0.00136 min -0.0297
+B_fixed 2.0 vsOpen L 0.700 sd 0.509 vsCtrl L 2.817 sd 0.322 vsNull 0.767 sd 0.462 lvl-open 0.00000 min -0.0000
+B 2.2 vsOpen L 0.650 sd 0.511 vsCtrl L 2.767 sd 0.366  lvl-open -0.00016 min -0.0100
+B_fixed 2.2 vsOpen L 0.660 sd 0.496 vsCtrl L 2.777 sd 0.328  lvl-open 0.00000 min -0.0000
+B 2.4 vsOpen L 0.725 sd 0.462 vsCtrl L 2.842 sd 0.287 vsNull 0.714 sd 0.447 lvl-open 0.00000 min -0.0000
+B_fixed 2.4 vsOpen L 0.682 sd 0.459 vsCtrl L 2.799 sd 0.295  lvl-open 0.00000 min -0.0000
+B 2.6 vsOpen L 0.594 sd 0.431 vsCtrl L 2.711 sd 0.402  lvl-open 0.00000 min -0.0000
+B_fixed 2.6 vsOpen L 0.601 sd 0.474 vsCtrl L 2.718 sd 0.431  lvl-open -0.00000 min -0.0000
+B 2.8 vsOpen L 0.441 sd 0.442 vsCtrl L 2.558 sd 0.480  lvl-open 0.00000 min -0.0000
+B_fixed 2.8 vsOpen L 0.414 sd 0.382 vsCtrl L 2.532 sd 0.448  lvl-open 0.00000 min -0.0000
+B 3.0 vsOpen L 0.177 sd 0.391 vsCtrl L 2.294 sd 0.476  lvl-open -0.00000 min -0.0000
+B_fixed 3.0 vsOpen L 0.185 sd 0.416 vsCtrl L 2.302 sd 0.483  lvl-open 0.00000 min -0.0000
+('N_B', 2.0) null vs open L -0.068 sd 0.557
+('N_B', 2.4) null vs open L 0.011 sd 0.471
+('N_Bf', 2.0) null vs open L -0.067 sd 0.554
+V1 B 2.0 64 1.770 sd 0.245
+V1 B 2.4 64 1.775 sd 0.111
+V1 B_fixed 2.0 64 1.241 sd 0.104
