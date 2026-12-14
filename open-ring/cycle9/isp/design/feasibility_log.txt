@@ -1,0 +1,77 @@
+# Designer feasibility log, 2026-12-14 (America/Chicago). Scratch dir /workspace/isp-audit-design (outside repo).
+target: anthropics/formal-math main = 6bb031d7ecd6f25331359cd20e5d4333f389da9b (git ls-remote, ~15:53 CT); folder last changed in 9d13dac5bac6f5906b044da4b0d7fb114271117b
+elan-init.sh sha256 4e745b036b1b79a11c88efd607032cf10bf81ed51eada7a8428078975cb26727; elan 4.5.0
+lean --version: Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release) = tag v4.34.1 (ls-remote)
+mathlib rev d13f23b723b8a846827a245b89c10fc7d3f11612 = refs/tags/v4.34.1 (ls-remote)
+--- smoke.log (progress lines stripped)
+info: downloading https://releases.lean-lang.org/lean4/v4.34.1/lean-4.34.1-linux.tar.zst
+info: installing /workspace/isp-audit-design/elan/toolchains/leanprover--lean4---v4.34.1
+Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
+toolchain_s 14
+info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+info: mathlib: checking out revision 'd13f23b723b8a846827a245b89c10fc7d3f11612'
+info: plausible: cloning https://github.com/leanprover-community/plausible
+info: plausible: checking out revision '118aa17ee84656b8bd727fef7c458ee8c833385c'
+info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision 'ddf04cf3949fa556442341e87d47f9f6e6074707'
+info: importGraph: cloning https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision 'e928b72544873815af278d38681b31c0293588e3'
+info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision '106ff4fafc74ef4ac99d81dbf3ab399118f497a5'
+info: aesop: cloning https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '355695d523e41d0554926416cba2a2b3544fbbc9'
+info: Qq: cloning https://github.com/leanprover-community/quote4
+info: Qq: checking out revision '6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259'
+info: batteries: cloning https://github.com/leanprover-community/batteries
+info: batteries: checking out revision 'f2effa3d803fda822b1f97b806c47cf2adfbcbc2'
+info: Cli: cloning https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision 'e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204'
+✔ [4/42] Built Cache.Cli (465ms)
+✔ [5/42] Built Cache.Lean (526ms)
+✔ [6/42] Built Cache.Env (379ms)
+✔ [7/42] Built Cache.Cli:c.o (192ms)
+✔ [8/42] Built Cache.Lean:c.o (159ms)
+✔ [9/42] Built Cache.Env:c.o (146ms)
+✔ [10/42] Built Batteries.Tactic.OpenPrivate (898ms)
+✔ [11/42] Built Cache.Infra (450ms)
+✔ [12/42] Built Cache.Infra:c.o (198ms)
+✔ [13/42] Built Batteries.Tactic.OpenPrivate:c.o (1.1s)
+✔ [14/42] Built Cache.IO (1.4s)
+✔ [15/42] Built Cache.Hashing (901ms)
+✔ [16/42] Built Cache.Hashing:c.o (397ms)
+✔ [17/42] Built Cache.IO:c.o (1.5s)
+✔ [18/42] Built Cache.Requests (1.9s)
+✔ [19/42] Built Cache.Marker (676ms)
+✔ [20/42] Built Cache.Marker:c.o (128ms)
+✔ [21/42] Built Cache.Upload.Dest (717ms)
+✔ [22/42] Built Cache.Query (873ms)
+✔ [23/42] Built Cache.Upload.Dest:c.o (145ms)
+✔ [24/42] Built Cache.Query:c.o (301ms)
+✔ [25/42] Built Cache.Upload.Rclone (772ms)
+✔ [26/42] Built Cache.Upload.Curl (922ms)
+✔ [27/42] Built Cache.Upload.Rclone:c.o (203ms)
+✔ [28/42] Built Cache.Warning (829ms)
+✔ [29/42] Built Cache.Upload.Curl:c.o (263ms)
+✔ [30/42] Built Cache.Requests:c.o (2.6s)
+✔ [31/42] Built Cache.Warning:c.o (229ms)
+✔ [32/42] Built Cache.Upload.Azure (608ms)
+✔ [33/42] Built Cache.Upload.Azure:c.o (134ms)
+✔ [34/42] Built Cache.Upload.S3 (789ms)
+✔ [35/42] Built Cache.Upload.S3:c.o (310ms)
+✔ [36/42] Built Cache.Upload.Defs (657ms)
+✔ [37/42] Built Cache.Upload.Defs:c.o (135ms)
+✔ [38/42] Built Cache.Upload (671ms)
+✔ [39/42] Built Cache.Upload:c.o (110ms)
+✔ [40/42] Built Cache.Main (1.4s)
+✔ [41/42] Built Cache.Main:c.o (841ms)
+✔ [42/42] Built cache:exe (1.3s)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 8908 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+Decompressed 8908 file(s)
+Already decompressed 8908 file(s)
+EXIT 0
+cache_s 79
+--- import Mathlib + #check lp: 7 s wall; AuditConsts self-test: 15 s wall
+--- disk (du -sb): elan 3.08 GB; smoke project incl. .lake/packages 7.76 GB (mathlib 7.3G); ~/.cache/mathlib 0.45 GB; total 11.29 GB. df /workspace used 59663 MB -> 71566 MB (+11.9 GB, includes any concurrent writes by other agents); free after 49796 MB
+--- box: 8 cores, 15 GiB RAM, kernel 6.12.115+, LSM list includes landlock; cargo, go, jq, git present
