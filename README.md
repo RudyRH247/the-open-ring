@@ -112,3 +112,8 @@ Count only confirmed work. Corrections are new claims, never edits.
 Failures are published at the same size as successes.
 
 The ring stays open.
+
+## License
+
+Software in this repository is released under the [MIT License](LICENSE).
+Documents and datasets are released under CC BY 4.0 unless otherwise noted.
