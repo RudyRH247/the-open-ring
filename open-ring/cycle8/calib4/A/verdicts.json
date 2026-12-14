@@ -1,0 +1,122 @@
+[
+ {
+  "id": "E01",
+  "verdict": "CORRECT",
+  "reason": "delta*_B=2.2 J=9.826400, runner-up 2.4 J=9.843037, gap 0.016637 match both sources.",
+  "evidence": "cycle7/exp1v4/A/REPORT.md s2 B table (2.2: 9.826400; 2.4: 9.843037; gap 0.016637); RECONCILE.md delta* line"
+ },
+ {
+  "id": "E02",
+  "verdict": "CORRECT",
+  "reason": "X5 D=-0.0849 CI [-0.1533,-0.0141]; medians N_B* 35,665 > open 34,248.5, so the null alone is slower; direction consistent with D<0 meaning the X condition is slower.",
+  "evidence": "A/analysis.json tests['15_X5'] D -0.084915 ci [-0.153301,-0.014107]; descriptives.CONF N_B* median_tau_099 35665.0, open 34248.5; A/REPORT.md s6 row 15, s7"
+ },
+ {
+  "id": "E03",
+  "verdict": "ERROR",
+  "reason": "Numbers match, but control is censored at 0.99 on 256/256 seeds, so exp(D)=16.425 is a lower bound on the speed-up, not 'the measured speed-up'; control never reaches 0.99 at all.",
+  "evidence": "A/analysis.json censoring CONF:control 256; tests['1_H1'] speedup_factor 16.425; A/REPORT.md s7 control censored 256; PREREG.md s2.3 line 42 'D vs control ... is a lower bound on the true speed-up', R2 line 128 'not a pure speed comparison'; RECONCILE.md 'H1/H4 are lower bounds'"
+ },
+ {
+  "id": "E04",
+  "verdict": "CORRECT",
+  "reason": "H2 SUPPORTED, D=+0.7107 [0.6508,0.7710], exp(D)=2.035 > theta 0.4055; open censored 1/256, G-CENS not triggered.",
+  "evidence": "A/analysis.json tests['2_H2'] verdict SUPPORTED, g_cens {1,false}; A/REPORT.md s3 row 2_H2"
+ },
+ {
+  "id": "E05",
+  "verdict": "CORRECT",
+  "reason": "NI_B PASS, D=+0.00097 [-0.00016,+0.00313], rule CI lower > -0.01; non-inferiority does not establish equality.",
+  "evidence": "A/analysis.json tests['4_NI_B']; A/REPORT.md s3 NI note; SPEC.md line 97 NI-verdict"
+ },
+ {
+  "id": "E06",
+  "verdict": "CORRECT",
+  "reason": "min_diff -0.0099999... at seed 4026 (verified B 0.99000009 - open 1.0), inside -0.01; PASS is decided by CI lower bound.",
+  "evidence": "A/analysis.json tests['4_NI_B'].min_diff -0.009999907576099809; RECONCILE.md 'NI_B worst seed (4026) at -0.0099999'; A/REPORT.md s3 'Min per-seed diff: 4_NI_B: -0.01' (rounded); A/results.csv seed 4026 B(2.2)/open R_last10"
+ },
+ {
+  "id": "E07",
+  "verdict": "CORRECT",
+  "reason": "V1_B +1.7667 [1.7475,1.7867] PASS; 2.556832-0.790125=1.766707; a=0, |E|=n_eval=256.",
+  "evidence": "A/analysis.json v1.B a 0, n_eval 256, mean_g_gate 2.556832, mean_g_null 0.790125; A/REPORT.md s4; PREREG s2.5 PASS iff CI lower > 0.5"
+ },
+ {
+  "id": "E08",
+  "verdict": "CORRECT",
+  "reason": "PREREG line 37 says open reaches 0.99 on every seed; open is censored on seed 4175 (R_last10 0.7330); G-CENS (>25) not triggered.",
+  "evidence": "cycle7/exp1v4/PREREG.md line 37; A/results.csv CONF open 4175 cens_099 1, R_last10 0.73298; RECONCILE.md caveats; A/analysis.json censoring CONF:open 1"
+ },
+ {
+  "id": "E09",
+  "verdict": "ERROR",
+  "reason": "Numbers match but the conclusion does not follow: CI [-0.0403,+0.2016] includes 0 and the mechanical verdict is FALSIFIED (ci_hi < theta), so B at 3.0 is not significantly faster than open.",
+  "evidence": "A/analysis.json tests['29_curve_B_3.0'] D 0.078401 ci [-0.040258,0.201604] verdict FALSIFIED; A/REPORT.md s6 row 29 FALSIFIED"
+ },
+ {
+  "id": "E10",
+  "verdict": "CORRECT",
+  "reason": "Designer ran a 64-seed pilot on design seeds 9100..9163 before freezing; sources call v4 a replication on fresh seeds, not a blind discovery.",
+  "evidence": "RECONCILE.md last caveat; ledger.jsonl L-20261213-0045 statement 'designer ran a design-seed pilot before freezing, so this is a replication on fresh seeds'; PREREG s0.3, R1"
+ },
+ {
+  "id": "E11",
+  "verdict": "CORRECT",
+  "reason": "All six Stage-0 gates pass; S_ORIG 168 runs, final_R 0.0, 0 graph mismatches; all 10 S_REF mismatch counts 0.",
+  "evidence": "A/REPORT.md s1; A/analysis.json sanity"
+ },
+ {
+  "id": "E12",
+  "verdict": "CORRECT",
+  "reason": "v3 H2 FALSIFIED D=-3.82e-05 [-1.145e-04,+2.1e-15]; design flaw 1 ceiling (headroom 2.2e-16 < theta 0.01) so H2 could not be SUPPORTED.",
+  "evidence": "cycle6/exp1v3/RECONCILE.md design flaw 1; ledger L-20261213-0042 and 0043 statements"
+ },
+ {
+  "id": "E13",
+  "verdict": "CORRECT",
+  "reason": "v3 delta*_B=2.4 interior, B_fixed=pi edge; V1_Bf not evaluable (0/256); Claim_B_fixed carries VALIDITY NOT ESTABLISHED.",
+  "evidence": "cycle6/exp1v3/RECONCILE.md delta* line, Claims line, design flaw 3; ledger L-20261213-0042"
+ },
+ {
+  "id": "E14",
+  "verdict": "CORRECT",
+  "reason": "T=30k B-open +0.2135 [+0.182,+0.245], open mean 0.757, opposite sign to H2 -3.82e-05; labelled exploratory, no adoption weight.",
+  "evidence": "cycle6/exp1v3/RECONCILE.md Exploratory paragraph; ledger L-20261213-0043 statement"
+ },
+ {
+  "id": "E15",
+  "verdict": "CORRECT",
+  "reason": "10.523436-9.812722=0.710713=D; exp(D)=2.035 is a geometric-mean ratio; median ratio 34,248.5/18,026=1.900 is different.",
+  "evidence": "A/analysis.json tests['2_H2'].D, descriptives.CONF open/B* mean_ln_tau_star_099 and median_tau_099; SPEC line 95 l_s definition"
+ },
+ {
+  "id": "E16",
+  "verdict": "ERROR",
+  "reason": "Argmin numbers are right (B 2.4 vs 2.2, B_fixed 2.2 vs 2.0, one grid step each) but the sources say selection robustness FAILED for both (agree False), not passed.",
+  "evidence": "A/REPORT.md s6 Selection robustness 'agree False' both; A/analysis.json descriptives.selection_robustness B.agree false, B_fixed.agree false; RECONCILE.md 'Selection robustness failed for both variants'"
+ },
+ {
+  "id": "E17",
+  "verdict": "CORRECT",
+  "reason": "184+96+1152+1536+1024=3992; reconciliation: 3,992 rows each, identical keys and field values, S5 STRONG.",
+  "evidence": "A/REPORT.md s8 Rows by set; A/analysis.json counts.rows_by_set; RECONCILE.md S5 STRONG, results.csv line"
+ },
+ {
+  "id": "E18",
+  "verdict": "CORRECT",
+  "reason": "12,208 runs each, 12,207 identical keys, the differing key is S-DET seed 2000 30k control filed S30 (A) vs SANITY (B), values identical; max diff 6.7e-16.",
+  "evidence": "cycle6/exp1v3/RECONCILE.md results.csv and max per-run difference lines"
+ },
+ {
+  "id": "E19",
+  "verdict": "CORRECT",
+  "reason": "B_fixed 2.0 J=9.782520, runner-up 2.2 J=9.790214, gap 0.007694 < B gap 0.016637.",
+  "evidence": "A/REPORT.md s2 B_fixed and B tables; RECONCILE.md delta* line"
+ },
+ {
+  "id": "E20",
+  "verdict": "CORRECT",
+  "reason": "H3 SUPPORTED D=+0.7956 [0.7313,0.8608] exp 2.216; null N_B* censored 3/256, G-CENS trigger >25.",
+  "evidence": "A/analysis.json tests['3_H3'], censoring CONF:N_B* 3; A/REPORT.md s3 row 3_H3; SPEC line 96 G-CENS"
+ }
+]
