@@ -127,8 +127,9 @@ lines += [
     "unverified component (VL-002) and superseded by correction "
     "VL-009 — the format catching its own issuer.",
     "",
-    "External issuers to date: **0**. First external claim blind-checked",
-    "is the adoption test (registry R9, kill gate 2027-01-13).",
+    f"External claims blind-checked to date: **{ledger.count('EXTERNAL claim')}** "
+    "(registry R9; first arrived 2026-12-14, all confirmed L2; "
+    "see ledger entries VL-20261214-*).",
     "",
     "## Honest limits",
     "",

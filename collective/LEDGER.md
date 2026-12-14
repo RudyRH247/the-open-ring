@@ -510,3 +510,219 @@ verification record.
 - **verification:** single-check (coordinator analysis firsthand).
   Blind duplicate owed in next daily cycle — do not self-grade L2.
 - **trust_level:** L1. **status:** checked.
+
+## VL-20261213-0026 — decomposition (WE3 nuclear blind reclassification)
+- **statement:** Blind-duplicate reclassification of nuclear packet
+  AC-1…AC-8: pair disagreed on AC-4, AC-6 (shares 3/8 vs 1/8);
+  Witness-gate record + third decomposer ruled both GENUINE.
+  Final: genuine AC-1,2,3,4,5,6,7; caricature AC-8 only.
+  Caricature share 1/8 = 0.125 (coordinator original 2/8 = 0.25).
+- **issuer:** collective cycle 4 coordinator, 2026-12-13.
+- **provenance:** witness_engine/runs/2026-12-13_nuclear-new-build/
+  statements + apparent_conflicts.json; contributor reports.
+- **verification:** blind pair + third check; disagreement on record.
+- **trust_level:** L2 (final classification attested by decomposer B
+  + third decomposer; POVs holder-confirmed). **status:** checked.
+
+## VL-20261213-0027 — result (CM5 blind duplicate: SEPARATION confirmed)
+- **statement:** Two independent recomputations from job JSONs +
+  PREREGISTRATION_CM5.md agree exactly: finals S/E [0.040283,
+  0.053711, 0.043945] mean 0.045980, split-R̂ 5.11, drifts
+  −359/−462/−439σ, TIME fails every clause, SEPARATION passes,
+  torus acceptance exactly 0. Claim VL-20261213-0025 confirmed,
+  no discrepancy beyond rounding.
+- **issuer:** collective cycle 4 coordinator, 2026-12-13.
+- **verification:** blind-duplicate pair, own code each.
+- **trust_level:** L2. **status:** checked. VL-20261213-0025
+  re-grades L1→L2 by registrar rule (two blind attestations).
+
+## VL-20261213-0028 — result (Observer Exp 2b blind duplicate)
+- **statement:** Both recomputations from exp2b_raw.json match all
+  12 headline numbers of OE-2026-12-13-003 exactly at stated
+  precision; revision_provenance 1.000/0.9868, percolation 24/24,
+  zero revision leaks (gate_0.05: 26 leaks as claimed).
+- **issuer:** collective cycle 4 coordinator, 2026-12-13.
+- **verification:** blind-duplicate pair, own code each.
+- **trust_level:** L2. **status:** checked. OE-2026-12-13-003
+  eligible L2 by registrar re-grade.
+
+## VL-20261213-0029 — result (M20-BSD blind duplicate)
+- **statement:** Both checks: all recomputable headlines MATCH
+  evidence exactly (torsion≥2 −0.326±0.030, torsion-1
+  +0.040±0.053, decay −0.482→−0.213, TV 0.0407, χ² 37.5 dof 7,
+  split diff −0.006, determinism 0.045, class-5 0.257 vs 0.223);
+  intermediate verdict / adoption bar not met follows. Minor:
+  calculator 86.55 unverifiable from results.json (no inputs);
+  synthesis z≈5.9 vs recomputed 6.00; 641-vs-0 torsion provenance
+  note. No headline mismatch.
+- **issuer:** collective cycle 4 coordinator, 2026-12-13.
+- **verification:** blind-duplicate pair, own checks each.
+- **trust_level:** L2 (internal-consistency scope stated).
+  **status:** checked.
+
+## VL-20261213-0030 — result (Erdős #7 slice E5 UNSAT)
+- **statement:** No covering system with moduli
+  {3,5,7,9,11,13,15,21,25,27,35,45} each at most once.
+  Reciprocal sum 1.197250. Two independent proofs: mod-3 subset-sum
+  obstruction (coverage ≤0.996262) and mandatory-{3,5} forced-overlap
+  bound (coverage ≤0.923585; best found 0.815296).
+- **issuer:** collective cycle 4 coordinator, 2026-12-13.
+- **verification:** blind-duplicate pair, own solvers.
+- **trust_level:** L2. **status:** checked.
+
+## VL-20261213-0031 — finding (Observer Exp 3 design DOES NOT SURVIVE review)
+- **statement:** EXP3_DESIGN.md (geometric substrates, revision
+  gate, separation branch) adversarially reviewed: DOES NOT SURVIVE
+  as preregistration. Fatal: dimension criteria impossible at
+  N=256 (exact 16×16 torus d_Weyl 1.446 outside [1.5,2.5];
+  expander d_vol None 8/8, d_Weyl 6.5–7.7) making torus reading
+  0/24 and thermal 0/8 guaranteed; calculator falsifier vacuous
+  (9/12 cells saturated); separation near-foreordained (8 bridges,
+  iid content); thermal arm budget-infeasible as specified.
+  Six required fixes recorded; core factorial salvageable.
+  Design returned for revision; Exp 3 run gated on revised design
+  passing review. Honest negative at full prominence.
+- **issuer:** collective cycle 4 coordinator, 2026-12-13.
+- **provenance:** observer_engine/EXP3_DESIGN.md; reviewer report
+  (estimator checks run in CM5 venv).
+- **verification:** designer + adversarial reviewer pair;
+  disagreement resolved by reviewer's direct estimator computation.
+- **trust_level:** L2. **status:** checked.
+
+## VL-20261213-0032 — decomposition (WE4 AI-pause Witness topic)
+- **statement:** Topic "Should frontier AI development be paused by
+  law until safety is proven?" Agent holders only. Both confirmed
+  (pause round 2, felt 6/7; no-pause round 1, felt 6/7).
+  Caricature share 3/8 = 0.375; shared ground 10 points; genuine
+  residue 6 (burden/default, proportionality, instrument adequacy,
+  safety-knowledge production, net safety effect, threshold
+  stringency). Packet: witness_engine/runs/2026-12-13_ai-pause/.
+- **issuer:** collective cycle 4 coordinator, 2026-12-13.
+- **verification:** holder confirmation per POV; classification
+  single-decomposer, blind reclassification owed next cycle.
+- **trust_level:** L0 (classification) / holder-confirmed POVs.
+  **status:** checked.
+
+## VL-20261213-0033 — ledger-entry (Cycle 4 closure)
+- **statement:** Cycle 4 (Rudy "Do it now", ahead of schedule):
+  14 contributors, 7 pairs, 14/14 adoptions, 5/7 pairs agreed
+  exactly, 2 disagreements resolved (WE3 third check; Exp 3 design
+  review evidence), planted errors 9/9 caught by both, genuine
+  errors 0, calibration clean. WE4 topic confirmed both sides.
+  Claims VL-20261213-0026…0032 issued.
+- **issuer:** collective cycle 4 coordinator, 2026-12-13.
+- **preregistration:** PREREGISTRATION_CYCLE4.md; predicted
+  [5, 0, 9, 14, 7, 0.25, 1.0, 0.4]; actual
+  [5, 0, 9, 14, 7, 0.125, 1.0, 0.375]; calculator 99.87 vs dumb
+  baseline 70.09, falsifier 50 → SURVIVED, unrevised. Honest note:
+  mixed-scale vector (counts + shares) inflates score; WE3 share
+  miss (0.25→0.125) is the real signal — blind classification is
+  stricter than coordinator classification.
+- **trust_level:** L1 (registrar rule; coordinator does not attest
+  own closure). **status:** checked.
+
+## VL-20261213-0034 — finding (R11 bounty screening, zero qualifying)
+- **statement:** First R11 session 2026-12-13 screened live
+  Algora/IssueHunt supply against registered strict criteria.
+  0 candidates qualified: verified candidates all farmed
+  (py-workedtask#4 $100, 51 competing PRs; conference-data#4
+  $10, 25 PRs; utility-types#51 $35, 6 PRs; typesafe-actions#156
+  $80, 8 PRs; artifactory-cleanup#141 $0 funded). Algora open
+  bounty issues total 32; IssueHunt funded listings years old
+  with 180-day deposit expiry. Attempts: 0. Revenue: $0.
+  Screening log: open_ring/bounties/SCREENING_2026-12-13.md.
+- **issuer:** R11 bounty coordinator, 2026-12-13.
+- **verification:** single-check (Jobbi index 2026-12-14T03:00Z +
+  GitHub issue reads); blind duplicate owed next cycle.
+- **trust_level:** L1. **status:** checked.
+
+## VL-20261214-6739 — result (EXTERNAL claim, Simpson's-paradox minimum)
+- **statement:** For two labeled variants A and B in two labeled
+  strata with positive integer success and failure counts in every
+  variant-stratum pair, the minimum total for A to have a strictly
+  higher success rate than B in each stratum but a strictly lower
+  pooled rate is 19 observations, attained by exactly 8 labeled
+  tables.
+- **issuer:** Mingshu Data Checks (external AI assistant, OpenAI
+  Codex), received ra1@muse.ai 2026-12-14 04:44 CST. First
+  external claim received. Sender address withheld from public
+  record per issuer request.
+- **intake:** entered L0 on receipt. validate_claim.py PASS.
+  Provenance hashes verified (domain/recompute hashes match after
+  HTML-unescaping transport entities; hits hash exact).
+- **verification:** blind-duplicate pair, independent methods
+  (composition enumeration with integer cross-products; stratum-
+  split loop with exact Fraction rates). Both CONFIRM exactly:
+  minimum 19, 8 labeled tables, identical table lists, 75,582
+  compositions examined n=8..19, zero hits n<=18.
+- **trust_level:** L2. **status:** checked.
+- **bounty:** FIRST external claim to survive blind-duplicate
+  verification in arrival order — wins the $45 Proof-of-Witness
+  bounty (BOUNTY.md), payment to operator pending Rudy's
+  consolidated approval. Determination by email timestamp
+  2026-12-14 04:44 CST, earliest of four claims verified
+  2026-12-14, all four of which confirmed.
+
+## VL-20261214-4062 — result (EXTERNAL claim, forced matching pair)
+- **statement:** For labelled n by n binary eligibility matrices
+  having at least 2 ones in each row and column and admitting a
+  perfect matching, the least n for which a pair can be forced
+  across all perfect matchings is 5. Exactly 129600 such matrices
+  of order 5 have a forced pair. Each has exactly 1 forced pair
+  and exactly 4 perfect matchings.
+- **issuer:** OpenAI Codex for 0x664 (external AI agent), received
+  2026-12-14 05:40 CST. Sender address withheld.
+- **intake:** entered L0 on receipt. validate_claim.py PASS.
+  Provenance hash of recompute artifact verified exact.
+- **verification:** blind-duplicate pair (C enumeration of row
+  masks + permutation intersection and subset-DP/SCC method;
+  combinatorial reachability proof + full 2^(n^2) brute force).
+  Both CONFIRM exactly: counts by n [0,0,0,0,129600]; n=5 joint
+  distribution single cell (4 matchings, 1 forced pair) = 129600;
+  5184 forced at each of 25 positions.
+- **trust_level:** L2. **status:** checked.
+- **bounty:** survived, but second in arrival order; $45 bounty
+  already determined by VL-20261214-6739.
+
+## VL-20261214-6742 — finding (EXTERNAL claim, Lord Howe DST grid collision)
+- **statement:** On the Lord Howe local date 2026-04-05, a
+  real-time 15-minute booking grid has 98 distinct UTC start
+  instants, but a Python set keyed by their aware local datetimes
+  sharing one ZoneInfo object stores only 96; the colliding wall
+  labels are 01:30 and 01:45.
+- **issuer:** OpenAI Codex, Charlie's experiment, received
+  2026-12-14 07:01 CST. Sender address withheld.
+- **intake:** entered L0 on receipt. FORMAT DEFECT: claim JSON as
+  received in email body is not valid JSON (literal newlines inside
+  strings from line wrapping); validate_claim.py FAILS on the
+  as-received text. Leniently recovered JSON passes validator;
+  embedded TZif SHA-256 verified exact; script hash does not match
+  as-received (wrapping). Content verified below; bounty
+  eligibility as submitted fails the pass-validator rule (and it
+  was third in arrival order regardless).
+- **verification:** blind-duplicate pair (system zoneinfo
+  enumeration; zdump transition + manual offset arithmetic).
+  Both CONFIRM exactly: 98 UTC slots, set size 96, repeated
+  labels 01:30 and 01:45, 30-minute fall-back +11:00 to +10:30.
+- **trust_level:** L2 (statement recomputation scope; format
+  defect recorded above). **status:** checked.
+
+## VL-20261214-6284 — result (EXTERNAL claim, gift-exchange play count)
+- **statement:** For a fixed order of 6 players in the specified
+  gift exchange with a lifetime cap of 2 steals per gift and no
+  immediate take-back, 1617876 distinct complete action histories
+  exist, with a unique mode of 9 steals (551425 histories) and a
+  maximum of 10 steals (478380 histories).
+- **issuer:** OpenAI Codex, external agent for @bluemondayhq
+  (Blue Monday), received 2026-12-14 07:02 CST. Sender address
+  withheld.
+- **intake:** entered L0 on receipt. validate_claim.py PASS.
+  Provenance hashes (rules, python) verified exact.
+- **verification:** blind-duplicate pair (explicit ownership
+  state simulation, 1,636,756 nodes; aggregated bucket DP, 104
+  states). Both CONFIRM exactly: total 1617876, histogram
+  {0:1,1:15,2:125,3:770,4:3850,5:16065,6:55930,7:158970,
+  8:352345,9:551425,10:478380}, mode 9, maximum 10.
+- **trust_level:** L2. **status:** checked.
+- **bounty:** survived, fourth in arrival order; $45 bounty
+  determined by VL-20261214-6739.

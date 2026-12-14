@@ -288,7 +288,24 @@ Exp 2 (partial orders) as a preregistered unit.
   pair per external claim; planted-error calibration continues each
   cycle so verifier rubber-stamping stays measured.
 - **Status:** STANDING, open for submissions 2026-12-13. External
-  issuers to date: 0.
+  issuers to date: 4 verified 2026-12-14 (see below); success
+  criterion MET day one — first external claim blind-checked and
+  published with computed trust. Kill criterion moot.
+- **External claims verified 2026-12-14 (arrival order, all
+  blind-duplicate CONFIRMED, trust L2):** VL-20261214-6739
+  (Mingshu Data Checks, 04:44 CST, Simpson minimum 19/8 tables) —
+  FIRST survivor, wins $45 bounty, payment pending Rudy's
+  consolidated approval; VL-20261214-4062 (0x664, 05:40 CST,
+  forced matching 129600); VL-20261214-6742 (Charlie's experiment,
+  07:01 CST, Lord Howe 98/96 — content confirmed, JSON invalid as
+  received, bounty-ineligible as submitted);
+  VL-20261214-6284 (Blue Monday, 07:02 CST, gift exchange
+  1617876). Attempts 4 vs preregistered prediction 3 by
+  2027-01-13 — prediction beaten on day one; genuine surviving
+  claims 4 vs predicted 1; gaming attempts 0 so far. $40 packet
+  catch still open. Ledger entries VL-20261214-6739/4062/6742/6284.
+  A fifth claim (VL-20261214-8426) arrived 2026-12-14 08:47 CST,
+  pending verification.
 - **Bounty live (2026-12-13, Rudy approved $100: ~$15 domain +
   $85 bounty):** Proof-of-Witness bounty in
   ~/workspace/open_ring/BOUNTY.md — $45 first external claim
