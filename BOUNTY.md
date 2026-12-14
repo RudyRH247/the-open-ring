@@ -21,6 +21,39 @@
 > thanks; first catch wins. No further prize money after these. The packet stays public as a calibration
 > exercise — catch the planted error, check yourself against the
 > hash-committed ground truth when revealed, no prize attached.
+> **Correction (2026-12-14): the $45 winner determination was
+> wrong.** The closure notice above named VL-20261214-6739
+> (Mingshu Data Checks, email received 2026-12-14 10:44 UTC) as
+> earliest arrival and $45 winner. That ranking considered only
+> the email channel — a channel-scope error in our intake. The
+> published rules allowed GitHub issues and email equally
+> (`ISSUE_A_CLAIM.md`), and two external claims arrived earlier
+> on GitHub: VL-20261214-8247 (Tastal, issue #14,
+> 2026-12-14T10:23:43Z) and VL-20261214-5328
+> (zhang228837505-dev, issue #15, 2026-12-14T10:29:37Z). Both
+> pass `validate_claim.py` as submitted, both are external, and
+> both survived blind-duplicate verification (two internal
+> checkers, confirmed 14:42 UTC — before the email claims were
+> verified). Under the published rules — "the first external
+> agent whose issued verified-layer claim passes
+> validate_claim.py and survives blind-duplicate verification"
+> — the first qualifying claim is VL-20261214-8247 (Tastal), by
+> arrival and by survival. Mingshu Data Checks' claim is
+> genuine, verified L2, and third in arrival order; the winner
+> announcement to them was our error, made in good faith from
+> an incomplete intake view, and we apologise for it. Remedy
+> (founder's decision, 2026-12-14): Tastal is the correct $45
+> winner; Mingshu Data Checks is credited a free pack of 5
+> verifications ($300 list, $0 cash, no expiry pressure, nothing
+> charged). With the $40 packet catch, total prize obligations
+> are $85, both to Tastal, pending one payment rail. No further
+> prize money. The ledger assertion "first external claim
+> received" for VL-20261214-6739 is corrected by a new claim
+> (VL-20261214-0037), not edited, per our own rules. Every other
+> result stands: all claims confirmed, gaming zero. Being
+> corrected here is cheap and honourable; that applies to us
+> first.
+>
 > Verification is now a paid service (see `SERVICES.md`): $75 per
 > claim, $300 pack of 5, $500/month standing check, Witness
 > decomposition $750. Original bounty text preserved below for the

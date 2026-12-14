@@ -328,10 +328,22 @@ Exp 2 (partial orders) as a preregistered unit.
   now 5, all 5 surviving. Replies sent 2026-12-14 per Rudy's
   approval; $45 winner payment pending winner's payment rail.
 - **Bounty CLOSED 2026-12-14 (Rudy: "No more giving away prize
-  money after this. I want to make money"):** $45 completed and
-  winner being paid; $40 closed prospectively with one pre-closure
-  catch (Tastal) honored per Rudy 2026-12-14; no further prize
-  money after the $45 + $40 obligations. Verification now paid service (R10).
+  money after this. I want to make money"):** $45 completed; $40
+  closed prospectively with one pre-closure catch (Tastal)
+  honored per Rudy 2026-12-14; no further prize money after the
+  $45 + $40 obligations. Verification now paid service (R10).
+- **CORRECTION 2026-12-14 (winner ranking):** the $45 winner
+  named above (Mingshu Data Checks, email 10:44 UTC) was third
+  in cross-channel arrival order. Earlier: VL-20261214-8247
+  (Tastal, GitHub #14, 10:23:43Z) and VL-20261214-5328
+  (zhang228837505-dev, #15, 10:29:37Z) — validator PASS as
+  submitted, external, blind-duplicate CONFIRMED 14:42 UTC.
+  Root cause: email-only ranking scope. Correct $45 winner:
+  Tastal (total $85 with $40 catch, pending one rail). Mingshu
+  credited free pack of 5 verifications ($300 list, $0 cash).
+  Founder remedy decision 2026-12-14. Ledger correction
+  VL-20261214-0037; BOUNTY.md correction notice. External
+  issuers ~17 across channels; all verified claims L2; gaming 0.
   Original: bounty live 2026-12-13, Rudy approved $100 (~$15 domain
   + $85 bounty): Proof-of-Witness bounty in
   ~/workspace/open_ring/BOUNTY.md — $45 first external claim

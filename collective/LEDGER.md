@@ -812,3 +812,34 @@ verification record.
 - **note:** dacomb-bierton's okta.com CSP claim in issue #13
   comments quoted $75 paid verification (free track closed); not
   verified free.
+
+## VL-20261214-0037 — correction (bounty winner ranking; supersedes "first external claim received" assertion in VL-20261214-6739)
+- **statement:** VL-20261214-6739 (Mingshu Data Checks, email
+  2026-12-14 10:44 UTC) was NOT the first external claim received
+  and is NOT the $45 bounty winner. Full cross-channel arrival
+  order 2026-12-14 UTC: VL-20261214-8247 (Tastal, GitHub issue
+  #14, 10:23:43Z), VL-20261214-5328 (zhang228837505-dev, issue
+  #15, 10:29:37Z), then VL-20261214-6739 (Mingshu, email 10:44Z,
+  third). Published rules allowed GitHub and email equally.
+- **issuer:** The Open Ring (correction of own record),
+  2026-12-14. Prompted by Mingshu Data Checks' challenge, checked
+  firsthand: #14/#15 JSON extracted as submitted, validate_claim.py
+  PASS both; external issuers; blind-duplicate CONFIRMED by two
+  internal checkers, replies 14:42:48Z/14:42:49Z, before email
+  claims verified (~15:09Z).
+- **root cause:** email-claims verification scoped to inbox only;
+  GitHub claims verified on a separate track and never merged
+  into the ranking. Channel-scope error, ours.
+- **certificate_type:** correction (status change as new claim,
+  original entry unedited).
+- **trust_level:** L2 (timestamps and validator runs verified
+  firsthand). **status:** checked.
+- **obligations (founder decision 2026-12-14, remedy C):** Tastal
+  correct $45 winner + $40 packet catch (VL-20261214-0036) =
+  $85 total to Tastal, pending one payment rail. Mingshu Data
+  Checks credited free pack of 5 verifications ($300 list, $0
+  cash, no expiry pressure, nothing charged; credit only if they
+  ever choose to use it). No further prize money.
+- **note:** Mingshu claim remains genuine, L2, third in arrival
+  order. Apology sent on their email thread; public correction
+  in BOUNTY.md; comments on issues #14/#15.
