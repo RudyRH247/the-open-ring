@@ -45,14 +45,18 @@ Paths are relative to the repo's `open-ring/` folder (in the working copy, `/wor
 - State on the box (verified by file listing): `PREREG.md` (sha256 4bf6b47b…c146), `SPEC.md` (sha256 7892da67…ce5f), `tools/AuditConsts.lean`, `tools/AuditConsts_selftest.lean`, `design/feasibility_log.txt`. These are committed in freeze commit fd4c69d ("cycle9/isp: freeze PREREG"), which follows this handoff. The designer's own scratch `/workspace/isp-audit-design/` is not committed.
 - Next steps: launch two blind auditors A and B (auditor directories `/workspace/isp-audit/X/` and `cycle9/isp/X/`, per SPEC 0.4); they follow SPEC commands, including running target builds with tokens unset (PREREG 6.4). No results and no verdicts exist yet.
 
-### 3.2 Erdős "open (Lean)" statement-fidelity pilot (RIN-24) — NEXT; PREREG frozen; auditors not yet started; still queued, not started
+### 3.2 Erdős "open (Lean)" statement-fidelity pilot (RIN-24) — DONE, outcome LEAD (no final headline; third auditor C required, not run), ledger L-20261214-0014, published in the commit that adds cycle9/erdos_fidelity/RECONCILE.md
+- Superseded heading (kept visible): `3.2 Erdős "open (Lean)" statement-fidelity pilot (RIN-24) — NEXT; PREREG frozen; auditors not yet started; still queued, not started`
+- Result: 10 real items audited by blind A and B (reading only, no Lean compiled, about 0.7 minutes per item): 9 AGREED FAITHFUL (172, 254, 394, 520, 550, 604, 689, 769, 1150), 0 UNFAITHFUL, 1 DISPUTED (655: A UNCLEAR, B FAITHFUL; C required, not run). Calibration: both auditors caught 970 and 486 and missed 973; the 973 plant is mathematically equivalent to its original (the n=2 case is absorbed by a smaller C, verified), so the scores are 2/3 each if it counts and 2/2 each if it is void; the PREREG/SPEC do not say how to score an invalid plant, so the outcome is a lead. Under the literal scoring both auditors' FAITHFUL votes would not count and C must re-audit all 10. Reconciliation: `cycle9/erdos_fidelity/RECONCILE.md`; key: `cycle9/erdos_fidelity/KEY.md`; data: `reconcile.json`.
+- Limits: both auditors saw the PREREG (plant types, 655 flag, sample list) so the five calibration packets were identifiable; the 973 plant was not verified to change truth conditions; no MANIFEST.sha256 was found by the coordinator; the calibration pool and packets are not published (third-party text, PREREG s9).
 - Target: the 63 problems in state "open (Lean)" in https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml, compared with the formal statements in https://github.com/google-deepmind/formal-conjectures; pilot n ≤ 10, seeded sample (seed 20261214 in `select_sample.py`).
 - Output directory: `cycle9/erdos_fidelity/`
 - State on the box (verified): `select_sample.py` and a `work/` folder of downloaded pages, Lean files and pins. `work/` holds third-party copies and is not committed (`.gitignore` ignores `work/`).
 - Frozen files: `PREREG.md` (sha256 38fec8c9167680c5bf6b9d9ae60870af8ff0ef946dfcee0831c18d293a8b1b9b), `SPEC.md` (sha256 d4183974dadd547ad0e558e134f588c4ad441e737c1c754c9dc352db61f310a5), `select_sample.py` (sha256 fe62f2d03c083438c606b0f9499e1834a1817457ca7ca7675d6c036c907f4143) and `.gitignore`, listed in `cycle9/erdos_fidelity/FROZEN.sha256`, committed in "cycle9/erdos_fidelity: freeze PREREG".
-- Next steps: run two blind readers under the frozen PREREG and SPEC. No results and no verdicts exist yet.
+- Superseded next-steps line (kept visible): `Next steps: run two blind readers under the frozen PREREG and SPEC. No results and no verdicts exist yet.`
+- Next steps for this item: a third auditor C is required for 655 (and, under the literal calibration scoring, for all 10 items) and was not run; the owner must rule how to score the invalid 973 plant (RECONCILE.md section 3.2). Stage 2 (linkage) was not run.
 
-### 3.3 Chowla #510 status discrepancy — queued after Erdős, not started — PREREG frozen (sha256 bd0e66a3…); note the claim is a non-constructive Lean proof with no explicit set, so Q1 is a certificate check, not a recomputation; auditors not yet started
+### 3.3 Chowla #510 status discrepancy (RIN-26) — NEXT (Erdős is done), not started — PREREG frozen (sha256 bd0e66a3…); note the claim is a non-constructive Lean proof with no explicit set, so Q1 is a certificate check, not a recomputation; auditors not yet started
 - Target: https://github.com/shengtongz/chowla-cosine-counterexample
 - Discrepancy: erdosproblems.com/510 says answered "no" with a formal proof; the teorth problems.yaml still lists #510 as "open" (scout, lead).
 - Output directory: `cycle9/chowla510/`
@@ -60,7 +64,7 @@ Paths are relative to the repo's `open-ring/` folder (in the working copy, `/wor
 - Earlier state: `PREREG.md` was labelled "DRAFT-FOR-FREEZE". It notes a premise correction: the claim is a pure existence theorem, so there is no explicit set and no numeric value to recompute.
 - Next steps: run two blind auditors under the frozen PREREG and SPEC. No results and no verdicts exist yet.
 
-### 3.4 CatWISE dipole re-analysis — queued after Chowla, not started — PREREG frozen; auditors not yet started
+### 3.4 CatWISE dipole re-analysis (RIN-25) — queued after Chowla, not started — PREREG frozen; auditors not yet started
 - Dispute: 4.9σ (Secrest et al., https://arxiv.org/abs/2009.14826) vs 3.27–3.63σ (https://doi.org/10.3847/1538-4357/ae6588).
 - **Correction:** the 3.27–3.63σ range comes from Bashir et al. 2026 (doi 10.3847/1538-4357/ae6588 = arXiv 2511.00822) only. Oayda & Lewis (arXiv 2602.05070) uses a different method and reports about 2× the CMB expectation, misaligned by about 3σ. Correction: the earlier HANDOFF.md dispute line (written by the coordinator) cited both papers next to the range; the scout's SHORTLIST.md correctly credited the range to the ApJ reassessment only. (Correction history: commit 40ed9d2 ended this note with "The scout's shortlist attributed the range to both papers." That sentence was wrong and is replaced by the sentence above.)
 - Data: Zenodo 10.5281/zenodo.8303800 v3, CC BY 4.0, 5 files, 396.6 MB. **Do not commit the data.** Fetch it with curl from the zenodo.org file URLs:

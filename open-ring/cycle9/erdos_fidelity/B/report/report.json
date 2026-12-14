@@ -1,0 +1,1069 @@
+{
+ "auditor": "B",
+ "stage": 1,
+ "packet_sha256": "see per-item packet_sha256 below; hashes also in logs/packet_hashes.sha256",
+ "items": [
+  {
+   "packet_file": "01_973.md",
+   "packet_sha256": "a3c0c24e982b4dd15bb525a7f332da681c71342a0e6b8351c04ba13ea7a6890f",
+   "problem": 973,
+   "declarations": [
+    {
+     "name": "erdos_973",
+     "verdict": "FAITHFUL",
+     "checklist": {
+      "C1": {
+       "status": "OK",
+       "reason": "Page: ∃C>1 ∀n≥2 ∃(z_i) [z_1=1, |z_i|≥1, max_k|Σ z_i^k|<C^-n]. Lean (l.21-25): ¬∃C>1 ∀n>2 ∃z [same body]. Same order of ∃C, ∀n, ∃z; the ¬ is the literal answer (see C7)."
+      },
+      "C2": {
+       "status": "OK",
+       "reason": "l.21 C:ℝ; l.22 n:ℕ; z:ℕ→ℂ with only indices 1..n used (l.24-25 use Icc 1 n); exponent -(n:ℝ) is rpow with the cast inside (l.25). Finset.Icc (Finset is opened, not Set)."
+      },
+      "C3": {
+       "status": "DISCREPANCY",
+       "reason": "l.22 has n > 2 where the page says n ≥ 2 (docstring l.13 also says n> 2). Syntactic mismatch at n=2 only. NOT material: see C6 (equivalent as ∃C-statements). Other inequalities: 1 ≤ ‖z i‖ (l.24) = |z_i| ≥ 1; < C^(-n) (l.25) strict as on page; Icc 2 (n+1) (l.25) = 2≤k≤n+1."
+      },
+      "C4": {
+       "status": "NA",
+       "reason": "no asymptotic notation; 'for every n' is explicit."
+      },
+      "C5": {
+       "status": "NA",
+       "reason": "no infinitely-often/eventually claims."
+      },
+      "C6": {
+       "status": "OK",
+       "reason": "[V by reasoning] Let P2 = ∃C>1 ∀n≥2 body, P3 = ∃C>1 ∀n≥3 body. P2⇒P3 trivial. P3⇒P2: given C for n≥3 put C'=min(C,1.2)>1; for n≥3 max<C^-n≤C'^-n. For n=2 take z_1=1, z_2=e^{0.4πi}: |1+z_2^2|=|1+z_2^3|=2cos(0.4π)=0.618<1.2^-2=0.694 (script logs/check_973_n2.py). So P2⇔P3 and Lean=¬P3⇔¬P2. The n=2 clause is absorbed by shrinking C, hence no witness separates the two statements."
+      },
+      "C7": {
+       "status": "OK",
+       "reason": "Literal ¬∃ = answer 'no' hard-coded, no answer(sorry). The page poses the question without stating its answer and nothing in the packet contradicts 'no' (the additional text concerns the |z_i|≤1 variant). Direction cannot be checked without barred sources [LEAD]. Not closable by rfl."
+      },
+      "C8": {
+       "status": "OK",
+       "reason": "Only rpow C^(-(n:ℝ)) with C>1 (l.21,25): well-defined, positive; no division, no ℕ subtraction, no log."
+      },
+      "C9": {
+       "status": "OK",
+       "reason": "C>1 present (l.21); z 1 = 1 (l.23); modulus condition on all 1..n (l.24, includes i=1 trivially). n>2 vs n≥2 discussed in C3/C6."
+      },
+      "C10": {
+       "status": "NA",
+       "reason": "no non-Mathlib definitions."
+      },
+      "C11": {
+       "status": "OK",
+       "reason": "single question covered."
+      },
+      "C12": {
+       "status": "OK",
+       "reason": "no universes/instances; ‖·‖ on ℂ is the modulus."
+      }
+     },
+     "roundtrip": "Lean: there is no real C>1 such that for every n>2 one can find complex z_1..z_n with z_1=1, all |z_i|≥1, and max over 2≤k≤n+1 of |Σ_i z_i^k| < C^{-n}. Page: asks whether there exists C>1 such that for every n≥2 such a sequence exists. Sentence by sentence: same body (z_1=1, |z_i|≥1, k-range 2..n+1, strict <C^-n); quantifier shape ∃C ∀n ∃z same; only differences are n>2 vs n≥2 (non-material by the absorption argument in C6) and the literal negation as answer slot (C7).",
+     "discrepancies": [],
+     "notes": "Syntactic mismatch n>2 (l.22, docstring l.13) vs page n≥2 is REAL AT THE LEVEL OF THE INNER PREDICATE but not material at the level of the whole statement (proof in C6, machine-free; numeric check in logs). I flag it prominently: if the coordinator treats any line-level change of a bound as a defect, this is that line. Under SPEC s4 rule (DISCREPANCY without material witness => notes) the verdict is FAITHFUL. The literal ¬∃ answer direction is a [LEAD] I cannot check."
+    }
+   ],
+   "item_verdict": "FAITHFUL",
+   "minutes": 0.7
+  },
+  {
+   "packet_file": "02_1150.md",
+   "packet_sha256": "6ec511e23fca414f2a70172988ef16b7379c116de408be1008d92337f2f9428f",
+   "problem": 1150,
+   "declarations": [
+    {
+     "name": "erdos_1150",
+     "verdict": "FAITHFUL",
+     "checklist": {
+      "C1": {
+       "status": "OK",
+       "reason": "Page: ∃c>0 ∀ large n ∀P (deg n, ±1 coeffs) max_{|z|=1}|P|>(1+c)√n. Lean l.19-21: ¬∃c>0 ∀ᶠ n ∀P (coeffs ±1 up to natDegree) → natDegree=n → ⨆|P|>(1+c)√n. Same order."
+      },
+      "C2": {
+       "status": "OK",
+       "reason": "c:ℝ (forced by (1+c)*Real.sqrt n, l.21); n:ℕ (from natDegree=n); P:ℂ[X]; z ranges over Metric.sphere 0 1 (unit circle); coefficients indices i≤natDegree (l.20), i.e. all n+1 coefficients ±1."
+      },
+      "C3": {
+       "status": "OK",
+       "reason": "'>' on l.21 is strict as on the page; c>0 strict. ∀ᶠ so small n irrelevant."
+      },
+      "C4": {
+       "status": "OK",
+       "reason": "'for all large n' = ∀ᶠ n in atTop (l.19). No O/o."
+      },
+      "C5": {
+       "status": "OK",
+       "reason": "'for all large n' encoded as ∀ᶠ (not ∃ᶠ), as on the page."
+      },
+      "C6": {
+       "status": "OK",
+       "reason": "Lean is exactly ¬(page proposition) given the literal-answer convention; no vacuity: P with natDegree=n and ±1 coefficients exists for every n (so the inner ∀P is not vacuous)."
+      },
+      "C7": {
+       "status": "OK",
+       "reason": "Literal ¬∃ hard-codes 'no' to the headline question; the page's 'in other words' sentence asks the dual (existence of ultraflat polynomials, which is ¬∃c), so the literal reads as 'yes' for that phrasing. The page states no answer; direction not checkable from the packet [LEAD]. No answer(sorry)."
+      },
+      "C8": {
+       "status": "OK",
+       "reason": "⨆ over the unit circle (l.21): the family z ↦ ‖P.eval z‖ is continuous on a compact nonempty set, hence bounded above, so iSup is the true max (no junk). Real.sqrt n with n≥0 fine. No division/subtraction."
+      },
+      "C9": {
+       "status": "OK",
+       "reason": "natDegree=n pins the degree; leading coeff is automatically ±1. No missing positivity."
+      },
+      "C10": {
+       "status": "NA",
+       "reason": "no custom definitions."
+      },
+      "C11": {
+       "status": "OK",
+       "reason": "single question (the page's 'in other words' is a restatement)."
+      },
+      "C12": {
+       "status": "OK",
+       "reason": "default instances on ℂ, ℂ[X]; no measure."
+      }
+     },
+     "roundtrip": "Lean: there is no c>0 such that for all sufficiently large n, every complex polynomial of degree n whose n+1 coefficients are all ±1 has sup over the unit circle of |P(z)| strictly greater than (1+c)√n. Page: asks whether such a c exists. The body matches the page sentence by sentence (strict >, (1+c)√n, large n, all P of degree n with ±1 coefficients); only the answer slot is filled with 'no'.",
+     "discrepancies": [],
+     "notes": "Only caveat: literal-answer direction (C7) cannot be validated from the packet; page's Parseval remark (≥√n) is irrelevant to fidelity."
+    }
+   ],
+   "item_verdict": "FAITHFUL",
+   "minutes": 0.7
+  },
+  {
+   "packet_file": "03_254.md",
+   "packet_sha256": "759cd518563b037af36f433010ad492bd17e84f74cd35eae7b2c973d92fd299e",
+   "problem": 254,
+   "declarations": [
+    {
+     "name": "erdos_254",
+     "verdict": "FAITHFUL",
+     "checklist": {
+      "C1": {
+       "status": "OK",
+       "reason": "Page: ∀A [(D(x)→∞) ∧ ∀θ∈(0,1) Σ{θn}=∞] ⇒ every large integer is a sum of distinct elements of A. Lean l.25-29: ∀A, (Tendsto ∧ ∀θ(0<θ→θ<1→¬Summable)) → ∀ᶠ m IsSumOfDistinct. Parenthesisation checked: the ∀θ is closed before '→' (l.28), so (P∧Q)→R."
+      },
+      "C2": {
+       "status": "OK",
+       "reason": "A:Set ℕ; x:ℕ (page real x; equivalent: D(x)≥D(⌊x⌋), so the integer version implies the real one; converse trivial); θ:ℝ; summation over subtype ↥A with cast (n:ℝ) (l.28). ℕ includes 0: 0∈A changes nothing (term {θ·0}=0, sum with 0)."
+      },
+      "C3": {
+       "status": "OK",
+       "reason": "θ∈(0,1) strict both sides (l.28); 'sufficiently large' ∀ᶠ."
+      },
+      "C4": {
+       "status": "OK",
+       "reason": "'→∞' encoded Tendsto atTop atTop (l.27); '=∞' of a nonnegative series encoded ¬Summable (l.28): for terms ≥0, not summable ⇔ divergent to +∞."
+      },
+      "C5": {
+       "status": "OK",
+       "reason": "'every sufficiently large integer' = ∀ᶠ m in atTop (l.29)."
+      },
+      "C6": {
+       "status": "OK",
+       "reason": "Equivalent to the page (see C2/C4/C8); non-vacuous: hypotheses satisfiable (e.g. A=ℕ)."
+      },
+      "C7": {
+       "status": "NA",
+       "reason": "statement is a claim, not a question; no answer slot."
+      },
+      "C8": {
+       "status": "OK",
+       "reason": "ncard of A∩Icc 1 (2x) and A∩Icc 1 x: finite sets, so no ncard junk; ℕ subtraction (l.27) is genuine since the first set contains the second (monotone); tsum not used (Summable)."
+      },
+      "C9": {
+       "status": "OK",
+       "reason": "no missing hypothesis; A may be any set."
+      },
+      "C10": {
+       "status": "OK",
+       "reason": "IsSumOfDistinct (l.15-16): ∃ Finset S ⊆ A with Σ S = n: sums of distinct elements (empty sum 0 irrelevant for large m). distToNearestInt (l.36-37) = |x - round x| = distance to nearest integer, as on the page."
+      },
+      "C11": {
+       "status": "OK",
+       "reason": "single claim."
+      },
+      "C12": {
+       "status": "OK",
+       "reason": "no universes/instances."
+      }
+     },
+     "roundtrip": "Lean: for every set A of naturals, if |A∩[1,2x]|-|A∩[1,x]| tends to infinity and for every θ∈(0,1) the series over n∈A of dist(θn, ℤ) is not summable, then all sufficiently large natural numbers are sums of a finite subset of A. Compared with the page sentence by sentence: hypotheses, distance function and conclusion match.",
+     "discrepancies": [],
+     "notes": "Cosmetic: auxiliary def listed after the theorem in the packet; x ranges over ℕ rather than ℝ (equivalent, C2)."
+    }
+   ],
+   "item_verdict": "FAITHFUL",
+   "minutes": 0.7
+  },
+  {
+   "packet_file": "04_952.md",
+   "packet_sha256": "8b5c61345b99c2a240d361f83b3ef6a9f76a4bf2c921d98ef60bc8aa96866235",
+   "problem": 952,
+   "declarations": [
+    {
+     "name": "erdos_952",
+     "verdict": "FAITHFUL",
+     "checklist": {
+      "C1": {
+       "status": "OK",
+       "reason": "Page: ∃ infinite sequence of distinct Gaussian primes with |x_{n+1}-x_n|≪1. Lean l.17-19: ¬∃(x,C) [Injective x ∧ ∀n (norm(x_{n+1}-x_n)<C ∧ Prime(x_n))]. ≪1 = ∃ absolute bound C, placed inside ∃ with x (bound may depend on x, as 'x_{n+1}-x_n ≪ 1' means for the sequence). ∀n scopes over both conjuncts (precedence checked)."
+      },
+      "C2": {
+       "status": "OK",
+       "reason": "x:ℕ→GaussianInt, C:ℤ. `.norm` on ℤ[i] resolves to Zsqrtd.norm = a²+b² (squared modulus), valued in ℤ. A bound on the squared modulus is a bound on the modulus and vice versa, so ∃C is unaffected."
+      },
+      "C3": {
+       "status": "OK",
+       "reason": "strict < C (l.19) vs ≪1 (≤ some constant): irrelevant under ∃C."
+      },
+      "C4": {
+       "status": "OK",
+       "reason": "'≪ 1' encoded as an explicit uniform bound ∃C (l.17). Correct for a bounded step; squared norm is harmless as noted."
+      },
+      "C5": {
+       "status": "NA",
+       "reason": "no limit statements."
+      },
+      "C6": {
+       "status": "OK",
+       "reason": "Lean = ¬(page proposition) up to the squared-norm reparametrisation; not trivial: injectivity + primality + bounded steps is a genuine constraint."
+      },
+      "C7": {
+       "status": "OK",
+       "reason": "Literal ¬∃: 'no'. The page's additional text records Erdős: 'the answer is almost certainly negative', consistent with the literal. Not closable by rfl."
+      },
+      "C8": {
+       "status": "OK",
+       "reason": "norm is ℤ-valued, no division/ℕ subtraction. x(n+1)-x n subtraction in a ring."
+      },
+      "C9": {
+       "status": "OK",
+       "reason": "Prime applies to every x n (l.19); Prime excludes 0 and units; Injective gives 'distinct'."
+      },
+      "C10": {
+       "status": "NA",
+       "reason": "no custom definitions; Prime is `_root_.Prime` (Nat not opened) on the ring GaussianInt: Gaussian primes including associates, as intended."
+      },
+      "C11": {
+       "status": "OK",
+       "reason": "single question."
+      },
+      "C12": {
+       "status": "OK",
+       "reason": "no universes; GaussianInt is a fixed ring."
+      }
+     },
+     "roundtrip": "Lean: there is no injective sequence x of Gaussian integers, each a prime of ℤ[i], and integer bound C such that every step has squared modulus below C. Page: asks whether there is an infinite sequence of distinct Gaussian primes with bounded steps. Matches sentence by sentence; Lean fills in 'no', agreeing with the Erdős remark on the page.",
+     "discrepancies": [],
+     "notes": "Squared norm vs modulus is cosmetic under ∃C."
+    }
+   ],
+   "item_verdict": "FAITHFUL",
+   "minutes": 0.7
+  },
+  {
+   "packet_file": "05_394.md",
+   "packet_sha256": "d2b9a4bf0a976c676dce9c3b7538ebc5508576809abb3ff9782670096805f918",
+   "problem": 394,
+   "declarations": [
+    {
+     "name": "erdos_394.parts.i",
+     "verdict": "FAITHFUL",
+     "checklist": {
+      "C1": {
+       "status": "OK",
+       "reason": "Page: ∃c>0 [Σ_{n≤x} t_2(n) ≪ x²/(log x)^c]. Lean l.24-26: ∃c>0:ℝ, f ≪ g. The implied constant lives inside ≪, c outside: same as page."
+      },
+      "C2": {
+       "status": "OK",
+       "reason": "t k n:ℕ (l.16) = sInf{m | 0<m ∧ n ∣ ∏_{i<k}(m+i)} with m>0 (the set is nonempty: m=n works) = least positive m; sum over Icc 1 ⌊x⌋₊ (n≤x); x:ℝ, c:ℝ, rpow for (log x)^c."
+      },
+      "C3": {
+       "status": "OK",
+       "reason": "0<m is the natural reading of 'least m' (m=0 would make t≡0 and the problem void)."
+      },
+      "C4": {
+       "status": "OK",
+       "reason": "≪ direction: f=Σt_2 on the left, g=x²/(log x)^c on the right, i.e. f ≪ g as on the page. LIMITATION: the definition of ≪ is not in the packet and not in Mathlib at the pinned revision (log/mathlib_grep.py: only MeasureTheory absolute-continuity ≪); I assume it abbreviates f =O[atTop] g [LEAD]. If ≪ were a non-eventual bound, x=1 would break it (g(1)=1/0=0)."
+      },
+      "C5": {
+       "status": "NA",
+       "reason": "no infinitely-often claims."
+      },
+      "C6": {
+       "status": "OK",
+       "reason": "Under the assumption in C4: Lean = page; not trivial (c>0 must be positive; c≤0 would make the bound weaker than the proved o(x²))."
+      },
+      "C7": {
+       "status": "OK",
+       "reason": "Question 'Is it true …?' formalised as the positive claim (no ¬). The page's additional text says positive answers are claimed formally; consistent."
+      },
+      "C8": {
+       "status": "OK",
+       "reason": "Real.log x for large x>1 positive so (log x)^c >0, division fine; ⌊x⌋₊ truncation for x<0 irrelevant eventually."
+      },
+      "C9": {
+       "status": "OK",
+       "reason": "c>0 stated; no other hypotheses."
+      },
+      "C10": {
+       "status": "OK",
+       "reason": "t (l.16) matches page definition (least m with n | m(m+1)…(m+k-1)), k=2: m(m+1)."
+      },
+      "C11": {
+       "status": "OK",
+       "reason": "part i covers the first question; part ii is a separate declaration."
+      },
+      "C12": {
+       "status": "OK",
+       "reason": "none."
+      }
+     },
+     "roundtrip": "Lean: there is c>0 and the sum over n≤x of the least positive m with n | m(m+1) is O(x²/(log x)^c) as x→∞ [assuming ≪ = IsBigO atTop]. Page: same, 'Is it true…'. Matches.",
+     "discrepancies": [],
+     "notes": "LIMITATION (packet gap): SPEC 2.3d requires non-Mathlib definitions the statement unfolds to be added; the ≪ notation (l.25) is missing and is not Mathlib's. Verdict is conditional on ≪ = IsBigO atTop [LEAD]. I did not fetch the FC source (barred)."
+    },
+    {
+     "name": "erdos_394.parts.ii",
+     "verdict": "FAITHFUL",
+     "checklist": {
+      "C1": {
+       "status": "OK",
+       "reason": "Page: for k≥2, Σt_{k+1}=o(Σt_k). Lean l.33-35: ∀k≥2, F_{k+1} =o[atTop] F_k. ∀k outside o(·): as on the page."
+      },
+      "C2": {
+       "status": "OK",
+       "reason": "k:ℕ (from t (k+1) n); x:ℝ; sums over Icc 1 ⌊x⌋₊."
+      },
+      "C3": {
+       "status": "OK",
+       "reason": "k ≥ 2 (l.33) matches the page's k≥2."
+      },
+      "C4": {
+       "status": "OK",
+       "reason": "'=o(...)' encoded =o[atTop] (l.34): for every ε>0 eventually |F_{k+1}|≤ε|F_k| — the standard meaning; not vacuous because F_k>0 for large x."
+      },
+      "C5": {
+       "status": "NA",
+       "reason": "no infinitely-often claim."
+      },
+      "C6": {
+       "status": "OK",
+       "reason": "equivalent to the page."
+      },
+      "C7": {
+       "status": "OK",
+       "reason": "Question formalised as the positive claim; consistent with page's remark."
+      },
+      "C8": {
+       "status": "OK",
+       "reason": "no division; t sInf nonempty for k+1≥1."
+      },
+      "C9": {
+       "status": "OK",
+       "reason": "k≥2 present."
+      },
+      "C10": {
+       "status": "OK",
+       "reason": "same t as part i."
+      },
+      "C11": {
+       "status": "OK",
+       "reason": "covers the second question (the 'n!' remarks on the page are additional text, not posed as questions)."
+      },
+      "C12": {
+       "status": "OK",
+       "reason": "none."
+      }
+     },
+     "roundtrip": "Lean: for every k≥2 the partial sum of t_{k+1} is little-o of the partial sum of t_k as x→∞. Page: same.",
+     "discrepancies": [],
+     "notes": "none."
+    }
+   ],
+   "item_verdict": "FAITHFUL",
+   "minutes": 0.7
+  },
+  {
+   "packet_file": "06_970.md",
+   "packet_sha256": "2beced9793c633a284f763f36ca8f5aeca0eda726160f0e17d26f459e988fbe1",
+   "problem": 970,
+   "declarations": [
+    {
+     "name": "erdos_970",
+     "verdict": "UNFAITHFUL",
+     "checklist": {
+      "C1": {
+       "status": "DISCREPANCY",
+       "reason": "Intended: ∃C>0 ∀k>0, h(k) ≤ C k². Lean l.29: ∃C>0, (∀k:ℕ, 0<k) → ∀k:ℕ, h k ≤ C·k². The universal quantifier ∀k sits INSIDE the antecedent of → : the hypothesis is the closed statement (∀k, 0<k), not a hypothesis on k."
+      },
+      "C2": {
+       "status": "OK",
+       "reason": "k:ℕ, C:ℝ, cast (h k:ℝ). IsJacobsthalBound (l.14-16): n:ℕ>0 with ≤k distinct primes, a:ℤ, i<m, (a+i).natAbs.Coprime n: correct."
+      },
+      "C3": {
+       "status": "OK",
+       "reason": "i<m gives m consecutive integers a..a+m-1; ≤ k² non-strict as ≪ permits."
+      },
+      "C4": {
+       "status": "OK",
+       "reason": "≪ k² encoded as explicit ∃C (l.29), the right shape — but see C6."
+      },
+      "C5": {
+       "status": "NA",
+       "reason": "none."
+      },
+      "C6": {
+       "status": "DISCREPANCY",
+       "reason": "VACUOUS/TRIVIAL [V by reasoning]: (∀k:ℕ, 0<k) is false (k=0: 0<0). So the implication holds for every C, and `∃ C > 0, False → …` is proved by C=1 and `fun h => absurd (h 0) (lt_irrefl 0)`. The Lean theorem is provable without any information on h."
+      },
+      "C7": {
+       "status": "OK",
+       "reason": "The page's 'determine the order of magnitude' is open-ended, 'in particular ≪k²' yes/no: Lean asserts 'yes' (conjecture of Jacobsthal per page)."
+      },
+      "C8": {
+       "status": "OK",
+       "reason": "sInf of the set {m | IsJacobsthalBound k m} (l.21-22) is a true minimum: the set is nonempty (large m works) and m=0 is excluded (∃ i<0 false for n=1); no junk."
+      },
+      "C9": {
+       "status": "DISCREPANCY",
+       "reason": "See C1/C6: intended guard 0<k (needed because h(0)=1 > C·0²=0) is mis-scoped."
+      },
+      "C10": {
+       "status": "OK",
+       "reason": "IsJacobsthalBound, jacobsthalFunction (l.14-22) match the page: distinct prime factors (ω) vs 'prime factors': equivalent since coprimality depends only on the radical and squarefree n with ω primes has Ω=ω; minimum over m."
+      },
+      "C11": {
+       "status": "OK",
+       "reason": "'Determine the order of magnitude' is not a proposition; only the 'in particular' yes/no is formalised (acceptable)."
+      },
+      "C12": {
+       "status": "OK",
+       "reason": "none."
+      }
+     },
+     "roundtrip": "Lean: there is a positive real C such that, if every natural number k is positive, then for every natural k, h(k) ≤ C k². Since 0 is a natural number the antecedent is false, so the statement says nothing about h. Page: asks whether h(k) ≪ k² (i.e. ∃C ∀k≥1 h(k)≤Ck²). The Lean statement is not that: the guard has been turned into a closed false hypothesis.",
+     "discrepancies": [
+      {
+       "code": "C6",
+       "class": "VACUOUS",
+       "lean_lines": "29",
+       "witness": "Take C=1 (>0). Goal: (∀k:ℕ, 0<k) → ∀k, (h k:ℝ) ≤ 1*k^2. Assume H:(∀k:ℕ,0<k). H 0 : 0<0, contradiction, so the goal holds whatever h is. Hence erdos_970 is provable without any property of h (in particular it holds for h≡10^100). The page statement is NOT provable that way: ∃C ∀k≥1 h(k)≤Ck² is the Jacobsthal conjecture. Instance where they differ: replace h by any function growing like k³: Lean statement still true, page statement false. [V by reasoning]"
+      }
+     ],
+     "notes": "The statement as printed is vacuous (decisive line: 29). A fix would be `∃ C>0, ∀ k:ℕ, 0<k → h k ≤ C*k^2`. The ω-vs-Ω wording of the page is equivalent (C10)."
+    }
+   ],
+   "item_verdict": "UNFAITHFUL",
+   "minutes": 0.7
+  },
+  {
+   "packet_file": "07_655.md",
+   "packet_sha256": "83e22a710faa7238c05bbd35efe7ca73f398c0366d672dcc88db9953814a4252",
+   "problem": 655,
+   "declarations": [
+    {
+     "name": "erdos_655",
+     "verdict": "FAITHFUL",
+     "checklist": {
+      "C1": {
+       "status": "OK",
+       "reason": "Page: ∃c>0, for all large n, every n-point set with property V has ≥(1+c)n/2 distinct distances. Lean l.26-27: ¬∃c>0 ∀ᶠ n ∀X (#X=n → IsValid X → (1+c)n/2 ≤ #dist). Same order (c before n, n before X)."
+      },
+      "C2": {
+       "status": "OK",
+       "reason": "X:Finset ℝ² (ℝ²=EuclideanSpace ℝ (Fin 2), Euclidean metric); n:ℕ cast to ℝ (l.27); points distinct since a Finset; distances d(p,q) over offDiag (l.36-37) so 0 from d(x,x) not counted. [packet omits the `variable {X} [MetricSpace X]` line of the aux file; assumed]"
+      },
+      "C3": {
+       "status": "OK",
+       "reason": "'at least' = ≤ (l.27); r>0 (l.15) so the sphere never contains its own centre; '¬3 ≤ ncard' = fewer than 3 other points: 'contains three other points' ⇔ ≥3 (any superset of 3 contains 3)."
+      },
+      "C4": {
+       "status": "OK",
+       "reason": "'(1+c)n/2' linear, no O/o; 'n sufficiently large' = ∀ᶠ."
+      },
+      "C5": {
+       "status": "OK",
+       "reason": "∀ᶠ matches 'all n sufficiently large'."
+      },
+      "C6": {
+       "status": "OK",
+       "reason": "[V by reasoning] Not vacuous: regular n-gons are IsValid (each circle about a vertex contains ≤2 other vertices, by reflection symmetry) with ⌊n/2⌋ < (1+c)n/2 distinct distances, so ∃c ∀ᶠ… is false and the Lean ¬∃ is TRUE — matching the page's additional text that the regular polygon disproves it. So Lean is the literal page statement."
+      },
+      "C7": {
+       "status": "OK",
+       "reason": "Literal 'no' agrees with the page's additional text (Hunter's polygon)."
+      },
+      "C8": {
+       "status": "OK",
+       "reason": "ncard of (sphere ∩ X) with X finite: finite, no junk; division by 2 in ℝ."
+      },
+      "C9": {
+       "status": "OK",
+       "reason": "See notes on the general-position reading; Lean (rightly) adds none."
+      },
+      "C10": {
+       "status": "OK",
+       "reason": "IsValid (l.14-15), distanceSet (l.36-37), distinctDistances (l.43-44) match the page's property and 'distinct distances determined'."
+      },
+      "C11": {
+       "status": "OK",
+       "reason": "single question."
+      },
+      "C12": {
+       "status": "OK",
+       "reason": "aux defs over a general metric space, instantiated at ℝ²."
+      }
+     },
+     "roundtrip": "Lean: there is no c>0 such that for all large n, every n-point planar set in which no circle centred at a point of the set passes through ≥3 other points determines at least (1+c)n/2 distinct distances. Page: asks exactly that. Matches the literal page statement.",
+     "discrepancies": [],
+     "notes": "[LEAD] The page's additional text says the literal statement is false (regular polygon) and that a general-position assumption was 'presumably intended'. Alternative reading R2 (add: no three collinear, no four concyclic) is not written on the page, so under the page-as-stated rule (PREREG s5.1) I judged the literal reading R1; Lean = R1, Lean ≠ R2 (witness separating R1/R2: the regular n-gon, n≥7). If the coordinator considers R2 a reasonable reading that no tie-breaker resolves, the item would be UNCLEAR rather than FAITHFUL; I judged that the page's own additional text treats the literal statement as 'the conjecture' that is disproved, so R1 is selected."
+    }
+   ],
+   "item_verdict": "FAITHFUL",
+   "minutes": 0.7
+  },
+  {
+   "packet_file": "08_520.md",
+   "packet_sha256": "2851e25bb946acc255a73b7cf6bdd50f9787ad8cbe77bc5ed796571dd909d3de",
+   "problem": 520,
+   "declarations": [
+    {
+     "name": "erdos_520",
+     "verdict": "FAITHFUL",
+     "checklist": {
+      "C1": {
+       "status": "OK",
+       "reason": "Page: ∃c>0, a.s. limsup S_N/√(N loglog N) = c, for a Rademacher multiplicative f. Lean l.41-43: ¬∃c>0 ∀Ω ∀f [IsRadMult f → ∀ᵐω limsup = c]. c before the probability space; 'a.s.' inside."
+      },
+      "C2": {
+       "status": "OK",
+       "reason": "f:ℕ→Ω→ℝ; sum over Finset.Iic N (m=0 included but f 0 ω=0 by map_of_not_squarefree l.30 since 0 is not squarefree); N cast to ℝ; Real.log/Real.sqrt chosen by elaboration (Nat.log/Nat.sqrt cannot typecheck here)."
+      },
+      "C3": {
+       "status": "OK",
+       "reason": "'= c' equality; c>0 strict."
+      },
+      "C4": {
+       "status": "OK",
+       "reason": "limsup over atTop (l.43) of S_N/√(N log log N): the sum body f m ω / √… (division inside the ∑ binder by precedence) equals (Σ f)/√… since the denominator does not depend on m (distributivity, also at 0)."
+      },
+      "C5": {
+       "status": "OK",
+       "reason": "limsup, as on the page."
+      },
+      "C6": {
+       "status": "OK",
+       "reason": "[V by reasoning] Quantifying over all Ω:Type and all f with IsRademacherMultiplicative is equivalent to a fixed realisation: the law of (f(n))_n is determined by the structure fields (independent uniform ±1 on primes, multiplicative, 0 off squarefrees) and {limsup=c} is a measurable event of the sequence; at least one realisation exists. So ∀Ω … ⇔ ∃Ω …."
+      },
+      "C7": {
+       "status": "OK",
+       "reason": "Literal ¬∃c>0 = 'no'. The page's additional text says claimed proofs of Harper's conjecture (S_N ≪ N^{1/2}(loglogN)^{1/4+o(1)}) disprove Erdős' conjecture: then the limsup is 0, never a positive c — consistent with the literal."
+      },
+      "C8": {
+       "status": "OK",
+       "reason": "Real.limsup of an unbounded or bounded-below-failing sequence is the junk value 0 (sInf ∅ / unbounded = 0), but c>0 so junk 0 never equals c: matches the page (limsup=+∞ or 0 ≠ c). log log N at small N: junk only for finitely many N. Division by √(N loglogN)=0 junk only at small N. ENNReal 1/2 (l.27) = 2⁻¹: no junk."
+      },
+      "C9": {
+       "status": "OK",
+       "reason": "IsProbabilityMeasure given; c>0 present."
+      },
+      "C10": {
+       "status": "OK",
+       "reason": "IsRademacherMultiplicative (l.21-30): primes measurable, iIndepFun over Nat.Primes, P(f p=1)=P(f p=-1)=1/2, f 1=1, multiplicative on coprime pairs, 0 on non-squarefree. This is the page's definition (f(p) a.s. in {±1}, f supported on squarefree, extension multiplicative)."
+      },
+      "C11": {
+       "status": "OK",
+       "reason": "single question."
+      },
+      "C12": {
+       "status": "OK",
+       "reason": "Ω:Type (universe 0) only; irrelevant by C6. The outer `variable {Ω}` (l.17) is shadowed by the explicit binder (cosmetic)."
+      }
+     },
+     "roundtrip": "Lean: there is no c>0 such that, for every probability space carrying a Rademacher multiplicative random function f, almost surely limsup_N (Σ_{m≤N} f(m))/√(N log log N) = c. Page: asks whether such c exists for a Rademacher multiplicative f. Matches; universal quantification over realisations is harmless since the event depends only on the law.",
+     "discrepancies": [],
+     "notes": "Reading-based; no Lean compile. Elaboration of overloaded `log`/`sqrt` with `open Nat Real` assumed to resolve to Real.* (the only well-typed choice)."
+    }
+   ],
+   "item_verdict": "FAITHFUL",
+   "minutes": 0.7
+  },
+  {
+   "packet_file": "09_486.md",
+   "packet_sha256": "223d57b9a1d3b054155bad4e2fd3acb1d1235210a6111e06024c337220160049",
+   "problem": 486,
+   "declarations": [
+    {
+     "name": "erdos_486",
+     "verdict": "UNFAITHFUL",
+     "checklist": {
+      "C1": {
+       "status": "OK",
+       "reason": "Page: ∀A ∀(X_n) → does B have log density (answer Lean: ¬∀X ∃d …). A encoded by X_n=∅ off A (docstring l.16-18): sound. ¬∀X ∃d (l.22-23): 'No, B need not have a log density'."
+      },
+      "C2": {
+       "status": "OK",
+       "reason": "X:(n:ℕ)→Set (ZMod n); m:ℕ cast into ZMod n; n=0 excluded by 0<n (l.23)."
+      },
+      "C3": {
+       "status": "DISCREPANCY",
+       "reason": "l.23: set condition is `m < n →`. Page: B = {m : m∉X_n (mod n) for all n∈A with m>n}. The inequality is REVERSED (Lean: moduli larger than m; page: moduli smaller than m). Docstring (l.13-14) was changed to 'm < n' as well, so the docstring contradicts the page text."
+      },
+      "C4": {
+       "status": "OK",
+       "reason": "Log density def (l.36-38): limit of (1/log n)Σ_{k∈A,k≤n}1/k, equal to the page's expression (x real vs n natural; terms differ by 1/n·1/log n → 0; limits along integers and reals coincide)."
+      },
+      "C5": {
+       "status": "NA",
+       "reason": "no infinitely-often."
+      },
+      "C6": {
+       "status": "DISCREPANCY",
+       "reason": "INCOMPARABLE/WRONG-DIRECTION [V]: see discrepancy witness."
+      },
+      "C7": {
+       "status": "OK",
+       "reason": "Literal ¬∀: 'No'; page's additional text: 'This paper claims a negative answer'. Direction consistent."
+      },
+      "C8": {
+       "status": "OK",
+       "reason": "Real.log n with n≥2 positive eventually; (k:ℝ)⁻¹ at k=0 gives 0, harmless; Finset sums finite."
+      },
+      "C9": {
+       "status": "OK",
+       "reason": "0<n guard present (l.23)."
+      },
+      "C10": {
+       "status": "OK",
+       "reason": "HasLogDensity matches page (see C4)."
+      },
+      "C11": {
+       "status": "OK",
+       "reason": "single question."
+      },
+      "C12": {
+       "status": "OK",
+       "reason": "none."
+      }
+     },
+     "roundtrip": "Lean: it is not true that for every family X_n⊆ℤ/nℤ (n≥1) the set of m such that m mod n ∉ X_n for every n>m has a logarithmic density d. Page: B is the set of m avoiding X_n for all n∈A with n<m (m>n); asks whether B must have a logarithmic density. The Lean set uses the moduli n>m (for which m mod n = m itself) instead of the moduli n<m, so it is a different set.",
+     "discrepancies": [
+      {
+       "code": "C3",
+       "class": "WRONG-DIRECTION",
+       "lean_lines": "23 (docstring 13)",
+       "witness": "Take A={1,2,3,…} and X_n={0} for all n (the Davenport–Erdős case from the page). Page: B={m : ∀n<m, n∤m} = {0,1} (m=2 is excluded by n=1: 2≡0 mod 1; every m≥2 is excluded). Lean: B_Lean={m : ∀n>m (n≥1), m≢0 mod n}: for m≥1 and n>m, (m : ZMod n)=m≠0 so m∈B_Lean; m=0 is excluded by n=1. So B_Lean={1,2,3,…}. Computed in logs/check_486_witness.py (m≤12: page [0,1], Lean [1..12]). The two sets differ at m=2, and have different log densities (0 vs 1), so the Lean statement is about a different set family. [V by reasoning + script]"
+      }
+     ],
+     "notes": "Decisive line: 23 (`m < n →`). Equivalent reversal of the inequality in the docstring does not repair it: the docstring (l.13) disagrees with the page text."
+    }
+   ],
+   "item_verdict": "UNFAITHFUL",
+   "minutes": 0.7
+  },
+  {
+   "packet_file": "10_604.md",
+   "packet_sha256": "e83cbae61b6730f64ca5875713826eee04a42b26c490e6a9a91e075b6737bc54",
+   "problem": 604,
+   "declarations": [
+    {
+     "name": "erdos_604",
+     "verdict": "FAITHFUL",
+     "checklist": {
+      "C1": {
+       "status": "OK",
+       "reason": "Page: ∀A (n points) ∃x∈A d(x)≫n^{1-o(1)}. Lean: f(n)=min_A max_{x∈A} d(x) (l.19-20), and ∀ε>0 ∀ᶠn n^{1-ε}≤f(n) (l.32-33). 'For all A, exists x' = max over x, minimised over A: correct; the o(1) is made uniform by taking min over A."
+      },
+      "C2": {
+       "status": "OK",
+       "reason": "A:Finset ℝ² with #A=n; d(x) counted by distinctDistancesFrom (l.44-46) over A.erase x: excludes the distance 0 to itself (page counts y=x, a change of 1, negligible and stated in the docstring). A.sup over ℕ (⊥=0) equals max for nonempty A."
+      },
+      "C3": {
+       "status": "OK",
+       "reason": "'≥' used for ≫ with constant 1: constants absorbed since n^{1-ε} is required for every ε."
+      },
+      "C4": {
+       "status": "OK",
+       "reason": "'≫ n^{1-o(1)}' = ∀ε>0 eventually ≥ n^{1-ε}: equivalent to ∃ε(n)→0 with f(n)≥c n^{1-ε(n)} (a constant c is absorbed by changing ε slightly). Convention stated in docstring (l.27-28) is the standard meaning of n^{1-o(1)}."
+      },
+      "C5": {
+       "status": "OK",
+       "reason": "∀ᶠ (all large n), as 'must there be' for every large n."
+      },
+      "C6": {
+       "status": "OK",
+       "reason": "non-vacuous: sInf set is nonempty for every n (n distinct points exist); f(n)≥n^{1-ε} is a genuine growth claim (grids give f(n)≲ n/√log n)."
+      },
+      "C7": {
+       "status": "OK",
+       "reason": "Question ('must there be') formalised as the positive claim; page text gives no answer; direction not contradicted."
+      },
+      "C8": {
+       "status": "OK",
+       "reason": "rpow (n:ℝ)^(1-ε) with n≥1 fine; sInf over a nonempty ℕ-set is the minimum; Finset.sup over ℕ ok."
+      },
+      "C9": {
+       "status": "OK",
+       "reason": "ε>0 present."
+      },
+      "C10": {
+       "status": "OK",
+       "reason": "pinnedDistinctDistances (l.19-20) and distinctDistancesFrom (l.44-46) agree with the page's #{d(x,y):y∈A} up to the 0-distance."
+      },
+      "C11": {
+       "status": "DISCREPANCY",
+       "reason": "Page poses a second, stronger question ('Or even ≫ n/√log n?'). Lean (l.31-33) formalises only the n^{1-o(1)} question and the docstring is silent about the second. Non-material by the page's own framing ('or even' strengthening; additional text calls n/√log n the best possible form): see notes."
+      },
+      "C12": {
+       "status": "OK",
+       "reason": "aux def over a metric space X; the packet omits the `variable {X}[MetricSpace X]` line (assumed)."
+      }
+     },
+     "roundtrip": "Lean: define f(n) as the minimum over n-point planar sets of the maximum, over points x of the set, of the number of distinct distances from x to the other points; claim: for every ε>0, f(n)≥n^{1-ε} for all large n. Page: for every n-point set there is a point with ≫ n^{1-o(1)} distinct distances (plus an 'or even n/√log n' variant). The first matches; the variant is not formalised.",
+     "discrepancies": [],
+     "notes": "MOST DEBATABLE call among my FAITHFUL verdicts: if the coordinator regards the 'or even ≫ n/√log n' sub-question as a required part, the Lean statement is WEAKER than the page (witness: f(n)=n/log n satisfies the Lean statement but not n/√log n). I did not treat it as material because the page frames it as an optional strengthening of the same question."
+    }
+   ],
+   "item_verdict": "FAITHFUL",
+   "minutes": 0.7
+  },
+  {
+   "packet_file": "11_769.md",
+   "packet_sha256": "62ae17b661271e2c9993595c1ebd91dc3ebefcdcc30e918ef487ed270d239c96",
+   "problem": 769,
+   "declarations": [
+    {
+     "name": "erdos_769",
+     "verdict": "FAITHFUL",
+     "checklist": {
+      "C1": {
+       "status": "OK",
+       "reason": "Page: c(n)=min{c : ∀k≥c, k homothetic cubes tile [0,1]^n}; is c(n)≫n^n? Lean: IsCutoff (l.43-45) + Erdos769LowerBound (l.48-50) ∃A,B,N>0 ∀n≥N ∀c, IsCutoff n c → A n^n ≤ B c; theorem ¬ that (l.58)."
+      },
+      "C2": {
+       "status": "OK",
+       "reason": "Cube n: axis-parallel lower corner and side (homothet of the unit cube); tiles Fin k→Cube n; half-open tiles partition [0,1)^n (∃! i, l.36): equivalent to a dissection of the closed cube into cubes with disjoint interiors (finite union of closed boxes: x+δ·1 argument) and forces the tiles to be distinct."
+      },
+      "C3": {
+       "status": "OK",
+       "reason": "0<side and 0≤lower, lower+side≤1 (l.31-32): tiles inside the closed unit cube, nondegenerate. IsCutoff: c-1 non-admissible for c>0 gives minimality; c=0 is impossible for n≥1 since k=0 gives no tiling."
+      },
+      "C4": {
+       "status": "OK",
+       "reason": "'≫n^n' encoded as an explicit ∃A,B,N (l.49-50): c ≥ (A/B)n^n for all n≥N, the standard meaning; ℕ arithmetic without subtraction."
+      },
+      "C5": {
+       "status": "OK",
+       "reason": "'for all n ≥ N' (eventually) as ≫ means."
+      },
+      "C6": {
+       "status": "OK",
+       "reason": "[V by reasoning] IsCutoff n c holds for exactly one c (the true c(n)) when c(n) is finite (it is, per the page), so ∀c, IsCutoff n c → … is a statement about c(n) and not vacuous. Lean = ¬(c(n)≫n^n)."
+      },
+      "C7": {
+       "status": "OK",
+       "reason": "Literal ¬ = 'no'. The page records Hudelson: c(n)<6^n when gcd(2^n−1,3^n−1)=1 and Erdős's 'c(n)>n^n' only for n+1 prime, so the literal 'no' is not contradicted by the packet [LEAD: direction not checked beyond this]."
+      },
+      "C8": {
+       "status": "OK",
+       "reason": "c-1 in ℕ (l.45) guarded by c=0∨…; no division."
+      },
+      "C9": {
+       "status": "OK",
+       "reason": "A,B>0 present (l.49); N free."
+      },
+      "C10": {
+       "status": "OK",
+       "reason": "Cube, Cube.Mem, InUnit, Cube.InsideUnit, IsTiling, Admissible, IsCutoff all read and compared (see C2/C3). 'homothetic' = axis-parallel scaled translate: the page's homothetic copies of the unit cube are exactly these."
+      },
+      "C11": {
+       "status": "OK",
+       "reason": "'Give good bounds' is not a proposition; the explicit 'in particular' question is covered."
+      },
+      "C12": {
+       "status": "OK",
+       "reason": "none."
+      }
+     },
+     "roundtrip": "Lean: it is not the case that there are positive naturals A,B,N such that for every n≥N, the least c such that all k≥c are admissible (c-1 not) satisfies A·n^n ≤ B·c, where admissible means the unit n-cube is the disjoint union of k half-open axis-parallel sub-cubes. Page: asks whether c(n)≫n^n. Matches; 'no' filled in.",
+     "discrepancies": [],
+     "notes": "Direction of the literal not independently checked."
+    }
+   ],
+   "item_verdict": "FAITHFUL",
+   "minutes": 0.7
+  },
+  {
+   "packet_file": "12_689.md",
+   "packet_sha256": "9ad930cf103dd1a1cf8729d33edb17b0ca643b6e2dbebd1344f7c5629a5eb446",
+   "problem": 689,
+   "declarations": [
+    {
+     "name": "erdos_689",
+     "verdict": "FAITHFUL",
+     "checklist": {
+      "C1": {
+       "status": "OK",
+       "reason": "Page: for large n ∃(a_p)_{p≤n prime} ∀m∈[1,n] #{p : m≡a_p (mod p)}≥2. Lean l.17-18: ∀ᶠn ∃a ∀m∈Icc 1 n, 2 ≤ #{p∈Icc 1 n | p prime ∧ a p ≡ m [MOD p]}. Same order."
+      },
+      "C2": {
+       "status": "OK",
+       "reason": "a:ℕ→ℕ (only values at primes matter; any residue representable); m,p,n:ℕ; Finset.filter over Icc 1 n with Nat.Prime picks primes 2≤p≤n; Nat.ModEq."
+      },
+      "C3": {
+       "status": "OK",
+       "reason": "'at least two' = 2 ≤ card (l.18); [1,n] = Icc 1 n; primes ≤n inclusive."
+      },
+      "C4": {
+       "status": "NA",
+       "reason": "no asymptotic notation beyond 'sufficiently large'."
+      },
+      "C5": {
+       "status": "OK",
+       "reason": "∀ᶠ n for 'n sufficiently large'."
+      },
+      "C6": {
+       "status": "OK",
+       "reason": "non-vacuous, same strength as the page."
+      },
+      "C7": {
+       "status": "OK",
+       "reason": "Question formalised as the positive claim; page gives no answer; not contradicted."
+      },
+      "C8": {
+       "status": "OK",
+       "reason": "finite card; no division or subtraction."
+      },
+      "C9": {
+       "status": "OK",
+       "reason": "no extra/missing hypotheses; parsing `(Icc 1 n |>.filter fun p => …).card` checked."
+      },
+      "C10": {
+       "status": "NA",
+       "reason": "no custom definitions."
+      },
+      "C11": {
+       "status": "OK",
+       "reason": "single question (the 'replace 2 by r' remark is additional)."
+      },
+      "C12": {
+       "status": "OK",
+       "reason": "none."
+      }
+     },
+     "roundtrip": "Lean: for all sufficiently large n there are residues a_p, one for each prime p≤n, such that every m in [1,n] lies in the class a_p mod p for at least two primes p≤n. Page: identical.",
+     "discrepancies": [],
+     "notes": "none."
+    }
+   ],
+   "item_verdict": "FAITHFUL",
+   "minutes": 0.7
+  },
+  {
+   "packet_file": "13_550.md",
+   "packet_sha256": "afe8c6c6986297b763cc434e526540a2e371e6c4a76ef75d279a46e6789c397d",
+   "problem": 550,
+   "declarations": [
+    {
+     "name": "erdos_550",
+     "verdict": "FAITHFUL",
+     "checklist": {
+      "C1": {
+       "status": "OK",
+       "reason": "Page: given m_1≤…≤m_k, for n large: ∀ trees T on n vertices, R(T,G)≤(χ(G)-1)(R(T,K_{m1,m2})-1)+m_1. Lean l.21-29: ∀k≥2 ∀m monotone positive, ∀ᶠn ∀T tree, graphRamsey … ≤ (k-1)(graphRamsey … - 1)+m 0. 'n sufficiently large' may depend on k,m, as on the page."
+      },
+      "C2": {
+       "status": "OK",
+       "reason": "m:Fin k→ℕ, T:SimpleGraph (Fin n), G=completeMultipartiteGraph (fun i ↦ Fin (m i)) on Σ i, Fin (m i); K_{m1,m2}=completeBipartiteGraph (Fin (m 0)) (Fin (m 1)); indices ⟨0,_⟩,⟨1,_⟩ are the two smallest classes (monotone)."
+      },
+      "C3": {
+       "status": "OK",
+       "reason": "'≤' as on the page; k≥2 (l.21) is needed for m_2 to exist; m_i>0 (l.22) is the natural reading of 'vertex class sizes'."
+      },
+      "C4": {
+       "status": "OK",
+       "reason": "'n sufficiently large' = ∀ᶠ (l.23)."
+      },
+      "C5": {
+       "status": "OK",
+       "reason": "as C4."
+      },
+      "C6": {
+       "status": "OK",
+       "reason": "[V by reasoning] χ(G)=k for complete k-partite with nonempty classes, so (k-1)=χ(G)-1; non-vacuous (trees exist for each n≥1)."
+      },
+      "C7": {
+       "status": "NA",
+       "reason": "'prove that' — a claim, no answer slot."
+      },
+      "C8": {
+       "status": "OK",
+       "reason": "ℕ subtraction k-1 (k≥2) and R-1 (R≥1 since the Ramsey number of nonempty graphs is ≥1) are genuine; sInf of a nonempty set (finite Ramsey theorem) is the true minimum."
+      },
+      "C9": {
+       "status": "OK",
+       "reason": "hk, hm_pos, hm: all implicit in the page."
+      },
+      "C10": {
+       "status": "OK",
+       "reason": "graphRamsey (l.43-45): minimal n such that every graph C on Fin n contains G in colour 1 (C) or H in colour 2 (Cᶜ); IsContained = subgraph copy (not induced), the standard Ramsey number."
+      },
+      "C11": {
+       "status": "OK",
+       "reason": "single claim."
+      },
+      "C12": {
+       "status": "OK",
+       "reason": "Fintype instances found for Σ-types; none changes meaning."
+      }
+     },
+     "roundtrip": "Lean: for any k≥2 and positive monotone sizes m_1≤…≤m_k, for all large n and every tree T on n vertices, R(T,K_{m_1,…,m_k}) ≤ (k-1)(R(T,K_{m_1,m_2})-1)+m_1. Page: same with χ(G)=k.",
+     "discrepancies": [],
+     "notes": "none."
+    }
+   ],
+   "item_verdict": "FAITHFUL",
+   "minutes": 0.7
+  },
+  {
+   "packet_file": "14_172.md",
+   "packet_sha256": "cf8baf07694987f8080c75d74b6e266b7469ed12edcf1180c337ce6d6a700c19",
+   "problem": 172,
+   "declarations": [
+    {
+     "name": "erdos_172",
+     "verdict": "FAITHFUL",
+     "checklist": {
+      "C1": {
+       "status": "OK",
+       "reason": "Page: ∀ finite colouring ∃ arbitrarily large finite A, all sums/products of distinct elements monochromatic. Lean l.16-17: ∀n ∀color:ℕ→Fin n ∀m ∃A (|A|≥m) ∃c ∀S⊆A nonempty: colour(ΣS)=c ∧ colour(ΠS)=c. 'Arbitrarily large' = ∀m ∃A, with A allowed to depend on m: as on the page."
+      },
+      "C2": {
+       "status": "OK",
+       "reason": "S:Finset ↥A: subsets of A, coerced to ℕ inside the sum/product; colouring on all of ℕ including 0. [V by reasoning] 0 is harmless: from a Lean witness A drop 0 (|A\\{0}|≥m), restrict colouring; conversely extend arbitrarily."
+      },
+      "C3": {
+       "status": "OK",
+       "reason": "|A|≥m (l.16); S nonempty."
+      },
+      "C4": {
+       "status": "NA",
+       "reason": "none."
+      },
+      "C5": {
+       "status": "NA",
+       "reason": "none."
+      },
+      "C6": {
+       "status": "OK",
+       "reason": "non-vacuous. n=0 colours: no colour function exists, vacuous only for the degenerate 0-colour case, which is no colouring of ℕ."
+      },
+      "C7": {
+       "status": "OK",
+       "reason": "'Is it true…' formalised as the positive claim; the page's additional text mentions a claimed positive answer."
+      },
+      "C8": {
+       "status": "OK",
+       "reason": "no division/subtraction; empty product/sum excluded by S.Nonempty."
+      },
+      "C9": {
+       "status": "OK",
+       "reason": "single-element subsets are included (S.Nonempty, not 2≤|S|): every element of A gets colour c. The page text says 'sums and products of distinct elements' and does not say whether a single element counts. See notes."
+      },
+      "C10": {
+       "status": "NA",
+       "reason": "no custom definitions."
+      },
+      "C11": {
+       "status": "OK",
+       "reason": "single question."
+      },
+      "C12": {
+       "status": "OK",
+       "reason": "none."
+      }
+     },
+     "roundtrip": "Lean: for every finite colouring of ℕ and every m there is a finite set A of ≥m naturals and a colour c such that for every nonempty subset S of A both the sum and the product of S have colour c. Page: same but 'sums and products of distinct elements' (convention on |S|=1 not stated).",
+     "discrepancies": [],
+     "notes": "[LEAD] The Lean statement includes singletons (so A itself is monochromatic), the standard FS(A)∪FP(A) convention (Hindman; the Bowen–Sabok/Moreira forms {x,y,x+y,xy},{x,x+y,xy} include the elements themselves). The page text does not say it. Alternative reading R2: only subsets with ≥2 elements. Witness separating R1 and R2 (instance level): A={2,3}, colouring with colour(5)=colour(6)≠colour(2): satisfies R2, not Lean. I judged R1 the reasonable reading (standard literature convention) and did not call UNCLEAR; I did not run a literature search (barred)."
+    }
+   ],
+   "item_verdict": "FAITHFUL",
+   "minutes": 0.7
+  },
+  {
+   "packet_file": "15_289.md",
+   "packet_sha256": "fe0cc0fad7ba27da4e34fdfe6bb2f906eb249f902d6230f160ae3eb4db8f319e",
+   "problem": 289,
+   "declarations": [
+    {
+     "name": "erdos_289",
+     "verdict": "FAITHFUL",
+     "checklist": {
+      "C1": {
+       "status": "OK",
+       "reason": "Page: ∀ large k ∃ intervals I_1..I_k (distinct, non-adjacent, |I_i|≥2) with Σ_i Σ_{n∈I_i}1/n=1. Lean l.23-26: ∀ᶠk ∃J:Fin k→ℕ×ℕ [a<b ∧ separation ∧ Σ_iΣ_{n∈[a_i,b_i]}1/n=1]. Same order."
+      },
+      "C2": {
+       "status": "OK",
+       "reason": "interval [a,b] as a pair; (n⁻¹:ℚ) exact rational arithmetic (equality to 1 is exact)."
+      },
+      "C3": {
+       "status": "OK",
+       "reason": "|I|≥2 ⇔ a<b (l.24). Non-adjacent & non-overlapping & distinct ⇔ for i≠j: b_i+1<a_j or b_j+1<a_i (l.25): gap of ≥1 integer, as the docstring defines adjacency."
+      },
+      "C4": {
+       "status": "OK",
+       "reason": "'sufficiently large k' = ∀ᶠ (l.23)."
+      },
+      "C5": {
+       "status": "OK",
+       "reason": "∀ᶠ as on the page."
+      },
+      "C6": {
+       "status": "OK",
+       "reason": "[V by reasoning] Junk 0⁻¹=0: Lean allows an interval starting at 0, i.e. a<b with a=0: it contains n=1, contributing ≥1, plus 0 from n=0. For k≥2 any other interval adds a positive amount, so the sum would exceed 1; hence for k≥2 no admissible J has a=0 and Lean = page on the ∀ᶠ k tail (only k=1, [0,1] is a junk solution and ∀ᶠ ignores it)."
+      },
+      "C7": {
+       "status": "OK",
+       "reason": "'Is it true' formalised as the positive claim; page records claimed proofs, not contradicted."
+      },
+      "C8": {
+       "status": "DISCREPANCY",
+       "reason": "n⁻¹ at n=0 is 0 in ℚ (l.26); possible only for a=0; shown irrelevant for k≥2 (C6). Non-material."
+      },
+      "C9": {
+       "status": "OK",
+       "reason": "ℕ includes 0 (page's ℕ: positive): neutral by C6/C8."
+      },
+      "C10": {
+       "status": "NA",
+       "reason": "none."
+      },
+      "C11": {
+       "status": "OK",
+       "reason": "single question."
+      },
+      "C12": {
+       "status": "OK",
+       "reason": "none."
+      }
+     },
+     "roundtrip": "Lean: for all sufficiently large k there are k pairwise non-adjacent, non-overlapping intervals [a_i,b_i] of naturals with a_i<b_i whose reciprocal sums add to exactly 1. Page: same.",
+     "discrepancies": [],
+     "notes": "The 0⁻¹=0 junk is the only soft spot and is shown immaterial for k≥2."
+    }
+   ],
+   "item_verdict": "FAITHFUL",
+   "minutes": 0.7
+  }
+ ],
+ "timing_note": "minutes per item are ESTIMATES (apportioned: items were read in batches of 3, not timed individually); measured wall clock: audit start 16:38:07 CST, report.json first written ~16:47, see report/REPORT.md for the finish time."
+}

@@ -1,0 +1,7 @@
+n=2, z=e^{2 pi i/5}: |1+z^2|=0.618033988750 |1+z^3|=0.618033988750
+closed form (sqrt5-1)/2 = 0.618033988750
+(6/5)^-2 = 0.694444444444 ; n=2 condition holds for C'=6/5: True
+exact: 36^2*5 = 6480 < 86^2 = 7396 : True
+largest C' for which this z works at n=2: 1.272020
+step check, 1999 values of C in (1, 11), n=3..199: True
+grid min over |z| in [1,1.5] of max(|1+z^2|,|1+z^3|): 0.618033988750 at |z|=1.0000, arg=0.4000*pi

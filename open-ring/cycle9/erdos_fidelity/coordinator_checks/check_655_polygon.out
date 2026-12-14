@@ -1,0 +1,3 @@
+n=7 (heptagon): (max points on one circle about a vertex, distinct distances) = (2, 3)
+n=3..119: valid (<=2) and distinct distances == floor(n/2): True
+so for every c>0 and n>=3: floor(n/2) < (1+c)*n/2, the literal page proposition (reading R1) is false, Lean's negation is true under R1.

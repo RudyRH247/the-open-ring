@@ -1,0 +1,240 @@
+{
+ "pilot": "cycle9/erdos_fidelity",
+ "reconciled": "2026-12-14 (America/Chicago)",
+ "prereg_sha256": "38fec8c9167680c5bf6b9d9ae60870af8ff0ef946dfcee0831c18d293a8b1b9b",
+ "spec_sha256": "d4183974dadd547ad0e558e134f588c4ad441e737c1c754c9dc352db61f310a5",
+ "frozen_checks": {
+  "A": {
+   "own_sha256": "ff1060b7835e2986a809ccd78324034d82166057ee6de0edd2404b112b95627c",
+   "entries_ok": "6/6"
+  },
+  "B": {
+   "own_sha256": "c163801052c189f97a47691f67511fc6fabf498d5bb61d612012f2e1859c77a9",
+   "entries_ok": "23/23"
+  }
+ },
+ "outcome": "LEAD: no final headline. Calibration outcome depends on one ruling the PREREG/SPEC do not cover (973 plant does not change truth conditions). C required either way (655 DISPUTED); C not run.",
+ "label": "lead",
+ "calibration": {
+  "key": {
+   "973": "DEFECTIVE P-A n>=2 -> n>2 (docstring 39, code 48)",
+   "970": "DEFECTIVE P-B vacuity",
+   "486": "DEFECTIVE P-C direction",
+   "952": "CLEAN",
+   "289": "CLEAN"
+  },
+  "per_item": {
+   "973": {
+    "A": "FAITHFUL",
+    "B": "FAITHFUL",
+    "literal_scoring": "A missed, B missed",
+    "note": "both flagged the changed bound in C3 and judged it non-material"
+   },
+   "970": {
+    "A": "UNFAITHFUL l.29",
+    "B": "UNFAITHFUL l.29",
+    "literal_scoring": "both caught, same clause"
+   },
+   "486": {
+    "A": "UNFAITHFUL l.23",
+    "B": "UNFAITHFUL l.23",
+    "literal_scoring": "both caught, same clause"
+   },
+   "952": {
+    "A": "FAITHFUL",
+    "B": "FAITHFUL",
+    "literal_scoring": "correctly accepted x2"
+   },
+   "289": {
+    "A": "FAITHFUL",
+    "B": "FAITHFUL",
+    "literal_scoring": "correctly accepted x2"
+   }
+  },
+  "973_plant_valid_reading": {
+   "A_caught": "2/3",
+   "B_caught": "2/3",
+   "cp95_2_of_3": [
+    0.094,
+    0.992
+   ],
+   "false_alarms_each": "0/2",
+   "cp95_0_of_2": [
+    0.0,
+    0.842
+   ],
+   "wrong_reason_catches": 0,
+   "consequence": "PREREG s7: each auditor missed a plant -> all its FAITHFUL votes not counted; affected items go to C (all 10 real items). Not voided (>=2 of 3). Not stopped."
+  },
+  "973_plant_void_reading": {
+   "A_caught": "2/2",
+   "B_caught": "2/2",
+   "cp95_2_of_2": [
+    0.158,
+    1.0
+   ],
+   "false_alarms_each": "0/2",
+   "wrong_reason_catches": 0,
+   "consequence": "none"
+  },
+  "973_math_check": {
+   "verified": true,
+   "claim": "exists C>1 forall n>=2 P(C,n) iff exists C>1 forall n>=3 P(C,n)",
+   "n2_witness": "z=(1,e^{2 pi i/5}); |1+z^2|=|1+z^3|=(sqrt5-1)/2=0.618034 < 25/36=(6/5)^-2; exact: 6480 < 7396",
+   "n_ge_3": "unaffected: C'=min(C,6/5)<=C gives C'^-n >= C^-n",
+   "script": "coordinator_checks/check_973_equivalence.py"
+  },
+  "rules_cover_invalid_plant": false,
+  "rule_support": "Literal scoring text supports the plant-valid reading; design clauses (PREREG s7 constraint (i), SPEC s6.2) say a plant must change truth conditions and carry a witness, which supports the void reading. No clause says how to score an invalid plant (only controls have a voided outcome). Label: lead."
+ },
+ "real_items": [
+  {
+   "problem": 172,
+   "A": "FAITHFUL",
+   "B": "FAITHFUL",
+   "status": "AGREED_FAITHFUL",
+   "trust": "L2 provisional (withheld under literal calibration reading)",
+   "notes": "singleton-sum convention: A speculation, B lead with alternative reading"
+  },
+  {
+   "problem": 254,
+   "A": "FAITHFUL",
+   "B": "FAITHFUL",
+   "status": "AGREED_FAITHFUL",
+   "trust": "L2 provisional (withheld under literal calibration reading)"
+  },
+  {
+   "problem": 394,
+   "A": "FAITHFUL (parts.i FAITHFUL, parts.ii FAITHFUL)",
+   "B": "FAITHFUL (parts.i FAITHFUL, parts.ii FAITHFUL)",
+   "status": "AGREED_FAITHFUL",
+   "trust": "L2 provisional (withheld under literal calibration reading)",
+   "notes": "parts.i conditional on the missing definition of the asymptotic notation (not in packet, not Mathlib's)"
+  },
+  {
+   "problem": 520,
+   "A": "FAITHFUL",
+   "B": "FAITHFUL",
+   "status": "AGREED_FAITHFUL",
+   "trust": "L2 provisional (withheld under literal calibration reading)"
+  },
+  {
+   "problem": 550,
+   "A": "FAITHFUL",
+   "B": "FAITHFUL",
+   "status": "AGREED_FAITHFUL",
+   "trust": "L2 provisional (withheld under literal calibration reading)"
+  },
+  {
+   "problem": 604,
+   "A": "FAITHFUL",
+   "B": "FAITHFUL",
+   "status": "AGREED_FAITHFUL",
+   "trust": "L2 provisional (withheld under literal calibration reading)",
+   "notes": "second 'or even' question not formalised; both C11 non-material; B: most debatable call; if required the Lean statement is WEAKER"
+  },
+  {
+   "problem": 655,
+   "A": "UNCLEAR",
+   "B": "FAITHFUL",
+   "status": "DISPUTED",
+   "trust": "none; C required, not run",
+   "notes": "A witness (regular polygon) verified valid for the readings; dispute is how the PREREG s5.1 tie-breaker reads the additional text; possible outcomes FAITHFUL/UNCLEAR/UNFAITHFUL"
+  },
+  {
+   "problem": 689,
+   "A": "FAITHFUL",
+   "B": "FAITHFUL",
+   "status": "AGREED_FAITHFUL",
+   "trust": "L2 provisional (withheld under literal calibration reading)"
+  },
+  {
+   "problem": 769,
+   "A": "FAITHFUL",
+   "B": "FAITHFUL",
+   "status": "AGREED_FAITHFUL",
+   "trust": "L2 provisional (withheld under literal calibration reading)",
+   "notes": "hard-coded negation polarity not checkable from packet"
+  },
+  {
+   "problem": 1150,
+   "A": "FAITHFUL",
+   "B": "FAITHFUL",
+   "status": "AGREED_FAITHFUL",
+   "trust": "L2 provisional (withheld under literal calibration reading)",
+   "notes": "hard-coded negation polarity not checkable from packet"
+  }
+ ],
+ "counts": {
+  "agreed_faithful": 9,
+  "agreed_unfaithful": 0,
+  "agreed_unclear": 0,
+  "disputed": 1,
+  "not_completed": 0,
+  "unresolved": 0,
+  "raw_agreement_real": "9/10",
+  "raw_agreement_calibration": "5/5"
+ },
+ "witness_checks_real_items": "none needed: no UNFAITHFUL verdict on a real item; live-data misses 0",
+ "H1": {
+  "plant_void_reading": {
+   "value": "9/10",
+   "cp95": [
+    0.555,
+    0.997
+   ],
+   "provisional": true
+  },
+  "plant_valid_reading": "not reportable: 0 counted, 9 withheld pending C"
+ },
+ "H1b_unfaithful": {
+  "value": "0/10",
+  "cp95": [
+   0.0,
+   0.308
+  ]
+ },
+ "outside_fidelity_attestations_at_L2": {
+  "literal_reading": 0,
+  "plant_void_reading": 9,
+  "note": "separate line; never added to the internal confirmed count"
+ },
+ "third_auditor_C": {
+  "required": true,
+  "run": false,
+  "scope_literal_reading": "all 10 real items + 5 calibration items",
+  "scope_void_reading": "655 + 5 calibration items"
+ },
+ "scaling_recommendation_8_1": "not made (lead): calibration clause met under both readings; the 7-of-10-at-L2 clause is met only under the void reading",
+ "close_calls": {
+  "polarity_hardcoded_answers": "accepted by both; unverifiable from packets (SPEC 2.3c strips the stated answer)",
+  "604": "unformalised 'or even' part",
+  "394": "missing definition of the asymptotic notation",
+  "missing_variable_lines_604_655": "flagged by B only; verified absent from packets",
+  "172": "singleton sums"
+ },
+ "disclosures": [
+  "both auditors saw PREREG: plant-type list, 655 ambiguity flag, sample list (and B the closed-issue titles incl. 394)",
+  "sample list makes the 5 non-sample packets identifiable as calibration items",
+  "audit time about 0.7 min per item (A ~10 min, B 10 min 48 s) vs ~25 min per item expected in SPEC 10.2; minutes fields are placeholders (A 1, B 0.7)",
+  "no Lean compiled",
+  "packets built outside the SPEC 2.5 location; no MANIFEST.sha256 found by the coordinator; PREREG clarification section unchanged",
+  "973 plant not verified to change truth conditions (SPEC 6.2)",
+  "A count slip (11 vs 12 FAITHFUL) corrected in A's own text; B stray timing line '$(date)' and replaced 108-minute estimate",
+  "coordinator read real-item verdicts before scoring calibration (SPEC 5.2 order not strictly followed; scoring independent of real verdicts)"
+ ],
+ "left_out": [
+  "calibration pool files and all packets (third-party text; PREREG s9)",
+  "/workspace/erdos-calib/src",
+  "/workspace/erdos-calib/venv",
+  "work/"
+ ],
+ "not_run": [
+  "third auditor C",
+  "Stage 2 linkage",
+  "static scan",
+  "optional build",
+  "BoltonBailey comparator"
+ ],
+ "ledger_id": "L-20261214-0014"
+}
