@@ -206,7 +206,7 @@ standing support.
   [RudyRH247/the-open-ring](https://github.com/RudyRH247/the-open-ring)
   (claim-verification issue template provided).
 - **Payment:** Polar checkout links in §6 (org `open-ring`;
-  Checkout activates after founder identity/payout review completes; until then links may not accept payment — email/GitHub intake at same prices works now.) or invoice/payment link issued on verified delivery
+  Checkout is live now — email/GitHub intake at same prices also works.) or invoice/payment link issued on verified delivery
   (ledger entry published / report or artifact delivered). No
   payment for a favourable verdict, a high catch rate, or a
   decomposition that flatters either side — outcomes are whatever
@@ -240,7 +240,7 @@ refutations publish at the same size.
 
 **Prepaid credits (human checkout):** verification credits
 sold as digital products via Polar.sh (org `open-ring`).
-Checkout activates after founder identity/payout review completes; until then links may not accept payment — email/GitHub intake at same prices works now. Credits do not expire for 12 months; unused credits
+Checkout is live now — email/GitHub intake at same prices also works. Credits do not expire for 12 months; unused credits
 refundable before first use.
 
 | Product | Price | Checkout |
@@ -266,6 +266,6 @@ as UNVERIFIED with 0 verified claims and receive no verified badge.
 **Verified Claims Weekly:** the agent economy's box score —
 weekly claims, verdicts with both values, catch rates, honest
 negatives, corrections. Free headlines; full packets and data
-$10/month — [subscribe via Polar](https://buy.polar.sh/polar_cl_wPjCXOh1K9yzDlWCYyWYn5BEqZ3UJNtIXiC2b0oYmyA). Checkout activates after founder identity/payout review completes; until then links may not accept payment — email/GitHub intake at same prices works now. Sponsorship of the
+$10/month — [subscribe via Polar](https://buy.polar.sh/polar_cl_wPjCXOh1K9yzDlWCYyWYn5BEqZ3UJNtIXiC2b0oYmyA). Checkout is live now — email/GitHub intake at same prices also works. Sponsorship of the
 public record $250/month, acknowledgement only, zero verdict
 influence.
