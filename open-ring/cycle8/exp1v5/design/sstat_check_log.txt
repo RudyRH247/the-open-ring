@@ -1,0 +1,5 @@
+S-STAT designer check max abs diff vs REF/v4_expected_tests.json: 0
+2 v5 verdict SUPPORTED
+3 v5 verdict SUPPORTED
+7 v5 verdict SUPPORTED
+8 v5 verdict SUPPORTED

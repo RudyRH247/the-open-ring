@@ -1,0 +1,11 @@
+# v5 designer scratch index (off-limits to implementers)
+- BAND_DECISION.md — band rule and result, written before any design run.
+- band_from_tune.py / _log — v4 TUNE J, censoring, band.
+- sim5.py — copy of v4 A sim.py + thresholds 0.5/0.8/0.95/0.995 (designer use only).
+- run_design.py (validate, D1), run_design2.py (D2) and logs; design_runs.json, design_runs2.json (seeds 900..963).
+- validate_log.txt, validate2_log.txt — sim5 vs v4 CONF rows (seeds 4000, 4175): exact.
+- disjoint_check.py / disjoint_log.txt — seed integer collisions: 0.
+- analyze_design*.py, power_v4calib.py, power_scenarios.py, power_final.py and logs — power.
+- orphan_check.py, orphan_impact.py and logs — P3.
+- make_ref.py / make_ref_log.txt — builds REF/.
+- sstat_check.py / sstat_check_log.txt — S-STAT reproducible from REF (max diff 0).

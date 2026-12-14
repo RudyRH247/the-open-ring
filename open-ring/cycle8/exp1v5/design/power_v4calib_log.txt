@@ -1,0 +1,15 @@
+v4 CONF64 per-delta gate vs open (n=64) and marginal power at n=256 for lo>theta:
+  B(2.0) D +0.352 sd 0.799 power 0.001  design D +0.417  shift -0.065
+  B(2.2) D +0.624 sd 0.513 power 1.000  design D +0.776  shift -0.152
+  B(2.4) D +0.657 sd 0.476 power 1.000  design D +0.733  shift -0.076
+  B(2.6) D +0.513 sd 0.516 power 0.917  design D +0.672  shift -0.159
+  B_fixed(1.8) D +0.510 sd 0.494 power 0.924  design D +0.670  shift -0.160
+  B_fixed(2.0) D +0.592 sd 0.496 power 1.000  design D +0.724  shift -0.132
+  B_fixed(2.2) D +0.647 sd 0.489 power 1.000  design D +0.790  shift -0.144
+  B_fixed(2.4) D +0.623 sd 0.483 power 1.000  design D +0.681  shift -0.058
+  B_fixed(2.6) D +0.472 sd 0.502 power 0.561  design D +0.627  shift -0.155
+  v4 CONF n=256 B(2.2) vs null D 0.7956 sd 0.531; vs open sd 0.490
+  v4 CONF n=256 B_fixed(2.0) vs null D 0.7960 sd 0.468; vs open sd 0.497
+JOINT power v4-calibrated (design seeds shifted to v4 CONF64 means) B 0.07275 fail counts {(2.6, 'null'): 0.927, (2.6, 'open'): 0.045}
+JOINT power v4-calibrated (design seeds shifted to v4 CONF64 means) B_fixed 0.21275 fail counts {(1.8, 'null'): 0.784, (1.8, 'open'): 0.043, (2.4, 'null'): 0.001}
+P(SUPPORTED | true D=theta): v4 rule (D>=theta & lo>0) = 0.5 ; v5 rule (lo>theta) = 0.025

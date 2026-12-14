@@ -1,0 +1,1 @@
+validate rows 12 max float diff 0.0 int/blank mismatches 0

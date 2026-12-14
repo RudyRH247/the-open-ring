@@ -1,0 +1,30 @@
+run2 vs run1 field mismatches: 0
+  ('B', 2.0) cens0.995 8 cens0.99 5 orphan-signature 3 median tau0.995 21884.5
+  ('B', 2.2) cens0.995 1 cens0.99 0 orphan-signature 1 median tau0.995 19048.5
+  ('B', 2.4) cens0.995 0 cens0.99 0 orphan-signature 0 median tau0.995 19136.0
+  ('B', 2.6) cens0.995 0 cens0.99 0 orphan-signature 0 median tau0.995 21355.0
+  ('B_fixed', 1.8) cens0.995 0 cens0.99 0 orphan-signature 0 median tau0.995 21763.0
+  ('B_fixed', 2.0) cens0.995 0 cens0.99 0 orphan-signature 0 median tau0.995 20357.5
+  ('B_fixed', 2.2) cens0.995 0 cens0.99 0 orphan-signature 0 median tau0.995 19695.0
+  ('B_fixed', 2.4) cens0.995 0 cens0.99 0 orphan-signature 0 median tau0.995 20249.5
+  ('B_fixed', 2.6) cens0.995 0 cens0.99 0 orphan-signature 0 median tau0.995 22052.0
+  ('N_B', 2.0) cens0.995 0 cens0.99 0 orphan-signature 0 median tau0.995 39481.5
+  ('N_B', 2.2) cens0.995 0 cens0.99 0 orphan-signature 0 median tau0.995 34945.0
+  ('N_B', 2.4) cens0.995 0 cens0.99 0 orphan-signature 0 median tau0.995 37836.5
+  ('N_B', 2.6) cens0.995 0 cens0.99 0 orphan-signature 0 median tau0.995 38273.5
+  ('N_Bf', 1.8) cens0.995 0 cens0.99 0 orphan-signature 0 median tau0.995 38046.0
+  ('N_Bf', 2.0) cens0.995 0 cens0.99 0 orphan-signature 0 median tau0.995 36971.5
+  ('N_Bf', 2.2) cens0.995 0 cens0.99 0 orphan-signature 0 median tau0.995 37559.0
+  ('N_Bf', 2.4) cens0.995 0 cens0.99 0 orphan-signature 0 median tau0.995 38240.5
+  ('N_Bf', 2.6) cens0.995 0 cens0.99 0 orphan-signature 0 median tau0.995 41396.0
+  ('control', None) cens0.995 64 cens0.99 64 orphan-signature 0 median tau0.995 300000.0
+  ('open', None) cens0.995 1 cens0.99 1 orphan-signature 0 median tau0.995 38811.5
+B(2.0) c=0.995: vs open +0.279 (sd 1.123; at 0.99 +0.417) vs null +0.245 (sd 1.094) corr(l99,l995 vs open) 0.884
+B(2.2) c=0.995: vs open +0.700 (sd 0.527; at 0.99 +0.776) vs null +0.635 (sd 0.555) corr(l99,l995 vs open) 0.797
+B(2.4) c=0.995: vs open +0.700 (sd 0.569; at 0.99 +0.733) vs null +0.673 (sd 0.527) corr(l99,l995 vs open) 1.000
+B(2.6) c=0.995: vs open +0.641 (sd 0.463; at 0.99 +0.672) vs null +0.549 (sd 0.410) corr(l99,l995 vs open) 0.999
+B_fixed(1.8) c=0.995: vs open +0.644 (sd 0.470; at 0.99 +0.670) vs null +0.576 (sd 0.460) corr(l99,l995 vs open) 1.000
+B_fixed(2.0) c=0.995: vs open +0.693 (sd 0.501; at 0.99 +0.724) vs null +0.664 (sd 0.413) corr(l99,l995 vs open) 1.000
+B_fixed(2.2) c=0.995: vs open +0.756 (sd 0.494; at 0.99 +0.790) vs null +0.716 (sd 0.476) corr(l99,l995 vs open) 1.000
+B_fixed(2.4) c=0.995: vs open +0.651 (sd 0.467; at 0.99 +0.681) vs null +0.601 (sd 0.517) corr(l99,l995 vs open) 0.999
+B_fixed(2.6) c=0.995: vs open +0.600 (sd 0.440; at 0.99 +0.627) vs null +0.550 (sd 0.451) corr(l99,l995 vs open) 0.999

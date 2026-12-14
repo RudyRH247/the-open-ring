@@ -1,0 +1,1 @@
+design rows 1280 wall 139.6 cpu 555.2 steps 384000000 us/step 1.446

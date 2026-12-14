@@ -1,0 +1,37 @@
+censoring@0.99 (of 64):
+   ('B', 2.0) 5  median tau99 20692.5  median tau90 15051.0  cens@0.9 0
+   ('B', 2.2) 0  median tau99 17791.0  median tau90 13799.5  cens@0.9 0
+   ('B', 2.4) 0  median tau99 18071.0  median tau90 14304.5  cens@0.9 0
+   ('B', 2.6) 0  median tau99 20308.5  median tau90 16293.0  cens@0.9 0
+   ('B_fixed', 1.8) 0  median tau99 20528.0  median tau90 16393.5  cens@0.9 0
+   ('B_fixed', 2.0) 0  median tau99 19030.0  median tau90 14899.5  cens@0.9 0
+   ('B_fixed', 2.2) 0  median tau99 18533.5  median tau90 14787.0  cens@0.9 0
+   ('B_fixed', 2.4) 0  median tau99 19103.5  median tau90 14841.5  cens@0.9 0
+   ('B_fixed', 2.6) 0  median tau99 20845.0  median tau90 16960.5  cens@0.9 0
+   ('N_B', 2.0) 0  median tau99 38837.0  median tau90 30200.0  cens@0.9 0
+   ('N_B', 2.2) 0  median tau99 34018.0  median tau90 28568.5  cens@0.9 0
+   ('N_B', 2.4) 0  median tau99 36713.5  median tau90 32051.5  cens@0.9 0
+   ('N_B', 2.6) 0  median tau99 37361.5  median tau90 30825.5  cens@0.9 0
+   ('N_Bf', 1.8) 0  median tau99 37152.0  median tau90 32938.5  cens@0.9 0
+   ('N_Bf', 2.0) 0  median tau99 35967.5  median tau90 31315.5  cens@0.9 0
+   ('N_Bf', 2.2) 0  median tau99 36518.5  median tau90 29981.0  cens@0.9 0
+   ('N_Bf', 2.4) 0  median tau99 37233.5  median tau90 32992.0  cens@0.9 0
+   ('N_Bf', 2.6) 0  median tau99 40477.0  median tau90 31517.0  cens@0.9 0
+   ('control', None) 64  median tau99 300000.0  median tau90 6457.0  cens@0.9 0
+   ('open', None) 1  median tau99 37737.0  median tau90 33399.5  cens@0.9 1
+B(2.0): vs open D +0.417 sd 0.961 P 0.038 | vs null D +0.381 sd 0.959 P 0.009 | NI mean +0.00372 min -0.0390 sd 0.0500 P 0.992 | V1 n 64 D 1.844 sd 0.291 | tau0.9 vs ctrl -0.874 vs open +0.737
+B(2.2): vs open D +0.776 sd 0.513 P 1.000 | vs null D +0.709 sd 0.442 P 1.000 | NI mean +0.00600 min -0.0093 sd 0.0492 P 0.999 | V1 n 64 D 1.760 sd 0.144 | tau0.9 vs ctrl -0.749 vs open +0.862
+B(2.4): vs open D +0.733 sd 0.585 P 1.000 | vs null D +0.705 sd 0.544 P 1.000 | NI mean +0.00614 min -0.0000 sd 0.0492 P 1.000 | V1 n 64 D 1.810 sd 0.143 | tau0.9 vs ctrl -0.815 vs open +0.796
+B(2.6): vs open D +0.672 sd 0.475 P 1.000 | vs null D +0.579 sd 0.424 P 1.000 | NI mean +0.00614 min -0.0000 sd 0.0492 P 1.000 | V1 n 64 D 1.835 sd 0.131 | tau0.9 vs ctrl -0.881 vs open +0.730
+B_fixed(1.8): vs open D +0.670 sd 0.482 P 1.000 | vs null D +0.600 sd 0.474 P 1.000 | NI mean +0.00614 min -0.0000 sd 0.0492 P 1.000 | V1 n 64 D 1.036 sd 0.098 | tau0.9 vs ctrl -0.858 vs open +0.753
+B_fixed(2.0): vs open D +0.724 sd 0.513 P 1.000 | vs null D +0.695 sd 0.425 P 1.000 | NI mean +0.00614 min -0.0000 sd 0.0492 P 1.000 | V1 n 64 D 1.259 sd 0.077 | tau0.9 vs ctrl -0.811 vs open +0.801
+B_fixed(2.2): vs open D +0.790 sd 0.508 P 1.000 | vs null D +0.749 sd 0.492 P 1.000 | NI mean +0.00614 min -0.0000 sd 0.0492 P 1.000 | V1 n 64 D 1.426 sd 0.088 | tau0.9 vs ctrl -0.742 vs open +0.870
+B_fixed(2.4): vs open D +0.681 sd 0.484 P 1.000 | vs null D +0.629 sd 0.533 P 1.000 | NI mean +0.00614 min -0.0000 sd 0.0492 P 1.000 | V1 n 64 D 1.538 sd 0.082 | tau0.9 vs ctrl -0.869 vs open +0.743
+B_fixed(2.6): vs open D +0.627 sd 0.453 P 1.000 | vs null D +0.577 sd 0.468 P 1.000 | NI mean +0.00614 min -0.0000 sd 0.0492 P 1.000 | V1 n 64 D 1.594 sd 0.068 | tau0.9 vs ctrl -0.931 vs open +0.681
+throttle N_B(2.2) vs open 0.066
+JOINT IUT power B [2.2, 2.4, 2.6] as-is 1.0
+JOINT IUT power B [2.2, 2.4, 2.6] effects -25% toward 0 (speed only) 0.29725
+JOINT IUT power B_fixed [1.8, 2.0, 2.2, 2.4] as-is 1.0
+JOINT IUT power B_fixed [1.8, 2.0, 2.2, 2.4] effects -25% toward 0 (speed only) 0.44625
+JOINT power on proposed band {2.0..2.6} B 0.00925
+JOINT power on proposed band {2.0..2.6} B_fixed 1.0
