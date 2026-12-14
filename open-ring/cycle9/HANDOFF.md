@@ -40,7 +40,7 @@ Paths are relative to the repo's `open-ring/` folder (in the working copy, `/wor
 - Target: https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces
 - Questions: does it build with only the standard axioms and no `sorry`, and is the statement faithful to the problem?
 - Output directory: `cycle9/isp/`
-- State on the box (verified by file listing): `PREREG.md` (sha256 4bf6b47b…c146), `SPEC.md` (sha256 7892da67…ce5f), `tools/AuditConsts.lean`, `tools/AuditConsts_selftest.lean`, `design/feasibility_log.txt`. These are committed in the separate freeze commit "cycle9/isp: freeze PREREG" that follows this handoff. The designer's own scratch `/workspace/isp-audit-design/` is not committed.
+- State on the box (verified by file listing): `PREREG.md` (sha256 4bf6b47b…c146), `SPEC.md` (sha256 7892da67…ce5f), `tools/AuditConsts.lean`, `tools/AuditConsts_selftest.lean`, `design/feasibility_log.txt`. These are committed in freeze commit fd4c69d ("cycle9/isp: freeze PREREG"), which follows this handoff. The designer's own scratch `/workspace/isp-audit-design/` is not committed.
 - Next steps: launch two blind auditors A and B (auditor directories `/workspace/isp-audit/X/` and `cycle9/isp/X/`, per SPEC 0.4); they follow SPEC commands, including running target builds with tokens unset (PREREG 6.4). No results and no verdicts exist yet.
 
 ### 3.2 Erdős "open (Lean)" statement-fidelity pilot — IN PROGRESS: preregistration being designed, no results, no verdicts
@@ -49,12 +49,13 @@ Paths are relative to the repo's `open-ring/` folder (in the working copy, `/wor
 - State on the box (verified): `select_sample.py` and a `work/` folder of downloaded pages, Lean files and pins. `work/` holds third-party copies and is not committed with this handoff. No PREREG.md yet.
 - Next steps: finish the seeded selection and eligibility rule, write and freeze the PREREG (fixed rubric, planted-mismatch calibration), push it, then run two blind readers.
 
-### 3.3 Chowla #510 status discrepancy — IN PROGRESS: preregistration being designed, no results, no verdicts
+### 3.3 Chowla #510 status discrepancy — PREREG frozen (sha256 bd0e66a3…); note the claim is a non-constructive Lean proof with no explicit set, so Q1 is a certificate check, not a recomputation; auditors not yet started
 - Target: https://github.com/shengtongz/chowla-cosine-counterexample
 - Discrepancy: erdosproblems.com/510 says answered "no" with a formal proof; the teorth problems.yaml still lists #510 as "open" (scout, lead).
 - Output directory: `cycle9/chowla510/`
-- State on the box (verified): `PREREG.md` exists and is labelled "DRAFT-FOR-FREEZE" and not pushed. It notes a premise correction: the claim is a pure existence theorem, so there is no explicit set and no numeric value to recompute.
-- Next steps: finish the draft, freeze and push it, then run two blind auditors.
+- Frozen files: `PREREG.md` (sha256 bd0e66a35cf21985deac6f7e8b74b7f81c6681dfd550cfd4426cb18ae81eedc3) and `SPEC.md` (sha256 1880b666b717e1f86ca9bbbce9432208820c583eb9714b91ad48cbb6fc4e1bf4), listed in `cycle9/chowla510/FROZEN.sha256`, committed in the freeze commit "cycle9/chowla510: freeze PREREG". The designer's scratch `/workspace/chowla510_scratch/` is not committed.
+- Earlier state: `PREREG.md` was labelled "DRAFT-FOR-FREEZE". It notes a premise correction: the claim is a pure existence theorem, so there is no explicit set and no numeric value to recompute.
+- Next steps: run two blind auditors under the frozen PREREG and SPEC. No results and no verdicts exist yet.
 
 ### 3.4 CatWISE dipole re-analysis — IN PROGRESS: preregistration being designed, no results, no verdicts
 - Dispute: 4.9σ (Secrest et al., https://arxiv.org/abs/2009.14826) vs 3.27–3.63σ (https://doi.org/10.3847/1538-4357/ae6588, https://arxiv.org/abs/2602.05070).
