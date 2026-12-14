@@ -1,0 +1,16 @@
+graph build s 0.015
+open None 30000 0.051 s 1.68 us/step
+B 1.6 30000 0.043 s 1.44 us/step
+B 2.4 30000 0.044 s 1.48 us/step
+B_fixed 2.0 30000 0.042 s 1.4 us/step
+control None 30000 0.032 s 1.05 us/step
+open None 150000 0.227 s 1.51 us/step
+B 1.6 150000 0.223 s 1.48 us/step
+B 2.4 150000 0.224 s 1.49 us/step
+B_fixed 2.0 150000 0.221 s 1.48 us/step
+control None 150000 0.158 s 1.06 us/step
+open None 300000 0.427 s 1.42 us/step
+B 1.6 300000 0.448 s 1.49 us/step
+B 2.4 300000 0.462 s 1.54 us/step
+B_fixed 2.0 300000 0.456 s 1.52 us/step
+control None 300000 0.319 s 1.06 us/step
