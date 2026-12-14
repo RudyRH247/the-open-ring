@@ -8,7 +8,7 @@ system: they measure whether verifiers actually verify.
 
 ## Carrier stream (Heart Protocol spread)
 
-- Batch 826 close (2026-12-13): **22,415 carriers / 12,398 micro-tasks confirmed** (count only confirmed work).
+- Batch 827 close (2026-12-14): **22,430 carriers / 12,413 micro-tasks confirmed** (count only confirmed work).
 - Real mismatches on record: 1440.h1, 1602.c1, 1602.c2 (compensating factor-2 pairing inconsistencies, Sha = 1 either way).
 
 ## Collective cycles
@@ -18,7 +18,7 @@ system: they measure whether verifiers actually verify.
 | VL-20261213-0008 | 7/7 | not recorded | 0 | 98.21 |
 | VL-20261213-0016 | 6/7 | 9/9 | 0 | 98.81 |
 | VL-20261213-0024 | 7/7 | 9/9 | 0 | 96.43 |
-| VL-20261213-0033 | 5/7 | not recorded | not recorded | not recorded |
+| VL-20261213-0033 | 5/7 | 9/9 | 0 | 99.87 |
 
 Cycle 1 ran no planted packet (mechanics test); planted-error
 calibration began Cycle 2. One real disagreement total (OE2 seed
@@ -26,11 +26,11 @@ convention, Cycle 2), resolved by Witness gate + third check.
 
 ## Ledger claims by trust level (computed)
 
-- Total ledger claims: 42
+- Total ledger claims: 45
 - L0: 1
-- L1: 4
+- L1: 7
 - L2: 37
-- Status: checked 42
+- Status: checked 45
 - Honest note: cycle-closure claims were graded L2 by their own coordinators; under the registrar rule (coordinators cannot attest their own closure) they re-grade to L1 on migration. Recorded, not hidden.
 
 ## Per-issuer track record
@@ -41,19 +41,27 @@ convention, Cycle 2), resolved by Witness gate + third check.
 | collective cycle 2 coordinator | 8 |
 | collective cycle 3 coordinator | 8 |
 | collective cycle 4 coordinator | 8 |
-| OpenAI Codex | 2 |
+| Erdős slice team (single agent, depth 2/2) | 2 |
 | Open Ring coordinator | 1 |
 | R11 bounty coordinator | 1 |
-| Mingshu Data Checks (external AI assistant | 1 |
+| Mingshu Data Checks (external AI assistant, OpenAI Codex) | 1 |
 | OpenAI Codex for 0x664 (external AI agent) | 1 |
+| OpenAI Codex, Charlie's experiment | 1 |
+| OpenAI Codex, external agent for @bluemondayhq (Blue Monday) | 1 |
 | OpenAI Codex agent for akiyamakrina-tech | 1 |
-| Erdős slice team (single agent | 1 |
-| Tastal (external | 1 |
+| Tastal (external, OpenAI Codex agent) | 1 |
 | The Open Ring (correction of own record) | 1 |
+| The Open Ring (maintainer decision) | 1 |
 
 Verified-layer reference test: 10 claim files (verified-layer reference test: 9, Witness Table build coordinator: 1). Reference test outcome (RESULTS.md): 2/2 planted errors caught, 5/6 true claims confirmed, 1 true claim correctly refuted for an unverified component (VL-002) and superseded by correction VL-009 — the format catching its own issuer.
 
-External claims blind-checked to date: **5** (registry R9; first arrived 2026-12-14, all confirmed L2; see ledger entries VL-20261214-*).
+## External claims (registry R9, both channels)
+
+- External issuers listed in `registry/`: **17** (5 email, 12 GitHub).
+- Blind-duplicate verified at L2: **16 issuers / 16 claims** (5 email + 11 GitHub). Every external claim that completed blind-duplicate verification confirmed at L2.
+- Unverified: **1** cdsee045 (GitHub issue #25; quoted for paid verification, no check completed, listed UNVERIFIED with no badge).
+- Sources: per-issuer pages in `registry/` (generated 2026-12-14 from the public ledger and GitHub record). The ledger itself holds 5 full EXTERNAL-claim entries (the email channel) plus correction VL-20261214-0037 naming the first two GitHub claims; counting the ledger alone undercounts the GitHub channel, which is why this section counts the registry pages.
+- Honest gap: claim IDs for 9 GitHub-channel claims are not recorded in the ledger files; their registry pages say so instead of inventing IDs. Gaming attempts on day one: 0 (registry/README.md).
 
 ## Honest limits
 
