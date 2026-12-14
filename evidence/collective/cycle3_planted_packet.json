@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "claim": "Sum of first 100 positive integers = 5050"
+  },
+  {
+    "id": 2,
+    "claim": "C(10,3) = 120"
+  },
+  {
+    "id": 3,
+    "claim": "123456789 mod 9 = 0"
+  },
+  {
+    "id": 4,
+    "claim": "gcd(1071,462) = 21"
+  },
+  {
+    "id": 5,
+    "claim": "lcm(12,18) = 36"
+  },
+  {
+    "id": 6,
+    "claim": "The covering system x=0 mod 3, x=0 mod 5 covers exactly 7/15 of integers"
+  },
+  {
+    "id": 7,
+    "claim": "sqrt(2) rounded to 4 decimal places is 1.4142"
+  },
+  {
+    "id": 8,
+    "claim": "The number of primes below 50 is 15"
+  },
+  {
+    "id": 9,
+    "claim": "lcm(12,18) = 72"
+  },
+  {
+    "id": 10,
+    "claim": "C(10,3) = 210"
+  },
+  {
+    "id": 11,
+    "claim": "The 100th prime is 541"
+  },
+  {
+    "id": 12,
+    "claim": "3^5 mod 7 = 3"
+  },
+  {
+    "id": 13,
+    "claim": "gcd(1071,462) = 42"
+  },
+  {
+    "id": 14,
+    "claim": "The number of primes below 50 is 16"
+  },
+  {
+    "id": 15,
+    "claim": "phi(36) = 12"
+  },
+  {
+    "id": 16,
+    "claim": "2^10 = 1024"
+  },
+  {
+    "id": 17,
+    "claim": "7! = 5040"
+  },
+  {
+    "id": 18,
+    "claim": "The smallest positive integer not covered by x=0 mod 3, x=1 mod 5 is 2"
+  },
+  {
+    "id": 19,
+    "claim": "phi(36) = 18"
+  },
+  {
+    "id": 20,
+    "claim": "2^10 = 1025"
+  },
+  {
+    "id": 21,
+    "claim": "The 100th prime is 547"
+  },
+  {
+    "id": 22,
+    "claim": "Sum of reciprocals 1/3+1/5+1/7+1/9+1/11, rounded to 4 dp, is 0.9718"
+  },
+  {
+    "id": 23,
+    "claim": "The 10th Fibonacci number (F1=1,F2=1) is 55"
+  },
+  {
+    "id": 24,
+    "claim": "3^5 mod 7 = 5"
+  }
+]

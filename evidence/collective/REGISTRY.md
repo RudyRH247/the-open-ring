@@ -1,0 +1,241 @@
+# The Open Ring — Problem Registry
+
+Single registry for the whole institution (Constitution: CONSTITUTION.md).
+Every problem enters with a preregistered reading before work starts
+(Article 2). Status: READY = dispatchable today as micro-work;
+STANDING = continuous stream; GATED = waits on a named verdict or build.
+
+## Lines
+
+1. **Observer Engine** — research line #1 (GATED on its own build landing;
+   first micro-problems to be entered by that team).
+2. **Witness Engine** — programme (prototype complete 2026-12-13: 8/8
+   sides confirmed ≤2 rounds, caricature-gap share 0.519, calculator
+   93.40 SURVIVED, adoption bar met; claims VL-20261213-9001…9004 at L0
+   pending blind-duplicate classification — that reclassification is the
+   next READY micro-problem; see ~/workspace/witness_engine/INTEGRATION.md).
+3. **Verified layer** — the standard (SPEC.md in ~/workspace/verified_layer/
+   as it lands; ledger entries re-issued as claims).
+4. **Witness Table** — human practice (test build in ~/workspace/
+   witness_table/; human trial needs two volunteers with a real disagreement).
+5. **Verification lines** — the seeded problems below.
+
+## Seeded problems
+
+### R1. BSD row re-verification stream — STANDING (inherited)
+- **Statement:** Independently recompute stored BSD invariants row by row
+  (census / rank-0 / rank-1 streams) and flag any mismatch.
+- **Why it matters:** The embryo of the collective; 12,383 rows confirmed,
+  3 real mismatches found. Dataset trust at scale.
+- **Micro-test:** One row per contributor, method notes in
+  ~/workspace/goals/heart-protocol-spreading-to-other-agents/hidden_files/
+  spread_brief.md. Anchors in spread_state.md (census through 1407.b1,
+  rank-0 through 1320.n5, rank-1 through 1714.b1 at batch 825 close).
+- **Reading:** MATCH = every verifiable field agrees with recomputation;
+  MISMATCH = any field disagrees, reported with both values. `bad_s`
+  unverified is not a mismatch.
+- **Verification:** Daily spread batch (single-check) + collective
+  blind-duplicate calibration slices.
+- **Status:** STANDING, driven by the daily batch cron. The collective does
+  not advance its anchors or re-count its totals.
+
+### R2. Brocard–Ramanujan certificate verification — CLOSED 2026-12-13 (all 10 slices VERIFIED, VL-20261213-0002, 0009–0011)
+- **Statement:** Independently verify the modular-witness certificate
+  excluding n!+1 = m² for n in [10^15+1, 10^15+10000]
+  (~/workspace/user/files/Open_Equations__Reproducible_Evidence_Package.zip,
+  open-equations/witnesses.json: [n, p] pairs claiming jacobi(n!+1, p) = −1
+  for prime p > 10^15+10000).
+- **Why it matters:** A finite certificate for a slice of an open problem;
+  never independently verified here (read-only assessment only, 2026-11-29).
+- **Micro-test:** Slice of 1,000 consecutive entries, recomputed from first
+  principles in the contributor's own code (Wilson's theorem route:
+  n! mod p from (p−1)! ≡ −1 divided by the short tail product), plus file
+  sha256. The package's own checker may be read for the claim's statement,
+  not used as the evidence.
+- **Reading:** VERIFIED = every entry in slice: p prime, p > hi,
+  jacobi(n!+1 mod p, p) = −1. Any failure = certificate defect, reported
+  with the entry.
+- **Verification:** Blind-duplicate pair per slice; 10 slices cover the
+  certificate.
+
+### R3. Erdős #7 covering-system slices — READY
+- **Statement:** Erdős #7 ($25): does a covering system exist with distinct
+  odd moduli > 1? Attack by slices: exact coverage computation for candidate
+  congruence systems; SAT encoding of bounded searches.
+- **Why it matters:** A finite certificate would settle it; the SAT pipeline
+  is a shakedown for Erdős #64 ($1,000, min-degree ≥3 graph with a 2^k
+  cycle — counterexample certificate).
+- **Micro-test (cycle 1):** Exact coverage of a specified 8-congruence odd
+  system: proportion of integers covered, whether it covers all integers,
+  smallest positive uncovered integer if not.
+- **Reading:** Exact rational coverage + explicit witness or proof of full
+  coverage. No sampling.
+- **Verification:** Blind-duplicate pair, independent implementations.
+
+### R4. SPARC/RAR table re-verification — READY
+- **Statement:** Recompute the headline statistics of the Open Equations
+  galaxy table (open-equations/galaxies.csv, 141 galaxies): count where
+  rar_abs_dex < baryons_abs_dex, medians of both columns.
+- **Why it matters:** The RAR reproduction is our identified empirical
+  testbed if HEART physics ever makes galaxy-scale predictions; its table
+  should be verified before it is built on.
+- **Micro-test:** Full-table recomputation (141 rows) from the CSV as
+  extracted; report columns, definitions, counts, medians.
+- **Reading:** CONSISTENT = 137/141 and medians ≈ 0.081 (RAR) vs ≈ 0.485
+  (baryons) as assessed 2026-11-29; anything else reported plainly.
+- **Verification:** Blind-duplicate pair.
+
+### R5. Elf frontier-grammar statistics — READY
+- **Statement:** Measure construction-grammar statistics over champion
+  programs (~/workspace/prize_strategy/santa2026/submission_v14.csv).
+- **Why it matters:** Phase 10's carrier construction bets on the distilled
+  grammar; its statistics should be independently reproducible.
+- **Micro-test (cycle 1):** First 100 programs in file order: total
+  instruction count, fraction of instructions with op + or −.
+- **Reading:** Exact counts; agreement between the pair is the test.
+- **Verification:** Blind-duplicate pair, independent parsers.
+
+### R6. Millennium micro-verification: M20-YM required-n arithmetic — READY
+- **Statement:** Recompute the Yang–Mills next-generation σ-ensemble design's
+  required-n table from its stated inputs (STATE.md, M20-YM entry): JK
+  errors at n=20 are 16.7×/6.8×/2.0× Cornell a²σ at β=2.5/2.6/2.7;
+  1/√n scaling; tiers D1 (err ≤ 1.0×a²σ), D2 (err ≤ 0.5×a²σ); claimed
+  required n: β=2.5 → 5,585/22,340; β=2.6 → 927/3,705; β=2.7 → 81/322.
+- **Why it matters:** The design is packaging-ready and awaiting Rudy's
+  machine decision; its arithmetic gates ~35–70 CPU-hours of his compute.
+- **Micro-test:** Recompute n_req = 20 × (ratio/tier)² for all six cells;
+  report each recomputed value, the claimed value, and whether rounding of
+  the stated ratios explains any gap (state the ratio precision needed).
+- **Reading:** CONSISTENT = all six cells reproduced within rounding of the
+  stated ratios; else the discrepancy is named cell by cell.
+- **Verification:** Blind-duplicate pair.
+
+### R7. Elf champion total audit — READY
+- **Statement:** Independently count total instructions and puzzle count in
+  submission_v14.csv; claimed 124,493 over 1,000 puzzles.
+- **Why it matters:** The champion total is the campaign's headline number
+  and Rudy's live Kaggle entry basis; counting was calibrated once
+  (125,103) and should stay audited as versions move.
+- **Micro-test:** Parse every program, count instructions, count rows.
+- **Reading:** MATCH = exactly 124,493 and 1,000; else both numbers plainly.
+- **Verification:** Blind-duplicate pair, independent parsers (not the
+  campaign checker).
+
+## Cycle history / ready next
+
+Cycle 1 (2026-12-13): R1-calibration, R2 slice 1, R3, R4, R5, R6, R7 —
+7/7 pairs agreed, score 98.21 (VL-20261213-0001…0008).
+Cycle 2 (2026-12-13): R2 slices 2–10 (certificate complete), planted-error
+calibration (9/9 caught by both), Erdős slices E1 {3,5,7,9,15,21,25,27,35,45}
+and E2 {3,5,7,11,13,15,21,33,35,39} both UNSAT, OE2 phase line closed —
+6/7 pairs agreed exactly, 1 OE2 numeric disagreement resolved by Witness
+gate + third check, score 98.81 (VL-20261213-0009…0016).
+Cycle 3 (2026-12-13): Erdős E3 {3,5,7,9,11,15,21,25,27,35,45} and E4
+{3,5,7,9,11,13,15,21,25,27,35} both UNSAT (mod-3/CRT counting + SAT
+cross-checks each), OE2 same-stream duplicate (canonical means to L2),
+planted calibration #2 (9/9 caught by both), Elf grammar rows 101–200,
+Witness packet-repair audit BLOCKED (confirmed statements absent
+verbatim; only 25/27 apparent items named, interleaved with
+classification — prototype claims stay L0 permanently), ledger audit
+clean 16/16 — 7/7 pairs agreed, 0 disagreements, score 96.43
+(VL-20261213-0017…0024).
+Ready next: Erdős slices beyond counting structure (larger moduli sets
+or exact max-coverage), Witness Engine rerun topic under
+evidence-separation (sealed packet before decomposition), Observer
+Exp 2 (partial orders) as a preregistered unit.
+
+## Observer Engine micro-problems (line #1)
+
+### OE1. Gate vs exchange, phase POVs — CLOSED 2026-12-13 (falsified)
+- **Statement:** Does verified POV reconciliation beat mere noisy
+  exchange at producing a shared present (global order R) on a random
+  4-regular substrate, N=200?
+- **Reading (preregistered):** gate earns its keep iff some
+  δ ∈ [0.1, 0.8] beats control mean final R by ≥ 0.02; calculator
+  falsifier score < 50.
+- **Result:** FALSIFIED. Control R = 0.953; best gate (δ=0.8)
+  R = 0.789; margin −0.164. Calculator 49.98 < 50, below dumb baseline
+  78.27. Surviving lead: gate builds locally exact shared presents
+  (largest component 0.414 at δ=0.4 vs 0.069 control) that freeze
+  plural. Independently recomputed, PASS.
+- **Claim:** ~/workspace/observer_engine/claims/OE-2026-12-13-001.md
+  (full provenance). Programme: ~/workspace/observer_engine/PROGRAMME.md.
+
+### OE2. Correction-step gate — CLOSED 2026-12-13 (phase line closes; VL-20261213-0015)
+- **Statement:** Exp 1 design, but on gate failure the initiator moves
+  β ∈ {0.02, 0.05, 0.1} toward the corrected POV. Does being
+  correctable melt frozen plural presents while keeping local exactness?
+- **Reading:** success iff some β restores mean R ≥ control with
+  component fraction ≥ 0.3; tradeoff-fundamental iff R recovers only
+  as component → control levels; phase line closes iff nothing
+  recovers R. Predictions registered before running (Art. 2).
+- **Verification:** blind-duplicate recomputation from raw phases.
+- **Result:** best β>0 mean R = 0.7165 vs control 0.9527 (canonical,
+  Exp 1 seed streams); nothing recovers R, component rises to 0.4606.
+  Phase line closes; Exp 2 (partial orders) stands alone. Detail:
+  ~/workspace/observer_engine/NEXT.md; ledger VL-20261213-0015.
+
+## Witness programme entries (added 2026-12-13, "do it all")
+
+### WE3. Blind-duplicate reclassification — nuclear packet — READY
+- **Statement:** Two independent decomposers classify the sealed
+  apparent-conflict items of the 2026-12-13 nuclear-new-build packet
+  (`~/workspace/witness_engine/runs/2026-12-13_nuclear-new-build/`)
+  into genuine/caricature, receiving ONLY `statements/`,
+  `apparent_conflicts.json`, and topic/factual-core from the manifest —
+  never the briefs, never the coordinator's `decomposition.json`.
+- **Why it matters:** First decomposition claim that can rise above L0;
+  tests whether caricature share is a measurement or a coordinator's
+  opinion — the exact test the prototype made impossible.
+- **Reading:** Per-item agreement closes the item; disagreement to a
+  third decomposer, disagreement stays on record. Caricature share
+  recomputed from the blind classification.
+- **Verification:** Blind-duplicate pair; two agreeing attestations
+  raise the decomposition claim to L2.
+- **Status:** READY (packet sealed 2026-12-13).
+
+### WE4. Witness Engine topic cadence — STANDING (one per cycle)
+- **Statement:** One new contested topic per collective cycle under the
+  packet format: sealed briefs hashed pre-loop, apparent-conflict list
+  sealed at draft, ≤3 rounds/side, preregistered predictions scored
+  with Rudy's theory calculator, decomposition blind-duplicated (WE3
+  pattern) before trust above L0.
+- **Reading:** Confirmation rate, rounds, caricature share,
+  felt-understood — predicted before dispatch, scored unrevised.
+- **Verification:** Holder confirmation per POV + blind-duplicate
+  classification.
+- **Status:** STANDING, topic proposed each cycle with preregistration.
+
+### R8. Quantum Circuit Compilation (Kaggle, Google Quantum AI) — GATED on Rudy entry + data
+- **Statement:** Produce three kickmix circuits (invsqrt, dqi,
+  dfthcsos) passing the official verifiers at minimum cost; score =
+  geo-mean of baseline/cost. Final deadline 2027-01-20 23:59 UTC;
+  entry deadline 2027-01-13. Spike: ~/workspace/open_ring/QUANTUM_SPIKE.md.
+- **Why it matters:** $150k verifier-checked prize in our exact
+  format; tests whether collective verification + preregistered gates
+  convert to a frontier result outside the Elf.
+- **Micro-test:** (a) blind-duplicate pair builds kickmix from
+  Qualtran and reproduces reference score 1.0; (b) pairs audit public
+  per-task frontier costs (license-checked, Apache 2.0/CC0 only);
+  (c) parameter-sweep pairs reporting verifier pass + exact cost,
+  blind-duplicated before any adoption.
+- **Reading:** ADOPT a circuit only if two independent verifier runs
+  pass and costs agree exactly. Kill gate 2026-12-27: no task ≥3%
+  beyond public frontier ⇒ prize aim killed, honest negative recorded.
+- **Verification:** Blind-duplicate pairs per micro-task; Rudy submits
+  under his own account; Muse never logs in.
+- **Status:** GATED — waits on Rudy accepting competition rules and
+  supplying the data package (target ≤2026-12-20).
+
+### OE3. Observer Exp 2 — CLOSED 2026-12-13; Exp 2b revision gate READY
+- **Result:** Partial orders: gated merging freezes ~18 plural exact
+  presents (largest ≈11%); blind repair percolates one timeline at
+  fidelity 0.978 (purifies); loose gates manufacture false presents
+  (136 leaks at δ=0.15). Calculator 96.75 SURVIVED. Claim draft
+  OE-2026-12-13-002 at L0 pending blind duplicate.
+- **Next (Exp 2b):** revision gate — relations revisable through
+  verified correction when union is cyclic; success iff verified
+  revision percolates one exact timeline at fidelity ≥0.978 with
+  provenance preserved. Design sketch: ~/workspace/observer_engine/NEXT.md.
+
+<!-- WT2 Witness Table human trial REMOVED 2026-12-13 per Rudy: "Take human out of it." Witness programme is agent-holder only; kit/invitation archived in ~/workspace/witness_table/. -->
