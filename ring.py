@@ -133,7 +133,7 @@ CLAIM_TYPES = {"result", "ledger-entry", "decomposition", "finding",
 
 def sha256_of(obj) -> str:
     if isinstance(obj, (dict, list)):
-        obj = json.dumps(obj, sort_keys=True)
+        obj = json.dumps(obj, sort_keys=True, default=str)
     if not isinstance(obj, bytes):
         obj = str(obj).encode()
     return hashlib.sha256(obj).hexdigest()
@@ -167,15 +167,24 @@ class Claim:
 
     @property
     def trust_level(self) -> int:
-        """Computed, never asserted. Registrar's job, not issuer's."""
-        confirms = [a for a in self.attestations if a.verdict == "confirm"]
-        blind = [a for a in confirms if a.blind]
-        if len(blind) >= 2 and self.certificate_type in (
-                "formal-proof", "certificate"):
-            return 3
-        if len(blind) >= 2:
+        """Computed, never asserted. Registrar's job, not issuer's.
+
+        Only distinct attesters other than the issuer count. Blind
+        confirmations must agree on evidence_hash to count as duplicated.
+        An open refutation caps trust at L0.
+        """
+        if any(a.verdict == "refute" for a in self.attestations):
+            return 0
+        confirms = {}
+        for a in self.attestations:
+            if a.verdict == "confirm" and a.attester != self.issuer:
+                confirms.setdefault(a.attester, a)
+        blind = [a for a in confirms.values() if a.blind]
+        if len({a.evidence_hash for a in blind}) == 1 and len(blind) >= 2:
+            if self.certificate_type in ("formal-proof", "certificate"):
+                return 3
             return 2
-        if len(confirms) >= 1:
+        if confirms:
             return 1
         return 0
 
