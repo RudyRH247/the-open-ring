@@ -75,6 +75,8 @@ Paths are relative to the repo's `open-ring/` folder (in the working copy, `/wor
 
 ### 3.5 Reconciling the Ring's own physics_open conjecture result — IN PROGRESS: preregistration being designed, no results, no verdicts
 - Target: `/workspace/physics_open/conjecture/` (local). The unreconciled value is **D = −0.0005 ± 0.0058, labelled lead** (`results/summary.json`). REPORT.md in that folder still says "CHECKPOINT … no estimates computed", so the two disagree.
+- **Correction (2026-12-14):** the `D = −0.0005 ± 0.0058 unreconciled lead` was a stale 11-28 interim check (about 5% of the data, 100 bootstrap replicas). The reconciled all-data value is D = −0.00085 ± 0.00539, H3 inconclusive (label: lead); see physics_open/conjecture/RECONCILE.md.
+- Superseded original wording (kept visible): `The unreconciled value is **D = −0.0005 ± 0.0058, labelled lead**`. The original target line of this item (above the correction) is superseded by the correction; the item's heading and next steps were written before the reconciliation.
 - Output directory: a cycle9 reconciliation folder to be chosen by the coordinator (none exists yet on the box).
 - Next steps: compare what was preregistered (`PREREGISTRATION.md` there) with what was run, then blind-duplicate the analysis, reconcile, and record it in the ledger with the right label. Until then it is a lead, not a result.
 

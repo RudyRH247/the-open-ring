@@ -1,0 +1,215 @@
+{
+ "10.1103/PhysRevE.83.041120": {
+  "ok": true,
+  "title": "Numerical study of the phase transitions in the two-dimensional Z(5) vector model",
+  "journal": "Physical Review E",
+  "year": 2011,
+  "authors": [
+   "Borisenko",
+   "Cortese",
+   "Fiore",
+   "Gravina",
+   "Papa"
+  ]
+ },
+ "10.1103/PhysRevB.88.104427": {
+  "ok": true,
+  "title": "Response to a twist in systems with\n                    <mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <mml:msub>\n                        <mml:mi>Z</mml:mi>\n                        <mml:mi>p</mml:mi>\n                      </mml:msub>\n                    </mml:math>\n                    symmetry: The two-dimensional\n                    <mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <mml:mi>p</mml:mi>\n                    </mml:math>\n                    -state clock model",
+  "journal": "Physical Review B",
+  "year": 2013,
+  "authors": [
+   "Kumano",
+   "Hukushima",
+   "Tomita",
+   "Oshikawa"
+  ]
+ },
+ "10.1103/PhysRevE.82.031102": {
+  "ok": true,
+  "title": "Non-Kosterlitz-Thouless transitions for the<mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mml:mi>q</mml:mi></mml:math>-state clock models",
+  "journal": "Physical Review E",
+  "year": 2010,
+  "authors": [
+   "Baek",
+   "Minnhagen"
+  ]
+ },
+ "10.1103/PhysRevE.88.012125": {
+  "ok": true,
+  "title": "Residual discrete symmetry of the five-state clock model",
+  "journal": "Physical Review E",
+  "year": 2013,
+  "authors": [
+   "Baek",
+   "M\u00e4kel\u00e4",
+   "Minnhagen",
+   "Kim"
+  ]
+ },
+ "10.1103/PhysRevE.81.063101": {
+  "ok": true,
+  "title": "Comment on \u201cSix-state clock model on the square lattice: Fisher zero approach with Wang-Landau sampling\u201d",
+  "journal": "Physical Review E",
+  "year": 2010,
+  "authors": [
+   "Baek",
+   "Minnhagen",
+   "Kim"
+  ]
+ },
+ "10.1088/1742-5468/2014/11/P11022": {
+  "ok": true,
+  "title": "DMRG study of the Berezinskii\u2013Kosterlitz\u2013Thouless transitions of the 2D five-state clock model",
+  "journal": "Journal of Statistical Mechanics: Theory and Experiment",
+  "year": 2014,
+  "authors": [
+   "Chatelain"
+  ]
+ },
+ "10.1088/1674-1056/27/8/080503": {
+  "ok": true,
+  "title": "Phase transitions of the five-state clock model on the square lattice",
+  "journal": "Chinese Physics B",
+  "year": 2018,
+  "authors": [
+   "Chen",
+   "Xie",
+   "Yu"
+  ]
+ },
+ "10.1103/PhysRevE.101.060105": {
+  "ok": true,
+  "title": "Critical properties of the two-dimensional\n                    <mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\">\n                      <mml:mi>q</mml:mi>\n                    </mml:math>\n                    -state clock model",
+  "journal": "Physical Review E",
+  "year": 2020,
+  "authors": [
+   "Li",
+   "Yang",
+   "Xie",
+   "Tu",
+   "Liao",
+   "Xiang"
+  ]
+ },
+ "10.1103/PhysRevE.101.012124": {
+  "ok": true,
+  "title": "Logarithmic finite-size scaling correction to the leading Fisher zeros in the \n<mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\"><mml:mi>p</mml:mi></mml:math>\n-state clock model: A higher-order tensor renormalization group study",
+  "journal": "Physical Review E",
+  "year": 2020,
+  "authors": [
+   "Hong",
+   "Kim"
+  ]
+ },
+ "10.1103/PhysRevResearch.4.023159": {
+  "ok": true,
+  "title": "Tensor-network renormalization approach to the \n<mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\"><mml:mi>q</mml:mi></mml:math>\n-state clock model",
+  "journal": "Physical Review Research",
+  "year": 2022,
+  "authors": [
+   "Li",
+   "Pai",
+   "Gu"
+  ]
+ },
+ "10.1143/JPSJ.81.113001": {
+  "ok": true,
+  "title": "Large-Scale Monte Carlo Simulation of Two-Dimensional Classical XY Model Using Multiple GPUs",
+  "journal": "Journal of the Physical Society of Japan",
+  "year": 2012,
+  "authors": [
+   "Komura",
+   "Okabe"
+  ]
+ },
+ "10.1088/0305-4470/38/26/003": {
+  "ok": true,
+  "title": "The two-dimensional\n                    <i>XY</i>\n                    model at the transition temperature: a high-precision Monte Carlo study",
+  "journal": "Journal of Physics A: Mathematical and General",
+  "year": 2005,
+  "authors": [
+   "Hasenbusch"
+  ]
+ },
+ "10.1103/PhysRevB.37.5986": {
+  "ok": true,
+  "title": "Monte Carlo determination of the critical temperature for the two-dimensional\n                    <i>XY</i>\n                    model",
+  "journal": "Physical Review B",
+  "year": 1988,
+  "authors": [
+   "Weber",
+   "Minnhagen"
+  ]
+ },
+ "10.1103/PhysRevLett.96.140603": {
+  "ok": true,
+  "title": "Universality Away from Critical Points in Two-Dimensional Phase Transitions",
+  "journal": "Physical Review Letters",
+  "year": 2006,
+  "authors": [
+   "Lapilli",
+   "Pfeifer",
+   "Wexler"
+  ]
+ },
+ "10.1103/PhysRevB.16.1217": {
+  "ok": true,
+  "title": "Renormalization, vortices, and symmetry-breaking perturbations in the two-dimensional planar model",
+  "journal": "Physical Review B",
+  "year": 1977,
+  "authors": [
+   "Jos\u00e9",
+   "Kadanoff",
+   "Kirkpatrick",
+   "Nelson"
+  ]
+ },
+ "10.1103/PhysRevLett.62.361": {
+  "ok": true,
+  "title": "Collective Monte Carlo Updating for Spin Systems",
+  "journal": "Physical Review Letters",
+  "year": 1989,
+  "authors": [
+   "Wolff"
+  ]
+ },
+ "10.1103/PhysRevLett.87.160601": {
+  "ok": true,
+  "title": "Worm Algorithms for Classical Statistical Models",
+  "journal": "Physical Review Letters",
+  "year": 2001,
+  "authors": [
+   "Prokof'ev",
+   "Svistunov"
+  ]
+ },
+ "10.1103/PhysRevLett.39.1201": {
+  "ok": false,
+  "err": "HTTP Error 429: Too Many Requests"
+ },
+ "10.1103/PhysRev.65.117": {
+  "ok": true,
+  "title": "Crystal Statistics. I. A Two-Dimensional Model with an Order-Disorder Transition",
+  "journal": "Physical Review",
+  "year": 1944,
+  "authors": [
+   "Onsager"
+  ]
+ },
+ "arXiv:2205.02642": {
+  "ok": false,
+  "err": "HTTP Error 500: Internal Server Error"
+ },
+ "arXiv:1301.6166": {
+  "ok": false,
+  "err": "HTTP Error 500: Internal Server Error"
+ },
+ "arXiv:2009.10695": {
+  "ok": false,
+  "err": "HTTP Error 500: Internal Server Error"
+ },
+ "arXiv:1804.05532": {
+  "ok": false,
+  "err": "HTTP Error 500: Internal Server Error"
+ }
+}

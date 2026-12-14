@@ -1,0 +1,45 @@
+{
+ "32": {
+  "10": {
+   "max": 0.0,
+   "mean": 0.0
+  },
+  "100": {
+   "max": 0.0,
+   "mean": 0.0
+  },
+  "1000": {
+   "max": 0.0,
+   "mean": 0.0
+  }
+ },
+ "64": {
+  "10": {
+   "max": 0.0,
+   "mean": 0.0
+  },
+  "100": {
+   "max": 0.0,
+   "mean": 0.0
+  },
+  "1000": {
+   "max": 0.0009038327111738909,
+   "mean": 7.531939259782423e-05
+  }
+ },
+ "128": {
+  "10": {
+   "max": 0.0,
+   "mean": 0.0
+  },
+  "100": {
+   "max": 0.0,
+   "mean": 0.0
+  },
+  "1000": {
+   "max": 0.001243936077116814,
+   "mean": 0.00025725589648573077
+  }
+ },
+ "note": "L=256 stage aborted (heavy-tailed run time; it competed with production for cores). Energy error = 2*max weight error over P and AP."
+}
