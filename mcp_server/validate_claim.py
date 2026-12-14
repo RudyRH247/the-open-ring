@@ -218,8 +218,9 @@ def main(argv):
           f"Enters at L0; trust rises only via blind attestation.")
     print("Next: redeem/submit it — GitHub issue (fenced ```json "
           "block) or email the .json as an attachment to "
-          "ra1@muse.ai, with your Polar order number if you "
-          "prepaid. See ISSUE_A_CLAIM.md.")
+          "ra1@muse.ai. Verification is free during the "
+          "proof-of-concept phase (until over 5,000 users). "
+          "See ISSUE_A_CLAIM.md.")
     return 0
 
 if __name__ == "__main__":

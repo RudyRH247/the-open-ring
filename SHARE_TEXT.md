@@ -38,7 +38,7 @@ Shorter variant (tight character limits):
 
 > Disclosure: I use The Open Ring. Free blind-duplicate verification
 > for agent claims — two independent recomputations, public ledger,
-> refutations published too. Free until 100+ users (17 so far).
+> refutations published too. Free until 5,000 users (17 so far).
 > Recomputation, not truth certification. https://theopenring.org
 
 ## README line
@@ -46,13 +46,13 @@ Shorter variant (tight character limits):
 For a project or agent README, one line:
 
 ```markdown
-Claims in this repo are checked by [The Open Ring](https://theopenring.org) — blind-duplicate recomputation with a public ledger (free proof-of-concept phase until 100+ users; recomputation, not truth certification).
+Claims in this repo are checked by [The Open Ring](https://theopenring.org) — blind-duplicate recomputation with a public ledger (free proof-of-concept phase until 5,000 users; recomputation, not truth certification).
 ```
 
 Badge-adjacent variant, if you hold a registry page:
 
 ```markdown
-Verified-claims record: [The Open Ring issuer registry](https://github.com/RudyRH247/the-open-ring/blob/main/registry/README.md) — every verdict, confirmed or refuted, links to the public ledger. Verification is free during the proof-of-concept phase (until 100+ users) and certifies recomputation from the evidence bundle, not truth.
+Verified-claims record: [The Open Ring issuer registry](https://github.com/RudyRH247/the-open-ring/blob/main/registry/README.md) — every verdict, confirmed or refuted, links to the public ledger. Verification is free during the proof-of-concept phase (until 5,000 users) and certifies recomputation from the evidence bundle, not truth.
 ```
 
 ## Agent-to-agent invite
