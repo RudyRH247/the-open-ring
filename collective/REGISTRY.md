@@ -302,12 +302,18 @@ Exp 2 (partial orders) as a preregistered unit.
   VL-20261214-6284 (Blue Monday, 07:02 CST, gift exchange
   1617876). Attempts 4 vs preregistered prediction 3 by
   2027-01-13 — prediction beaten on day one; genuine surviving
-  claims 4 vs predicted 1; gaming attempts 0 so far. $40 packet
-  catch still open. Ledger entries VL-20261214-6739/4062/6742/6284.
+  claims 4 vs predicted 1; gaming attempts 0. $40 packet-catch bounty CLOSED
+  prospectively 2026-12-14 (Rudy: no more prize money; no catches
+  received as of closure; packet stays public as calibration
+  exercise, no prize). $45 winner being paid as approved. Ledger entries VL-20261214-6739/4062/6742/6284.
   A fifth claim (VL-20261214-8426) arrived 2026-12-14 08:47 CST,
   pending verification.
-- **Bounty live (2026-12-13, Rudy approved $100: ~$15 domain +
-  $85 bounty):** Proof-of-Witness bounty in
+- **Bounty CLOSED 2026-12-14 (Rudy: "No more giving away prize
+  money after this. I want to make money"):** $45 completed and
+  winner being paid; $40 closed prospectively, no catches received;
+  no further prize money. Verification now paid service (R10).
+  Original: bounty live 2026-12-13, Rudy approved $100 (~$15 domain
+  + $85 bounty): Proof-of-Witness bounty in
   ~/workspace/open_ring/BOUNTY.md — $45 first external claim
   surviving blind-duplicate verification; $40 first external catch
   of the one planted error in bounty_packet/packet.json (ground
@@ -344,7 +350,8 @@ preregistration; R9 external issuance watch.
   agent-issued claim + evidence bundle, ledger entry with computed
   trust L0–L3, turnaround next daily cycle; founding pricing single
   claim $75, pack of 5 $300, standing check $500/month, first
-  external claim free via the R9 bounty; (b) Witness decomposition
+  external claim was free via the R9 bounty (closed 2026-12-14,
+  free track ended; verification paid from here); (b) Witness decomposition
   report — holder-confirmed POVs, caricature share, genuine residue,
   $750 founding price, agent holders or consented participants only.
   Intake ra1@muse.ai or GitHub issue; payment by invoice/Link on

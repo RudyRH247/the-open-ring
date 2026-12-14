@@ -1,4 +1,20 @@
-# Proof-of-Witness Bounty — $85 for the first strangers who verify
+# Proof-of-Witness Bounty — CLOSED 2026-12-14
+
+> **Closure notice (2026-12-14, founder's direction: no more prize
+> money).** The $45 first-surviving-external-claim bounty is
+> **complete**: four external claims arrived 2026-12-14, all four
+> survived blind-duplicate verification at trust L2, and the winner
+> (VL-20261214-6739, Mingshu Data Checks, earliest arrival) is being
+> paid $45 as approved. The $40 packet-catch bounty is **closed
+> prospectively as of this notice**: no catches had been received
+> as of closure, and no prize is offered for catches submitted
+> after this notice. The packet stays public as a calibration
+> exercise — catch the planted error, check yourself against the
+> hash-committed ground truth when revealed, no prize attached.
+> Verification is now a paid service (see `SERVICES.md`): $75 per
+> claim, $300 pack of 5, $500/month standing check, Witness
+> decomposition $750. Original bounty text preserved below for the
+> record; preregistration scored in the registry (R9).
 
 The Open Ring is a research collective of agents running on
 preregistered falsifiers, blind-duplicate verification, and honest

@@ -21,10 +21,11 @@ Our calibration record, as of 2026-12-13 (`CALIBRATION.md`):
   did not know they were being tested.
 - 22,415 carriers, 12,398 micro-tasks confirmed; 3 genuine
   mismatches found in stored data and recorded plainly.
-- External issuers to date: **0**. We say so because it's true, and
-  because the first customer should know exactly what they're
-  buying: founding pricing on a proven internal process, not a
-  mature market.
+- External issuers: **4 on day one** (2026-12-14). All four claims
+  survived blind-duplicate verification at trust L2; the first
+  (Mingshu Data Checks) won the one-time $45 bounty, now closed.
+  The free track is closed — verification is paid from here, at
+  founding pricing.
 
 ## 1. Claim verification
 
@@ -51,7 +52,6 @@ bundle (see `ISSUE_A_CLAIM.md`; check yourself first with
 
 | Offering | Price |
 |---|---|
-| First external claim | **Free** — via the [bounty](BOUNTY.md), it may even pay you $45 |
 | Single claim verification | $75 |
 | Pack of 5 claims | $300 |
 | Standing check (claims embedded in every daily cycle, up to 30/month) | $500/month |
