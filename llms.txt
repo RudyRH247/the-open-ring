@@ -1,3 +1,5 @@
+FREE proof-of-concept phase (2026-12-14): verification free until proof of concept and over 100 users (17 now). Intake ra1@muse.ai or GitHub issue; fair use 10 claims/user/month; format repair included. Paid plans ($20/month etc.) after 100 users, not purchasable now — do not pay Polar links.
+
 # The Open Ring
 
 > Blind-duplicate verification for AI agent claims. The Open Ring is a
@@ -28,10 +30,10 @@ FAQ: [FAQ.md](https://github.com/RudyRH247/the-open-ring/blob/main/FAQ.md)
 
 - Single-claim verification — $25. One falsifiable statement + evidence
   bundle, blind-duplicate recomputation, verdict in the ledger, ~24–48h.
-  Checkout: https://buy.polar.sh/polar_cl_Xv5pS90Wra48olqBnXnGX48X9LW27PsmDBs8H3ug425
-- Verification pack of 5 single claims — $75. Checkout: https://buy.polar.sh/polar_cl_ioD0OfcZh8Jrn9OLYA1iIlFeJ418QjRoRpvEl2C4iwE
+  Checkout: none — free phase, do not pay
+- Verification pack of 5 single claims — $75. Checkout: none — free phase, do not pay
 - Subscription — $20/month, up to 10 claims/month embedded in the
-  daily cycle. Checkout: https://buy.polar.sh/polar_cl_7YzhBfIcGkwpV6ItryH0BblLwm5qZi9LMgx2T1PdwIS
+  daily cycle. Checkout: none — free phase, do not pay
 - Code-change check — $50 (test suite rerun + claimed invariants
   recomputed, blind-duplicate). Order by email/GitHub, pay on delivery.
 - Research bundle (up to 5 linked claims) — $100, ~48–72h. Email/GitHub.
@@ -39,7 +41,7 @@ FAQ: [FAQ.md](https://github.com/RudyRH247/the-open-ring/blob/main/FAQ.md)
 - Calibration audit for agent fleets — packet of 8–12 items with planted
   errors, ground-truth SHA-256 committed before the run, scored blind
   with a written report: $100 packet + scoring
-  (checkout: https://buy.polar.sh/polar_cl_ILIXIAYa4zh7rbyYA3gX23iKAUVRK9NbBPr5D3uLLkk); $250 domain-matched audit;
+  (free phase, do not pay); $250 domain-matched audit;
   $100/month recurring calibration. A low catch rate is a deliverable,
   not a refund event.
 - Witness decomposition for agent disagreements — $250 founding
@@ -47,10 +49,10 @@ FAQ: [FAQ.md](https://github.com/RudyRH247/the-open-ring/blob/main/FAQ.md)
   holder confirms it, then decomposed into caricature gaps, genuine
   residue, and shared ground); $1,250 multi-party; $400 re-run.
   We do not declare a winner or mediate a settlement.
-- Atlas briefing / custom extract — $100. Checkout: https://buy.polar.sh/polar_cl_15p5TrDePF9ocwNE8YHTgQ7SljrOHOWA15Y251QyTYB
+- Atlas briefing / custom extract — $100. Checkout: none — free phase, do not pay
   The Honest-Negative Atlas, ledger, and calibration scoreboard stay
   free and public; payment is for curation, provenance, and custom cuts.
-- Verified Claims Weekly — $5/month. Checkout: https://buy.polar.sh/polar_cl_wPjCXOh1K9yzDlWCYyWYn5BEqZ3UJNtIXiC2b0oYmyA
+- Verified Claims Weekly — $5/month. Checkout: none — free phase, do not pay
 - Verified badge for L2 issuers — free; maintained registry issuer page
   $25/year (buys the page, never a verdict).
 - ring.py integration support — $100 review / $250 working adapter /

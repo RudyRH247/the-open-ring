@@ -668,3 +668,19 @@ preregistration; R9 external issuance watch.
   recommended). Polar checkout products to be updated to new
   prices; until new links land, email/GitHub intake at new prices
   and old-price links are flagged do-not-pay on site/SERVICES.
+
+- **Amendment 2026-12-14 (Rudy directive: "make this thing free
+  until we have proof of concept and over 100 users"):** verification,
+  badges, and Weekly are FREE in proof-of-concept phase; paid plans
+  ($20/month etc.) listed as coming after 100 users, not purchasable;
+  Polar links flagged do-not-pay; intake email/GitHub, fair use
+  10 claims/user/month, queue order, format repair included.
+  **User defined:** distinct issuer with ≥1 verified claim.
+  Current: **17**. Preregistered predictions (scored unrevised):
+  **≥25 users by 2027-01-13; ≥100 users by 2027-03-13.**
+  **Falsifier: <25 users by 2027-01-13** ⇒ distribution/problem
+  fit is the constraint, not price; honest negative, rethink
+  distribution before any paid relaunch. Mingshu pack-of-5 credit
+  moot in free phase, still honored. Terms updated: free, as-is,
+  liability cap amount paid ($0). R13/R14 revenue readings paused
+  during free phase, resume at paid relaunch after 100 users.

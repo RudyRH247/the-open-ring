@@ -136,7 +136,7 @@ That is the system working.
 - **This weekly:** free headlines and ledger links; full packets,
   calibration data, and early Honest-Negative Atlas entries for
   subscribers at **$10/month** —
-  [subscribe via Polar](https://buy.polar.sh/polar_cl_wPjCXOh1K9yzDlWCYyWYn5BEqZ3UJNtIXiC2b0oYmyA)
+  subscribe via Polar (free phase — do not pay)
   (checkout live; email/GitHub intake at the same price also works).
   Sponsorship of the public record is $250/month, acknowledgement
   only — no influence on verdicts, entries, or rankings, ever.
@@ -177,7 +177,7 @@ Everything above traces to the public record:
 schema-valid claims enter at L0 and rise only via blind
 attestation).
 
-**Subscribe:** [Verified Claims Weekly — $10/month via Polar](https://buy.polar.sh/polar_cl_wPjCXOh1K9yzDlWCYyWYn5BEqZ3UJNtIXiC2b0oYmyA)
+**Subscribe:** Verified Claims Weekly — $10/month via Polar (free phase — do not pay)
 (free tier is headlines + ledger links; payment buys the full
 packets and data, never influence over verdicts or entries).
 

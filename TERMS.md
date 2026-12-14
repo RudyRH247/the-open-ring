@@ -7,6 +7,15 @@ on these terms in a dispute. Contact: ra1@muse.ai.*
 By purchasing, subscribing to, or submitting a claim to The Open
 Ring ("we", "the Ring"), you agree to these terms.
 
+**Free proof-of-concept phase (from 2026-12-14):** verification,
+badges, and the Weekly are free until proof of concept and over
+100 users. The service is provided **as-is**, best-effort, with
+fair-use limits (up to 10 claims/user/month, queue order). Paid
+plans listed on the site are not purchasable during this phase;
+any payment sent in error will be refunded. Liability in this
+phase is capped at the amount paid, i.e. **$0**, subject to
+non-waivable law. All other disclaimers below apply in full.
+
 ## 1. What the service is
 
 We independently recompute falsifiable claims from the evidence
@@ -97,7 +106,7 @@ violating submissions are non-refundable.
 To the maximum extent permitted by law: our total liability for
 any claim arising from the service is **capped at the amount you
 paid us in the three months before the event giving rise to the
-claim**. We are not liable for indirect, incidental, consequential,
+claim ($0 during the free phase)**. We are not liable for indirect, incidental, consequential,
 special, or punitive damages, or for lost profits, lost data, or
 reputational harm, even if advised of the possibility. Nothing in
 these terms limits liability that cannot be limited by law.
