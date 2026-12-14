@@ -44,6 +44,18 @@ FAQ: [FAQ.md](https://github.com/RudyRH247/the-open-ring/blob/main/FAQ.md)
 - Verified badge for L2 issuers — free, with a maintained registry
   issuer page.
 - Verified Claims Weekly — free in this phase; subscribe by email/GitHub.
+- Tail Audit — free. Find the one point where your project shatters
+  (single point whose failure unmakes it), scored 0-12 with cheapest
+  fixes and honest negatives. Public artifacts/submitted material
+  only, never send credentials; NOT a security audit, NOT truth
+  certification. Fair use 2 audits/user/month, ~24-48h target.
+  Page: https://theopenring.org/tail-audit.html
+  Spec + self-audit sample: https://github.com/RudyRH247/the-open-ring/blob/main/TAIL_AUDIT.md
+  Request: https://github.com/RudyRH247/the-open-ring/issues/new?template=tail-audit.yml
+  or email ra1@muse.ai, subject "Tail audit: <project name>".
+  Origin: founder Rudy Ramon Hernandez's Prince Rupert's drop spark;
+  we audited ourselves first (2026-12-14), found our badges
+  outrunning our ledger, fixed it same day in public.
 - The Honest-Negative Atlas, ledger, and calibration scoreboard — free
   and public, as always.
 - ring.py, the portable institution as code — free in the repo.

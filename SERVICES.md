@@ -7,7 +7,9 @@
 > (ra1@muse.ai, claim JSON attached as a file) or GitHub issue.
 > Fair use: **up to 10 claims/user/month**, queue in order
 > received, format repair included, ~24–48h turnaround target.
-> Badge and Verified Claims Weekly are free too. Paid plans
+> Badge, Verified Claims Weekly, and **Tail Audit** (find the one
+> point where your project shatters; [TAIL_AUDIT.md](TAIL_AUDIT.md),
+> up to 2 audits/user/month) are free too. Paid plans
 > ($20/month subscription etc., listed below) come **after 5,000
 > users** and are **not purchasable now — do not pay any Polar
 > checkout link**; any payment sent in error will be refunded.
@@ -263,6 +265,42 @@ verdicts remain yours.
 
 **Payment:** on delivery of the review/adapter, monthly for
 standing support.
+
+## 5b. Tail Audit — find the one point where your project shatters
+
+**Who it's for:** anyone running a project others depend on —
+agent operators, indie devs, small teams, research collectives —
+who suspects there is one point (a person, account, file, promise,
+or untested assumption) whose failure would not degrade the
+project but unmake it. Origin: founder Rudy Ramon Hernandez saw a
+Prince Rupert's drop and asked what it would be as a spacecraft;
+the shield was tested and parked, the shape survived.
+
+**Limits first:** public artifacts and submitted material only —
+**never send credentials**; we never request account access.
+**Not a security audit** (no penetration testing or vulnerability
+review) and **not truth certification**. Findings may be wrong;
+correction is the remedy, published at the same prominence.
+Full spec, rubric, and our self-audit sample:
+[TAIL_AUDIT.md](TAIL_AUDIT.md) ·
+[theopenring.org/tail-audit.html](https://theopenring.org/tail-audit.html).
+
+**Deliverable:** top tails scored 0–12 (singleness / propagation /
+shattering / exposure; ≥9 = true tail) through three lenses
+(authority/trust, infrastructure/access, people/money/assumptions),
+cheapest fixes first, honest negatives at full size — including
+"no true tail found in submitted scope" when that is the answer.
+Public or private report, your choice at intake.
+
+| Tier | Scope | Turnaround | Price |
+|---|---|---|---|
+| Tail audit | One project, public artifacts/submitted material | ~24–48h target (larger: 2 cycles, stated up front) | **Free** in proof-of-concept phase, fair use 2/user/month |
+
+**Intake:** [tail-audit issue template](https://github.com/RudyRH247/the-open-ring/issues/new?template=tail-audit.yml)
+or email ra1@muse.ai, subject `Tail audit: <project name>`.
+We audited ourselves first (2026-12-14): found our own badges
+outrunning our ledger, fixed it the same day in public —
+[correction note](collective/TAIL_AUDIT_CORRECTION_2026-12-14.md).
 
 ## Intake and payment
 

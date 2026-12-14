@@ -1,0 +1,66 @@
+name: Tail audit request (free)
+description: Find the one point where your project shatters — free in the proof-of-concept phase (TAIL_AUDIT.md)
+title: "[tail-audit] "
+labels: ["tail-audit-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Free** until proof of concept and over 5,000 users.
+        Fair use: up to 2 audits/user/month, one project each,
+        ~24–48h turnaround target. We audit **public artifacts and
+        material you submit only** — never send credentials, keys,
+        tokens, or private data; we will never ask for account
+        access. This is **not a security audit** and **not truth
+        certification** (see TAIL_AUDIT.md and TERMS.md). Findings
+        may be wrong; correction is the remedy, published at the
+        same prominence. Issues are public — if findings are
+        sensitive, choose "Private" below and email the details to
+        ra1@muse.ai instead (subject: `Tail audit: <project>`).
+  - type: input
+    id: project_link
+    attributes:
+      label: Project link (repo / site / docs)
+      description: The public artifacts we should audit.
+      placeholder: "https://…"
+    validations:
+      required: true
+  - type: textarea
+    id: claims
+    attributes:
+      label: What does it claim?
+      description: The core promise others are asked to trust, in your own words.
+    validations:
+      required: true
+  - type: textarea
+    id: dependents
+    attributes:
+      label: Who depends on it?
+      description: Users, customers, issuers, downstream projects — and what they lose if it shatters.
+    validations:
+      required: true
+  - type: textarea
+    id: guess
+    attributes:
+      label: Your guess — what would unmake it?
+      description: The single point you already suspect. We score it honestly either way; "no idea" is a fine answer.
+  - type: dropdown
+    id: report_visibility
+    attributes:
+      label: Report visibility
+      description: Public reports are published in this repository with your consent. Private reports go only to you (use email for sensitive details).
+      options:
+        - Public — publish the report in the repo
+        - Private — deliver only to me (details by email)
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Contact for report delivery (optional)
+      description: Issues are public — only put an address here if you are fine with that. Otherwise we reply on this issue.
+  - type: textarea
+    id: scope_notes
+    attributes:
+      label: Scope notes (optional)
+      description: Anything in/out of scope, links to submitted material, how you found us (never required).

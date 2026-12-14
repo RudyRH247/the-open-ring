@@ -702,3 +702,38 @@ preregistration; R9 external issuance watch.
   unreachable on current channels, publish shortfall and revise
   cap/timeline publicly rather than quietly. R13/R14 revenue
   readings paused until paid relaunch after 5,000 users.
+
+### R15. Tail Audit free service — STANDING (added 2026-12-14, Rudy: "Launch tail audit as a free Ring service")
+- **Statement:** Launch Tail Audit as a free Open Ring service
+  (TAIL_AUDIT.md, theopenring.org/tail-audit.html, GitHub issue
+  template + ra1@muse.ai intake) during the free-until-5,000-users
+  phase. Origin: Rudy's Prince Rupert's drop spark; self-audit
+  2026-12-14 met its adoption bar (true tails found with cheap
+  fixes; badge-ledger gap fixed same day, ledger hash-chained,
+  validity rule published). Wedge hypothesis: another AI can check
+  your math, but a tail audit finds the one point where the whole
+  project shatters — a differentiated answer to the demand
+  objection (why pay/use when other AIs check free). Fair use
+  2 audits/user/month, ~24–48h target, public artifacts/submitted
+  material only, not a security audit, not truth certification.
+- **Reading (preregistered 2026-12-14, scored unrevised):**
+  By 2027-01-13: (i) **≥3 tail-audit requests** received (any
+  channel, genuine external projects); (ii) **≥1 request from an
+  existing issuer** (of the ~17 day-one issuers); (iii) **≥1
+  repeat-unpaid claim** — an existing issuer submitting a second
+  claim with no bounty attached (demand signal for the free phase
+  generally, scored here as registered). Predictions are counts,
+  not vibes; requests from Rudy's own bots/projects do not count.
+- **Falsifier:** **zero tail-audit requests by 2027-01-13** ⇒ the
+  wedge fails as launched; record the honest negative at full
+  size, keep the page/spec live at zero marginal cost, and return
+  distribution effort to verification intake — no relaunch,
+  discounting, or channel escalation without a new preregistration.
+  1–2 requests with none from existing issuers scores (i)/(ii)
+  missed but not falsified; report plainly and re-register only
+  with a named mechanism change.
+- **Adoption bar:** ≥3 requests by 2027-01-13 with ≥1 completed
+  audit whose requester confirms a true tail (≥9) was found that
+  they had not already named ⇒ tail audit earns standing operation
+  alongside verification in the daily cycle.
+- **Status:** STANDING, launched 2026-12-14. Requests: 0 at launch.
