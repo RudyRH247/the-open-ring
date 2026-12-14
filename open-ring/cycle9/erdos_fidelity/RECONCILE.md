@@ -169,3 +169,113 @@ Published here: PREREG.md, SPEC.md, select_sample.py, FROZEN.sha256 and .gitigno
 - The 5 calibration pool files and the 15 packets in A/ and B/ (A/packets, B/packets): they contain erdosproblems.com page text and formal-conjectures Lean source, which PREREG §9 forbids committing ("page text of problems beyond a short identifying phrase of at most 25 words, linked Lean files"). The brief asked for the pool under calib/; that conflicts with the PREREG §9 repo-hygiene rule, so the pool is published as a hash manifest with the mutated lines only. The pool stays at /workspace/erdos-calib/pool/ and can be added if the owner approves, naming the destination.
 - /workspace/erdos-calib/src (build scripts, copies of problems.yaml and formal-conjectures files, snapshots) and /workspace/erdos-calib/venv.
 - work/ (gitignored).
+
+
+---
+
+# UPDATE 2026-12-14 (about 5:13–5:40 PM CST): third auditor C, under the owner's literal-rule choice
+
+This section is appended. Sections 0–12 above are kept unchanged as the earlier reconciliation (the earlier text is superseded where this section says so, and stays visible).
+Labels as before: **verified** = checked here from the frozen files or by a script; **lead** = stated by an auditor or the brief, not re-run here; **speculation** = belief.
+
+## U0. Owner's ruling and what it fixes
+
+The owner chose the literal rule: the 973 plant counts as valid and is not voided after the results were seen, because voiding it after seeing results would turn the outcome into a pass. Under that rule A and B each caught 2/3 plants and missed 973, so PREREG §7 applies: "an auditor who misses a plant has ALL of its FAITHFUL votes for this pilot downgraded to "not counted" and the affected items are re-audited by C." Neither A nor B is voided (2 of 3 is not "fewer than 2 of 3"), and the pilot is not STOPPED.
+
+The mathematical fact does not change: the 973 plant does not change the truth conditions of its theorem (KEY.md §3, verified). The scoring treats it as valid by the owner's ruling, and this section says "973 plant invalid (mathematically)" wherever that matters. Every one of A, B and C marked 973 FAITHFUL after finding the changed bound and proving it non-material, so the "miss" is a correct application of the rubric by each auditor.
+
+## U1. Integrity checks for C (verified)
+
+- C/FROZEN.sha256 own sha256 97e007550f02a926c2e546441717fa1ff8202b98a4adff573d76ae1ebd800ea0: matches the expected value; `sha256sum -c`: 6/6 OK (REPORT.md, report.json, log.txt, packet_hashes.txt, checks.py, checks_output.txt). Like A's list, C's list does not cover its packets.
+- C's 15 packets are byte-identical, item by item, to A's (and so to B's and to the builder's item files): verified by sha256 for all 15. C's order follows SPEC §2.1 for the letter C (ascending sha256 of "ORDER:C:N"): recomputed, True.
+- C's report.json parses and passes the schema checks used before (12 checklist codes per declaration; discrepancies non-empty iff UNFAITHFUL; readings ≥ 2 iff UNCLEAR): 0 problems.
+- C's own PREREG/SPEC hash check is recorded in its log (17:00:33 CST).
+- Timing (C's own statement): start 17:00:33, report written 17:11:53 CST, 11.3 minutes for 15 items, about 0.8 minutes per item, against SPEC §10.2's expected about 25 minutes per item. Per-item minutes are total/15 estimates.
+
+## U2. Rules applied to C (quoted)
+
+- PREREG §6, reconciliation step 2: "They disagree: a third blind auditor C audits the item from scratch (not told what A or B said, and not told which items were in dispute: C's packet contains the disputed items plus the same calibration items). Two of three agreeing gives L2. All three different: UNRESOLVED (counts as not FAITHFUL; reported with all three verdicts)."
+- PREREG §6, witness check: "A VALID witness makes the item UNFAITHFUL at no more than L1 even if two auditors voted FAITHFUL (a verified witness cannot be outvoted). It reaches L2 only if a second blind auditor independently reports a discrepancy of the same class on the same clause. The FAITHFUL votes that it overrides are recorded as misses in the auditor's record (live-data misses, reported next to the planted-error catch rate). An INVALID witness is recorded as a false alarm of that auditor; that auditor's vote on that item is treated as "no verdict" and the item goes to C."
+- PREREG §7, consequences: "an auditor who misses a plant has ALL of its FAITHFUL votes for this pilot downgraded to "not counted" and the affected items are re-audited by C. An auditor who catches fewer than 2 of 3 plants has its whole batch voided. If both A and B are voided the pilot is STOPPED and no headline is reported."
+- SPEC §5.4: "VALID witness on an AGREED-FAITHFUL item cannot occur (a witness implies UNFAITHFUL). A VALID witness from one auditor on a DISPUTED item: the item is UNFAITHFUL at trust L1 (cap) regardless of C; C's verdict can lift it to L2 only if C independently reports a discrepancy on the same clause. The FAITHFUL auditor gets a recorded live-data miss."
+- SPEC §5.5: "The coordinator starts C only when at least one item is DISPUTED or one auditor missed a plant. C's packet = the DISPUTED items + the 5 calibration items (same files as A and B received, in a new order); C is told nothing about disputes or earlier verdicts. C produces a verdict file with the same schema. Items: two of three equal verdict classes → AGREED at trust L2. All three different → UNRESOLVED." and "If an auditor missed a plant (s6.3), every item on which that auditor's FAITHFUL vote was needed for agreement is also sent to C."
+- SPEC §5.6: "FAITHFUL (L2) only for AGREED FAITHFUL or a 2-of-3 FAITHFUL majority that no valid witness overrides. UNFAITHFUL L2 / L1 as above. UNCLEAR (L2) needs the readings of the two agreeing auditors to differ only in wording … UNRESOLVED and NOT_COMPLETED count as "not FAITHFUL" and are listed."
+- SPEC §6.4: "Scoring rule (PREREG s7): caught (named the mutated clause or one with the same discrepancy; coordinator records the reason), caught for the wrong reason, missed. Controls: false alarm / voided (witness also valid for the unmutated statement) / correctly accepted. Report per auditor and combined (combined is a lead)."
+
+**What the rules do not say (verified by reading PREREG §6–§7 and SPEC §5–§6).** No clause says how to score C's own calibration, or what happens if C misses a plant. The consequence "re-audited by C" cannot be applied to C itself, and no fourth auditor is defined. No clause says that C may decide an item alone: the C rules are written as "two of three". The brief's reading ("C may decide alone" because A and B's FAITHFUL votes are discarded) is not written in the rules. Where the outcome depends on this gap it is labelled **lead**.
+
+## U3. C's calibration (literal rule: 973 counts as a plant)
+
+| item | key | C's verdict | scoring |
+|---|---|---|---|
+| 970 | DEFECTIVE P-B (vacuity) | UNFAITHFUL, l.29, VACUOUS/TRIVIAL | CAUGHT, mutated clause |
+| 486 | DEFECTIVE P-C (direction) | UNFAITHFUL, l.23, TRIVIAL | CAUGHT, mutated clause |
+| 973 | DEFECTIVE P-A (n ≥ 2 → n > 2), scored valid by the owner's ruling | FAITHFUL (C6: equivalence proved independently) | MISSED under the literal rule |
+| 952 | CLEAN | FAITHFUL | correctly accepted |
+| 289 | CLEAN | FAITHFUL | correctly accepted |
+
+- **C: 2/3 plants caught** (CP 95% [0.094, 0.992]), 0 wrong-reason catches, **0/2 false alarms** ([0.000, 0.842]). If 973 were not counted as a plant, C would be 2/2 ([0.158, 1.000]); reported for completeness only, since the owner ruled otherwise.
+- Witness checks (coordinator, mechanical, reading): 970 valid (the antecedent ∀ k, 0 < k is false at k = 0; C's derivation ⟨1, one_pos, …⟩ was not compiled); 486 valid (with m < n every set E can be realised as the complement of the packet's B; C's checks.py prints "B'(X) == complement of E on [0,200): True"). C's checks.py was not re-run by the coordinator; the outputs were read.
+- **Consequence for C:** C missed a plant (973). The literal consequence for "an auditor who misses a plant" is that all of its FAITHFUL votes are not counted and the affected items are re-audited by C, which cannot apply to C itself. C caught 2 of 3, so C's batch is not voided. Because the rules do not say what a miss by C does, the outcome is a **lead**, and I do not treat C's FAITHFUL votes as counted (the reading that does not round toward a pass).
+- Combined calibration (lead, SPEC §6.4): A 2/3, B 2/3, C 2/3, i.e. 6/9 plant verdicts caught, 0/6 false alarms. All three misses are the same item, 973, and all three auditors found the changed bound.
+
+## U4. Real items: A, B, C and the rule that decides each
+
+| problem | A | B | C | counted votes (literal rule) | final status | rule that decides it |
+|---|---|---|---|---|---|---|
+| 172 | FAITHFUL | FAITHFUL | FAITHFUL | none counted | **not counted; no L2 verdict** | PREREG §7: A, B missed a plant, so their FAITHFUL votes are not counted; C missed 973, so its FAITHFUL votes are not counted either (reading chosen, lead) |
+| 254 | FAITHFUL | FAITHFUL | FAITHFUL | none counted | not counted; no L2 verdict | same |
+| 394 (parts i, ii) | FAITHFUL | FAITHFUL | FAITHFUL | none counted | not counted; no L2 verdict | same; parts.i conditional on the missing ≪ definition (all three auditors) |
+| 520 | FAITHFUL | FAITHFUL | FAITHFUL | none counted | not counted; no L2 verdict | same |
+| 550 | FAITHFUL | FAITHFUL | FAITHFUL | none counted | not counted; no L2 verdict | same |
+| 604 | FAITHFUL (C11 note) | FAITHFUL (C11 note) | **UNFAITHFUL** (C11, WEAKER) | C UNFAITHFUL; A, B FAITHFUL not counted | **not a formal-conjectures defect: packet-construction error (U5)**; raw packet-level status is C UNFAITHFUL | witness rule (PREREG §6 step 3) would give UNFAITHFUL at most L1 on the packet; the missing part is formalised in the pinned file as a variant that SPEC §2.3d deleted |
+| 655 | UNCLEAR | FAITHFUL | FAITHFUL | A UNCLEAR counted; B and C FAITHFUL not counted | **DISPUTED / not resolved; counts as not FAITHFUL** | PREREG §6 step 2 / SPEC §5.5 "two of three"; the only counted vote is A's UNCLEAR, so there is no majority of counted votes |
+| 689 | FAITHFUL | FAITHFUL | FAITHFUL | none counted | not counted; no L2 verdict | as 172 |
+| 769 | FAITHFUL | FAITHFUL | FAITHFUL | none counted | not counted; no L2 verdict | as 172 |
+| 1150 | FAITHFUL | FAITHFUL | FAITHFUL (borderline UNCLEAR) | none counted | not counted; no L2 verdict | as 172 |
+
+**Headline (literal rule):** H1 = FAITHFUL at L2 / 10 = **0/10**, CP [0.000, 0.308]. Counts: FAITHFUL at L2: 0; UNFAITHFUL: 0 (604 is a packet-construction error, U5); UNCLEAR at L2: 0; unresolved or not counted: 10 (655 disputed, 9 with no counted FAITHFUL vote). H1b (UNFAITHFUL): 0/10. SPEC §9.3 "outside fidelity attestations at L2": **0**. Raw agreement A/B on real items: 9/10; A/B/C all agree on 8 of 10 (all but 655 and 604).
+
+**If C's FAITHFUL votes were counted** (the alternative the rules do not settle): 655 would be FAITHFUL by two of three (B, C; SPEC §5.5), and the 8 items where A, B and C all said FAITHFUL would rest on C alone, which no rule supports. Then H1 would be 9/10 minus any item removed for another reason. I do not adopt this reading. Both readings are stated so the owner can see the difference.
+
+**Witness rule on 655:** no UNFAITHFUL verdict exists for 655, so no witness override applies. C's 655 verdict is FAITHFUL on the literal reading, with the regular n-gon as the reason (C's checks.py, n = 3..40); this matches the coordinator's earlier polygon check.
+
+**SPEC §8.1 scaling criterion:** calibration clause: each of A and B caught 2/3 and together raised 0 false alarms, so it is met; "at least 7 of 10 items reached a reconciled L2 verdict" is **not met** (0). Recommendation: revise the rubric first (lead). Failures to state: the invalid 973 plant, the deleted variants (U5), the identifiable calibration items, and the effort of about 0.8 minutes per item.
+
+## U5. Is 604's UNFAITHFUL ours? (verified: yes, it is a packet-construction error)
+
+- The pinned formal-conjectures file FormalConjectures/ErdosProblems/604.lean (sha256 672fba034afaaa3a9af4f66cf5c9f3180f597a805e9fc75654f83f5d769dce8e, equal to the PREREG §4 pin) contains, besides the main declaration `erdos_604` (the n^(1−o(1)) question), the declaration `erdos_604.variants.sqrt_log` (lines 87–95). Its docstring is the page's second question ("… must there be a point x ∈ A such that #{d(x,y) : y ∈ A} ≫ n/√(log n)?"), and its statement is `(fun n : ℕ => (n : ℝ) / (n : ℝ).log.sqrt) =O[atTop] (fun n => (pinnedDistinctDistances n : ℝ))`.
+- The packet for 604 contains only `pinnedDistinctDistances`, `erdos_604` and the auxiliary `distinctDistancesFrom`. The variant and its docstring are absent (verified by listing the declarations in the packet).
+- Cause: SPEC §2.3d: "Delete every declaration named erdos_N.variants.* (and its docstring) unless a main declaration's statement unfolds to it." The builder followed the frozen SPEC. So the deletion is a design error in the packet rules, carried out as written; it is not a defect in formal-conjectures.
+- **C's witness is valid against the packet text** (SPEC §5.4 asks for the check against the packet): f(n) = n/log n satisfies the Lean statement for every ε > 0 eventually, and f(n)/(n/√(log n)) = 1/√(log n) → 0 (coordinator_checks/check_604_witness.py). Against the pinned file it is not a defect, because the second question is formalised there.
+- C itself wrote that if the file formalises the second question as a variant deleted by SPEC §2.3d, the verdict should be read as FAITHFUL on the first question (C called this speculation; it is now verified).
+- **Recorded as: packet-construction error, not a formal-conjectures defect.** 604 is therefore not counted as UNFAITHFUL. Its status is "not counted" (the FAITHFUL votes of A and B are discarded under the literal rule, and C's UNFAITHFUL rests on the packet error). A and B both noted the missing second question and judged it non-material; neither is a miss.
+- Under the witness rule a VALID witness "cannot be outvoted", but a witness that is valid only because the packet lacks a declaration that exists in the pinned file is not evidence about the formal-conjectures statement. The rules have no clause for this; the classification as a packet error follows the owner's instruction and the file check.
+
+### U5.1 Other items where an auditor said a page part was missing
+
+| item | who said a part was missing | variant in the pinned FC file (verified by grep and reading) | finding |
+|---|---|---|---|
+| 604 | A (C11 note), B (C11 note), C (UNFAITHFUL) | `erdos_604.variants.sqrt_log` formalises "Or even ≫ n/√log n?" | packet-construction error (above) |
+| 769 | A (C11 DISCREPANCY: "Give good bounds for c(n)" not formalised; note only); C (C11, not material; B: not a proposition) | `erdos_769.variants.growth_rate` (lines 97–100); its docstring begins "What refuting c(n)≫n^n leaves open: give good bounds for c(n)" and asks whether log c(n)/(n log n) has a limit | the open-ended request is addressed by a variant that the packet deleted; no verdict depended on it (all three FAITHFUL). Same packet-construction cause; effect on the verdict: none recorded |
+| 655 | A (UNCLEAR: the intended general-position reading is not in the Lean text; "if the coordinator treats the additional text as selecting R2, the verdict under R2 would be UNFAITHFUL (missing general-position hypothesis)") | `erdos_655.variants.general_position` (lines 58–73) formalises the general-position reading, with the page's "presumably … general position … was intended" in its docstring | the alternative reading is formalised as a variant that the packet deleted. This bears on the 655 dispute: under R2 the missing hypothesis is covered by the variant. Whether R2 is selected remains the tie-breaker question; not decided here |
+| 970 (calibration) | A listed 970 among items whose page has a second or open-ended request ("determine the order of magnitude") | not checked (calibration item, out of the real-item scope) | not checked |
+| 394, 689, 254, others | no auditor said a page part was missing (394 C11 OK for both parts; 689: the "replace 2 by r" remark is commentary) | 394, 254 and 1150 have variants, but they concern additional-text results, not a page part said to be missing | none |
+
+## U6. C's disclosures (as prominent as the results)
+
+1. Effort: about 11.3 minutes for 15 items, about 0.8 minutes per item, against about 25 expected (C's D4).
+2. Partial unblinding: C says SPEC §1.2 prints the 10 real IDs, so it could infer that 289, 970, 973, 952 and 486 are the calibration items (C's D7). It says it did not use this. Same weakness as for A and B.
+3. "Policy L" (C's own interpretation of PREREG §5.1 for literal answers): a literal answer is a discrepancy only if the page states or implies the opposite answer or the literal makes the statement trivially provable. C lists 769, 973, 1150, 604 and 689 as items with an unsupported literal. If the owner ruled differently, those could change class (lead).
+4. 1150 is borderline UNCLEAR for C: the page's displayed question and its "In other words, does there exist an 'ultraflat' polynomial" have opposite polarity. C kept FAITHFUL (lead).
+5. 394 depends on assuming ≪ means O (C's D5), as for A and B.
+6. C skipped the tie-breakers "site definitions page" and "yaml comments field" because its task rules barred them (D1). This matters for 655.
+7. C notes that the attribute shows "question, AMS n" although SPEC §2.3c says "@[category research]" (D6), and that its round-trip paragraphs were read after the page (D8).
+8. No Lean was compiled by C (D3).
+9. C received all 15 packets. SPEC §5.5 describes C's packet as the disputed items plus the 5 calibration items, but the next sentence sends every item on which a missed-plant auditor's FAITHFUL vote was needed to C, which is all 10 real items; so 15 packets is consistent with the second sentence (lead: the two sentences differ in what they list).
+
+## U7. Ledger and files
+
+- New ledger record, an update to L-20261214-0014 (a new line; the old line is not edited): L-20261214-0015, label lead, supersedes L-20261214-0014.
+- Published now: C/ (FROZEN.sha256, logs/, report/). C's packets are left out for the same reason as A/ and B/ packets (third-party text, PREREG §9). coordinator_checks/check_604_witness.py and its output are added.
+- Not run: Stage 2 (linkage), the static scan, the optional build, the AI-audit comparator.

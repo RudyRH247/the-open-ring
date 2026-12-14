@@ -1,0 +1,9 @@
+eps=0.5: f(n) >= n^(1-eps) first holds (powers of ten scan) at n = 3
+eps=0.1: f(n) >= n^(1-eps) first holds (powers of ten scan) at n = 3
+eps=0.01: f(n) >= n^(1-eps) first holds (powers of ten scan) at n = None
+threshold for eps=0.1 is near 4e15: False True
+n=1e3: f/(n/sqrt(log n)) = 0.380480  (tends to 0)
+n=1e6: f/(n/sqrt(log n)) = 0.269040  (tends to 0)
+n=1e12: f/(n/sqrt(log n)) = 0.190240  (tends to 0)
+n=1e30: f/(n/sqrt(log n)) = 0.120318  (tends to 0)
+n=1e100: f/(n/sqrt(log n)) = 0.065901  (tends to 0)

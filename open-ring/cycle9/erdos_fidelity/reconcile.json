@@ -236,5 +236,159 @@
   "optional build",
   "BoltonBailey comparator"
  ],
- "ledger_id": "L-20261214-0014"
+ "ledger_id": "L-20261214-0014",
+ "update_after_C": {
+  "date": "2026-12-14 (America/Chicago)",
+  "owner_ruling": "literal rule: the 973 plant counts as valid and is not voided post hoc; mathematically the 973 plant is invalid (does not change truth conditions)",
+  "C_frozen": {
+   "own_sha256": "97e007550f02a926c2e546441717fa1ff8202b98a4adff573d76ae1ebd800ea0",
+   "entries_ok": "6/6",
+   "packets_identical_to_A_and_B": "15/15",
+   "order_SPEC_2_1": true,
+   "schema_problems": 0
+  },
+  "C_calibration": {
+   "970": "UNFAITHFUL l.29: caught",
+   "486": "UNFAITHFUL l.23: caught",
+   "973": "FAITHFUL: missed under the literal rule",
+   "952": "FAITHFUL: correctly accepted",
+   "289": "FAITHFUL: correctly accepted",
+   "caught": "2/3",
+   "cp95_2_of_3": [
+    0.094,
+    0.992
+   ],
+   "false_alarms": "0/2",
+   "cp95_0_of_2": [
+    0.0,
+    0.842
+   ],
+   "wrong_reason_catches": 0,
+   "if_973_not_counted": "2/2 (reported for completeness only)",
+   "consequence": "C missed a plant; the rules define the consequence as re-audit by C, which cannot apply to C itself, and define no fourth auditor; C caught 2 of 3 so not voided. Gap: lead. C's FAITHFUL votes are treated as not counted (the reading that does not round toward a pass).",
+   "combined_lead": "A 2/3, B 2/3, C 2/3; 6/9 plant verdicts; 0/6 false alarms; all three misses are 973"
+  },
+  "rules_gap": "No clause lets C decide alone or says how to treat a miss by C. The C rules are written as two-of-three.",
+  "real_items_final": [
+   {
+    "problem": 172,
+    "A": "FAITHFUL",
+    "B": "FAITHFUL",
+    "C": "FAITHFUL",
+    "final": "not counted; no L2 verdict",
+    "rule": "PREREG s7 (A, B missed a plant) and the same for C (lead)"
+   },
+   {
+    "problem": 254,
+    "A": "FAITHFUL",
+    "B": "FAITHFUL",
+    "C": "FAITHFUL",
+    "final": "not counted; no L2 verdict",
+    "rule": "same"
+   },
+   {
+    "problem": 394,
+    "A": "FAITHFUL",
+    "B": "FAITHFUL",
+    "C": "FAITHFUL",
+    "final": "not counted; no L2 verdict",
+    "rule": "same; parts.i conditional on the missing << definition"
+   },
+   {
+    "problem": 520,
+    "A": "FAITHFUL",
+    "B": "FAITHFUL",
+    "C": "FAITHFUL",
+    "final": "not counted; no L2 verdict",
+    "rule": "same"
+   },
+   {
+    "problem": 550,
+    "A": "FAITHFUL",
+    "B": "FAITHFUL",
+    "C": "FAITHFUL",
+    "final": "not counted; no L2 verdict",
+    "rule": "same"
+   },
+   {
+    "problem": 604,
+    "A": "FAITHFUL (C11 note)",
+    "B": "FAITHFUL (C11 note)",
+    "C": "UNFAITHFUL (C11 WEAKER)",
+    "final": "not counted; C's UNFAITHFUL is a packet-construction error, not a formal-conjectures defect",
+    "rule": "pinned FC file has erdos_604.variants.sqrt_log formalising the second question; SPEC s2.3d deleted variants from packets"
+   },
+   {
+    "problem": 655,
+    "A": "UNCLEAR",
+    "B": "FAITHFUL",
+    "C": "FAITHFUL",
+    "final": "disputed / not resolved; counts as not FAITHFUL",
+    "rule": "SPEC s5.5 two-of-three: B and C FAITHFUL votes not counted, only A's UNCLEAR is counted; no majority"
+   },
+   {
+    "problem": 689,
+    "A": "FAITHFUL",
+    "B": "FAITHFUL",
+    "C": "FAITHFUL",
+    "final": "not counted; no L2 verdict",
+    "rule": "same as 172"
+   },
+   {
+    "problem": 769,
+    "A": "FAITHFUL",
+    "B": "FAITHFUL",
+    "C": "FAITHFUL",
+    "final": "not counted; no L2 verdict",
+    "rule": "same as 172; A's C11 note (give good bounds) relates to deleted variant erdos_769.variants.growth_rate"
+   },
+   {
+    "problem": 1150,
+    "A": "FAITHFUL",
+    "B": "FAITHFUL",
+    "C": "FAITHFUL (borderline UNCLEAR)",
+    "final": "not counted; no L2 verdict",
+    "rule": "same as 172"
+   }
+  ],
+  "H1_literal_rule": {
+   "value": "0/10",
+   "cp95": [
+    0.0,
+    0.308
+   ]
+  },
+  "H1_if_C_faithful_votes_counted": "not adopted; would give 655 FAITHFUL by two of three (B, C) and leave the 8 agreed items resting on C alone",
+  "outside_fidelity_attestations_at_L2": 0,
+  "packet_construction": {
+   "604": {
+    "pinned_file_sha256": "672fba034afaaa3a9af4f66cf5c9f3180f597a805e9fc75654f83f5d769dce8e",
+    "variant": "erdos_604.variants.sqrt_log (lines 87-95)",
+    "in_packet": false,
+    "cause": "SPEC s2.3d deletes erdos_N.variants.*",
+    "classification": "packet-construction error (design of the packet rules), not a formal-conjectures defect",
+    "C_witness_valid_against_packet": true
+   },
+   "769": {
+    "variant": "erdos_769.variants.growth_rate (lines 97-100)",
+    "note": "addresses 'give good bounds'; deleted from packet; no verdict depended on it"
+   },
+   "655": {
+    "variant": "erdos_655.variants.general_position (lines 58-73)",
+    "note": "formalises the general-position reading; deleted from packet; bears on the 655 dispute, not decided"
+   },
+   "970": "calibration item; A mentioned its open-ended request; not checked"
+  },
+  "scaling_recommendation_8_1": "revise the rubric first (lead): 0 of 10 at reconciled L2",
+  "C_disclosures": [
+   "about 0.8 min per item",
+   "could infer calibration items from SPEC s1.2",
+   "Policy L for literal answers (769, 973, 1150, 604, 689)",
+   "1150 borderline UNCLEAR",
+   "394 assumes << means O",
+   "skipped two tie-breakers as barred",
+   "no Lean compiled"
+  ],
+  "ledger_update_id": "L-20261214-0015"
+ }
 }
