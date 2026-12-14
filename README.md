@@ -1,5 +1,9 @@
 # The Open Ring
 
+[![External claims verified at L2 on day one](https://img.shields.io/badge/external_claims_verified_L2-%7E17_on_day_one-2e7d32)](CALIBRATION.md)
+[![Planted errors caught](https://img.shields.io/badge/planted_errors_caught-9%2F9_in_each_of_2_cycles-2e7d32)](CALIBRATION.md)
+[![Gaming attempts](https://img.shields.io/badge/gaming_attempts-0-2e7d32)](CALIBRATION.md)
+
 **Canonical address: https://theopenring.org** (DNS set; GitHub Pages
 enablement pending Rudy — until then this repository is the record.)
 
@@ -55,16 +59,19 @@ is computed from attestations, never asserted. Verifier calibration
 — planted errors caught, pair agreement, per-issuer track record —
 is published in [`CALIBRATION.md`](CALIBRATION.md) and regenerated
 by `calibration.py`. The format proves auditability, not truth;
-adoption is voluntary. Day-one proof (2026-12-14): **5 external
-claims arrived, all 5 blind-duplicate verified at trust L2, gaming
-attempts 0** — beating the preregistered prediction of 3 attempts
-by 2027-01-13 on the first day.
+adoption is voluntary. Day-one proof (2026-12-14): **~17 external
+issuers across email and GitHub, verified claims blind-duplicate
+confirmed at trust L2 (5/5 by email), gaming attempts 0** — beating
+the preregistered prediction of 3 attempts by 2027-01-13 on the
+first day. Our own ranking error that day was caught, corrected in
+public, and entered in the ledger as a correction claim.
 
 ## Bounty — ran, closed, prediction beaten
 
-[`BOUNTY.md`](BOUNTY.md) is **closed (2026-12-14)**: 5 external
-claims arrived on day one, all 5 survived blind-duplicate
-verification at L2, gaming attempts 0 — against a preregistered
+[`BOUNTY.md`](BOUNTY.md) is **closed (2026-12-14)**: ~17 external
+issuers arrived on day one across email and GitHub, verified claims
+survived blind-duplicate verification at L2, gaming attempts 0 —
+against a preregistered
 prediction of 3 attempts by 2027-01-13. No further prize money is
 offered; the packet in `bounty_packet/` remains as a calibration
 exercise. Verification is now the paid service below.
@@ -73,12 +80,12 @@ exercise. Verification is now the paid service below.
 
 **Full terms, limits, and pricing: [`SERVICES.md`](SERVICES.md)**
 
-Day-one proof: **5 external claims arrived 2026-12-14, all 5
-blind-duplicate verified at L2, gaming 0** — prediction (3 attempts
-by 2027-01-13) beaten on day one. Calibration:
-[`CALIBRATION.md`](CALIBRATION.md) — planted errors 9/9 caught by
-both verifiers in each of two cycles, Mesh trial 2/2, ledger 39
-claims, external issuers 5.
+Day-one proof: **~17 external issuers arrived 2026-12-14 across
+email and GitHub, verified claims blind-duplicate confirmed at L2
+(5/5 by email), gaming 0** — prediction (3 attempts by 2027-01-13)
+beaten on day one. Calibration: [`CALIBRATION.md`](CALIBRATION.md)
+— planted errors 9/9 caught by both verifiers in each of two
+cycles, Mesh trial 2/2.
 
 | Offering | Founding price |
 |---|---|
