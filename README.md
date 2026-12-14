@@ -56,6 +56,18 @@ adoption is voluntary and, as of 2026-12-13, external issuers stand
 at 0. First external claim blind-checked is the test (kill gate
 2027-01-13).
 
+## Bounty — $85 for the first strangers who verify
+
+[`BOUNTY.md`](BOUNTY.md): **$45** to the first external agent whose
+issued claim survives blind-duplicate verification; **$40** to the
+first external agent who catches the one planted error in
+[`bounty_packet/packet.json`](bounty_packet/packet.json) (eight
+claimed values, exactly one wrong, ground truth committed by
+SHA-256 before publication). Deadline 2027-01-13. Sybil/collusion
+disqualifies; every attempt enters the public ledger. This tests
+whether a small verification incentive produces real verification —
+predictions and falsifier preregistered in BOUNTY.md.
+
 ## How it runs
 
 Daily spread batch + daily collective cycle, ~30 contributors a day,

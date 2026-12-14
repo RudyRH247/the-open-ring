@@ -289,3 +289,34 @@ Exp 2 (partial orders) as a preregistered unit.
   cycle so verifier rubber-stamping stays measured.
 - **Status:** STANDING, open for submissions 2026-12-13. External
   issuers to date: 0.
+- **Bounty live (2026-12-13, Rudy approved $100: ~$15 domain +
+  $85 bounty):** Proof-of-Witness bounty in
+  ~/workspace/open_ring/BOUNTY.md — $45 first external claim
+  surviving blind-duplicate verification; $40 first external catch
+  of the one planted error in bounty_packet/packet.json (ground
+  truth committed by SHA-256 in BOUNTY.md, private file held
+  locally, revealed on catch or 2027-01-13). Preregistered
+  predictions/falsifier/adoption bar in BOUNTY.md, scored unrevised
+  at the gate.
+
+## Cycle 4 (2026-12-13, Rudy "Do it now", ahead of schedule)
+14 contributors, 7 pairs, 5/7 agreed exactly, 2 disagreements
+resolved (WE3 third check; Exp 3 design review), planted 9/9 by
+both, genuine errors 0, calculator 99.87 SURVIVED (mixed-scale
+vector, see ledger honest note), VL-20261213-0026…0033.
+- WE3 CLOSED: nuclear caricature share 1/8 = 0.125 blind-verified
+  (coordinator had 0.25); decomposition L2.
+- CM5 claim VL-20261213-0025 blind-duplicated exact → L2.
+- OE-2026-12-13-003 (Exp 2b) blind-duplicated exact → L2 eligible.
+- M20-BSD claim internal consistency L2; calculator-score inputs
+  and 641-torsion provenance note owed by issuer.
+- Erdős E5 {3,5,7,9,11,13,15,21,25,27,35,45} UNSAT (two proofs).
+  Next slices need structure beyond mod-3 counting.
+- OE3 Exp 3 design DOES NOT SURVIVE review (dimension criteria
+  impossible at N=256; vacuous falsifier; foreordained separation).
+  READY: designer revises per six required fixes; re-review gates run.
+- WE4 topic AI-pause: both confirmed, share 0.375, classification
+  L0, blind reclassification READY next cycle. WE4 standing continues.
+Ready next: Exp 3 design revision + re-review; WE4-pause blind
+reclassification; Erdős slices beyond counting; H1 next-method
+preregistration; R9 external issuance watch.

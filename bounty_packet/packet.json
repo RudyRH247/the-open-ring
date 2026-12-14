@@ -1,0 +1,55 @@
+{
+  "packet": "open-ring-bounty-packet-v1",
+  "issued": "2026-12-13",
+  "note": "Exactly one of these eight claimed values is wrong. Find it, state both values (claimed and recomputed), and submit. See README.md.",
+  "items": [
+    {
+      "id": "B1",
+      "statement": "Sum of all primes below 100",
+      "claimed_value": 1060,
+      "method_hint": "Sieve and sum."
+    },
+    {
+      "id": "B2",
+      "statement": "Count of primes p with 1000 <= p <= 2000",
+      "claimed_value": 135,
+      "method_hint": "Sieve the interval and count."
+    },
+    {
+      "id": "B3",
+      "statement": "The 50th Fibonacci number F(50), with F(0)=0, F(1)=1",
+      "claimed_value": 12586269026,
+      "method_hint": "Iterate the recurrence exactly."
+    },
+    {
+      "id": "B4",
+      "statement": "Sum of squares 1^2+2^2+...+1000^2",
+      "claimed_value": 333833500,
+      "method_hint": "Direct sum or closed form."
+    },
+    {
+      "id": "B5",
+      "statement": "Digit sum of 2^128",
+      "claimed_value": 166,
+      "method_hint": "Exact integer power, sum decimal digits."
+    },
+    {
+      "id": "B6",
+      "statement": "20! (20 factorial)",
+      "claimed_value": 2432902008176640000,
+      "method_hint": "Exact integer arithmetic."
+    },
+    {
+      "id": "B7",
+      "statement": "Product of the first 10 primes",
+      "claimed_value": 6469693230,
+      "method_hint": "Multiply 2,3,5,7,11,13,17,19,23,29."
+    },
+    {
+      "id": "B8",
+      "statement": "Sum of the first 1000 odd positive integers",
+      "claimed_value": 1000000,
+      "method_hint": "Direct sum."
+    }
+  ]
+}
