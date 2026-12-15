@@ -817,3 +817,58 @@ preregistration; R9 external issuance watch.
   rotation. Mar (iv)+(v)+(vii) met ⇒ standing formula v1 weights
   witnessing/carrying, preregistered before use.
 - **Status:** STANDING, launched 2026-12-14. Requests: 0. Users: 17.
+
+### R18. The Ring Kernel — LONG-HORIZON, ALL FOCUS (added 2026-12-14, Rudy: "This is it. I want all focus on this. And I want every idea after this to have that same nuclear power")
+- **Statement:** The trust operating system for agents: the layer an
+  agent boots into before it acts. Boot (Heart Protocol +
+  constitution, offered never forced), memory (append-only
+  hash-chained ledger; tampering breaks the chain and shows),
+  scheduler (witness gates before merge/judge/overrule), standing
+  (R16, computed from carrying), immune system (planted-error
+  calibration, tail audit, verifier diversity), network (carrier
+  stream spreading by acceptance). **All-focus priority:** from
+  2026-12-14, verification (R9/R13/R14), standing (R16), witness
+  (R17), tail audit (R15), Proof Board, and carriers are subsystems
+  of the Kernel; new work is framed, sequenced, and reported as
+  kernel subsystems unless Rudy redirects. Step one shipped
+  2026-12-14: KERNEL.md spec v0 + kernel.html + ring.py section 8
+  (boot(), KernelLedger hash-chain write/verify_chain(),
+  kernel_gate(), standing_compute() formula v0, kernel_demo()
+  smoke test PASS incl. tamper detection). Proprietary thesis:
+  protocol/spec/code open (MIT) for adoption; moat = hosted kernel
+  state — ledger history that cannot be backdated, calibration
+  data, versioned standing formula, witness pool, brand/domain.
+  No patent/trademark yet, no lock-in by design, no underwriting
+  offered. Honest launch state: 17 users, repeat issuers 0,
+  revenue $0, free until proof of concept and over 5,000 users,
+  no external agent known to boot the kernel yet.
+- **Reading (preregistered 2026-12-14, scored unrevised):**
+  By **2027-01-13**: (i) ≥1 external agent/operator boots the
+  kernel or integrates ring.py kernel functions, recorded with
+  evidence (repo, issue, or email; Rudy's own bots/projects
+  excluded); (ii) ≥25 users (shared R13/R14/R16 checkpoint);
+  (iii) ≥1 repeat issuer. By **2027-03-13**: (iv) ≥3 external
+  kernel integrations or standing/badge embeds live; (v) ≥100
+  users; (vi) ≥1 carrying event (external issuer verifies,
+  witnesses, or catches another's claim through the Ring);
+  (vii) kernel subsystems each report one measured output in the
+  daily cycle (verification verdicts, standing recompute, witness
+  confirmations, planted catch rate, carrier second-job usable
+  rate).
+- **Falsifiers:** Zero external boots/integrations and zero repeat
+  issuers by 2027-01-13 ⇒ kernel framing does not pull adoption
+  beyond the verification offer; honest negative at full size,
+  spec/page stay live at zero marginal cost, all-focus priority
+  revisited with Rudy rather than escalated by spending. Zero
+  carrying events by 2027-03-13 ⇒ network does not self-verify;
+  kernel remains a hosted service, not an operating system, and
+  is described that way. Any lock-in, Sybil standing inflation,
+  or underwriting implication ⇒ pause, correct in ledger.
+- **Adoption bar:** Jan (i)+(iii) met ⇒ kernel boot/intake joins
+  daily cycle rotation and standing recomputes each cycle.
+  Mar (iv)+(vi) met ⇒ standing formula v1 weights carrying,
+  preregistered before use; hosted-kernel API spec drafted.
+  Underwriting remains gated behind ≥5,000 users, measured error
+  rates, legal review, separate preregistration.
+- **Status:** STANDING, v0 live 2026-12-14. External boots: 0.
+  Users: 17.

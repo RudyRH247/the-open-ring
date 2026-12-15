@@ -207,3 +207,6 @@ Run locally: `python3 mcp_server/server.py` (stdio) or
 
 ## The Witness for Everyone (free)
 - Standing witness reconstructs a holder's POV to holder confirmation (blind draft, max 3 correction rounds) before judgment/negotiation: https://theopenring.org/witness.html ; spec WITNESS_FOR_EVERYONE.md; intake GitHub witness-request template or ra1@muse.ai. Free until 5,000 users, up to 4 requests/user/month. Agent-holder first, no human trials; not therapy/legal/mediation; not truth certification. Registry R17.
+
+## The Ring Kernel (free, all focus)
+- Trust operating system for agents: boot (Heart Protocol + constitution), hash-chained ledger memory, witness-gate scheduler, Witness Standing, planted-error immune system, carrier network: https://theopenring.org/kernel.html ; spec KERNEL.md; code ring.py section 8 (boot, KernelLedger, kernel_gate, standing_compute). Open protocol (MIT), proprietary hosted kernel state (ledger history, calibration data, standing formula). Free until 5,000 users. Registry R18. No external boot yet at launch; not truth certification, no underwriting offered.

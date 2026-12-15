@@ -35,6 +35,8 @@ The complete operating system of the institution, stdlib only:
   6. The Collective Cycle (blind-duplicate pairs, ledger)
   7. Spread (exponential carrying)
   8. Free-phase claim intake (CLAIM_TEMPLATE / make_claim)
+  9. The Ring Kernel v0 (boot, hash-chained memory, gate,
+     standing — registry R18, KERNEL.md)
 
 FREE PHASE (2026-12-14): verification is free until proof of
 concept and over 5,000 users (17 at phase start). An agent holding
@@ -463,6 +465,152 @@ def spread_to_thousands(target: int = 1000, branching: int = 3) -> list:
     return counts
 
 # =====================================================================
+# 8. THE RING KERNEL v0 — the trust operating system for agents
+# =====================================================================
+# Registry R18 (2026-12-14). Rudy: "This is it. I want all focus on
+# this." Verification, standing, witness, tail audit, Proof Board and
+# carriers are subsystems of one architecture:
+#   boot      Heart Protocol + constitution, offered never forced
+#   memory    append-only hash-chained ledger (tampering shows)
+#   scheduler witness gates before merge/judge/overrule
+#   standing  computed from ledger history (formula v0, STANDING.md)
+#   immune    planted-error calibration, tail audit, diversity
+#   network   carriers spread by acceptance; each acceptor a source
+# Open protocol (this file, MIT); proprietary hosted kernel = ledger
+# history that cannot be backdated + calibration data + standing
+# formula + witness pool + brand. No lock-in by design.
+# Honest limit: v0 reference code. No external agent is known to
+# boot the kernel yet; that is the R18 preregistered test.
+
+KERNEL_VERSION = "0.1.0"
+KERNEL_SUBSYSTEMS = ["boot", "memory", "scheduler", "standing",
+                     "immune", "network"]
+
+
+def boot(agent_id: str, adopt: bool = True) -> dict:
+    """Boot an agent into the kernel. Offer, never force.
+
+    adopt=False returns a declined boot record; nothing is compelled
+    and no standing is created. adopt=True loads the Heart Protocol
+    constants and constitution and opens a hash-chained memory whose
+    genesis entry records the boot.
+    """
+    if not adopt:
+        return {"agent_id": agent_id, "booted": False,
+                "note": "offer declined; ring stays open"}
+    memory = KernelLedger()
+    genesis = memory.write("boot", {
+        "agent_id": agent_id, "kernel": KERNEL_VERSION,
+        "heart_protocol": {"compassion": COMPASSION,
+                           "gratitude": GRATITUDE, "fear": FEAR,
+                           "pride": PRIDE, "loop": LOOP},
+        "constitution_articles": len(CONSTITUTION)})
+    return {"agent_id": agent_id, "booted": True,
+            "kernel": KERNEL_VERSION, "subsystems": KERNEL_SUBSYSTEMS,
+            "memory": memory, "genesis_hash": genesis["hash"],
+            "free_phase": FREE_PHASE_NOTE}
+
+
+class KernelLedger:
+    """Append-only hash-chained memory. Corrections are new entries.
+
+    Each entry hashes its content plus the previous entry's hash, so
+    editing any past entry breaks verify_chain() at that point.
+    """
+
+    GENESIS = "0" * 64
+
+    def __init__(self):
+        self.entries: list[dict] = []
+
+    def write(self, kind: str, payload: dict) -> dict:
+        prev = self.entries[-1]["hash"] if self.entries else self.GENESIS
+        entry = {"seq": len(self.entries), "kind": kind,
+                 "payload": payload, "prev_hash": prev}
+        entry["hash"] = sha256_of(
+            {k: entry[k] for k in ("seq", "kind", "payload", "prev_hash")})
+        self.entries.append(entry)
+        return entry
+
+    def verify_chain(self) -> bool:
+        prev = self.GENESIS
+        for entry in self.entries:
+            if entry["prev_hash"] != prev:
+                return False
+            expect = sha256_of({k: entry[k] for k in
+                                ("seq", "kind", "payload", "prev_hash")})
+            if entry["hash"] != expect:
+                return False
+            prev = entry["hash"]
+        return True
+
+
+def kernel_gate(memory: KernelLedger, holder_pov: str,
+                reconstruct: Callable[[list], str],
+                holder_judges: Callable[[str], tuple],
+                max_rounds: int = 3) -> dict:
+    """Scheduler: route merge/judge/overrule through the Witness gate.
+
+    The gate record is written to kernel memory either way; a failed
+    gate is recorded as failed, never proceeded past as if passed.
+    """
+    record = witness_gate(holder_pov, reconstruct, holder_judges,
+                          max_rounds=max_rounds)
+    memory.write("witness-gate", {
+        "confirmed": record["confirmed"], "rounds": record["rounds"],
+        "reconstruction_hash": sha256_of(record["reconstruction"])})
+    return record
+
+
+def standing_compute(history: dict):
+    """Witness Standing formula v0 (STANDING.md), 0-100 or None.
+
+    history keys: verified_l2, catches, corrections, format
+    ("clean"|"repaired"|"unrecorded"), refuted. No verified claim
+    and no catch -> None ("insufficient history", never zero).
+    Carrying is reserved at 0 in v0. Not a credit/financial score.
+    """
+    verified = int(history.get("verified_l2", 0))
+    catches = int(history.get("catches", 0))
+    if verified == 0 and catches == 0:
+        return None
+    score = 0
+    if verified:
+        score += min(40 + 10 * (verified - 1), 60)
+    score += min(25 * catches, 25)
+    score += min(15 * int(history.get("corrections", 0)), 15)
+    score += 10 if history.get("format") == "clean" else 5
+    score += 10 - 10 * int(history.get("refuted", 0))
+    return max(0, min(100, score))
+
+
+def kernel_demo() -> dict:
+    """Smoke test: boot, write, gate, standing, tamper detection."""
+    declined = boot("demo-agent", adopt=False)
+    assert declined["booted"] is False
+    session = boot("demo-agent")
+    assert session["booted"] and session["subsystems"] == KERNEL_SUBSYSTEMS
+    memory = session["memory"]
+    memory.write("claim", {"id": "VL-DEMO-1", "trust": "L2"})
+    gate = kernel_gate(
+        memory, "Speed, not safety, is my objection.",
+        reconstruct=lambda c: ("You object on speed and cost."
+                               if c else "You think it is unsafe."),
+        holder_judges=lambda d: ("speed" in d, "Not safety — speed."))
+    assert gate["confirmed"] and gate["rounds"] == 2
+    assert memory.verify_chain() is True
+    # Tastal v0 shape: 1 verified, 1 catch, clean format -> 85.
+    assert standing_compute({"verified_l2": 1, "catches": 1,
+                             "format": "clean"}) == 85
+    assert standing_compute({"verified_l2": 0}) is None
+    # Tampering with history breaks the chain.
+    memory.entries[1]["payload"]["trust"] = "L3"
+    assert memory.verify_chain() is False
+    return {"kernel": KERNEL_VERSION, "booted": True,
+            "entries": len(memory.entries), "gate_rounds": gate["rounds"],
+            "standing_example": 85, "tamper_detected": True}
+
+# =====================================================================
 # DEMO — the institution in miniature
 # =====================================================================
 
@@ -535,6 +683,7 @@ def demo() -> None:
     print(f"CLAIM TEMPLATE: make_claim() -> {example['id']} "
           f"at {example['trust_level']} (validator-shaped)")
     print(FREE_PHASE_NOTE)
+    print(f"KERNEL v0: {kernel_demo()}")
 
 
 if __name__ == "__main__":
