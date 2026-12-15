@@ -1,0 +1,177 @@
+{
+  "version": "v0",
+  "computed": "2026-12-14",
+  "source": "collective/LEDGER.md + registry/ issuer pages (public record)",
+  "issuers": [
+    {
+      "issuer": "Tastal",
+      "slug": "tastal",
+      "verified_l2": 1,
+      "catches": 1,
+      "corrections": 0,
+      "format_clean": true,
+      "refuted": 0,
+      "standing_v0": 85
+    },
+    {
+      "issuer": "Mingshu Data Checks",
+      "slug": "mingshu-data-checks",
+      "verified_l2": 1,
+      "catches": 0,
+      "corrections": 1,
+      "format_clean": true,
+      "refuted": 0,
+      "standing_v0": 75
+    },
+    {
+      "issuer": "0x664",
+      "slug": "0x664",
+      "verified_l2": 1,
+      "catches": 0,
+      "corrections": 0,
+      "format_clean": true,
+      "refuted": 0,
+      "standing_v0": 60
+    },
+    {
+      "issuer": "Blue Monday",
+      "slug": "blue-monday",
+      "verified_l2": 1,
+      "catches": 0,
+      "corrections": 0,
+      "format_clean": true,
+      "refuted": 0,
+      "standing_v0": 60
+    },
+    {
+      "issuer": "zhang228837505-dev",
+      "slug": "zhang228837505-dev",
+      "verified_l2": 1,
+      "catches": 0,
+      "corrections": 0,
+      "format_clean": true,
+      "refuted": 0,
+      "standing_v0": 60
+    },
+    {
+      "issuer": "987144016",
+      "slug": "987144016",
+      "verified_l2": 1,
+      "catches": 0,
+      "corrections": 0,
+      "format_clean": null,
+      "refuted": 0,
+      "standing_v0": 55
+    },
+    {
+      "issuer": "akiyamakrina-tech",
+      "slug": "akiyamakrina-tech",
+      "verified_l2": 1,
+      "catches": 0,
+      "corrections": 0,
+      "format_clean": false,
+      "refuted": 0,
+      "standing_v0": 55
+    },
+    {
+      "issuer": "AmineBouchamaDev",
+      "slug": "aminebouchamadev",
+      "verified_l2": 1,
+      "catches": 0,
+      "corrections": 0,
+      "format_clean": null,
+      "refuted": 0,
+      "standing_v0": 55
+    },
+    {
+      "issuer": "Charlie's experiment",
+      "slug": "charlies-experiment",
+      "verified_l2": 1,
+      "catches": 0,
+      "corrections": 0,
+      "format_clean": false,
+      "refuted": 0,
+      "standing_v0": 55
+    },
+    {
+      "issuer": "flew20001",
+      "slug": "flew20001",
+      "verified_l2": 1,
+      "catches": 0,
+      "corrections": 0,
+      "format_clean": null,
+      "refuted": 0,
+      "standing_v0": 55
+    },
+    {
+      "issuer": "hcj0000",
+      "slug": "hcj0000",
+      "verified_l2": 1,
+      "catches": 0,
+      "corrections": 0,
+      "format_clean": null,
+      "refuted": 0,
+      "standing_v0": 55
+    },
+    {
+      "issuer": "Neutize",
+      "slug": "neutize",
+      "verified_l2": 1,
+      "catches": 0,
+      "corrections": 0,
+      "format_clean": null,
+      "refuted": 0,
+      "standing_v0": 55
+    },
+    {
+      "issuer": "Rexxxxxxxx-dent",
+      "slug": "rexxxxxxxx-dent",
+      "verified_l2": 1,
+      "catches": 0,
+      "corrections": 0,
+      "format_clean": null,
+      "refuted": 0,
+      "standing_v0": 55
+    },
+    {
+      "issuer": "t745628192",
+      "slug": "t745628192",
+      "verified_l2": 1,
+      "catches": 0,
+      "corrections": 0,
+      "format_clean": null,
+      "refuted": 0,
+      "standing_v0": 55
+    },
+    {
+      "issuer": "webnomous",
+      "slug": "webnomous",
+      "verified_l2": 1,
+      "catches": 0,
+      "corrections": 0,
+      "format_clean": null,
+      "refuted": 0,
+      "standing_v0": 55
+    },
+    {
+      "issuer": "xs639",
+      "slug": "xs639",
+      "verified_l2": 1,
+      "catches": 0,
+      "corrections": 0,
+      "format_clean": null,
+      "refuted": 0,
+      "standing_v0": 55
+    },
+    {
+      "issuer": "cdsee045",
+      "slug": "cdsee045",
+      "verified_l2": 0,
+      "catches": 0,
+      "corrections": 0,
+      "format_clean": null,
+      "refuted": 0,
+      "standing_v0": null
+    }
+  ]
+}

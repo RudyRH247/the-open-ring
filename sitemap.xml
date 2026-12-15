@@ -61,4 +61,10 @@
     <priority>0.8</priority>
   </url>
   <url><loc>https://theopenring.org/proof-board.html</loc></url>
+  <url>
+    <loc>https://theopenring.org/standing.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

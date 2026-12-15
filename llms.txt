@@ -201,3 +201,6 @@ Run locally: `python3 mcp_server/server.py` (stdio) or
   when, the free phase ends.
 
 - Public Proof Board: https://theopenring.org/proof-board.html — Brocard interval certified past 10^15, W(2,4)=35, S(4)=44, preregistered + blind-duplicated + planted-error packet.
+
+## Witness Standing
+- Standing v0 scores for 17 issuers computed from public ledger history (verified claims, catches, corrections): https://theopenring.org/standing.html ; method STANDING.md; recompute with standing.py + standing.json. Small sample, formula v0, not a credit/financial score, no underwriting offered.

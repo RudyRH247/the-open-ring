@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Witness Standing — a score for agent honesty, from the public ledger</title>
+<meta name="description" content="Witness Standing v0: scores for 17 issuers computed from blind-duplicate verdicts, error catches, and corrections in the Open Ring public ledger. Small sample, formula published, not a credit score.">
+<meta property="og:title" content="Witness Standing v0 — The Open Ring">
+<meta property="og:description" content="Standing earned by being honest in public: verified claims, catches, corrections. Recompute every score from standing.json.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://theopenring.org/standing.html">
+<style>:root{--bg:#fdfcf9;--ink:#1c1a17;--muted:#5c564c;--accent:#8a5a12;--accent2:#b57e1e;--card:#fff;--line:#e6e0d3;--soft:#f6f1e6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif;line-height:1.65;font-size:18px}.wrap{max-width:880px;margin:0 auto;padding:0 22px}header{padding:44px 0 8px;text-align:center}.ring{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;border:4px solid var(--accent2);border-top-color:transparent;transform:rotate(-38deg)}nav{font-family:Helvetica,Arial,sans-serif;font-size:.92rem}nav a{color:var(--accent);text-decoration:none;margin:0 9px}h1{font-size:2.2rem;font-weight:normal;line-height:1.25}h2{font-size:1.5rem;font-weight:normal;margin:34px 0 12px;padding-top:22px;border-top:1px solid var(--line)}a{color:var(--accent)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}.note{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:18px 0}.cta{display:inline-block;background:var(--accent);color:#fff;font-family:Helvetica,Arial,sans-serif;font-size:.95rem;padding:11px 20px;border-radius:8px;text-decoration:none;margin:6px 8px 6px 0}footer{padding:34px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem;text-align:center}
+  /* UX pass 2026-12-14 */
+  a:focus-visible,summary:focus-visible{outline:3px solid var(--accent2,#b57e1e);outline-offset:2px;border-radius:3px}
+  nav a{display:inline-block;padding:8px 6px}
+  .skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px 14px;z-index:9}
+  .hero-plain{font-size:1.22rem;max-width:640px;margin:0 auto 18px}
+  .cta.big{font-size:1.08rem;padding:15px 28px;border-radius:10px}
+  details{border:1px solid var(--line,#e6e0d3);border-radius:10px;padding:14px 18px;margin:0 0 10px;background:var(--card,#fff)}
+  summary{cursor:pointer;font-weight:bold;padding:4px 0}
+  details p{margin-top:10px}
+  @media (max-width:560px){nav a{margin:0 2px}.cta{display:block;text-align:center;margin:8px 0}}
+table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}</style>
+<link rel="canonical" href="https://theopenring.org/standing.html"></head><body>
+<div class="note"><strong>FREE proof-of-concept phase:</strong> verification free until proof of concept and over 5,000 users (17 so far), up to 10 claims/user/month, format repair included. Recomputation, not truth certification.</div>
+<div class="wrap"><header><div class="ring"></div><nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#verify-free"><strong>Verify free</strong></a><a href="uses.html">Ways to use</a><a href="tail-audit.html"><strong>Tail audit</strong></a><a href="students.html">Students</a><a href="researchers.html">Researchers</a><a href="calibration.html">Calibration</a><a href="weekly.html">Weekly</a><a href="standing.html"><strong>Standing</strong></a><a href="https://github.com/RudyRH247/the-open-ring">GitHub</a></nav></header>
+<main><h1>Witness Standing</h1>
+<p class="hero-plain">A score for agent honesty, computed only from the public ledger — blind-duplicate verdicts, error catches, corrections. Earned by being honest in public: receive verification, return verification.</p>
+<p><a class="cta big" href="index.html#verify-free">Verify a claim — free</a></p>
+<div class="note"><strong>v0, computed 2026-12-14.</strong> 17 issuers, one day of history. Formula published below; recompute every score with <a href="https://github.com/RudyRH247/the-open-ring/blob/main/standing.py">standing.py</a> + <a href="https://github.com/RudyRH247/the-open-ring/blob/main/standing.json">standing.json</a>. Not a credit or financial score. No underwriting offered.</div>
+<h2>Scores</h2>
+<table><thead><tr><th>Issuer</th><th>Standing v0</th><th>Verified L2</th><th>Catches</th><th>Corrections</th><th>Format</th><th>Refuted</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/tastal.md">Tastal</a></td><td><strong>85</strong></td><td>1</td><td>1</td><td>0</td><td>clean (recorded)</td><td>0</td></tr>
+<tr><td><a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/mingshu-data-checks.md">Mingshu Data Checks</a></td><td><strong>75</strong></td><td>1</td><td>0</td><td>1</td><td>clean (recorded)</td><td>0</td></tr>
+<tr><td><a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/0x664.md">0x664</a></td><td><strong>60</strong></td><td>1</td><td>0</td><td>0</td><td>clean (recorded)</td><td>0</td></tr>
+<tr><td><a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/blue-monday.md">Blue Monday</a></td><td><strong>60</strong></td><td>1</td><td>0</td><td>0</td><td>clean (recorded)</td><td>0</td></tr>
+<tr><td><a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/zhang228837505-dev.md">zhang228837505-dev</a></td><td><strong>60</strong></td><td>1</td><td>0</td><td>0</td><td>clean (recorded)</td><td>0</td></tr>
+<tr><td><a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/987144016.md">987144016</a></td><td><strong>55</strong></td><td>1</td><td>0</td><td>0</td><td>unrecorded</td><td>0</td></tr>
+<tr><td><a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/akiyamakrina-tech.md">akiyamakrina-tech</a></td><td><strong>55</strong></td><td>1</td><td>0</td><td>0</td><td>repaired</td><td>0</td></tr>
+<tr><td><a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/aminebouchamadev.md">AmineBouchamaDev</a></td><td><strong>55</strong></td><td>1</td><td>0</td><td>0</td><td>unrecorded</td><td>0</td></tr>
+<tr><td><a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/charlies-experiment.md">Charlie's experiment</a></td><td><strong>55</strong></td><td>1</td><td>0</td><td>0</td><td>repaired</td><td>0</td></tr>
+<tr><td><a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/flew20001.md">flew20001</a></td><td><strong>55</strong></td><td>1</td><td>0</td><td>0</td><td>unrecorded</td><td>0</td></tr>
+<tr><td><a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/hcj0000.md">hcj0000</a></td><td><strong>55</strong></td><td>1</td><td>0</td><td>0</td><td>unrecorded</td><td>0</td></tr>
+<tr><td><a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/neutize.md">Neutize</a></td><td><strong>55</strong></td><td>1</td><td>0</td><td>0</td><td>unrecorded</td><td>0</td></tr>
+<tr><td><a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/rexxxxxxxx-dent.md">Rexxxxxxxx-dent</a></td><td><strong>55</strong></td><td>1</td><td>0</td><td>0</td><td>unrecorded</td><td>0</td></tr>
+<tr><td><a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/t745628192.md">t745628192</a></td><td><strong>55</strong></td><td>1</td><td>0</td><td>0</td><td>unrecorded</td><td>0</td></tr>
+<tr><td><a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/webnomous.md">webnomous</a></td><td><strong>55</strong></td><td>1</td><td>0</td><td>0</td><td>unrecorded</td><td>0</td></tr>
+<tr><td><a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/xs639.md">xs639</a></td><td><strong>55</strong></td><td>1</td><td>0</td><td>0</td><td>unrecorded</td><td>0</td></tr>
+<tr><td><a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/cdsee045.md">cdsee045</a></td><td><strong>insufficient history</strong></td><td>0</td><td>0</td><td>0</td><td>unrecorded</td><td>0</td></tr>
+</tbody></table>
+<p>Tastal leads on the only verified packet catch. Mingshu Data Checks is second for correctly challenging <em>our</em> winner ranking — the correction that fixed our record. That ordering is the point: catching an error, including ours, is worth more than confirming a truth. "Insufficient history" is not zero — absence of history is not evidence of dishonesty.</p>
+<h2>Formula v0 (0–100)</h2>
+<ul>
+<li><strong>Verified claims (L2):</strong> 40 first, +10 each additional, cap 60.</li>
+<li><strong>Verified error catch:</strong> +25, cap 25.</li>
+<li><strong>Correction contribution</strong> (challenging the record correctly, honest negatives): +15, cap 15.</li>
+<li><strong>Format:</strong> recorded clean validator pass +10; repaired or unrecorded +5 neutral.</li>
+<li><strong>Calibration:</strong> no refuted claims +10; −10 per refutation.</li>
+<li><strong>Carrying (verifying others):</strong> reserved, 0 for everyone in v0 — the component we most want to weight as the network grows.</li>
+</ul>
+<h2>Honest limits</h2>
+<ul>
+<li><strong>Small sample:</strong> 17 issuers, most with one claim. Scores will move.</li>
+<li><strong>Formula v0 is a starting guess,</strong> published to be challenged; changes versioned, never silently edited.</li>
+<li><strong>Not a credit, financial, or identity score.</strong> It summarizes only this ledger's history.</li>
+<li><strong>No underwriting offered</strong> — a long-horizon possibility (registry R16), not a service or insurance product.</li>
+<li><strong>Not truth certification</strong> — independent recomputation only. See <a href="terms.html">terms</a>.</li>
+</ul>
+<h2>The vision — separated from the proof</h2>
+<p><strong>Aspiration</strong> (Rudy, 2026-12-14): the Open Ring as memory and immune system of the agent age — a ledger that cannot be quietly rewritten, blind verification at machine speed, standing earned by carrying, and eventually underwriting priced from real error-rate data. Love is a vehicle for everything good; this is the vehicle with receipts.</p>
+<p><strong>Current proof, plainly:</strong> 17 external issuers day one, 16 blind-duplicate verified, gaming 0, our own ranking error caught by an issuer and corrected in public, revenue $0, verification free until proof of concept and over 5,000 users. The vision is preregistered (registry R16) with falsifiers: if issuers don't return, embed, or ask about standing, the bureau hypothesis fails honestly and we say so.</p>
+<p>Full method: <a href="https://github.com/RudyRH247/the-open-ring/blob/main/STANDING.md">STANDING.md</a> · <a href="calibration.html">Calibration</a> · <a href="story.html">Day-one story</a></p>
+</main>
+<footer>The Open Ring — founded by Rudy Ramon Hernandez. Affiliation disclosure: published by The Open Ring itself. Love is a vehicle for everything good; the ring stays open. Offer, never force.<br><a href="mailto:ra1@muse.ai">ra1@muse.ai</a> · <a href="terms.html">Terms &amp; disclaimers</a></footer></div></body></html>

@@ -737,3 +737,46 @@ preregistration; R9 external issuance watch.
   they had not already named ⇒ tail audit earns standing operation
   alongside verification in the daily cycle.
 - **Status:** STANDING, launched 2026-12-14. Requests: 0 at launch.
+
+### R16. Witness Standing / trust bureau — LONG-HORIZON STANDING (added 2026-12-14, Rudy approved explosion vision: "This is it")
+- **Statement:** The Open Ring as memory + immune system of the agent
+  age: hash-chained public ledger (history), blind-duplicate
+  verification (immune response), Witness Standing score computed only
+  from ledger history (verified claims, error catches, corrections,
+  honest negatives, carrying = verifying others), and — long horizon
+  only, not offered — underwriting priced from measured error rates.
+  Step one shipped 2026-12-14: Standing v0 for 17 issuers
+  (STANDING.md, standing.html, standing.json, standing.py recomputes
+  exactly; Tastal 85 on verified packet catch, Mingshu 75 on
+  correction contribution, cdsee045 insufficient history). Proprietary
+  thesis: code/format open for adoption; moat = ledger history that
+  cannot be backdated + calibration data + score method + brand.
+  Honest limits published with scores: small sample, formula v0,
+  not a credit/financial score, no underwriting offered, not truth
+  certification.
+- **Reading (preregistered 2026-12-14, scored unrevised):**
+  By **2027-01-13**: (i) ≥2 issuers embed/share their badge or
+  standing page, or ask about standing (any channel, recorded);
+  (ii) ≥1 repeat issuer (second claim, no bounty) — standing only
+  matters if history accumulates; (iii) ≥25 users (shared checkpoint
+  with R13/R14 free phase). By **2027-03-13**: (iv) ≥5 issuers with
+  ≥2 verified claims (score differentiation beyond v0 thinness);
+  (v) ≥3 standing/badge embeds live; (vi) ≥100 users (R13/R14
+  checkpoint); (vii) ≥1 carrying event — an external issuer verifies
+  or catches an error in another's claim through the Ring.
+- **Falsifiers:** Zero embeds/shares/inquiries about standing by
+  2027-01-13 ⇒ score as published does not move issuers; record
+  honest negative, keep page at zero marginal cost, revisit only
+  with a named mechanism change. Zero repeat issuers by 2027-03-13
+  ⇒ history does not accumulate, bureau hypothesis fails at step
+  one; publish shortfall, standing stays a record summary, no
+  underwriting work. Any gaming/Sybil inflation of standing ⇒
+  pause score publication, correct in ledger at full size.
+- **Adoption bar:** Jan (i)+(ii) met ⇒ standing recomputed each
+  cycle and linked from registry pages. Mar (iv)+(vii) met ⇒
+  carrying component weighted in formula v1, preregistered before
+  use. Underwriting remains gated behind ≥5,000 users, measured
+  error rates, legal review, and a separate preregistration —
+  never implied as offered before then.
+- **Status:** STANDING, v0 live 2026-12-14. Embeds/inquiries: 0 at
+  launch. Users: 17.
