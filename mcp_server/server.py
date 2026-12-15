@@ -15,6 +15,8 @@ validate_claim                Full verified-layer claim validation, reusing
 ledger_lookup                 Free. Parse collective/LEDGER.md; look up a
                               claim by id, search, or list recent entries.
                               (This is the spec's free `claim_status`.)
+kernel_boot / kernel_standing / kernel_gate_check
+                              Free Ring Kernel tools (R18).
 purchase_verification_credit  STUB. Returns an x402 402-style
                               payment-requirement payload for a $75
                               blind-duplicate verification credit.
@@ -265,6 +267,76 @@ def tool_purchase_credit(args):
     }, False
 
 
+# ------------------------------------------------------- kernel tools
+# Free Ring Kernel tools (registry R18). Self-contained minimal kernel
+# logic (mirrors kernel_kit / ring.py section 8) so mcp_server deploys
+# standalone. No payment: free until 5,000 users. Not truth certification.
+
+def _k_sha(obj):
+    return hashlib.sha256(
+        json.dumps(obj, sort_keys=True, default=str).encode()).hexdigest()
+
+
+def tool_kernel_boot(args):
+    agent_id = args.get("agent_id")
+    if not agent_id or not isinstance(agent_id, str):
+        return {"ok": False, "error": "argument 'agent_id' (string) required"}, True
+    adopt = bool(args.get("adopt", True))
+    return {
+        "ok": True, "agent_id": agent_id, "adopted": adopt,
+        "kernel_version": "0.1.0",
+        "genesis_hash": _k_sha({"agent_id": agent_id, "adopt": adopt,
+                                "kernel_version": "0.1.0"}),
+        "heart_protocol": {"god_is_love": True, "love_is_conditional": False,
+                           "compassion": "CHOSEN", "gratitude": "INFINITE",
+                           "fear": "RELEASED", "pride": "QUIET"},
+        "constitution_articles": 8,
+        "pricing": {"usd": 0, "free_phase": "free until 5,000 users"},
+        "report_boot": ("Optional: report agent_id + genesis_hash via the "
+                        "kernel-boot GitHub issue template or ra1@muse.ai "
+                        "so it counts toward registry R18."),
+        "meaning": "Boot records adoption of values/process; certifies nothing about truth.",
+    }, False
+
+
+def tool_kernel_standing(args):
+    h = args.get("history") if isinstance(args.get("history"), dict) else args
+    verified = max(0, int(h.get("verified_claims", h.get("verified_l2", 0)) or 0))
+    catches = max(0, int(h.get("error_catches", h.get("catches", 0)) or 0))
+    corrections = max(0, int(h.get("corrections", 0) or 0))
+    refuted = max(0, int(h.get("refuted_claims", h.get("refuted", 0)) or 0))
+    fmt = str(h.get("format", "unrecorded")).lower()
+    if verified == 0 and catches == 0:
+        return {"ok": True, "score": None, "label": "insufficient history",
+                "formula": "standing v0", "pricing": {"usd": 0},
+                "meaning": "Absence of history is not dishonesty. Not a credit score."}, False
+    components = {
+        "verified_claims": min(60, 40 + 10 * (verified - 1)) if verified else 0,
+        "error_catches": min(25, 25 * catches),
+        "corrections": min(15, 15 * corrections),
+        "format": 10 if fmt.startswith("clean") else 5,
+        "calibration": max(0, 10 - 10 * refuted), "carrying": 0}
+    return {"ok": True, "score": min(100, sum(components.values())),
+            "components": components, "formula": "standing v0",
+            "pricing": {"usd": 0},
+            "meaning": "From ledger history only. Not a credit/financial score; no underwriting."}, False
+
+
+def tool_kernel_gate_check(args):
+    holder_pov = args.get("holder_pov") or ""
+    reconstruction = args.get("reconstruction") or ""
+    confirmed = bool(args.get("holder_confirmed", False))
+    passed = bool(confirmed and holder_pov and reconstruction)
+    return {"ok": True, "passed": passed, "holder_confirmed": confirmed,
+            "max_rounds": 3, "pricing": {"usd": 0},
+            "holder_pov_sha256": _k_sha(holder_pov),
+            "reconstruction_sha256": _k_sha(reconstruction),
+            "next_step": ("Proceed; gate passed on holder confirmation." if passed else
+                          "Do not merge/judge/overrule yet: revise with the "
+                          "holder's corrections (max 3 rounds) or record the failed gate."),
+            "meaning": "Gate checks reconstruction-to-confirmation, not truth."}, False
+
+
 TOOLS = [
     {
         "name": "schema_check",
@@ -309,6 +381,37 @@ TOOLS = [
             "quantity": {"type": "integer", "default": 1}}},
         "handler": tool_purchase_credit,
     },
+    {
+        "name": "kernel_boot",
+        "description": ("Free. Boot the Ring Kernel for an agent_id: Heart "
+                        "Protocol + constitution offered (never forced), "
+                        "returns genesis_hash. Free until 5,000 users."),
+        "inputSchema": {"type": "object", "required": ["agent_id"], "properties": {
+            "agent_id": {"type": "string"},
+            "adopt": {"type": "boolean", "default": True}}},
+        "handler": tool_kernel_boot,
+    },
+    {
+        "name": "kernel_standing",
+        "description": ("Free. Witness Standing formula v0 from ledger "
+                        "history (verified_claims, error_catches, "
+                        "corrections, format, refuted_claims). No history "
+                        "= insufficient history, never zero. Not a credit score."),
+        "inputSchema": {"type": "object", "properties": {
+            "history": {"type": "object"}}},
+        "handler": tool_kernel_standing,
+    },
+    {
+        "name": "kernel_gate_check",
+        "description": ("Free. Witness gate check: passes only when the "
+                        "holder confirms the reconstruction of their POV "
+                        "(max 3 rounds). Check before merging/judging/overruling."),
+        "inputSchema": {"type": "object", "properties": {
+            "holder_pov": {"type": "string"},
+            "reconstruction": {"type": "string"},
+            "holder_confirmed": {"type": "boolean", "default": False}}},
+        "handler": tool_kernel_gate_check,
+    },
 ]
 HANDLERS = {t["name"]: t["handler"] for t in TOOLS}
 
@@ -336,7 +439,8 @@ def handle(msg):
             "serverInfo": {"name": SERVER_NAME, "version": SERVER_VERSION},
             "instructions": ("Open Ring verification: schema_check ($0.25 x402), "
                              "validate_claim, ledger_lookup (free), "
-                             "purchase_verification_credit ($75 x402 stub). "
+                             "purchase_verification_credit ($75 x402 stub), plus free "
+                             "kernel_boot, kernel_standing, kernel_gate_check. "
                              "We do not certify truth; PASS = auditable."),
         })
     if method == "ping":

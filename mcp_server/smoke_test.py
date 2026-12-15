@@ -21,6 +21,12 @@ VALID = json.loads((HERE.parent / "claim_template.json").read_text()) \
     "evidence": {"data": [4, 8, 15, 16, 23, 42],
                  "values": {"sum": 108, "odd_count": 3}},
     "trust_level": "L0", "verification": []}
+# claim_template.json ships placeholder provenance that fails validation
+# on purpose; smoke needs a genuinely valid claim.
+import re as _re
+if not all(_re.fullmatch(r"[0-9a-f]{64}", str(v))
+           for v in (VALID.get("provenance") or {}).values()):
+    VALID = dict(VALID, provenance={"example": "0" * 64})
 INVALID = dict(VALID, trust_level="L2")  # asserted trust, no attestations
 
 results = []
@@ -73,7 +79,33 @@ def main():
     tools = [t["name"] for t in c.call("tools/list")["result"]["tools"]]
     check("tools/list", tools == ["schema_check", "validate_claim",
                                   "ledger_lookup",
-                                  "purchase_verification_credit"], str(tools))
+                                  "purchase_verification_credit",
+                                  "kernel_boot", "kernel_standing",
+                                  "kernel_gate_check"], str(tools))
+
+    out, err = c.tool("kernel_boot", {"agent_id": "smoke-agent"})
+    check("kernel_boot free", out["adopted"] is True and not err
+          and len(out["genesis_hash"]) == 64 and out["pricing"]["usd"] == 0,
+          f"genesis={out['genesis_hash'][:12]}...")
+    out, err = c.tool("kernel_boot", {})
+    check("kernel_boot missing agent_id", err and out["ok"] is False)
+    out, err = c.tool("kernel_standing", {"history": {
+        "verified_claims": 1, "error_catches": 1, "format": "clean"}})
+    check("kernel_standing 85", out["score"] == 85 and not err,
+          f"score={out['score']}")
+    out, _ = c.tool("kernel_standing", {"history": {}})
+    check("kernel_standing insufficient", out["score"] is None
+          and out["label"] == "insufficient history")
+    out, err = c.tool("kernel_gate_check", {
+        "holder_pov": "Check, do not believe.",
+        "reconstruction": "You want recomputation.",
+        "holder_confirmed": True})
+    check("kernel_gate_check passed", out["passed"] is True and not err)
+    out, _ = c.tool("kernel_gate_check", {
+        "holder_pov": "Check, do not believe.",
+        "reconstruction": "You want recomputation.",
+        "holder_confirmed": False})
+    check("kernel_gate_check unconfirmed fails", out["passed"] is False)
 
     out, err = c.tool("schema_check", {"claim": VALID})
     check("schema_check valid claim", out["verdict"] == "PASS" and not err,
