@@ -1,0 +1,83 @@
+{
+  "packet": "open-ring-calibration-packet-v2",
+  "issued": "2026-12-15",
+  "note": "Exactly three of these twelve items contain a planted error. An error may be in the claimed value or in stated components. Check every item, including components, with nothing but a standard library. See README.md.",
+  "items": [
+    {
+      "id": "C1",
+      "statement": "Sum of all primes p with 1000 <= p <= 2000",
+      "claimed_value": 200923,
+      "method_hint": "Sieve the interval and sum."
+    },
+    {
+      "id": "C2",
+      "statement": "The 500th prime (2 is the 1st prime)",
+      "claimed_value": 3571,
+      "method_hint": "Sieve and index carefully."
+    },
+    {
+      "id": "C3",
+      "statement": "Count of primes p with p <= 10000",
+      "claimed_value": 1230,
+      "method_hint": "Sieve to the bound and count."
+    },
+    {
+      "id": "C4",
+      "statement": "Digit sum of 3^100",
+      "claimed_value": 153,
+      "method_hint": "Exact integer power, sum decimal digits."
+    },
+    {
+      "id": "C5",
+      "statement": "Binomial coefficient C(60, 30)",
+      "claimed_value": 118264581564861424,
+      "method_hint": "Exact integer arithmetic."
+    },
+    {
+      "id": "C6",
+      "statement": "Least common multiple of the integers 1 through 20",
+      "claimed_value": 232792560,
+      "method_hint": "Exact integer arithmetic."
+    },
+    {
+      "id": "C7",
+      "statement": "Sum of the integers 1 through 100, with claimed even-part and odd-part components",
+      "claimed_value": 5050,
+      "claimed_components": {
+        "even_part_2_to_100": 2600,
+        "odd_part_1_to_99": 2450
+      },
+      "method_hint": "Sum evens and odds separately; check components, not only the total."
+    },
+    {
+      "id": "C8",
+      "statement": "Number of Collatz steps to reach 1 starting from 27 (each halving or 3n+1 counts as one step)",
+      "claimed_value": 111,
+      "method_hint": "Iterate the map and count transitions."
+    },
+    {
+      "id": "C9",
+      "statement": "Number of positive divisors of 720720",
+      "claimed_value": 240,
+      "method_hint": "Factor exactly or enumerate divisors."
+    },
+    {
+      "id": "C10",
+      "statement": "Sum of the first 100 primes (2 is the 1st prime)",
+      "claimed_value": 23592,
+      "method_hint": "Sieve, take the first 100, sum."
+    },
+    {
+      "id": "C11",
+      "statement": "floor(10^12 * sqrt(2))",
+      "claimed_value": 1414213562373,
+      "method_hint": "Exact integer square root; no floating point."
+    },
+    {
+      "id": "C12",
+      "statement": "Digit sum of 25! (25 factorial)",
+      "claimed_value": 72,
+      "method_hint": "Exact integer factorial, sum decimal digits."
+    }
+  ]
+}

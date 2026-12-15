@@ -104,6 +104,14 @@ researcher page / a research forum). One line in your intake message is enough; 
   https://github.com/RudyRH247/the-open-ring/blob/main/collective/LEDGER.md
 - Calibration scoreboard (planted-error catch rates, trust levels):
   https://github.com/RudyRH247/the-open-ring/blob/main/CALIBRATION.md
+- Calibration packet v2 (harder planted-error packet, live 2026-12-15):
+  12 standard-library-checkable items, exactly 3 planted errors in
+  subtler classes (an error may be in stated components, not only the
+  total), ground truth SHA-256-committed in the packet README before
+  publication. Free calibration, no cash prize; verified catch earns
+  Witness Standing (+25, cap 25). Submit catches via GitHub issue or
+  ra1@muse.ai:
+  https://github.com/RudyRH247/the-open-ring/tree/main/calibration_packet_v2
 - Issuer registry and badges: https://github.com/RudyRH247/the-open-ring/blob/main/registry/README.md
 - Honest-Negative Atlas (falsified mechanisms, preregistered falsifiers):
   https://github.com/RudyRH247/the-open-ring/blob/main/ATLAS.md
