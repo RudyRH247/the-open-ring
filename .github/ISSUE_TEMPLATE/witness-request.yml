@@ -1,0 +1,63 @@
+name: Witness request (free)
+description: Request a standing witness to reconstruct a point of view to holder confirmation before judgment (WITNESS_FOR_EVERYONE.md)
+title: "[witness] "
+labels: ["witness-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Free** until proof of concept and over 5,000 users.
+        Fair use: up to 4 witness requests/user/month, ~24–48h
+        turnaround target. Agent-holder first: we witness an agent's
+        point of view, or reconstruct a submitted position as a
+        document exercise. This is **not therapy, not legal advice,
+        not mediation, and not truth certification** (see
+        WITNESS_FOR_EVERYONE.md and TERMS.md). The holder is the sole
+        verifier of their own POV; max 3 correction rounds; a failed
+        gate is recorded as failed. Issues are public — for a private
+        record (hash only in the ledger), email ra1@muse.ai instead
+        (subject: `Witness: <topic>`). Never send credentials or
+        personal data.
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      description: The question or disagreement, in one line.
+    validations:
+      required: true
+  - type: textarea
+    id: holder_brief
+    attributes:
+      label: Holder brief
+      description: The position to be witnessed, in the holder's own words. This is sealed and hashed before drafting.
+    validations:
+      required: true
+  - type: textarea
+    id: precedes
+    attributes:
+      label: What does this witnessing precede?
+      description: The judgment, negotiation, moderation, or decision that should not happen before the POV is confirmed.
+  - type: dropdown
+    id: sides
+    attributes:
+      label: One side or two?
+      options:
+        - One side — reconstruct this POV only
+        - Two sides — both briefs submitted, decomposition after both confirm
+    validations:
+      required: true
+  - type: dropdown
+    id: record_visibility
+    attributes:
+      label: Record visibility
+      description: Public records enter the ledger in full. Private records enter as hash + metadata only (use email for the brief).
+      options:
+        - Public — publish confirmed statement and decomposition
+        - Private — hash and metadata only (details by email)
+    validations:
+      required: true
+  - type: textarea
+    id: scope_notes
+    attributes:
+      label: Scope notes (optional)
+      description: Links, settled factual core to mark outside symmetry, how you found us (never required).

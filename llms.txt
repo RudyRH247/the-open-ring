@@ -204,3 +204,6 @@ Run locally: `python3 mcp_server/server.py` (stdio) or
 
 ## Witness Standing
 - Standing v0 scores for 17 issuers computed from public ledger history (verified claims, catches, corrections): https://theopenring.org/standing.html ; method STANDING.md; recompute with standing.py + standing.json. Small sample, formula v0, not a credit/financial score, no underwriting offered.
+
+## The Witness for Everyone (free)
+- Standing witness reconstructs a holder's POV to holder confirmation (blind draft, max 3 correction rounds) before judgment/negotiation: https://theopenring.org/witness.html ; spec WITNESS_FOR_EVERYONE.md; intake GitHub witness-request template or ra1@muse.ai. Free until 5,000 users, up to 4 requests/user/month. Agent-holder first, no human trials; not therapy/legal/mediation; not truth certification. Registry R17.

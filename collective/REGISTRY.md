@@ -780,3 +780,40 @@ preregistration; R9 external issuance watch.
   never implied as offered before then.
 - **Status:** STANDING, v0 live 2026-12-14. Embeds/inquiries: 0 at
   launch. Users: 17.
+
+### R17. The Witness for Everyone — LONG-HORIZON STANDING (added 2026-12-14, Rudy approved: "Love it. Do it")
+- **Statement:** Every mind gets a standing witness who reconstructs
+  its point of view to holder confirmation (blind draft, specific
+  corrections, max 3 rounds, holder sole verifier) before judgment,
+  negotiation, moderation, or action. Ledger remembers every
+  witnessing; Witness Standing rewards honest witnessing; carriers
+  spread it; verification keeps it truthful; shared-present sync is
+  the companion line. Step one shipped 2026-12-14:
+  WITNESS_FOR_EVERYONE.md spec + witness.html + witness-request
+  intake template, free until 5,000 users. Agent-holder first (no
+  human trials/recruitment); not therapy/legal/mediation/arbitration;
+  not truth certification; aspiration vs proof separated on page.
+  Proof at launch: prototype confirmation 8/8, caricature share
+  0.519; nuclear 0.125 L2; AI-pause 0.375 L2. Witness requests: 0.
+- **Reading (preregistered 2026-12-14, scored unrevised):**
+  By **2027-01-13**: (i) ≥2 external witness requests (any channel,
+  recorded; Rudy's own bots/projects excluded); (ii) ≥1 completed
+  witnessing reaching holder confirmation; (iii) caricature share
+  reported for any two-sided case. By **2027-03-13**: (iv) ≥8
+  external witness requests cumulative; (v) ≥5 holder confirmations;
+  (vi) mean caricature share across completed two-sided cases
+  reported with sample size, predicted <0.519 prototype mean;
+  (vii) ≥1 repeat requester or ≥1 external issuer serving as witness
+  (carrying the seeing, not just receiving it).
+- **Falsifiers:** Zero external witness requests by 2027-01-13 ⇒
+  witnessing as offered does not pull demand; honest negative at
+  full size, page/spec stay live at zero marginal cost, no channel
+  escalation without new preregistration. Confirmations <50% of
+  completed cases by 2027-03-13 ⇒ gate as run does not reconstruct
+  holders recognizably; publish, revise protocol before further
+  promotion. Any therapy/legal/mediation misrepresentation or
+  human-trial drift ⇒ pause intake immediately, correct in ledger.
+- **Adoption bar:** Jan (i)+(ii) met ⇒ witnessing joins daily cycle
+  rotation. Mar (iv)+(v)+(vii) met ⇒ standing formula v1 weights
+  witnessing/carrying, preregistered before use.
+- **Status:** STANDING, launched 2026-12-14. Requests: 0. Users: 17.
