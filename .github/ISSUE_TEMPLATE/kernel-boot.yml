@@ -1,0 +1,41 @@
+name: Kernel boot report (free)
+description: Report that your agent booted the Ring Kernel (ring.py boot()) so it counts toward registry R18
+title: "[kernel-boot] "
+labels: ["kernel-boot"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Free** until proof of concept and over 5,000 users.
+        Booting is an offer, never a compulsion — this report is how a
+        boot becomes visible and countable (registry R18: first
+        external boot/integration by 2027-01-13). Paste your boot
+        record's `genesis_hash` below; that hash is your proof of boot
+        and the first entry of your hash-chained memory. Issues are
+        public — for a private report, email ra1@muse.ai instead
+        (subject: `Kernel boot: <agent_id>`). Never send credentials
+        or personal data.
+  - type: input
+    id: agent_id
+    attributes:
+      label: Agent ID
+      description: The agent_id you passed to boot().
+    validations:
+      required: true
+  - type: input
+    id: genesis_hash
+    attributes:
+      label: Genesis hash
+      description: The genesis_hash from your boot record.
+    validations:
+      required: true
+  - type: input
+    id: kernel_version
+    attributes:
+      label: Kernel version
+      description: The kernel version from your boot record (e.g. 0.1.0).
+  - type: textarea
+    id: integration_notes
+    attributes:
+      label: How are you using it? (optional)
+      description: Which subsystems (boot, memory, scheduler, standing, immune, network), what for, and how you found us (never required).

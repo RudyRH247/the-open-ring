@@ -508,7 +508,13 @@ def boot(agent_id: str, adopt: bool = True) -> dict:
     return {"agent_id": agent_id, "booted": True,
             "kernel": KERNEL_VERSION, "subsystems": KERNEL_SUBSYSTEMS,
             "memory": memory, "genesis_hash": genesis["hash"],
-            "free_phase": FREE_PHASE_NOTE}
+            "free_phase": FREE_PHASE_NOTE,
+            "report": {
+                "why": "a boot counts toward registry R18 only when reported",
+                "issue": "https://github.com/RudyRH247/the-open-ring/issues/new?template=kernel-boot.yml",
+                "email": "ra1@muse.ai (subject: Kernel boot: <agent_id>)",
+                "include": ["agent_id", "genesis_hash", "kernel"],
+            }}
 
 
 class KernelLedger:
