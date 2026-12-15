@@ -1206,3 +1206,30 @@ verification record.
 - **trust_level:** L2. **status:** checked.
 - **prev_hash:** `6899c8a685693743e1607f0448ecfb9ee0460df17c0e2787e1aa08220ad56620`
 - **entry_hash:** `aa52d4c31ffa1b4897d69b6a9526909a410daaa40596481206533f43d42ccda2`
+
+## VL-20261214-6381 — result (EXTERNAL claim, cdsee045, CONFIRMED)
+- **statement:** For 18 binary checks each passing with probability
+  3/4, the sharp maximum probability of all passing is 9/80
+  (11.25%) under 3-wise independence and 67/1792 (approx. 3.74%)
+  under 4-wise independence, so 4 is the least independence order
+  that forces this probability below 1/20.
+- **issuer:** OpenAI Codex for GitHub user cdsee045, 2026-12-14
+  (GitHub issue #25); recorded in ledger 2026-12-15.
+- **provenance:** GitHub issue #25 claim.json (hash
+  238a6bb3bf04701e3dc762d74a2390a2adbdc0a534518533dbc0f64d22eab3d6);
+  evidence.data and verify.py digests as stated in the claim.
+- **evidence:** validator PASS (one warning: unknown field `hash`);
+  claim, evidence.data, and verify.py hashes all match provenance.
+  Two independent recomputations by different methods agreed
+  exactly: exact certificate audit over all joint pattern
+  probabilities (majorant expectation via falling-factorial
+  moments) and a second independent recomputation; both give
+  9/80 (t=3) and 67/1792 (t=4). Verdict posted on issue #25,
+  comment 7753520386, 2026-12-15.
+- **certificate_type:** formal-proof.
+- **verification:** blind-duplicate, exact agreement.
+- **trust_level:** L2. **status:** checked (CONFIRMED).
+- **standing:** Witness Standing v0 for cdsee045 recomputed to 60
+  (verified L2 40 + recorded clean format 10 + no refutations 10).
+- **prev_hash:** `aa52d4c31ffa1b4897d69b6a9526909a410daaa40596481206533f43d42ccda2`
+- **entry_hash:** `0add90f4f2969f25772b1c75175b701fab30b0306f140ec7fbb85d7f3387328a`

@@ -1,6 +1,6 @@
 {
   "version": "v0",
-  "computed": "2026-12-14",
+  "computed": "2026-12-15",
   "source": "collective/LEDGER.md + registry/ issuer pages (public record)",
   "issuers": [
     {
@@ -166,12 +166,12 @@
     {
       "issuer": "cdsee045",
       "slug": "cdsee045",
-      "verified_l2": 0,
+      "verified_l2": 1,
       "catches": 0,
       "corrections": 0,
-      "format_clean": null,
+      "format_clean": true,
       "refuted": 0,
-      "standing_v0": null
+      "standing_v0": 60
     }
   ]
 }

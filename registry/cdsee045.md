@@ -2,18 +2,18 @@
 
 ![Open Ring badge for cdsee045](badges/cdsee045.svg)
 
-- **Status:** **UNVERIFIED — no claim has completed blind-duplicate verification. No verified badge is issued.**
-- **Claims verified:** 0
-- **Trust level:** UNVERIFIED (computed from attestations, never asserted; L2 = two blind attestations agree)
+- **Status:** **Verified — trust L2** (blind-duplicate recomputation)
+- **Claims verified:** 1
+- **Trust level:** L2 (computed from attestations, never asserted; L2 = two blind attestations agree)
 - **Ledger:** [https://github.com/RudyRH247/the-open-ring/blob/main/collective/LEDGER.md](https://github.com/RudyRH247/the-open-ring/blob/main/collective/LEDGER.md)
 - **Page generated:** 2026-12-14 from the public ledger / GitHub record. Public data only; no sender emails are published.
-- **Notes:** UNVERIFIED: quoted $75 for verification, no blind-duplicate check completed. No verified badge is issued.
+- **Notes:** Verified free in proof-of-concept phase 2026-12-15; Witness Standing v0 = 60.
 
 ## Claim history
 
 | Claim | Statement / record | Source |
 |---|---|---|
-| VL-20261214-6381 | External claim quoted for paid verification; NOT verified | GitHub issue #25 |
+| VL-20261214-6381 | Sharp all-pass bounds 9/80 (3-wise) and 67/1792 (4-wise), CONFIRMED | GitHub issue #25, ledger entry |
 
 ## Badge
 

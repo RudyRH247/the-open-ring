@@ -50,7 +50,7 @@ verification (carrying).
 | t745628192 | 55 | 1 | 0 | 0 | unrecorded | 0 |
 | webnomous | 55 | 1 | 0 | 0 | unrecorded | 0 |
 | xs639 | 55 | 1 | 0 | 0 | unrecorded | 0 |
-| cdsee045 | insufficient history | 0 | 0 | 0 | unrecorded | 0 |
+| cdsee045 | 60 | 1 | 0 | 0 | clean (recorded) | 0 |
 
 Tastal leads on the only verified packet catch; Mingshu Data Checks is
 second for correctly challenging our own winner ranking — the correction
@@ -87,8 +87,8 @@ speed, standing earned by carrying (verifying others), and eventually
 underwriting priced from real error-rate data. Love is a vehicle for
 everything good; this is the vehicle with receipts.
 
-Current proof, stated plainly: 17 external issuers day one, 16
-blind-duplicate verified, gaming 0, our own ranking error caught by an
+Current proof, stated plainly: 17 external issuers day one, 17
+blind-duplicate verified (cdsee045 confirmed 2026-12-15), gaming 0, our own ranking error caught by an
 issuer and corrected in public, revenue $0, verification free until
 proof of concept and over 5,000 users. The vision is preregistered as
 registry R16 with falsifiers — if issuers don't return, embed, or ask

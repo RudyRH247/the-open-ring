@@ -67,9 +67,9 @@ ISSUERS = [
      [("VL-20261214-3917", "External claim, blind-duplicate verified; recorded late 2026-12-14, see VL-20261214-0040", "GitHub issue #23, ledger entry")], ""),
     ("Rexxxxxxxx-dent", "rexxxxxxxx-dent", 1, "L2",
      [("VL-20261214-7392", "External claim, blind-duplicate verified; recorded late 2026-12-14, see VL-20261214-0040", "GitHub issue #24, ledger entry")], ""),
-    ("cdsee045", "cdsee045", 0, "UNVERIFIED",
-     [("VL-20261214-6381", "External claim quoted for paid verification; NOT verified", "GitHub issue #25")],
-     "UNVERIFIED: quoted $75 for verification, no blind-duplicate check completed. No verified badge is issued."),
+    ("cdsee045", "cdsee045", 1, "L2",
+     [("VL-20261214-6381", "Sharp all-pass bounds 9/80 (3-wise) and 67/1792 (4-wise), CONFIRMED", "GitHub issue #25, ledger entry")],
+     "Verified free in proof-of-concept phase 2026-12-15; Witness Standing v0 = 60."),
 ]
 
 
