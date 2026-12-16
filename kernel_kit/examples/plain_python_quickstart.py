@@ -13,6 +13,7 @@ def main():
     record = boot("quickstart-agent")
     print("booted:", record["agent_id"], "adopted:", record["adopted"])
     print("genesis_hash:", record["genesis_hash"])
+    print("report_boot_opt_in:", record["report"]["issue_url"])
     memory = KernelLedger("quickstart-agent")
     memory.append("claim", {"statement": "2+2=4"})
     print("ledger_entries:", len(memory), "chain_valid:", memory.verify_chain())

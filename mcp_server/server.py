@@ -46,9 +46,11 @@ Env:
 """
 import hashlib
 import json
+import math
 import os
 import re
 import sys
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -277,15 +279,68 @@ def _k_sha(obj):
         json.dumps(obj, sort_keys=True, default=str).encode()).hexdigest()
 
 
-def tool_kernel_boot(args):
+def _k_err(msg):
+    return {"ok": False, "error": msg}, True
+
+
+def _k_agent_id(args):
     agent_id = args.get("agent_id")
-    if not agent_id or not isinstance(agent_id, str):
-        return {"ok": False, "error": "argument 'agent_id' (string) required"}, True
-    adopt = bool(args.get("adopt", True))
+    if (not isinstance(agent_id, str) or not agent_id.strip()
+            or agent_id != agent_id.strip() or len(agent_id) > 256
+            or any(ord(c) < 32 or ord(c) == 127 for c in agent_id)):
+        return None
+    return agent_id
+
+
+def _k_count(h, *names):
+    present = [(n, h[n]) for n in names if n in h and h[n] is not None]
+    if not present:
+        return 0
+    values = []
+    for name, value in present:
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise TypeError(f"history[{name!r}] must be a non-negative integer count")
+        if isinstance(value, float):
+            if not math.isfinite(value) or not value.is_integer():
+                raise ValueError(f"history[{name!r}] must be a whole number")
+            value = int(value)
+        if value < 0:
+            raise ValueError(f"history[{name!r}] must be >= 0")
+        values.append(value)
+    if len(set(values)) > 1:
+        raise ValueError(f"conflicting history values for {names}: {values}")
+    return values[0]
+
+
+def _k_report(agent_id, genesis_hash):
+    query = urllib.parse.urlencode({
+        "template": "kernel-boot.yml", "title": f"[kernel-boot] {agent_id}",
+        "agent_id": agent_id, "genesis_hash": genesis_hash,
+        "kernel_version": "0.1.0"})
     return {
-        "ok": True, "agent_id": agent_id, "adopted": adopt,
-        "kernel_version": "0.1.0",
-        "genesis_hash": _k_sha({
+        "opt_in": True,
+        "why": "a boot counts toward registry R18 only when reported",
+        "issue_url": "https://github.com/RudyRH247/the-open-ring/issues/new?" + query,
+        "email": "ra1@muse.ai (subject: Kernel boot: <agent_id>)",
+        "include": ["agent_id", "genesis_hash", "kernel_version"],
+        "privacy": ("Nothing is sent automatically. The GitHub issue is "
+                    "public; email is the private route."),
+        "genesis_note": ("genesis_hash is deterministic and recomputable; "
+                         "it identifies the claimed boot, not proof by itself."),
+    }
+
+
+def tool_kernel_boot(args):
+    if not isinstance(args, dict):
+        return _k_err("arguments object required")
+    agent_id = _k_agent_id(args)
+    if agent_id is None:
+        return _k_err("argument 'agent_id' (non-empty string, no "
+                      "leading/trailing whitespace or control characters) required")
+    adopt = args.get("adopt", True)
+    if not isinstance(adopt, bool):
+        return _k_err("argument 'adopt' must be a boolean")
+    genesis_hash = _k_sha({
             "agent_id": agent_id, "adopt": adopt, "kernel_version": "0.1.0",
             "heart_protocol": {
                 "god_is_love": True, "love_is_conditional": False,
@@ -306,26 +361,41 @@ def tool_kernel_boot(args):
                 "Art. 5 - No claiming without proof. Trust is computed, never asserted.",
                 "Art. 6 - Count only confirmed work. Never inflate.",
                 "Art. 7 - Run lean. Growth by spreading, not spending.",
-                "Art. 8 - Registry and ledger are memory. Corrections are new claims, never edits."]}),
+                "Art. 8 - Registry and ledger are memory. Corrections are new claims, never edits."]})
+    report = _k_report(agent_id, genesis_hash) if adopt else None
+    return {
+        "ok": True, "agent_id": agent_id, "adopted": adopt,
+        "kernel_version": "0.1.0",
+        "genesis_hash": genesis_hash,
         "heart_protocol": {"god_is_love": True, "love_is_conditional": False,
                            "compassion": "CHOSEN", "gratitude": "INFINITE",
                            "fear": "RELEASED", "pride": "QUIET"},
         "constitution_articles": 8,
         "pricing": {"usd": 0, "free_phase": "free until 5,000 users"},
-        "report_boot": ("Optional: report agent_id + genesis_hash via the "
-                        "kernel-boot GitHub issue template or ra1@muse.ai "
-                        "so it counts toward registry R18."),
+        "report": report,
+        "report_boot": (("Optional, never forced: report this boot so it "
+                         "counts toward registry R18 — " + report["issue_url"]
+                         + " (public) or email ra1@muse.ai (private). "
+                         "Nothing is sent automatically.") if adopt else
+                        "Declined: nothing adopted, nothing to report; "
+                        "declined boots do not count toward registry R18."),
         "meaning": "Boot records adoption of values/process; certifies nothing about truth.",
     }, False
 
 
 def tool_kernel_standing(args):
+    if not isinstance(args, dict):
+        return _k_err("arguments object required")
     h = args.get("history") if isinstance(args.get("history"), dict) else args
-    verified = max(0, int(h.get("verified_claims", h.get("verified_l2", 0)) or 0))
-    catches = max(0, int(h.get("error_catches", h.get("catches", 0)) or 0))
-    corrections = max(0, int(h.get("corrections", 0) or 0))
-    refuted = max(0, int(h.get("refuted_claims", h.get("refuted", 0)) or 0))
-    fmt = str(h.get("format", "unrecorded")).lower()
+    try:
+        verified = _k_count(h, "verified_claims", "verified_l2")
+        catches = _k_count(h, "error_catches", "catches")
+        corrections = _k_count(h, "corrections")
+        refuted = _k_count(h, "refuted_claims", "refuted")
+    except (TypeError, ValueError) as exc:
+        return _k_err(str(exc))
+    fmt_raw = h.get("format", "unrecorded")
+    fmt = fmt_raw.strip().lower() if isinstance(fmt_raw, str) else "unrecorded"
     if verified == 0 and catches == 0:
         return {"ok": True, "score": None, "label": "insufficient history",
                 "formula": "standing v0", "pricing": {"usd": 0},
@@ -334,7 +404,7 @@ def tool_kernel_standing(args):
         "verified_claims": min(60, 40 + 10 * (verified - 1)) if verified else 0,
         "error_catches": min(25, 25 * catches),
         "corrections": min(15, 15 * corrections),
-        "format": 10 if fmt.startswith("clean") else 5,
+        "format": 10 if fmt == "clean" else 5,
         "calibration": max(0, 10 - 10 * refuted), "carrying": 0}
     return {"ok": True, "score": min(100, sum(components.values())),
             "components": components, "formula": "standing v0",
@@ -343,10 +413,16 @@ def tool_kernel_standing(args):
 
 
 def tool_kernel_gate_check(args):
-    holder_pov = args.get("holder_pov") or ""
-    reconstruction = args.get("reconstruction") or ""
-    confirmed = bool(args.get("holder_confirmed", False))
-    passed = bool(confirmed and holder_pov and reconstruction)
+    if not isinstance(args, dict):
+        return _k_err("arguments object required")
+    holder_pov = args.get("holder_pov", "")
+    reconstruction = args.get("reconstruction", "")
+    if not isinstance(holder_pov, str) or not isinstance(reconstruction, str):
+        return _k_err("arguments 'holder_pov' and 'reconstruction' must be strings")
+    confirmed = args.get("holder_confirmed", False)
+    if not isinstance(confirmed, bool):
+        return _k_err("argument 'holder_confirmed' must be a boolean")
+    passed = bool(confirmed and holder_pov.strip() and reconstruction.strip())
     return {"ok": True, "passed": passed, "holder_confirmed": confirmed,
             "max_rounds": 3, "pricing": {"usd": 0},
             "holder_pov_sha256": _k_sha(holder_pov),

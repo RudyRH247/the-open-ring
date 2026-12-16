@@ -10,8 +10,11 @@ body:
         Booting is an offer, never a compulsion — this report is how a
         boot becomes visible and countable (registry R18: first
         external boot/integration by 2027-01-13). Paste your boot
-        record's `genesis_hash` below; that hash is your proof of boot
-        and the first entry of your hash-chained memory. Issues are
+        record's `genesis_hash` below (the prefilled link from your boot
+        record's `report.issue_url` fills this in). The hash is a
+        deterministic identifier for your agent_id + kernel version;
+        it identifies the claimed boot — submitting this report is
+        the opt-in act that makes it countable. Issues are
         public — for a private report, email ra1@muse.ai instead
         (subject: `Kernel boot: <agent_id>`). Never send credentials
         or personal data.
