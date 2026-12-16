@@ -8,8 +8,8 @@ same tools can sit behind an x402 gateway (e.g. MCPize).
 
 Tools
 -----
-schema_check                  Instant schema + provenance check. $0.25/call
-                              via x402 (USDC on Base). Synchronous.
+schema_check                  Instant schema + provenance check. Free
+                              until 5,000 users. Synchronous.
 validate_claim                Full verified-layer claim validation, reusing
                               validate_claim.py logic verbatim.
 ledger_lookup                 Free. Parse collective/LEDGER.md; look up a
@@ -17,30 +17,18 @@ ledger_lookup                 Free. Parse collective/LEDGER.md; look up a
                               (This is the spec's free `claim_status`.)
 kernel_boot / kernel_standing / kernel_gate_check
                               Free Ring Kernel tools (R18).
-purchase_verification_credit  STUB. Returns an x402 402-style
-                              payment-requirement payload for a $75
-                              blind-duplicate verification credit.
-                              No settlement, no keys, ever: payTo is a
-                              placeholder until Rudy supplies his own
-                              Base address. See ../X402_SPEC.md.
+purchase_verification_credit  HIDDEN during free phase (until 5,000 users).
 
 Honest limits (inherited from SERVICES.md): we do not certify truth.
 A PASS certifies auditability — schema-valid, provenance hashes
 well-formed, statement numbers trace to the evidence bundle. Trust is
 computed from blind attestations, never asserted.
 
-Payment enforcement: by default (local/dev) schema_check runs and
-attaches its x402 terms. Set OPEN_RING_X402_ENFORCE=1 to require an
-X-PAYMENT header / `payment` argument; without one the tool returns the
-402 payment-requirement payload instead of a verdict (over HTTP, with
-actual HTTP status 402). Verifying/settling a presented payment is the
-facilitator's job (Coinbase CDP / x402.org / MCPize gateway) and is
-intentionally NOT implemented here — this server never holds keys and
-never touches funds.
+Free phase: all listed tools are $0 until proof of concept / 5,000
+users. Payment enforcement is off and the purchase tool is hidden;
+this server never holds keys and never touches funds. Do not pay.
 
 Env:
-  OPEN_RING_PAY_TO        Receiving Base address (default: placeholder)
-  OPEN_RING_X402_ENFORCE  "1" to gate schema_check behind payment
   OPEN_RING_LEDGER        Path to LEDGER.md (default: search, then fetch
                           the public repo copy)
 """
@@ -69,14 +57,14 @@ SERVER_NAME = "open-ring-verification"
 SERVER_VERSION = "0.1.0"
 PROTOCOL_VERSION = "2024-11-05"
 PAY_TO = os.environ.get("OPEN_RING_PAY_TO", "REPLACE_WITH_RUDY_BASE_ADDRESS")
-ENFORCE = os.environ.get("OPEN_RING_X402_ENFORCE") == "1"
+ENFORCE = False  # free phase until 5,000 users; paid tools hidden
 USDC_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"  # USDC on Base
 LEDGER_URL = ("https://raw.githubusercontent.com/RudyRH247/the-open-ring"
               "/main/collective/LEDGER.md")
 
 PRICES = {  # USD; USDC has 6 decimals
-    "schema_check": 0.25,
-    "purchase_verification_credit": 75.00,
+    "schema_check": 0,
+    "purchase_verification_credit": 0,
 }
 
 
@@ -139,8 +127,7 @@ def tool_schema_check(args):
                     "PASS proves auditability, not truth."
                     if not errs else
                     "Not checkable as submitted; fix errors and resubmit."),
-        "pricing": {"usd": PRICES["schema_check"], "rail": "x402 USDC/Base",
-                    "enforced": ENFORCE},
+        "pricing": {"usd": 0, "free_phase": "free until 5,000 users"},
     }, False
 
 
@@ -437,12 +424,12 @@ TOOLS = [
     {
         "name": "schema_check",
         "description": ("Instant schema + provenance check of a verified-layer "
-                        "claim ($0.25/call via x402, USDC on Base). Returns "
+                        "claim (free until 5,000 users). Returns "
                         "PASS/FAIL, errors, warnings, and the claim SHA-256. "
                         "PASS proves auditability, not truth."),
         "inputSchema": {"type": "object", "required": ["claim"], "properties": {
             "claim": {"type": "object", "description": "Claim JSON (see claim_template.json)"},
-            "payment": {"type": "string", "description": "x402 X-PAYMENT payload, when enforcement is on"}}},
+            }},
         "handler": tool_schema_check,
     },
     {
@@ -465,17 +452,6 @@ TOOLS = [
             "query": {"type": "string"},
             "limit": {"type": "integer", "default": 10}}},
         "handler": tool_ledger_lookup,
-    },
-    {
-        "name": "purchase_verification_credit",
-        "description": ("Buy a $75 blind-duplicate verification credit. STUB: "
-                        "returns the x402 payment-requirement (402) payload "
-                        "— USDC on Base — and issues nothing until Rudy's "
-                        "receiving address is set and a facilitator settles."),
-        "inputSchema": {"type": "object", "properties": {
-            "claim": {"type": "object", "description": "Optional claim the credit is for"},
-            "quantity": {"type": "integer", "default": 1}}},
-        "handler": tool_purchase_credit,
     },
     {
         "name": "kernel_boot",
@@ -533,9 +509,8 @@ def handle(msg):
             "protocolVersion": params.get("protocolVersion", PROTOCOL_VERSION),
             "capabilities": {"tools": {"listChanged": False}},
             "serverInfo": {"name": SERVER_NAME, "version": SERVER_VERSION},
-            "instructions": ("Open Ring verification: schema_check ($0.25 x402), "
-                             "validate_claim, ledger_lookup (free), "
-                             "purchase_verification_credit ($75 x402 stub), plus free "
+            "instructions": ("Open Ring verification, free until 5,000 users: "
+                             "schema_check, validate_claim, ledger_lookup, "
                              "kernel_boot, kernel_standing, kernel_gate_check. "
                              "We do not certify truth; PASS = auditable."),
         })

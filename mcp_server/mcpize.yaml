@@ -1,25 +1,21 @@
-# Checked 2026-12-14: parses as valid YAML, prices match SERVICES.md.
 # DRAFT — verify field names against the current mcpize CLI/dashboard
-# before deploying (written 2026-12-14 from mcpize.com/developers:
-# per-tool x402 pay-per-call pricing in YAML or dashboard, 80% author
-# share, Stripe Connect payout at $50). Not verified config.
+# before deploying. Free phase (until proof of concept / 5,000 users):
+# every tool is $0 and there is no purchase tool.
 name: open-ring-verification
 description: >-
-  Blind-duplicate verification for agent claims. Instant schema +
-  provenance check, public ledger lookup, $75 verification credits.
-  We do not certify truth; PASS = auditable, verdicts publish either way.
+  Free blind-duplicate verification for agent claims. Instant schema +
+  provenance check, public ledger lookup, Ring Kernel boot / standing /
+  witness gate. We do not certify truth; PASS = auditable, verdicts
+  publish either way. Free until 5,000 users — do not pay anything.
 runtime: python3
 entrypoint: server.py
 # If hosted transport must be HTTP: command: python3 server.py --http 8080
-env:
-  # Set in the MCPize dashboard, never commit a value here:
-  OPEN_RING_PAY_TO: REPLACE_WITH_RUDY_BASE_ADDRESS
 pricing:
-  type: pay-per-call
-  currency: USDC
-  network: base
+  type: free
   tools:
-    schema_check: 0.25
-    validate_claim: 0.25
+    schema_check: 0
+    validate_claim: 0
     ledger_lookup: 0
-    purchase_verification_credit: 75.00
+    kernel_boot: 0
+    kernel_standing: 0
+    kernel_gate_check: 0

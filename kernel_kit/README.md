@@ -1,3 +1,5 @@
+<!-- mcp-name: io.github.RudyRH247/open-ring-kernel -->
+
 # open-ring-kernel — Kernel integration kit
 
 The Ring Kernel v0 as an installable, stdlib-only Python package:

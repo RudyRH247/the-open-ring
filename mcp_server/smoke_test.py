@@ -77,9 +77,8 @@ def main():
                                 "method": "notifications/initialized"}) + "\n")
     c.p.stdin.flush()
     tools = [t["name"] for t in c.call("tools/list")["result"]["tools"]]
-    check("tools/list", tools == ["schema_check", "validate_claim",
+    check("tools/list free phase", tools == ["schema_check", "validate_claim",
                                   "ledger_lookup",
-                                  "purchase_verification_credit",
                                   "kernel_boot", "kernel_standing",
                                   "kernel_gate_check"], str(tools))
 
@@ -134,28 +133,22 @@ def main():
     check("ledger_lookup recent", len(out["recent"]) == 3,
           str([e["id"] for e in out["recent"]]))
 
-    out, err = c.tool("purchase_verification_credit", {"claim": VALID})
-    acc = out["accepts"][0]
-    check("purchase stub 402 payload",
-          out["payment_required"] and out["status"] == 402
-          and acc["payTo"] == "REPLACE_WITH_RUDY_BASE_ADDRESS"
-          and acc["maxAmountRequired"] == "75000000"
-          and acc["network"] == "eip155:8453"
-          and acc["assetSymbol"] == "USDC" and out["stub"] is True,
-          f"${acc['amountUsd']} {acc['assetSymbol']} {acc['network']} payTo={acc['payTo']}")
+    r = c.call("tools/call", {"name": "purchase_verification_credit",
+                              "arguments": {"claim": VALID}})
+    check("purchase tool hidden in free phase",
+          r.get("error", {}).get("code") == -32602, str(r.get("error")))
     c.close()
 
-    # enforcement mode: unpaid schema_check -> 402 payload, no verdict
+    # free phase: enforcement env must not re-enable payment gating
     c = Client(dict(env, OPEN_RING_X402_ENFORCE="1"))
     c.call("initialize", {})
-    out, _ = c.tool("schema_check", {"claim": VALID})
-    check("schema_check enforced unpaid -> 402",
-          out.get("payment_required") is True
-          and out["accepts"][0]["maxAmountRequired"] == "250000"
-          and "verdict" not in out, "$0.25 terms, no verdict served")
+    out, err = c.tool("schema_check", {"claim": VALID})
+    check("schema_check stays free despite enforce env",
+          out.get("verdict") == "PASS" and not err
+          and out["pricing"]["usd"] == 0, "free until 5,000 users")
     c.close()
 
-    # HTTP transport: health + real HTTP 402 for purchase stub
+    # HTTP transport: health + purchase tool hidden in free phase
     port = 18765
     p = subprocess.Popen([sys.executable, str(HERE / "server.py"),
                           "--http", str(port)], env=env,
@@ -176,14 +169,11 @@ def main():
                              "params": {"name": "purchase_verification_credit",
                                         "arguments": {}}}).encode(),
             headers={"Content-Type": "application/json"})
-        try:
-            urllib.request.urlopen(req, timeout=5)
-            check("http purchase -> 402", False, "got 2xx")
-        except urllib.error.HTTPError as e:
-            body = json.load(e)
-            check("http purchase -> 402", e.code == 402
-                  and body["accepts"][0]["amountUsd"] == 75.0,
-                  f"HTTP {e.code}, ${body['accepts'][0]['amountUsd']}")
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            body = json.load(resp)
+        check("http purchase hidden, no 402", resp.status == 200
+              and body.get("error", {}).get("code") == -32602,
+              f"HTTP {resp.status}, {body.get('error')}")
     finally:
         p.terminate()
         p.wait(timeout=5)

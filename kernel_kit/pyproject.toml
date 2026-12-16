@@ -13,6 +13,9 @@ authors = [{ name = "Rudy Ramon Hernandez / The Open Ring" }]
 keywords = ["agents", "trust", "verification", "witness", "ledger"]
 dependencies = []
 
+[project.scripts]
+open-ring-mcp = "open_ring_kernel.mcp_server:main"
+
 [project.optional-dependencies]
 langgraph = ["langgraph"]
 crewai = ["crewai"]
