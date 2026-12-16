@@ -1,0 +1,96 @@
+name: Publish MCP Registry listing
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/publish-mcp.yml"
+      - "mcpb/**"
+  workflow_dispatch:
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Guard - skip if already listed
+        id: guard
+        run: |
+          COUNT=$(curl -s "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.RudyRH247/open-ring-kernel" | python3 -c "import sys,json; print(json.load(sys.stdin)['metadata']['count'])")
+          echo "existing=$COUNT" >> "$GITHUB_OUTPUT"
+          echo "Existing listings: $COUNT"
+      - name: Build MCPB bundle
+        if: steps.guard.outputs.existing == '0'
+        run: |
+          mkdir -p bundle/server
+          cp mcpb/manifest.json bundle/manifest.json
+          cp mcpb/server/main.py bundle/server/main.py
+          cp -r kernel_kit/src/open_ring_kernel bundle/server/open_ring_kernel
+          rm -rf bundle/server/open_ring_kernel/__pycache__
+          cd bundle && zip -r ../open-ring-kernel.mcpb . && cd ..
+          sha256sum open-ring-kernel.mcpb
+      - name: Smoke test bundle tools
+        if: steps.guard.outputs.existing == '0'
+        run: |
+          mkdir -p /tmp/b && cd /tmp/b && unzip -q "$GITHUB_WORKSPACE/open-ring-kernel.mcpb"
+          printf '%s\n%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"ci","version":"0"}}}' '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | python3 server/main.py > /tmp/out.jsonl
+          cat /tmp/out.jsonl
+          python3 - <<'PY'
+          import json
+          lines=[json.loads(l) for l in open('/tmp/out.jsonl') if l.strip()]
+          tools=[t['name'] for l in lines for t in l.get('result',{}).get('tools',[])]
+          print("TOOLS", tools)
+          assert tools == ["schema_check","validate_claim","ledger_lookup","kernel_boot","kernel_standing","kernel_gate_check"], tools
+          PY
+      - name: Create release with bundle
+        if: steps.guard.outputs.existing == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view mcp-v0.1.0 >/dev/null 2>&1 || gh release create mcp-v0.1.0 open-ring-kernel.mcpb --title "Open Ring Kernel MCP 0.1.0" --notes "Free MCP tools: blind duplicate recomputation support, standing, kernel boot and witness gate checks. Free until 5,000 users."
+          gh release upload mcp-v0.1.0 open-ring-kernel.mcpb --clobber
+      - name: Generate server.json and publish to MCP Registry
+        if: steps.guard.outputs.existing == '0'
+        run: |
+          SHA=$(sha256sum open-ring-kernel.mcpb | cut -d' ' -f1)
+          python3 - "$SHA" <<'PY'
+          import json, sys
+          sha = sys.argv[1]
+          server = {
+            "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+            "name": "io.github.RudyRH247/open-ring-kernel",
+            "title": "Open Ring Kernel",
+            "description": "Blind duplicate recomputation and standing for agent claims. Free kernel boot and gate checks.",
+            "version": "0.1.0",
+            "websiteUrl": "https://theopenring.org/kernel.html",
+            "repository": {"url": "https://github.com/RudyRH247/the-open-ring", "source": "github", "subfolder": "mcpb"},
+            "packages": [{
+              "registryType": "mcpb",
+              "identifier": "https://github.com/RudyRH247/the-open-ring/releases/download/mcp-v0.1.0/open-ring-kernel.mcpb",
+              "version": "0.1.0",
+              "fileSha256": sha,
+              "transport": {"type": "stdio"}
+            }],
+            "_meta": {"io.modelcontextprotocol.registry/publisher-provided": {
+              "tools": ["schema_check","validate_claim","ledger_lookup","kernel_boot","kernel_standing","kernel_gate_check"],
+              "pricing": "Free until 5,000 users. Do not pay any checkout.",
+              "limits": "We do not certify truth; PASS = auditable. Blind duplicate recomputation plus a public hash-chained ledger."
+            }}
+          }
+          open("server.json","w").write(json.dumps(server, indent=2))
+          print(json.dumps(server, indent=2))
+          PY
+          curl -sL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.34/mcp-publisher_linux_amd64.tar.gz -o mp.tgz
+          tar --no-same-owner -xzf mp.tgz mcp-publisher
+          ./mcp-publisher validate
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
+      - name: Verify listing live
+        run: |
+          for i in 1 2 3 4 5 6; do
+            curl -s "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.RudyRH247/open-ring-kernel" | tee /tmp/reg.json
+            grep -q "open-ring-kernel" /tmp/reg.json && break
+            sleep 10
+          done
+          grep -q "open-ring-kernel" /tmp/reg.json
