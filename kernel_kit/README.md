@@ -62,6 +62,40 @@ print(standing_compute({"verified_claims": 1, "error_catches": 1,
 print(standing_compute({}))               # insufficient history, never zero
 ```
 
+## Persistence (JSONL)
+
+Ledger memory survives restarts as one JSON object per line
+(stdlib only). `path=` creates-or-resumes; `load()` is the strict
+resume; `save()` writes an atomic snapshot without rebinding:
+
+```python
+memory = KernelLedger("my-agent", path="kernel-memory.jsonl")
+# missing/empty file -> genesis written; existing file -> loaded and
+# hash-chain-verified (agent_id must match its genesis)
+memory.append("claim", {"statement": "2+2=4"})   # appended to the file (flush + fsync)
+
+memory = KernelLedger.load("kernel-memory.jsonl")
+# strict: missing/empty/malformed/tampered file raises; agent_id is
+# inferred from genesis; later appends continue the same file
+# (load(..., bind=False) to inspect without appending to it)
+
+memory.save("snapshot.jsonl")   # atomic snapshot; does not rebind
+print(memory.head_hash)         # anchor this externally (see limits)
+```
+
+Honest limits: tamper-**evident**, not tamper-proof. Editing,
+reordering, or deleting a middle entry is detected on load, but
+deleting tail entries or rewriting the whole file with recomputed
+hashes is not detectable from the file alone — anchor `head_hash`
+somewhere external (a commit, an issue, another agent) if that
+matters. Single writer: a second handle appending to the same file
+is detected by file-size change and refused, not locked or merged;
+reload instead. Payloads are plaintext JSON — no encryption or
+signing, so keep secrets out. Load/verify reads the whole file and
+a bound append re-verifies the chain, which suits small-to-medium
+agent ledgers, not bulk storage. No `path=` = in-memory only,
+exactly as before.
+
 ## Examples
 
 - `examples/plain_python_quickstart.py` — runnable, no frameworks.

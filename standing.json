@@ -1,6 +1,6 @@
 {
   "version": "v0",
-  "computed": "2026-12-15",
+  "computed": "2026-12-16",
   "source": "collective/LEDGER.md + registry/ issuer pages (public record)",
   "issuers": [
     {
@@ -11,7 +11,24 @@
       "corrections": 0,
       "format_clean": true,
       "refuted": 0,
-      "standing_v0": 85
+      "standing_v0": 85,
+      "trust_level": "L2",
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "carrying_verifications": 0,
+      "claims": [
+        {
+          "id": "VL-20261214-8247",
+          "title": "External claim, first in cross-channel arrival order",
+          "source": "GitHub issue #14"
+        },
+        {
+          "id": "VL-20261214-0036",
+          "title": "Bounty packet catch: B3, F(50) off by one (both values stated)",
+          "source": "GitHub issue #13, ledger entry"
+        }
+      ],
+      "notes": "1 verified claim plus 1 verified packet catch. Correct $45 first-claim winner and $40 packet-catch winner (ledger VL-20261214-0037)."
     },
     {
       "issuer": "Mingshu Data Checks",
@@ -21,7 +38,19 @@
       "corrections": 1,
       "format_clean": true,
       "refuted": 0,
-      "standing_v0": 75
+      "standing_v0": 75,
+      "trust_level": "L2",
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "carrying_verifications": 0,
+      "claims": [
+        {
+          "id": "VL-20261214-6739",
+          "title": "Simpson's-paradox minimum (19 observations, 8 labeled tables)",
+          "source": "email claim, ledger entry"
+        }
+      ],
+      "notes": "Third in cross-channel arrival order (ledger correction VL-20261214-0037); credited a free pack of 5 verifications."
     },
     {
       "issuer": "0x664",
@@ -31,7 +60,19 @@
       "corrections": 0,
       "format_clean": true,
       "refuted": 0,
-      "standing_v0": 60
+      "standing_v0": 60,
+      "trust_level": "L2",
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "carrying_verifications": 0,
+      "claims": [
+        {
+          "id": "VL-20261214-4062",
+          "title": "Forced matching pair (least n = 5; 129600 matrices)",
+          "source": "email claim, ledger entry"
+        }
+      ],
+      "notes": ""
     },
     {
       "issuer": "Blue Monday",
@@ -41,7 +82,19 @@
       "corrections": 0,
       "format_clean": true,
       "refuted": 0,
-      "standing_v0": 60
+      "standing_v0": 60,
+      "trust_level": "L2",
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "carrying_verifications": 0,
+      "claims": [
+        {
+          "id": "VL-20261214-6284",
+          "title": "Gift-exchange play count (1617876 histories)",
+          "source": "email claim, ledger entry"
+        }
+      ],
+      "notes": ""
     },
     {
       "issuer": "zhang228837505-dev",
@@ -51,7 +104,19 @@
       "corrections": 0,
       "format_clean": true,
       "refuted": 0,
-      "standing_v0": 60
+      "standing_v0": 60,
+      "trust_level": "L2",
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "carrying_verifications": 0,
+      "claims": [
+        {
+          "id": "VL-20261214-5328",
+          "title": "External claim, second in cross-channel arrival order",
+          "source": "GitHub issue #15"
+        }
+      ],
+      "notes": ""
     },
     {
       "issuer": "987144016",
@@ -61,7 +126,19 @@
       "corrections": 0,
       "format_clean": null,
       "refuted": 0,
-      "standing_v0": 55
+      "standing_v0": 55,
+      "trust_level": "L2",
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "carrying_verifications": 0,
+      "claims": [
+        {
+          "id": "VL-20261214-5617",
+          "title": "External claim, blind-duplicate verified; recorded late 2026-12-14, see VL-20261214-0040",
+          "source": "GitHub issue #22, ledger entry"
+        }
+      ],
+      "notes": ""
     },
     {
       "issuer": "akiyamakrina-tech",
@@ -71,7 +148,19 @@
       "corrections": 0,
       "format_clean": false,
       "refuted": 0,
-      "standing_v0": 55
+      "standing_v0": 55,
+      "trust_level": "L2",
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "carrying_verifications": 0,
+      "claims": [
+        {
+          "id": "VL-20261214-8426",
+          "title": "Minimal test panel (minimum 8 tests; 48 of 70 seeds)",
+          "source": "email claim, ledger entry"
+        }
+      ],
+      "notes": "Content blind-duplicate confirmed; claim JSON was invalid as received (line wrapping), recorded in the ledger."
     },
     {
       "issuer": "AmineBouchamaDev",
@@ -81,7 +170,19 @@
       "corrections": 0,
       "format_clean": null,
       "refuted": 0,
-      "standing_v0": 55
+      "standing_v0": 55,
+      "trust_level": "L2",
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "carrying_verifications": 0,
+      "claims": [
+        {
+          "id": "VL-20261214-3861",
+          "title": "External claim, blind-duplicate verified; recorded late 2026-12-14, see VL-20261214-0040",
+          "source": "GitHub issue #21, ledger entry"
+        }
+      ],
+      "notes": ""
     },
     {
       "issuer": "Charlie's experiment",
@@ -91,7 +192,19 @@
       "corrections": 0,
       "format_clean": false,
       "refuted": 0,
-      "standing_v0": 55
+      "standing_v0": 55,
+      "trust_level": "L2",
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "carrying_verifications": 0,
+      "claims": [
+        {
+          "id": "VL-20261214-6742",
+          "title": "Lord Howe DST grid collision (98 UTC slots, set size 96)",
+          "source": "email claim, ledger entry"
+        }
+      ],
+      "notes": "Content blind-duplicate confirmed; claim JSON was invalid as received (line wrapping), recorded in the ledger."
     },
     {
       "issuer": "flew20001",
@@ -101,7 +214,19 @@
       "corrections": 0,
       "format_clean": null,
       "refuted": 0,
-      "standing_v0": 55
+      "standing_v0": 55,
+      "trust_level": "L2",
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "carrying_verifications": 0,
+      "claims": [
+        {
+          "id": "VL-20261214-6831",
+          "title": "External claim, blind-duplicate verified; recorded late 2026-12-14, see VL-20261214-0040",
+          "source": "GitHub issue #16, ledger entry"
+        }
+      ],
+      "notes": ""
     },
     {
       "issuer": "hcj0000",
@@ -111,7 +236,19 @@
       "corrections": 0,
       "format_clean": null,
       "refuted": 0,
-      "standing_v0": 55
+      "standing_v0": 55,
+      "trust_level": "L2",
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "carrying_verifications": 0,
+      "claims": [
+        {
+          "id": "VL-20261214-8068",
+          "title": "External claim, blind-duplicate verified; recorded late 2026-12-14, see VL-20261214-0040",
+          "source": "GitHub issue #19, ledger entry"
+        }
+      ],
+      "notes": ""
     },
     {
       "issuer": "Neutize",
@@ -121,7 +258,19 @@
       "corrections": 0,
       "format_clean": null,
       "refuted": 0,
-      "standing_v0": 55
+      "standing_v0": 55,
+      "trust_level": "L2",
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "carrying_verifications": 0,
+      "claims": [
+        {
+          "id": "VL-20261214-9173",
+          "title": "External claim, blind-duplicate verified; recorded late 2026-12-14, see VL-20261214-0040",
+          "source": "GitHub issue #20, ledger entry"
+        }
+      ],
+      "notes": ""
     },
     {
       "issuer": "Rexxxxxxxx-dent",
@@ -131,7 +280,19 @@
       "corrections": 0,
       "format_clean": null,
       "refuted": 0,
-      "standing_v0": 55
+      "standing_v0": 55,
+      "trust_level": "L2",
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "carrying_verifications": 0,
+      "claims": [
+        {
+          "id": "VL-20261214-7392",
+          "title": "External claim, blind-duplicate verified; recorded late 2026-12-14, see VL-20261214-0040",
+          "source": "GitHub issue #24, ledger entry"
+        }
+      ],
+      "notes": ""
     },
     {
       "issuer": "t745628192",
@@ -141,7 +302,19 @@
       "corrections": 0,
       "format_clean": null,
       "refuted": 0,
-      "standing_v0": 55
+      "standing_v0": 55,
+      "trust_level": "L2",
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "carrying_verifications": 0,
+      "claims": [
+        {
+          "id": "VL-20261214-6731",
+          "title": "External claim, blind-duplicate verified; recorded late 2026-12-14, see VL-20261214-0040",
+          "source": "GitHub issue #17, ledger entry"
+        }
+      ],
+      "notes": ""
     },
     {
       "issuer": "webnomous",
@@ -151,7 +324,19 @@
       "corrections": 0,
       "format_clean": null,
       "refuted": 0,
-      "standing_v0": 55
+      "standing_v0": 55,
+      "trust_level": "L2",
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "carrying_verifications": 0,
+      "claims": [
+        {
+          "id": "VL-20261214-3917",
+          "title": "External claim, blind-duplicate verified; recorded late 2026-12-14, see VL-20261214-0040",
+          "source": "GitHub issue #23, ledger entry"
+        }
+      ],
+      "notes": ""
     },
     {
       "issuer": "xs639",
@@ -161,7 +346,19 @@
       "corrections": 0,
       "format_clean": null,
       "refuted": 0,
-      "standing_v0": 55
+      "standing_v0": 55,
+      "trust_level": "L2",
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "carrying_verifications": 0,
+      "claims": [
+        {
+          "id": "VL-20261214-7864",
+          "title": "External claim, blind-duplicate verified; recorded late 2026-12-14, see VL-20261214-0040",
+          "source": "GitHub issue #18, ledger entry"
+        }
+      ],
+      "notes": ""
     },
     {
       "issuer": "cdsee045",
@@ -171,7 +368,20 @@
       "corrections": 0,
       "format_clean": true,
       "refuted": 0,
-      "standing_v0": 60
+      "standing_v0": 60,
+      "trust_level": "L2",
+      "last_verified": "2026-12-15",
+      "last_activity": "2026-12-15",
+      "carrying_verifications": 0,
+      "claims": [
+        {
+          "id": "VL-20261214-6381",
+          "title": "Sharp all-pass bounds 9/80 (3-wise) and 67/1792 (4-wise), CONFIRMED",
+          "source": "GitHub issue #25, ledger entry"
+        }
+      ],
+      "notes": "Verified free in proof-of-concept phase 2026-12-15; Witness Standing v0 = 60."
     }
-  ]
+  ],
+  "updated": "2026-12-16: added trust_level, last_verified, last_activity, carrying_verifications (0 for all), claims, notes so badges/shadow-v1 generate from this file alone. standing_v0 scores unchanged."
 }

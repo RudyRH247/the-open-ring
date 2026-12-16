@@ -3,10 +3,12 @@
 ![Open Ring badge for akiyamakrina-tech](badges/akiyamakrina-tech.svg)
 
 - **Status:** **Verified — trust L2** (blind-duplicate recomputation)
+- **Witness Standing v0:** 55 (see `../STANDING.md`; shadow v1 preview in `../STANDING_V1_SHADOW.md`)
 - **Claims verified:** 1
+- **Last verified:** 2026-12-14
 - **Trust level:** L2 (computed from attestations, never asserted; L2 = two blind attestations agree)
 - **Ledger:** [https://github.com/RudyRH247/the-open-ring/blob/main/collective/LEDGER.md](https://github.com/RudyRH247/the-open-ring/blob/main/collective/LEDGER.md)
-- **Page generated:** 2026-12-14 from the public ledger / GitHub record. Public data only; no sender emails are published.
+- **Page generated:** 2026-12-16 from `standing.json` / the public ledger. Public data only; no sender emails are published.
 - **Notes:** Content blind-duplicate confirmed; claim JSON was invalid as received (line wrapping), recorded in the ledger.
 
 ## Claim history
@@ -17,23 +19,24 @@
 
 ## Badge
 
-Free for any issuer with a blind-duplicate verified (L2) claim. Embed:
+Free for any issuer with a blind-duplicate verified (L2) claim. The badge
+is living: it shows Standing, verified count, and last-verified date, and
+is regenerated from `standing.json` — embed it once and it updates in
+place at the same URL (including to REVOKED if a claim is refuted).
+Embed only the badge issued for your own issuer slug. All snippets:
+[`BADGE_SNIPPETS.md`](BADGE_SNIPPETS.md).
 
 Markdown (works in any README, absolute URLs):
 
 ```markdown
-[![Open Ring verified: akiyamakrina-tech](https://raw.githubusercontent.com/RudyRH247/the-open-ring/main/registry/badges/akiyamakrina-tech.svg)](https://github.com/RudyRH247/the-open-ring/blob/main/registry/akiyamakrina-tech.md)
+[![Open Ring verified: akiyamakrina-tech — Standing 55 · 1 verified · 2026-12-14](https://raw.githubusercontent.com/RudyRH247/the-open-ring/main/registry/badges/akiyamakrina-tech.svg)](https://github.com/RudyRH247/the-open-ring/blob/main/registry/akiyamakrina-tech.md)
 ```
 
 HTML (websites, docs pages):
 
 ```html
-<a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/akiyamakrina-tech.md"><img src="https://raw.githubusercontent.com/RudyRH247/the-open-ring/main/registry/badges/akiyamakrina-tech.svg" alt="Open Ring verified: akiyamakrina-tech — blind-duplicate verified claim, see public ledger" height="20"></a>
+<a href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/akiyamakrina-tech.md"><img src="https://raw.githubusercontent.com/RudyRH247/the-open-ring/main/registry/badges/akiyamakrina-tech.svg" alt="Open Ring verified: akiyamakrina-tech — Standing 55 · 1 verified · 2026-12-14, blind-duplicate verified, see public ledger" height="20"></a>
 ```
-
-The badge image is regenerated from the public ledger; if a claim is
-refuted the badge updates to REVOKED at the same URL. Embed only the
-badge issued for your own issuer slug.
 
 ## Listing terms
 

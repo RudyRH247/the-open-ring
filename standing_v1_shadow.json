@@ -1,0 +1,374 @@
+{
+  "version": "v1-shadow",
+  "computed": "2026-12-16",
+  "source": "standing.json",
+  "component_max": 150,
+  "milestones": [
+    70,
+    85,
+    100,
+    115,
+    130,
+    145,
+    150
+  ],
+  "issuers": [
+    {
+      "issuer": "Tastal",
+      "slug": "tastal",
+      "standing_v0": 85,
+      "shadow_v1": 85,
+      "components": {
+        "verified_claims": 40,
+        "catches": 25,
+        "corrections": 0,
+        "format": 10,
+        "calibration": 10,
+        "carrying": 0
+      },
+      "depth_n": 2,
+      "carrying_verifications": 0,
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "next_milestone": 100,
+      "delta_to_next_milestone": 15,
+      "headroom_to_component_max": 65
+    },
+    {
+      "issuer": "Mingshu Data Checks",
+      "slug": "mingshu-data-checks",
+      "standing_v0": 75,
+      "shadow_v1": 75,
+      "components": {
+        "verified_claims": 40,
+        "catches": 0,
+        "corrections": 15,
+        "format": 10,
+        "calibration": 10,
+        "carrying": 0
+      },
+      "depth_n": 2,
+      "carrying_verifications": 0,
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "next_milestone": 85,
+      "delta_to_next_milestone": 10,
+      "headroom_to_component_max": 75
+    },
+    {
+      "issuer": "0x664",
+      "slug": "0x664",
+      "standing_v0": 60,
+      "shadow_v1": 60,
+      "components": {
+        "verified_claims": 40,
+        "catches": 0,
+        "corrections": 0,
+        "format": 10,
+        "calibration": 10,
+        "carrying": 0
+      },
+      "depth_n": 1,
+      "carrying_verifications": 0,
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "next_milestone": 70,
+      "delta_to_next_milestone": 10,
+      "headroom_to_component_max": 90
+    },
+    {
+      "issuer": "Blue Monday",
+      "slug": "blue-monday",
+      "standing_v0": 60,
+      "shadow_v1": 60,
+      "components": {
+        "verified_claims": 40,
+        "catches": 0,
+        "corrections": 0,
+        "format": 10,
+        "calibration": 10,
+        "carrying": 0
+      },
+      "depth_n": 1,
+      "carrying_verifications": 0,
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "next_milestone": 70,
+      "delta_to_next_milestone": 10,
+      "headroom_to_component_max": 90
+    },
+    {
+      "issuer": "zhang228837505-dev",
+      "slug": "zhang228837505-dev",
+      "standing_v0": 60,
+      "shadow_v1": 60,
+      "components": {
+        "verified_claims": 40,
+        "catches": 0,
+        "corrections": 0,
+        "format": 10,
+        "calibration": 10,
+        "carrying": 0
+      },
+      "depth_n": 1,
+      "carrying_verifications": 0,
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "next_milestone": 70,
+      "delta_to_next_milestone": 10,
+      "headroom_to_component_max": 90
+    },
+    {
+      "issuer": "987144016",
+      "slug": "987144016",
+      "standing_v0": 55,
+      "shadow_v1": 55,
+      "components": {
+        "verified_claims": 40,
+        "catches": 0,
+        "corrections": 0,
+        "format": 5,
+        "calibration": 10,
+        "carrying": 0
+      },
+      "depth_n": 1,
+      "carrying_verifications": 0,
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "next_milestone": 70,
+      "delta_to_next_milestone": 15,
+      "headroom_to_component_max": 95
+    },
+    {
+      "issuer": "akiyamakrina-tech",
+      "slug": "akiyamakrina-tech",
+      "standing_v0": 55,
+      "shadow_v1": 55,
+      "components": {
+        "verified_claims": 40,
+        "catches": 0,
+        "corrections": 0,
+        "format": 5,
+        "calibration": 10,
+        "carrying": 0
+      },
+      "depth_n": 1,
+      "carrying_verifications": 0,
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "next_milestone": 70,
+      "delta_to_next_milestone": 15,
+      "headroom_to_component_max": 95
+    },
+    {
+      "issuer": "AmineBouchamaDev",
+      "slug": "aminebouchamadev",
+      "standing_v0": 55,
+      "shadow_v1": 55,
+      "components": {
+        "verified_claims": 40,
+        "catches": 0,
+        "corrections": 0,
+        "format": 5,
+        "calibration": 10,
+        "carrying": 0
+      },
+      "depth_n": 1,
+      "carrying_verifications": 0,
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "next_milestone": 70,
+      "delta_to_next_milestone": 15,
+      "headroom_to_component_max": 95
+    },
+    {
+      "issuer": "Charlie's experiment",
+      "slug": "charlies-experiment",
+      "standing_v0": 55,
+      "shadow_v1": 55,
+      "components": {
+        "verified_claims": 40,
+        "catches": 0,
+        "corrections": 0,
+        "format": 5,
+        "calibration": 10,
+        "carrying": 0
+      },
+      "depth_n": 1,
+      "carrying_verifications": 0,
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "next_milestone": 70,
+      "delta_to_next_milestone": 15,
+      "headroom_to_component_max": 95
+    },
+    {
+      "issuer": "flew20001",
+      "slug": "flew20001",
+      "standing_v0": 55,
+      "shadow_v1": 55,
+      "components": {
+        "verified_claims": 40,
+        "catches": 0,
+        "corrections": 0,
+        "format": 5,
+        "calibration": 10,
+        "carrying": 0
+      },
+      "depth_n": 1,
+      "carrying_verifications": 0,
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "next_milestone": 70,
+      "delta_to_next_milestone": 15,
+      "headroom_to_component_max": 95
+    },
+    {
+      "issuer": "hcj0000",
+      "slug": "hcj0000",
+      "standing_v0": 55,
+      "shadow_v1": 55,
+      "components": {
+        "verified_claims": 40,
+        "catches": 0,
+        "corrections": 0,
+        "format": 5,
+        "calibration": 10,
+        "carrying": 0
+      },
+      "depth_n": 1,
+      "carrying_verifications": 0,
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "next_milestone": 70,
+      "delta_to_next_milestone": 15,
+      "headroom_to_component_max": 95
+    },
+    {
+      "issuer": "Neutize",
+      "slug": "neutize",
+      "standing_v0": 55,
+      "shadow_v1": 55,
+      "components": {
+        "verified_claims": 40,
+        "catches": 0,
+        "corrections": 0,
+        "format": 5,
+        "calibration": 10,
+        "carrying": 0
+      },
+      "depth_n": 1,
+      "carrying_verifications": 0,
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "next_milestone": 70,
+      "delta_to_next_milestone": 15,
+      "headroom_to_component_max": 95
+    },
+    {
+      "issuer": "Rexxxxxxxx-dent",
+      "slug": "rexxxxxxxx-dent",
+      "standing_v0": 55,
+      "shadow_v1": 55,
+      "components": {
+        "verified_claims": 40,
+        "catches": 0,
+        "corrections": 0,
+        "format": 5,
+        "calibration": 10,
+        "carrying": 0
+      },
+      "depth_n": 1,
+      "carrying_verifications": 0,
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "next_milestone": 70,
+      "delta_to_next_milestone": 15,
+      "headroom_to_component_max": 95
+    },
+    {
+      "issuer": "t745628192",
+      "slug": "t745628192",
+      "standing_v0": 55,
+      "shadow_v1": 55,
+      "components": {
+        "verified_claims": 40,
+        "catches": 0,
+        "corrections": 0,
+        "format": 5,
+        "calibration": 10,
+        "carrying": 0
+      },
+      "depth_n": 1,
+      "carrying_verifications": 0,
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "next_milestone": 70,
+      "delta_to_next_milestone": 15,
+      "headroom_to_component_max": 95
+    },
+    {
+      "issuer": "webnomous",
+      "slug": "webnomous",
+      "standing_v0": 55,
+      "shadow_v1": 55,
+      "components": {
+        "verified_claims": 40,
+        "catches": 0,
+        "corrections": 0,
+        "format": 5,
+        "calibration": 10,
+        "carrying": 0
+      },
+      "depth_n": 1,
+      "carrying_verifications": 0,
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "next_milestone": 70,
+      "delta_to_next_milestone": 15,
+      "headroom_to_component_max": 95
+    },
+    {
+      "issuer": "xs639",
+      "slug": "xs639",
+      "standing_v0": 55,
+      "shadow_v1": 55,
+      "components": {
+        "verified_claims": 40,
+        "catches": 0,
+        "corrections": 0,
+        "format": 5,
+        "calibration": 10,
+        "carrying": 0
+      },
+      "depth_n": 1,
+      "carrying_verifications": 0,
+      "last_verified": "2026-12-14",
+      "last_activity": "2026-12-14",
+      "next_milestone": 70,
+      "delta_to_next_milestone": 15,
+      "headroom_to_component_max": 95
+    },
+    {
+      "issuer": "cdsee045",
+      "slug": "cdsee045",
+      "standing_v0": 60,
+      "shadow_v1": 60,
+      "components": {
+        "verified_claims": 40,
+        "catches": 0,
+        "corrections": 0,
+        "format": 10,
+        "calibration": 10,
+        "carrying": 0
+      },
+      "depth_n": 1,
+      "carrying_verifications": 0,
+      "last_verified": "2026-12-15",
+      "last_activity": "2026-12-15",
+      "next_milestone": 70,
+      "delta_to_next_milestone": 10,
+      "headroom_to_component_max": 90
+    }
+  ]
+}

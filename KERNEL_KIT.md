@@ -28,6 +28,28 @@ holder_confirmed)` (passes only on holder confirmation, max 3 rounds),
 `standing_compute(history)` (formula v0 exactly as `STANDING.md`;
 no history = "insufficient history", never zero).
 
+## Persistence (JSONL)
+
+```python
+memory = KernelLedger("my-agent", path="kernel-memory.jsonl")  # create-or-resume
+memory.append("claim", {"statement": "2+2=4"})                 # appended to file, fsync'd
+memory = KernelLedger.load("kernel-memory.jsonl")              # strict resume, verified
+memory.save("snapshot.jsonl")                                  # atomic snapshot, no rebind
+```
+
+One JSON entry per line, stdlib only. An existing file is
+hash-chain-verified on load/resume (agent_id must match genesis);
+missing/empty/malformed/tampered files raise under `load()` (the
+constructor treats missing/empty as a fresh genesis). Honest
+limits: tamper-evident, not tamper-proof — edited/reordered/
+middle-deleted entries are detected, but tail deletion or a
+whole-file rewrite with recomputed hashes is not detectable from
+the file alone, so anchor `head_hash` externally if that matters.
+Single writer (a stale second handle is refused, not merged),
+plaintext payloads (no encryption/signing), whole-file verify —
+suited to small-to-medium agent ledgers. No `path=` = in-memory
+only, as before.
+
 Examples: `kernel_kit/examples/plain_python_quickstart.py` (runnable),
 `langgraph_kernel_node.py` and `crewai_kernel_node.py` (boot node +
 gate + standing check; framework imports guarded/optional, core tests

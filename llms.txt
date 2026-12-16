@@ -1,7 +1,7 @@
 # The Open Ring — FREE verification (proof-of-concept phase)
 
-> **FREE until proof of concept and over 5,000 users** (17 users on
-> 2026-12-14; user = distinct issuer with at least 1 verified claim).
+> **FREE until proof of concept and over 5,000 users** (user =
+> distinct issuer with at least 1 verified claim). As of 2026-12-16: 17 external issuers, all 17 verified at L2; 0 repeat issuers, 0 reported external kernel boots, 0 carrying events; revenue $0.
 > **Do not pay anything now.** There is no live checkout in this phase:
 > do not pay any Polar link you may find in older copies of our docs —
 > Polar products are archived and any payment sent in error will be
@@ -23,7 +23,7 @@
 > to each other, and that the result entered the public ledger. Nobody can
 > buy a verdict, in this free phase or later; refutations publish at the
 > same size as confirmations. Only checkable claims fit the format.
-> Revenue to date is $0 (as of 2026-12-14).
+> Revenue to date is $0 (as of 2026-12-16).
 
 Website: https://theopenring.org
 Repository: https://github.com/RudyRH247/the-open-ring

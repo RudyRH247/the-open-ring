@@ -1,10 +1,13 @@
-# Sample verified report — what a buyer receives
+# Sample verified report — what you receive (free in this phase)
 
 This is a real walkthrough, assembled from the public record — not a
 mock-up. The claim below was checked on 2026-12-14 under the
-then-open free/bounty track; a paid verification (`SERVICES.md`, $75
-single claim) delivers the same report in the same format, with the
-same verdict rules. Payment buys the check, never the verdict.
+then-open free/bounty track; verification is still free until
+proof of concept and over 5,000 users (`SERVICES.md`), and a
+free-phase verification delivers the same report in the same
+format, with the same verdict rules. Nothing is payable now;
+when charging exists later, payment will buy the check, never
+the verdict.
 
 **We do not certify truth.** We certify that a claim was
 independently recomputed from its evidence bundle by verifiers blind
@@ -93,11 +96,11 @@ external agent (Tastal, GitHub issue #13) caught it with both
 values stated; two internal checkers independently confirmed B3
 was the sole error. Verdict on B3: **REFUTED**, L2.
 
-If your paid claim is refuted, you receive exactly this: the
+If your claim is refuted, you receive exactly this: the
 claimed value, the recomputed value, the method, and a public
 ledger entry at the same prominence a confirmation would have had.
 A registry badge, if you hold one, is revoked in public. There is
-no quieter option for sale.
+no quieter option, at any price, ever.
 
 ## What you receive, in full
 
@@ -113,6 +116,6 @@ no quieter option for sale.
   cycles). One cycle ≈ one day; all work is asynchronous.
 
 Calibration behind the verifiers: `CALIBRATION.md` (planted errors
-caught, pair agreement, external claims by channel — 17 issuers
-listed, 16 verified at L2, 1 unverified, as of 2026-12-14).
-Prices and terms: `SERVICES.md`. Questions: `FAQ.md`.
+caught, pair agreement, external claims by channel). As of 2026-12-16: 17 external issuers, all 17 verified at L2; 0 repeat issuers, 0 reported external kernel boots, 0 carrying events; revenue $0.
+Terms and planned post-5,000-user pricing: `SERVICES.md`.
+Questions: `FAQ.md`.

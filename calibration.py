@@ -84,7 +84,7 @@ reg_dir = next((d for d in (f"{HERE}/registry", f"{HERE}/registry_pages",
 ext = []  # (name, verified_claims, trust, channel, first_source)
 if reg_dir:
     for f in sorted(glob.glob(f"{reg_dir}/*.md")):
-        if os.path.basename(f) == "README.md":
+        if os.path.basename(f) in ("README.md", "BADGE_SNIPPETS.md"):
             continue
         t = read(f)
         name = (re.search(r"^# (.+?) — Open Ring", t, re.M) or [None, "?"])[1]
@@ -182,8 +182,8 @@ lines += [
     f"{len(ext_github_l2)} GitHub). Every external claim that completed "
     "blind-duplicate verification confirmed at L2.",
     f"- Unverified: **{len(ext_unverified)}** "
-    + (", ".join(f"{e[0]} ({e[4]}; quoted for paid verification, no "
-                 "check completed, listed UNVERIFIED with no badge)"
+    + (", ".join(f"{e[0]} ({e[4]}; no check completed yet, "
+                 "listed UNVERIFIED with no badge)"
                  for e in ext_unverified) or "none") + ".",
     f"- Sources: per-issuer pages in `registry/` (generated 2026-12-14 "
     f"from the public ledger and GitHub record). The ledger itself "

@@ -15,7 +15,10 @@ import copy
 import hashlib
 import json
 import math
+import os
+import tempfile
 import time
+from pathlib import Path
 from urllib.parse import urlencode
 
 __version__ = "0.1.0"
@@ -148,19 +151,200 @@ def boot(agent_id: str, adopt: bool = True) -> dict:
     }
 
 
+def _validate_path(path) -> Path:
+    if isinstance(path, bool) or not isinstance(path, (str, os.PathLike)):
+        raise TypeError(f"path must be a str or os.PathLike, "
+                        f"got {type(path).__name__}")
+    if isinstance(path, str) and not path.strip():
+        raise ValueError("path must be a non-empty string")
+    return Path(path).expanduser()
+
+
+_ENTRY_KEYS = {"index", "kind", "payload", "ts", "prev_hash", "hash"}
+_HEXDIGITS = set("0123456789abcdef")
+
+
+def _is_hash(value) -> bool:
+    return (isinstance(value, str) and len(value) == 64
+            and all(c in _HEXDIGITS for c in value))
+
+
+def _verify_entries(entries) -> bool:
+    if not entries:
+        return False  # genesis entry must exist
+    prev = "0" * 64
+    for i, e in enumerate(entries):
+        if not isinstance(e, dict):
+            return False
+        try:
+            if (isinstance(e.get("index"), bool)
+                    or not isinstance(e.get("index"), int)
+                    or e["index"] != i
+                    or not isinstance(e.get("kind"), str)
+                    or not e["kind"].strip()
+                    or isinstance(e.get("ts"), bool)
+                    or not isinstance(e.get("ts"), (int, float))
+                    or not math.isfinite(e["ts"])
+                    or e.get("prev_hash") != prev
+                    or not _is_hash(e.get("hash"))):
+                return False
+            expect = _sha({k: e[k] for k in
+                           ("index", "kind", "payload", "ts", "prev_hash")})
+        except (KeyError, TypeError, ValueError):
+            return False
+        if expect != e["hash"]:
+            return False
+        prev = e["hash"]
+    return True
+
+
+def _read_entries(path: Path) -> list:
+    """Read + fully verify a JSONL ledger file. Raises ValueError on
+    empty/malformed/tampered content; FileNotFoundError propagates."""
+    try:
+        text = path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as exc:
+        raise ValueError(f"ledger file is not valid UTF-8: {path}") from exc
+    lines = text.splitlines()
+    if not lines:
+        raise ValueError(f"ledger file is empty (no genesis entry): {path}")
+    entries = []
+    for lineno, line in enumerate(lines, 1):
+        if not line.strip():
+            raise ValueError(f"ledger file has a blank line {lineno}: {path}")
+        try:
+            entry = json.loads(line)
+        except ValueError as exc:
+            raise ValueError(
+                f"ledger file line {lineno} is not valid JSON "
+                f"(truncated or tampered?): {path}") from exc
+        if not isinstance(entry, dict) or set(entry) != _ENTRY_KEYS:
+            raise ValueError(
+                f"ledger file line {lineno} is not a kernel entry "
+                f"(keys must be exactly {sorted(_ENTRY_KEYS)}): {path}")
+        entries.append(entry)
+    genesis = entries[0]
+    payload = genesis.get("payload")
+    if (genesis.get("kind") != "genesis" or not isinstance(payload, dict)
+            or not isinstance(payload.get("kernel_version"), str)
+            or not payload["kernel_version"]):
+        raise ValueError(f"ledger file has no valid genesis entry: {path}")
+    _validate_agent_id(payload.get("agent_id"))
+    if not _verify_entries(entries):
+        raise ValueError(
+            f"ledger hash chain does not verify (tampered, reordered, "
+            f"or incomplete): {path}")
+    return entries
+
+
 class KernelLedger:
     """Append-only, hash-chained memory. Each entry hashes the previous
     entry; tampering with any past entry breaks verify_chain().
     Corrections are new entries, never edits. Payloads must be
     JSON-serializable (tuples are stored as lists); they are deep-copied
     on append and on return, so caller-side mutation cannot silently
-    break the chain."""
+    break the chain.
 
-    def __init__(self, agent_id: str = "anonymous"):
+    Persistence (JSONL, stdlib only): pass ``path=`` to create-or-resume
+    a ledger file -- a missing/empty file gets a genesis entry, an
+    existing file is loaded and hash-chain-verified (agent_id must
+    match its genesis), and every later append() is written to the
+    file (flush + fsync) before it lands in memory. ``KernelLedger.
+    load(path)`` is the strict resume: missing/empty/tampered files
+    raise instead of starting fresh. ``save(path)`` writes an atomic
+    snapshot without rebinding. No path = in-memory only, as before.
+
+    Honest limits: tamper-evident, not tamper-proof. Editing,
+    reordering, or deleting a middle entry is detected on load, but
+    deleting tail entries or rewriting the whole file with recomputed
+    hashes is not detectable from the file alone -- anchor
+    ``head_hash`` somewhere external if that matters. Single writer:
+    concurrent appenders are detected by file-size change and refused,
+    not locked or merged. Payloads are plaintext JSON; no encryption
+    or signing."""
+
+    def __init__(self, agent_id: str = "anonymous", path=None):
         self.agent_id = _validate_agent_id(agent_id)
+        self.path = _validate_path(path) if path is not None else None
         self.entries = []
+        self._persisted_size = None
+        if (self.path is not None and self.path.is_file()
+                and self.path.stat().st_size > 0):
+            try:
+                blank = not self.path.read_text(encoding="utf-8").strip()
+            except UnicodeDecodeError:
+                blank = False  # _read_entries raises the proper error
+            if blank:
+                self.path.write_text("", encoding="utf-8")
+            else:
+                entries = _read_entries(self.path)
+                genesis_agent = entries[0]["payload"]["agent_id"]
+                if genesis_agent != agent_id:
+                    raise ValueError(
+                        f"ledger file belongs to agent_id "
+                        f"{genesis_agent!r}, not {agent_id!r}: {self.path} "
+                        f"(use KernelLedger.load() to infer the agent)")
+                self.entries = entries
+                self._persisted_size = self.path.stat().st_size
+                return
         self.append("genesis", {"agent_id": agent_id,
                                 "kernel_version": KERNEL_VERSION})
+
+    @classmethod
+    def load(cls, path, agent_id: str = None, bind: bool = True):
+        """Strictly load a JSONL ledger file, verifying the hash chain.
+        Raises FileNotFoundError if missing, ValueError if empty,
+        malformed, or tampered, and ValueError if ``agent_id`` is given
+        and does not match the genesis entry. The loaded ledger is
+        bound to ``path`` (appends continue the file) unless
+        ``bind=False``."""
+        _require_bool("bind", bind)
+        path = _validate_path(path)
+        entries = _read_entries(path)
+        genesis_agent = entries[0]["payload"]["agent_id"]
+        if agent_id is not None:
+            _validate_agent_id(agent_id)
+            if agent_id != genesis_agent:
+                raise ValueError(
+                    f"ledger file belongs to agent_id {genesis_agent!r}, "
+                    f"not {agent_id!r}: {path}")
+        obj = cls.__new__(cls)
+        obj.agent_id = genesis_agent
+        obj.path = path if bind else None
+        obj.entries = entries
+        obj._persisted_size = path.stat().st_size if bind else None
+        return obj
+
+    def save(self, path) -> Path:
+        """Write an atomic JSONL snapshot of this ledger to ``path``
+        (temp file + os.replace), refusing if the chain does not
+        verify. Does not rebind: later appends still go to the path
+        this ledger was created/loaded with, if any. Returns the path."""
+        path = _validate_path(path)
+        if not self.verify_chain():
+            raise ValueError("refusing to save a ledger whose hash "
+                             "chain does not verify")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = None
+        try:
+            with tempfile.NamedTemporaryFile(
+                    "w", encoding="utf-8", dir=str(path.parent),
+                    prefix=path.name + ".", suffix=".tmp",
+                    delete=False) as fh:
+                tmp = Path(fh.name)
+                for entry in self.entries:
+                    fh.write(json.dumps(entry, sort_keys=True,
+                                        allow_nan=False) + "\n")
+                fh.flush()
+                os.fsync(fh.fileno())
+            os.replace(tmp, path)
+            tmp = None
+        finally:
+            if tmp is not None:
+                tmp.unlink(missing_ok=True)
+        if self.path is not None and path == self.path:
+            self._persisted_size = path.stat().st_size
+        return path
 
     @property
     def head_hash(self) -> str:
@@ -168,6 +352,27 @@ class KernelLedger:
 
     def __len__(self):
         return len(self.entries)
+
+    def _append_line(self, entry) -> None:
+        line = json.dumps(entry, sort_keys=True, allow_nan=False) + "\n"
+        if self.entries and self._persisted_size is not None:
+            try:
+                size = self.path.stat().st_size
+            except OSError as exc:
+                raise ValueError(
+                    f"ledger file vanished or is unreadable, refusing "
+                    f"to append: {self.path}") from exc
+            if size != self._persisted_size:
+                raise ValueError(
+                    f"ledger file changed on disk since load "
+                    f"(another writer?), refusing to append: {self.path} "
+                    f"(reload with KernelLedger.load())")
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with open(self.path, "a", encoding="utf-8") as fh:
+            fh.write(line)
+            fh.flush()
+            os.fsync(fh.fileno())
+        self._persisted_size = self.path.stat().st_size
 
     def append(self, kind: str, payload=None) -> dict:
         if not isinstance(kind, str) or not kind.strip():
@@ -181,12 +386,19 @@ class KernelLedger:
             raise TypeError(
                 "payload must be JSON-serializable (dict/list/str/number/"
                 f"bool/None): {exc}") from exc
+        if self.path is not None and self.entries \
+                and not self.verify_chain():
+            raise ValueError("refusing to append: in-memory hash chain "
+                             "does not verify (tampered entries?)")
         prev = self.head_hash
         entry = {"index": len(self.entries), "kind": kind,
                  "payload": payload,
                  "ts": time.time(), "prev_hash": prev}
         entry["hash"] = _sha({k: entry[k] for k in
                               ("index", "kind", "payload", "ts", "prev_hash")})
+        if self.path is not None:
+            self._append_line(entry)  # file first: a failed write
+            # must not leave memory ahead of disk
         self.entries.append(entry)
         return copy.deepcopy(entry)
 
@@ -194,23 +406,7 @@ class KernelLedger:
     add = append
 
     def verify_chain(self) -> bool:
-        if not self.entries:
-            return False  # genesis entry must exist
-        prev = "0" * 64
-        for i, e in enumerate(self.entries):
-            if not isinstance(e, dict):
-                return False
-            try:
-                if e.get("index") != i or e.get("prev_hash") != prev:
-                    return False
-                expect = _sha({k: e[k] for k in
-                               ("index", "kind", "payload", "ts", "prev_hash")})
-            except (KeyError, TypeError, ValueError):
-                return False
-            if expect != e.get("hash"):
-                return False
-            prev = e["hash"]
-        return True
+        return _verify_entries(self.entries)
 
 
 def kernel_gate(memory=None, holder_pov: str = "", reconstruction: str = "",

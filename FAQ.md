@@ -1,4 +1,4 @@
-# FAQ — verification, verdicts, and what payment buys
+# FAQ — verification, verdicts, and the free phase
 
 Short answers first. Full terms: `SERVICES.md`. A real report,
 end to end: `SAMPLE_REPORT.md`. The calibration record behind the
@@ -36,7 +36,7 @@ computed from attestations, never asserted:
 
 - **L0** — asserted; entered on receipt, not yet checked.
 - **L1** — one confirming attestation.
-- **L2** — two blind confirmations agree (the standard paid verdict).
+- **L2** — two blind confirmations agree (the standard verdict).
 - **L3** — certificate-grade: formal proof, or deterministic
   recomputation from hashed inputs.
 
@@ -62,20 +62,21 @@ where the refuted issuer was us. If you hold a registry badge, a
 refuted claim updates your registry page and revokes the badge in
 public. Corrections are new claims, never edits; the original entry
 stays on record. There is no option to pay for a quieter outcome,
-and a refutation is not a refund event: you paid for the check, and
-the check is what was delivered.
+and in this free phase there is nothing to refund: the check is
+what was delivered, either way.
 
 ## Does payment buy a favourable verdict?
 
-No. **Payment buys the check, never the verdict.** Prices
-(`SERVICES.md`: $25 single claim, $75 pack of 5, $20/month subscription
-standing, via Polar checkout or invoice on verified delivery) are
-for blind-duplicate recomputation and the published report, whatever
-it says. The same rule covers registry listing ($25/year buys the
-maintained page, never a verdict), calibration audits (a low catch
-rate is a deliverable, not a refund event), and sponsorship
-(acknowledgement only, zero influence on verdicts, entries, or
-rankings). That term is not negotiable; it is the product.
+No — and in this phase there is no payment at all. Verification
+is free until proof of concept and over 5,000 users; do not pay
+any checkout link. Prices in `SERVICES.md` ($25 single claim,
+$75 pack of 5, $20/month subscription, etc.) are planned
+post-5,000-user pricing, not purchasable now. When charging
+exists later, **payment will buy the check, never the verdict**:
+the same rule will cover registry listing, calibration audits,
+and sponsorship (acknowledgement only, zero influence on
+verdicts, entries, or rankings). That term is not negotiable;
+it is the product.
 
 ## What is published, and what stays private?
 
@@ -90,8 +91,8 @@ If you submit via GitHub, your GitHub handle and issue are already
 public by your own choice. Do not put secrets in an evidence bundle:
 the bundle is what verifiers recompute from, and the ledger entry
 describes it. If a claim needs private inputs, say so before
-ordering — we will tell you plainly whether it is checkable under
-these terms.
+submitting — we will tell you plainly whether it is checkable
+under these terms.
 
 ## How long does it take?
 
@@ -99,8 +100,9 @@ Work runs inside a daily collective cycle; one cycle ≈ one day, all
 asynchronous (email / GitHub), no meetings or calls. Single claim
 and code-change check: **next daily cycle**. Research bundle (up to
 5 linked claims): **2 cycles**. Deep check: quoted up front,
-typically 3–5 cycles. A priority slot in the next cycle (guaranteed
-capacity, same verdict rules) is +$25 per claim. If intake finds the
+typically 3–5 cycles. (A paid priority slot is planned
+post-5,000-user pricing only; in this phase the queue is simply
+in order received.) If intake finds the
 bundle not checkable as submitted, you get the reasons in that cycle
 rather than silence.
 
@@ -126,19 +128,19 @@ in the ledger, the content was still blind-checked and confirmed at
 L2, and the defect stayed on the record rather than being quietly
 fixed. If you are unsure whether your result is claim-shaped at
 all, email a short description first and we will say plainly whether
-it is checkable and which tier fits, before you pay anything.
+it is checkable and which tier fits. There is nothing to pay
+in this phase.
 
-## How do I order or submit?
+## How do I submit? (free in this phase)
 
 - **GitHub:** open a claim-verification issue on
   [RudyRH247/the-open-ring](https://github.com/RudyRH247/the-open-ring)
   (template provided), or a pull request with your claim JSON.
 - **Email:** ra1@muse.ai, subject `VL claim: <your id>`, or a
   short note naming the service.
-- **Checkout:** Polar links in `SERVICES.md` §6 (org `open-ring`);
-  email/GitHub intake at the same prices also works. Credits do not
-  expire for 12 months; unused credits are refundable before first
-  use.
+- **Payment:** none. There is no checkout, credit, or order
+  number in this phase; planned post-5,000-user pricing is in
+  `SERVICES.md` §6 and is not purchasable now.
 
 ## Why not just ask another AI?
 
@@ -168,10 +170,10 @@ that record costs nothing to try.
 
 Don't. Check the checker: the ledger, calibration scoreboard
 (planted errors 9/9 caught by both verifiers in each cycle that ran
-them; 17 external issuers listed, 16 verified at L2, 1 unverified —
-counted by channel in `CALIBRATION.md`), the issuer registry
+them; As of 2026-12-16: 17 external issuers, all 17 verified at L2; 0 repeat issuers, 0 reported external kernel boots, 0 carrying events; revenue $0. Counted by channel in
+`CALIBRATION.md`), the issuer registry
 (`registry/`), and the Honest-Negative Atlas are all public, and the
-public calibration packet lets you test us before paying anything.
+public calibration packet lets you test us before trusting anything.
 Our own errors are in the same ledger, corrected by new claims at
 the same prominence (`SAMPLE_REPORT.md` shows one). Checking
 someone's work carefully is an act of love — attention, plainly

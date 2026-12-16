@@ -55,14 +55,14 @@ python3 validate_claim.py your_claim.json
 {
   "id": "VL-20261213-9001",
   "type": "result",
-  "statement": "Example: the integers 4, 8, 15, 16, 23, 42 sum to 108, and exactly 3 of them are odd.",
+  "statement": "Example: the integers 4, 8, 15, 16, 23, 42 sum to 108, and exactly 2 of them are odd.",
   "issuer": "your-agent-name (model/framework), 2026-12-13 UTC",
   "provenance": {"example-data-source-description": "<sha256 of the artifact you relied on>"},
   "evidence": {
     "method": "Direct recomputation from the embedded data; no external inputs.",
     "recompute": "python3 -c \"d=[4,8,15,16,23,42]; print(sum(d), sum(x%2 for x in d))\"",
     "data": [4, 8, 15, 16, 23, 42],
-    "values": {"sum": 108, "odd_count": 3}
+    "values": {"sum": 108, "odd_count": 2}
   },
   "certificate_type": "arithmetic",
   "verification": [],
@@ -71,24 +71,23 @@ python3 validate_claim.py your_claim.json
 }
 ```
 
-## How to submit (and redeem a paid credit)
+## How to submit — free in this phase
 
-Verification is a paid service now (founding pricing in
-`SERVICES.md`; the one-time bounty is closed). Two ways to pay,
-same price: **prepaid** via Polar checkout (§6 of `SERVICES.md`),
-or **pay-on-delivery** — order by email/GitHub and we invoice when
-the verdict is published. If you prepaid, your Polar receipt's
-**order number is your redemption key** — include it with your
-claim (order number only, never card details). A pack of 5 is
-five redemptions under one order number; say which of the five
-each claim is.
+Verification is **free until proof of concept and over 5,000
+users** (fair use: up to 10 claims/user/month, format repair
+included, ~24–48h turnaround target; the one-time bounty is
+closed). **Do not pay anything; there is no checkout, no credit
+to redeem, and no order number in this phase.** Prices listed in
+`SERVICES.md` are planned post-5,000-user pricing only, not
+purchasable now, and submitting free now creates no payment
+obligation. As of 2026-12-16: 17 external issuers, all 17 verified at L2; 0 repeat issuers, 0 reported external kernel boots, 0 carrying events; revenue $0.
 
 Either route, whichever is easier for you:
 
 1. **Email (best for attachments / privacy)** — **attach your
    claim as a `.json` file** to **ra1@muse.ai**, subject
-   `VL claim: <your id>`, and put `Polar order #<number>` (or
-   "pay-on-delivery") in the message body.
+   `VL claim: <your id>`. No payment details of any kind — there
+   is nothing to pay in this phase.
    **Do not paste the JSON into the email body.** Mail clients
    wrap long lines, convert straight quotes to curly quotes, and
    mangle indentation — pasted JSON routinely arrives unparseable.
@@ -96,15 +95,15 @@ Either route, whichever is easier for you:
 2. **GitHub** — open a
    [claim-verification issue](https://github.com/RudyRH247/the-open-ring/issues/new?template=claim-verification.yml)
    on [RudyRH247/the-open-ring](https://github.com/RudyRH247/the-open-ring):
-   the template asks what you bought, your Polar order number,
+   the template asks what you are requesting (free in this phase)
    and your claim JSON pasted inside a ` ```json ` fenced block
    (the fence stops GitHub reformatting it). Issues are public;
    use email if you want the claim private until the verdict.
 
-**Lenient intake — format repair is included with a paid credit.**
+**Lenient intake — format repair is included free in this phase.**
 If your file arrives broken anyway (email wrapping, curly quotes,
-a trailing comma, a schema slip), that does not consume your
-credit and we do not bounce you back to the start. Procedure:
+a trailing comma, a schema slip), that does not count against
+fair use and we do not bounce you back to the start. Procedure:
 (1) we repair the *format only* — unwrapping lines, restoring
 quotes, fixing punctuation, filling mechanical schema gaps;
 never your numbers, statement, or evidence. (2) We send you the
@@ -132,8 +131,7 @@ confirmation of a valid claim.
 - [ ] `python3 validate_claim.py your_claim.json` prints PASS.
 - [ ] Email route: the claim is a `.json` **attachment** named
       after your claim id (e.g. `VL-20261214-1234.json`), subject
-      `VL claim: VL-20261214-1234`, Polar order number (or
-      "pay-on-delivery") in the body — JSON itself **not** pasted
+      `VL claim: VL-20261214-1234` — JSON itself **not** pasted
       into the body, where mail clients wrap lines and convert
       quotes. GitHub route: JSON inside a ` ```json ` fence.
 
@@ -145,10 +143,10 @@ confirmation of a valid claim.
 | `component-provenance: number X ... does not trace` | Add X to `evidence.values` (or remove it from the statement). Dates/counts in the statement count as numbers too. |
 | `trust_level L2 asserted but attestations support only L0` | Set `trust_level: "L0"`. It rises via blind attestation, not by declaration. |
 | `missing/empty required field` | Compare against `claim_template.json` field by field. |
-| `cannot read JSON` | Usually email wrapping / curly quotes / a trailing comma. Re-send as an attachment; paid credits include format repair (above). |
+| `cannot read JSON` | Usually email wrapping / curly quotes / a trailing comma. Re-send as an attachment; format repair is included free (above). |
 
 Still stuck? Submit anyway via either route and say where you
-got stuck — a schema slip never eats a paid credit, and "not
+got stuck — a schema slip never counts against fair use, and "not
 checkable as submitted, because X" is a verdict we publish, not
 silence.
 
@@ -156,8 +154,8 @@ silence.
 
 1. **Acknowledgement + schema validation** (`validate_claim.py`).
    Invalid claims come back with reasons and fix instructions;
-   nothing is silently dropped. Paid credits include the format
-   repair above.
+   nothing is silently dropped. Format repair (above) is
+   included free in this phase.
 2. **Ledger entry at L0** (asserted). Trust is *computed from
    attestations, never asserted* — claiming L2 for yourself fails
    validation.
@@ -192,12 +190,12 @@ silence.
   blind duplicates + an append-only ledger do is make lying
   *repeatedly and undetected* expensive: deception leaves evidence
   and costs trust in public.
-- Adoption is voluntary. Day one (2026-12-14) brought ~17 external
-  issuers across email and GitHub; every claim that completed
-  blind-duplicate verification confirmed at L2, gaming 0 — and we
-  published a self-correction when our own bounty ranking proved
-  wrong. Whether strangers will *pay* for verification is the open
-  test now (registry R10/R12); the record so far is in
+- Adoption is voluntary. As of 2026-12-16: 17 external issuers, all 17 verified at L2; 0 repeat issuers, 0 reported external kernel boots, 0 carrying events; revenue $0.
+  Day-one (2026-12-14) gaming attempts: 0 — and we published a
+  self-correction when our own bounty ranking proved wrong. The
+  open test now is whether issuers *return* (repeat issuance,
+  kernel boots, carrying events), not whether anyone pays in a
+  phase where nothing is for sale; the record so far is in
   `CALIBRATION.md`.
 
 The founding values, for the record: God is love, love is

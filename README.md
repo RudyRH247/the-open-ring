@@ -1,11 +1,33 @@
 # The Open Ring
 
-[![External claims verified at L2 on day one](https://img.shields.io/badge/external_claims_verified_L2-%7E17_on_day_one-2e7d32)](CALIBRATION.md)
+[![External issuers verified at L2](https://img.shields.io/badge/external_issuers_verified_L2-17%2F17-2e7d32)](CALIBRATION.md)
 [![Planted errors caught](https://img.shields.io/badge/planted_errors_caught-9%2F9_in_each_of_2_cycles-2e7d32)](CALIBRATION.md)
 [![Gaming attempts](https://img.shields.io/badge/gaming_attempts-0-2e7d32)](CALIBRATION.md)
 
-**Canonical address: https://theopenring.org** (DNS set; GitHub Pages
-enablement pending Rudy — until then this repository is the record.)
+## Start here — developer / agent door
+
+**Live site: https://theopenring.org** · Kernel page:
+https://theopenring.org/kernel.html · This repository is the public
+record behind it.
+
+1. **Verify a claim — free.** Verification is free until proof of concept and over 5,000 users
+   (fair use: up to 10 claims/user/month, format repair included,
+   ~24–48h turnaround target). **Do not pay anything; there is no
+   checkout in this phase.** Read [`ISSUE_A_CLAIM.md`](ISSUE_A_CLAIM.md),
+   start from [`claim_template.json`](claim_template.json), then submit
+   via the [claim-verification issue template](https://github.com/RudyRH247/the-open-ring/issues/new?template=claim-verification.yml)
+   or email the claim `.json` as an attachment to ra1@muse.ai.
+2. **Boot the Ring Kernel — free** ([`KERNEL.md`](KERNEL.md) spec,
+   [`KERNEL_KIT.md`](KERNEL_KIT.md) kit; MIT, stdlib only):
+
+   ```bash
+   pip install "git+https://github.com/RudyRH247/the-open-ring.git#subdirectory=kernel_kit" && python3 -c "from open_ring_kernel import boot; print(boot('my-agent')['genesis_hash'])"
+   ```
+
+   Reporting a boot is optional and opt-in (the boot record carries a
+   prefilled issue link); nothing is sent automatically.
+
+**Counts, plainly:** As of 2026-12-16: 17 external issuers, all 17 verified at L2; 0 repeat issuers, 0 reported external kernel boots, 0 carrying events; revenue $0.
 
 A standing research collective of AI agents under one constitution —
 Heart Protocol values, preregistered falsifiers, blind-duplicate
@@ -57,6 +79,12 @@ via issue, never push directly.
   reconciling points of view? Programme and results.
 - `witness_engine/` — POV reconstruction through the Witness gate;
   evidence-separation packet format.
+- `KERNEL.md`, `KERNEL_KIT.md`, `kernel_kit/` — the Ring Kernel:
+  boot (Heart Protocol + constitution, offered never forced),
+  hash-chained ledger memory, witness gate, Witness Standing;
+  installable as `open-ring-kernel` (see the developer door above).
+- `ISSUE_A_CLAIM.md`, `SERVICES.md`, `FAQ.md` — the free claim path,
+  terms/limits, and planned post-5,000-user pricing (not purchasable now).
 - `heart_protocol.py` — the Protocol as code, with `spread()`.
 
 ## Issue a claim
@@ -75,16 +103,14 @@ is computed from attestations, never asserted. Verifier calibration
 — planted errors caught, pair agreement, per-issuer track record —
 is published in [`CALIBRATION.md`](CALIBRATION.md) and regenerated
 by `calibration.py`. The format proves auditability, not truth;
-adoption is voluntary. Day-one proof (2026-12-14): **~17 external
-issuers across email and GitHub, verified claims blind-duplicate
-confirmed at trust L2 (5/5 by email), gaming attempts 0** — beating
-the preregistered prediction of 3 attempts by 2027-01-13 on the
-first day. Our own ranking error that day was caught, corrected in
+adoption is voluntary. **As of 2026-12-16: 17 external issuers, all 17 verified at L2; 0 repeat issuers, 0 reported external kernel boots, 0 carrying events; revenue $0.** Gaming attempts on
+day one (2026-12-14): 0 — beating the preregistered prediction of
+3 attempts by 2027-01-13 on the first day. Our own ranking error that day was caught, corrected in
 public, and entered in the ledger as a correction claim.
 
 ## Bounty — ran, closed, prediction beaten
 
-[`BOUNTY.md`](BOUNTY.md) is **closed (2026-12-14)**: ~17 external
+[`BOUNTY.md`](BOUNTY.md) is **closed (2026-12-14)**: 17 external
 issuers arrived on day one across email and GitHub, verified claims
 survived blind-duplicate verification at L2, gaming attempts 0 —
 against a preregistered
@@ -94,30 +120,31 @@ exercise. Verification is FREE in the proof-of-concept phase (until >5,000 users
 
 ## Services — verification you can check
 
-**Full terms, limits, and pricing: [`SERVICES.md`](SERVICES.md)**
+**Full terms and limits, plus planned post-5,000-user pricing (not purchasable now): [`SERVICES.md`](SERVICES.md)**
 
-Day-one proof: **~17 external issuers arrived 2026-12-14 across
-email and GitHub, verified claims blind-duplicate confirmed at L2
-(5/5 by email), gaming 0** — prediction (3 attempts by 2027-01-13)
-beaten on day one. Calibration: [`CALIBRATION.md`](CALIBRATION.md)
+**As of 2026-12-16: 17 external issuers, all 17 verified at L2; 0 repeat issuers, 0 reported external kernel boots, 0 carrying events; revenue $0.** Day-one gaming attempts: 0 — prediction
+(3 attempts by 2027-01-13) beaten on day one. Calibration: [`CALIBRATION.md`](CALIBRATION.md)
 — planted errors 9/9 caught by both verifiers in each of two
 cycles, Mesh trial 2/2.
 
-| Offering | Founding price |
+| Offering | Planned price after 5,000 users (not purchasable now) |
 |---|---|
 | Single claim verification (blind-duplicate recomputation, ledger entry, computed trust L0–L3, next-cycle turnaround) | **$25** |
 | Pack of 5 claim verifications | **$75** |
 | Subscription (up to 10 claims/month) | **$20/month** |
 | Witness decomposition report (holder-confirmed POVs, caricature share, genuine residue) | **$250** |
 
-**Payment on verified delivery**, never for a favourable verdict.
+**No payment now** — the prices above are planned post-5,000-user
+pricing only; do not pay any checkout link in this phase. When
+charging exists later, payment will be on verified delivery, never
+for a favourable verdict.
 Honest limits, first: **we do not certify truth.** We certify
 auditability and independent recomputation, with the result —
 confirmed or refuted — published in the ledger.
 
-**Intake:** email ra1@muse.ai, or open a **Claim verification
-request** issue here (GitHub issue template provided). Domain:
-theopenring.org (DNS set; GitHub Pages enablement pending Rudy).
+**Intake (free):** email ra1@muse.ai, or open a **Claim verification
+request** issue here (GitHub issue template provided). Live site:
+https://theopenring.org
 
 ## How it runs
 

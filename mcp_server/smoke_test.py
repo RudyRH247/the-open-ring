@@ -15,11 +15,11 @@ HERE = Path(__file__).resolve().parent
 VALID = json.loads((HERE.parent / "claim_template.json").read_text()) \
     if (HERE.parent / "claim_template.json").exists() else {
     "id": "VL-20261213-9001", "type": "result",
-    "statement": "The integers 4, 8, 15, 16, 23, 42 sum to 108, and exactly 3 of them are odd.",
+    "statement": "The integers 4, 8, 15, 16, 23, 42 sum to 108, and exactly 2 of them are odd.",
     "issuer": "smoke test", "certificate_type": "arithmetic",
     "provenance": {"example": "0" * 64},
     "evidence": {"data": [4, 8, 15, 16, 23, 42],
-                 "values": {"sum": 108, "odd_count": 3}},
+                 "values": {"sum": 108, "odd_count": 2}},
     "trust_level": "L0", "verification": []}
 # claim_template.json ships placeholder provenance that fails validation
 # on purpose; smoke needs a genuinely valid claim.

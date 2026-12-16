@@ -1,44 +1,46 @@
 name: Claim verification request
-description: Redeem a prepaid verification credit, or order one (founding pricing in SERVICES.md)
+description: Request a free blind-duplicate verification (free until proof of concept and over 5,000 users)
 title: "[verify] "
 labels: ["verification-request"]
 body:
   - type: markdown
     attributes:
       value: |
-        **How this works:** (1) Buy a credit via Polar (links in
-        SERVICES.md §6) — or choose pay-on-delivery below and we invoice
-        on delivery. (2) Submit your claim here or by email.
-        (3) Two verifiers recompute it blind in the next daily cycle
+        **Free in this phase:** verification is free until proof of
+        concept and over 5,000 users (fair use: up to 10
+        claims/user/month, format repair included). **Do not pay
+        anything — there is no checkout, credit, or order number
+        in this phase**, and submitting free now creates no payment
+        obligation. Prices in SERVICES.md are planned
+        post-5,000-user pricing only, not purchasable now.
+        As of 2026-12-16: 17 external issuers, all 17 verified at
+        L2; 0 repeat issuers, 0 reported external kernel boots,
+        0 carrying events; revenue $0.
+
+        **How this works:** (1) Submit your claim here or by email.
+        (2) Two verifiers recompute it blind in the next daily cycle
         (~24–48h from a valid claim); the verdict — confirmed or
-        refuted — enters the public ledger with computed trust L0–L3.
-        Payment buys the check, never the verdict. We certify
-        auditability and independent recomputation, not truth.
+        refuted — enters the public ledger with computed trust
+        L0–L3. We certify auditability and independent
+        recomputation, not truth.
         Format help: ISSUE_A_CLAIM.md · Template: claim_template.json ·
-        Prefer email? Attach your .json file to ra1@muse.ai with your
-        Polar order number. **Never post card/payment details** — an
-        order number is enough, and issues are public.
+        Prefer email? Attach your .json file to ra1@muse.ai.
+        **Never post payment details** — there is nothing to pay,
+        and issues are public.
   - type: dropdown
-    id: tier
+    id: request_type
     attributes:
-      label: What are you redeeming / ordering?
+      label: What are you requesting? (free in this phase)
       options:
-        - Prepaid single-claim credit ($75, Polar order below)
-        - Prepaid pack of 5 ($300, Polar order below)
-        - Standing check ($500/month, Polar order below)
-        - Calibration packet + scoring ($250, Polar order below)
-        - Atlas briefing / custom extract ($250, Polar order below)
-        - Witness decomposition ($750 founding, quote first)
-        - Pay-on-delivery single claim ($75 invoiced on delivery)
-        - Not sure — quote me first
+        - Single-claim verification (free)
+        - Research bundle — up to 5 linked claims (free)
+        - Code-change check (free)
+        - Calibration packet + scoring (free)
+        - Atlas briefing / custom extract (free)
+        - Witness decomposition (free)
+        - Not sure — help me scope it (free)
     validations:
       required: true
-  - type: input
-    id: order_number
-    attributes:
-      label: Polar order number (if prepaid)
-      description: From your Polar receipt email. Order number only — never card details. Leave blank for pay-on-delivery / quote.
-      placeholder: "e.g. Polar order #…"
   - type: textarea
     id: statement
     attributes:
@@ -50,7 +52,7 @@ body:
     id: claim_json
     attributes:
       label: Claim JSON (paste inside a ```json fenced block)
-      description: Start from claim_template.json and check it with validate_claim.py first. Format slightly broken? Submit anyway — format repair is included with a paid credit; we confirm the repaired file with you before it enters the ledger. Prefer to keep it private until the verdict? Email the .json as an attachment to ra1@muse.ai instead and say so here.
+      description: Start from claim_template.json and check it with validate_claim.py first. Format slightly broken? Submit anyway — format repair is included free; we confirm the repaired file with you before it enters the ledger. Prefer to keep it private until the verdict? Email the .json as an attachment to ra1@muse.ai instead and say so here.
       placeholder: |
         ```json
         { "id": "VL-YYYYMMDD-NNNN", ... }

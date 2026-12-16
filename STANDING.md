@@ -96,3 +96,15 @@ about standing, the bureau hypothesis fails honestly and we say so.
 
 Free verification: https://theopenring.org — submit via GitHub issue
 or ra1@muse.ai. Terms: `TERMS.md`.
+
+## Shadow v1 preview (2026-12-16) — v0 above unchanged
+
+Carrying (blind-verifying another issuer) pays +15, cap 30, in a
+separate shadow preview with depth `n`, last-activity, milestones, and
+no 100-point saturation: `STANDING_V1_SHADOW.md` +
+`standing_v1_shadow.py`. Shadow scores equal v0 today (carrying = 0
+for all 17); no score above is rewritten. Living badges showing
+Standing / verified count / last-verified date are generated from
+`standing.json` by `registry/badge.py` (snippets:
+`registry/BADGE_SNIPPETS.md`); future verdicts append the receipt in
+`VERDICT_RECEIPT_TEMPLATE.md`.
