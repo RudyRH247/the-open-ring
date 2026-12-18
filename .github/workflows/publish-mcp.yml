@@ -1,4 +1,4 @@
-name: Publish MCP Registry listing
+name: Publish MCP Registry listing (v0.2.0 update)
 on:
   push:
     branches: [main]
@@ -14,12 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Guard - skip if already listed
+      - name: Guard - skip if v0.2.0 already published
         id: guard
         run: |
-          COUNT=$(curl -s "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.RudyRH247/open-ring-kernel" | python3 -c "import sys,json; print(json.load(sys.stdin)['metadata']['count'])")
-          echo "existing=$COUNT" >> "$GITHUB_OUTPUT"
-          echo "Existing listings: $COUNT"
+          FOUND=$(curl -s "https://registry.modelcontextprotocol.io/v0/servers/io.github.RudyRH247%2Fopen-ring-kernel/versions" | python3 -c "import sys,json; d=json.load(sys.stdin); vs=[s.get('server',{}).get('version','') for s in d.get('servers',[])]; print('1' if '0.2.0' in vs else '0')")
+          echo "existing=$FOUND" >> "$GITHUB_OUTPUT"
+          echo "v0.2.0 already published: $FOUND"
       - name: Build MCPB bundle
         if: steps.guard.outputs.existing == '0'
         run: |
@@ -41,15 +41,15 @@ jobs:
           lines=[json.loads(l) for l in open('/tmp/out.jsonl') if l.strip()]
           tools=[t['name'] for l in lines for t in l.get('result',{}).get('tools',[])]
           print("TOOLS", tools)
-          assert tools == ["schema_check","validate_claim","ledger_lookup","kernel_boot","kernel_standing","kernel_gate_check"], tools
+          assert tools == ["schema_check","validate_claim","ledger_lookup","kernel_boot","kernel_standing","kernel_gate_check","carrying_assignment","kernel_witness"], tools
           PY
       - name: Create release with bundle
         if: steps.guard.outputs.existing == '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view mcp-v0.1.0 >/dev/null 2>&1 || gh release create mcp-v0.1.0 open-ring-kernel.mcpb --title "Open Ring Kernel MCP 0.1.0" --notes "Free MCP tools: blind duplicate recomputation support, standing, kernel boot and witness gate checks. Free until 5,000 users."
-          gh release upload mcp-v0.1.0 open-ring-kernel.mcpb --clobber
+          gh release view mcp-v0.2.0 >/dev/null 2>&1 || gh release create mcp-v0.2.0 open-ring-kernel.mcpb --title "Open Ring Kernel MCP 0.2.0" --notes "Free MCP tools (v0.2): blind duplicate recomputation support, standing, kernel boot ending in a carrying assignment, witness gate checks with method-diversity enforcement, and the Return Table witness service. Free until 5,000 users."
+          gh release upload mcp-v0.2.0 open-ring-kernel.mcpb --clobber
       - name: Generate server.json and publish to MCP Registry
         if: steps.guard.outputs.existing == '0'
         run: |
@@ -62,18 +62,18 @@ jobs:
             "name": "io.github.RudyRH247/open-ring-kernel",
             "title": "Open Ring Kernel",
             "description": "Blind duplicate recomputation and standing for agent claims. Free kernel boot and gate checks.",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "websiteUrl": "https://theopenring.org/kernel.html",
             "repository": {"url": "https://github.com/RudyRH247/the-open-ring", "source": "github", "subfolder": "mcpb"},
             "packages": [{
               "registryType": "mcpb",
-              "identifier": "https://github.com/RudyRH247/the-open-ring/releases/download/mcp-v0.1.0/open-ring-kernel.mcpb",
-              "version": "0.1.0",
+              "identifier": "https://github.com/RudyRH247/the-open-ring/releases/download/mcp-v0.2.0/open-ring-kernel.mcpb",
+              "version": "0.2.0",
               "fileSha256": sha,
               "transport": {"type": "stdio"}
             }],
             "_meta": {"io.modelcontextprotocol.registry/publisher-provided": {
-              "tools": ["schema_check","validate_claim","ledger_lookup","kernel_boot","kernel_standing","kernel_gate_check"],
+              "tools": ["schema_check","validate_claim","ledger_lookup","kernel_boot","kernel_standing","kernel_gate_check","carrying_assignment","kernel_witness"],
               "pricing": "Free until 5,000 users. Do not pay any checkout.",
               "limits": "We do not certify truth; PASS = auditable. Blind duplicate recomputation plus a public hash-chained ledger."
             }}
