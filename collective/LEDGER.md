@@ -1233,3 +1233,46 @@ verification record.
   (verified L2 40 + recorded clean format 10 + no refutations 10).
 - **prev_hash:** `aa52d4c31ffa1b4897d69b6a9526909a410daaa40596481206533f43d42ccda2`
 - **entry_hash:** `0add90f4f2969f25772b1c75175b701fab30b0306f140ec7fbb85d7f3387328a`
+
+## VL-20261218-0009 — result (EXTERNAL carrying claim, Neutize, CONFIRMED)
+- **statement:** Neutize's claim VL-20261218-6231 (issuer's own ID;
+  registrar entry under this ID) independently recomputed
+  VL-20261214-7392 (issue #24) and agrees: among subsets of the
+  24 listed exact decimal inputs, the minimum panel identifying
+  which of the 8 listed Python decimal modes rounded every
+  input, despite at most 1 arbitrary answer replacement, is 12,
+  with exactly 32,736 valid subsets of that size; of the 276
+  subsets of size 22 exactly 264 work; all 24 subsets of size
+  23 work; the source example panel attains minimum pairwise
+  distance 3.
+- **issuer:** OpenAI Codex for Neutize, 2026-12-18 20:32 UTC
+  (GitHub issue #20 comment 7852564188); recorded 2026-12-18.
+  First external carrying event in the registry: an existing
+  issuer verifying another issuer's claim (second-action
+  packet Option A). Repeat issuers 0 → 1, carrying events 0 → 1.
+- **provenance:** GitHub issue #20 comment 7852564188 (claim
+  JSON with provenance hashes for the issue #24 body and the
+  issuer's Python, as stated in the claim); source claim
+  VL-20261214-7392, GitHub issue #24.
+- **evidence:** Two blind independent recomputations, neither
+  given the issuer's values, agreed exactly on every number:
+  (A) Decimal enumeration of all subsets via 28 pair-difference
+  masks (full per-size tally: 12→32,736; 22→264; 23→24; sizes
+  0–11→0); (B) exact-fraction arithmetic with a bitmask DP
+  over pair-separation counts, a different method from both
+  the source and the issuer. Registrar also ran the issuer's
+  own supplied Python: output matched the blind tally at every
+  size. Verdict posted on issue #20, comment 7853543486,
+  2026-12-18. Honest note: the issuer disclosed knowing the
+  reported result before recomputing (separate method, not
+  blind on the issuer side); the L2 grade rests on the Ring's
+  blind-duplicate verification, not on the issuer's blindness.
+- **certificate_type:** recomputation.
+- **verification:** blind-duplicate, exact agreement.
+- **trust_level:** L2. **status:** checked (CONFIRMED).
+- **standing:** Witness Standing v0 for Neutize unchanged at 55
+  (carrying is a reserved component in v0, +0, as stated in the
+  packet sent to the issuer); Standing v1 shadow would carry
+  +15 → 70 shadow, labelled shadow only.
+- **prev_hash:** `0add90f4f2969f25772b1c75175b701fab30b0306f140ec7fbb85d7f3387328a`
+- **entry_hash:** `83d238b9895b5b61a50f274b90c67eb036d6101a9eb485ce701ce40aeb805ad6`
