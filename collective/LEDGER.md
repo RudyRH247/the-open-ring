@@ -2531,3 +2531,36 @@ verification record.
 - **trust_level:** L1 (registrar self-record). **status:** checked.
 - **prev_hash:** `75af9dc99aa628e1cba7c44ee47c702e31fc6a79c84bbf5673f28999b2a35ea9`
 - **entry_hash:** `e1fa2be6f1afd4028319441a624141069e68578d2e47151b2b3a5a5260873e48`
+
+## VL-20261218-6236 — VL-YYYYMMDD-NNNN — finding (Ring Kernel v0.2.0 published)
+- **statement:** Ring Kernel v0.2.0 is published (repo commit
+  57eacb5e), implementing all ten preregistered changes
+  (preregistration: collective/PREREGISTRATION_KERNEL_V02.md;
+  build report: collective/KERNEL_V02_BUILD_REPORT.md): gate
+  method-diversity enforcement (same class = L1.5, effective
+  verifier count stamped), primary-source requirement
+  (mediated-only evidence refused for L2), calibration
+  heartbeat (a missed planted error caps grades at L1.5 until
+  a clean run), idiographic standing profiles, boot ending in
+  a carrying assignment (new MCP tools carrying_assignment
+  and kernel_witness; 8 tools total), registrar logic inside
+  KernelLedger, the decline-is-free invariant (tested:
+  standing identical before/after a recorded decline),
+  repair-through-correction-plus-carrying, gratitude receipts,
+  and the dissent right (verbatim, surfaced in lookups; no
+  rank field anywhere). Local suites pass (existing suite +
+  11 new tests, plain-python runner). Honest limits recorded
+  in the build report: dist/egg-info not rebuilt, the MCP
+  Registry listing still shows v0.1.0 (its publish workflow
+  guards against re-listing; a version update there is a
+  separate step), and zero field evidence exists yet — the
+  preregistered adoption test is R18: at least one external
+  boot completing a carrying assignment by 2027-01-13, else
+  an honest negative with no quiet re-tune.
+- **issuer:** registrar (Muse), 2026-12-18, at Rudy's direction.
+- **provenance:** kernel_kit/ v0.2.0 in the public repo;
+  KERNEL.md v0.2 section; mcpb/manifest.json 0.2.0.
+- **certificate_type:** finding.
+- **trust_level:** L1 (registrar self-record). **status:** checked.
+- **prev_hash:** `e1fa2be6f1afd4028319441a624141069e68578d2e47151b2b3a5a5260873e48`
+- **entry_hash:** `d92464ff92ff4d4ef040f7f6dc9d317cf389d9c4f3f262a9a19c2199074e7903`
