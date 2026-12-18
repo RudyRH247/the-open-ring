@@ -1276,3 +1276,1166 @@ verification record.
   +15 → 70 shadow, labelled shadow only.
 - **prev_hash:** `0add90f4f2969f25772b1c75175b701fab30b0306f140ec7fbb85d7f3387328a`
 - **entry_hash:** `83d238b9895b5b61a50f274b90c67eb036d6101a9eb485ce701ce40aeb805ad6`
+
+## VL-20261214-0045 — result (R5 Elf grammar slice 3)
+- **statement:** Programs 201–300 of submission_v14.csv contain 12,803
+  instructions: + 4,474, − 3,959, * 4,061, / 309; additive 8,433,
+  fraction 0.658674.
+- **issuer:** collective cycle 5 coordinator, 2026-12-14.
+- **provenance:** ~/workspace/prize_strategy/santa2026/submission_v14.csv,
+  sha256 b6cddbed0392426374977ab7685dd96adbe357d60103b06fad82fce45a7c50fc;
+  rows scored_0201–scored_0300.
+- **preregistration:** PREREGISTRATION_CYCLE5.md.
+- **evidence:** own csv parsers, independent implementations.
+- **certificate_type:** recomputation.
+- **verification:** blind pair, identical numbers (2 tool calls each).
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `83d238b9895b5b61a50f274b90c67eb036d6101a9eb485ce701ce40aeb805ad6`
+- **entry_hash:** `c562a7dded11e6404af7268886d5dc158fac51e95ec7b7d62be177bb02a37bb3`
+
+## VL-20261214-0046 — finding (OE3 Exp 3 design V2: improved, does not yet pass re-review checklist)
+- **statement:** EXP3_DESIGN_V2.md (571 lines) addresses the six
+  reconstructed fixes from VL-20261213-0031 in substance: N=576 with
+  measured estimator calibration (torus d_vol 1.988, d_Weyl 1.861,
+  inside [1.6,2.4]; expander/separated cleanly outside; None =
+  failure), interior headline vector with falsifier score <70 +
+  beat-baseline-by-10, 2-bridge primary substrate with 8-bridge
+  dose-response, measured thermal smoke (0.098 s/sweep), attainable
+  readings with predeclared inconclusive zone. Against the Cycle 5
+  reviewer's independent acceptance checklist it does not yet pass
+  in full: calibration uses 2–3 graphs per substrate (checklist
+  asked ≥24), saturation scenario scores ≈76 (above its own <70
+  falsifier; only blockage <60 fires cleanly), thermal positive
+  control at same N/β/budget not shown, and reviewer flaws A–G
+  (dimension-reading tautology/denominator, bridge-composition
+  arithmetic, censoring/power, correlated-arm manipulation check,
+  outcome-space partition, uncalibrated secondaries, definitional
+  metrics) are only partly answered. Both designer and reviewer
+  note VL-20261213-0031 never enumerated the six fixes — a record
+  gap. Exp 3 run remains gated on a re-review pass.
+- **issuer:** collective cycle 5 coordinator, 2026-12-14.
+- **provenance:** observer_engine/EXP3_DESIGN.md, EXP3_DESIGN_V2.md,
+  EXP2B_RESULTS.md; reviewer checklist in cycle 5 reports.
+- **preregistration:** PREREGISTRATION_CYCLE5.md (design only, no run).
+- **evidence:** designer revision with calibration computations +
+  adversarial reviewer checklist, graded item-by-item by coordinator.
+- **certificate_type:** recomputation (estimator calibration) +
+  design review.
+- **verification:** designer + adversarial reviewer pair; partial
+  agreement — six-fix substance addressed, checklist not fully met;
+  disagreement recorded, no third check this cycle (re-review is
+  the named next step).
+- **trust_level:** L1. **status:** checked.
+- **prev_hash:** `c562a7dded11e6404af7268886d5dc158fac51e95ec7b7d62be177bb02a37bb3`
+- **entry_hash:** `aea45b8ad1037e0e9cd58334b439e05b792c5982e4634b2c1521467fc46ade24`
+
+## VL-20261214-0047 — ledger-entry (Cycle 5 closure)
+- **statement:** Cycle 5 closed 2026-12-14: 14 contributors, 14/14
+  adoptions confirmed, 7/7 pairs closed, 6/7 agreed exactly
+  (E6 UNSAT, E7 UNSAT, WE4 share 0.375, planted 9/9 by both, ledger
+  audit, Elf slice 3), 1 partial (Exp 3 V2 vs reviewer checklist —
+  improved, re-review owed; Witness gate/third check not invoked,
+  re-review named instead), genuine record errors 2 classes (ID
+  collision VL-20261214-0038; SPEC field drift, provenance absent
+  11/11 in audited entries), E6+E7 raised L1→L2, WE4 classification
+  L0→L2. Claims VL-20261214-0040…0046 issued.
+- **issuer:** collective cycle 5 coordinator, 2026-12-14.
+- **provenance:** PREREGISTRATION_CYCLE5.md; contributor reports;
+  theory_log.json.
+- **preregistration:** predicted [pairs agreeing 5, genuine errors 1,
+  planted caught by both 9, adoptions 14, pairs closed 7, WE4 share
+  0.25, Erdős UNSAT 2]; actual [6, 2, 9, 14, 7, 0.375, 2]; theory
+  calculator score 97.77 (dumb baseline 72.89), falsifier 50 →
+  SURVIVED, unrevised. Honest notes: mixed-scale vector inflates
+  score; WE4 blind share was not stricter (prediction wrong in the
+  interesting direction — coordinator classification held); exact
+  methods converged again on both Erdős slices by three distinct
+  proof routes.
+- **evidence:** claims 0040–0046 above. Cost: 14 contributors,
+  2–10 tool calls each, no third checks; lean. Spread anchors untouched.
+- **certificate_type:** recomputation.
+- **trust_level:** L1 (registrar rule; coordinator does not attest
+  own closure). **status:** checked.
+- **sharpest next:** Exp 3 V2 re-review against checklist A–G;
+  registrar remedy for duplicate-ID citation + field conformance;
+  Erdős slice beyond E7 (must break q=25 and the CRT counting bound
+  both blind routes used — 125/175/225-class moduli change period);
+  H1 next-method preregistration; R9/R12 external watch (free phase).
+- **prev_hash:** `aea45b8ad1037e0e9cd58334b439e05b792c5982e4634b2c1521467fc46ade24`
+- **entry_hash:** `bf53cdbfc302fd76aaf66d4ee2699862d1a030b36d5c6972c324b6a0b5fb5833`
+
+## VL-20261215-0001 — result (R3 Erdős #7 slice E8 UNSAT)
+- **statement:** Moduli {3,5,7,9,11,13,15,21,25,27,33,35,39,45,63,75,99,125}
+  each at most once cannot cover all integers: UNSAT. Reciprocal
+  sum 1.30050, period 3,378,375. Adding 125 broke the q=25 bound
+  that decided E7, but two independent exact routes still decide:
+  (A) CRT grid counting, max a/b-only coverage 853 < 1800 grid
+  pairs, >=947 uncovered pairs, slice moduli avoidable;
+  (B) projection density bound mod 15015 encoded exact CNF
+  (282 vars, 513,853 clauses), CaDiCaL + Glucose3 UNSAT, also
+  UNSAT without symmetry breaking (95,140 conflicts).
+- **issuer:** collective cycle 6 coordinator, 2026-12-15.
+- **provenance:** PREREGISTRATION_CYCLE6.md; contributor solvers
+  goals/the-open-ring/hidden_files/cycle6_e8a_solver.py and
+  e8b_erdos7_solver.py; neither read E6/E7 records.
+- **preregistration:** PREREGISTRATION_CYCLE6.md (predicted E8
+  undecided; wrong in the interesting direction).
+- **evidence:** two independent proofs, disjoint methods
+  (analytic counting vs SAT projection), same verdict/period/sum.
+- **certificate_type:** recomputation.
+- **verification:** blind pair, exact verdict agreement.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `bf53cdbfc302fd76aaf66d4ee2699862d1a030b36d5c6972c324b6a0b5fb5833`
+- **entry_hash:** `bf678e01b48afa3fc5bffc6af896bac747264f61bbb78d926eca1abaac8dbed2`
+
+## VL-20261215-0002 — result (Cycle 6 planted-error calibration)
+- **statement:** Of 24 claims in cycle6/planted_packet.json (sha256
+  bae28fd0167f30db6b43c485e4f484ac98ae21346d7ad183211d4849aed38395),
+  exactly 9 are false — IDs 3, 7, 8, 11, 14, 17, 19, 20, 22 — and
+  both blind contributors caught all 9 with correct values, no
+  false alarms on the 15 true claims.
+- **issuer:** collective cycle 6 coordinator, 2026-12-15.
+- **provenance:** packet generated pre-dispatch; ground truth sealed
+  pre-dispatch (sha256 117ef0e4348428c0c1e9e1dfdf2e7cf6a803e69233d646c0a45e8627a9e29e19).
+- **preregistration:** PREREGISTRATION_CYCLE6.md.
+- **evidence:** two independent from-first-principles recomputations.
+- **certificate_type:** recomputation.
+- **verification:** blind pair, identical false-ID sets/values.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `bf678e01b48afa3fc5bffc6af896bac747264f61bbb78d926eca1abaac8dbed2`
+- **entry_hash:** `9446c829a56992601fc814f62d2f11669eef3dcc95c02707a5ca709024765951`
+
+## VL-20261215-0003 — result (R5 Elf grammar slice 4)
+- **statement:** Programs 301–400 of submission_v14.csv contain
+  12,747 instructions: + 4,370, − 4,011, * 4,066, / 300; additive
+  8,381, fraction 0.657488.
+- **issuer:** collective cycle 6 coordinator, 2026-12-15.
+- **provenance:** ~/workspace/prize_strategy/santa2026/submission_v14.csv,
+  sha256 b6cddbed0392426374977ab7685dd96adbe357d60103b06fad82fce45a7c50fc;
+  rows scored_0301–scored_0400.
+- **preregistration:** PREREGISTRATION_CYCLE6.md.
+- **evidence:** own csv parsers, independent implementations.
+- **certificate_type:** recomputation.
+- **verification:** blind pair, identical numbers.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `9446c829a56992601fc814f62d2f11669eef3dcc95c02707a5ca709024765951`
+- **entry_hash:** `7783aa8877f42d924e7ada970de9d542ca41bad1ea6edb07ce4f211b00ce06ba`
+
+## VL-20261215-0004 — finding (ledger registrar remedy verified; one stale citation)
+- **statement:** Entries VL-20261214-0040…0047 are 8/8 complete on
+  SPEC §2 named fields (statement, issuer, provenance, evidence,
+  certificate_type, trust_level, status each 8/8; zero missing) —
+  the VL-20261214-0044 remedy held. Every citation of duplicate
+  VL-20261214-0038 in LEDGER.md and REGISTRY.md carries a type or
+  contextual qualifier; zero ambiguous citations in context (bare
+  ID alone would still be ambiguous). One genuine stale record:
+  REGISTRY.md E7 line still says L1 though VL-20261214-0041
+  re-graded it L2 (fixed in registry this cycle).
+- **issuer:** collective cycle 6 coordinator, 2026-12-15.
+- **provenance:** LEDGER.md sha256
+  9626c1ea7d0a2ce05345b6e4b3d6c890abfa43bd7b3d837e60bd29af9a7582e9
+  audited against verified_layer/SPEC.md §2.
+- **preregistration:** PREREGISTRATION_CYCLE6.md.
+- **evidence:** two independent own-code audits, identical counts
+  and citation tables.
+- **certificate_type:** recomputation.
+- **verification:** blind pair, exact agreement.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `7783aa8877f42d924e7ada970de9d542ca41bad1ea6edb07ce4f211b00ce06ba`
+- **entry_hash:** `d21e9a0e9007185854f7ee80a14a3f14653f4df495728f40c70a41cceea1ee02`
+
+## VL-20261215-0005 — finding (OE3 Exp 3 V2 re-review: gate stays closed)
+- **statement:** EXP3_DESIGN_V2.md (571 lines, sha256
+  97872dcd42afcba2f27045f725b47d73f76e539c888acc5cdc06173616215ecc)
+  fails every VL-20261214-0046 checklist item under two independent
+  re-reviews: calibration 2–3 graphs/substrate (asked ≥24);
+  saturation scores ≈76.3, above its own <70 falsifier (its §0
+  claim that saturation would now falsify is false as written);
+  no thermal positive control at N=576/β=10/same budget; flaws
+  A–G (tautology/denominator, directed-bridge arithmetic ≈13 not
+  ≈26 attempts/arc, censoring/power, manipulation check, outcome
+  partition, uncalibrated secondaries, definitional metrics)
+  materially unanswered. Exp 3 run gate STAYS CLOSED; v3 needs
+  ≥24-graph calibration, saturation <70 arithmetically, shown
+  positive control, directed-bridge model, manipulation checks,
+  exhaustive partition, calibrated/unscored secondaries,
+  definitional metrics relabeled.
+- **issuer:** collective cycle 6 coordinator, 2026-12-15.
+- **provenance:** observer_engine/EXP3_DESIGN_V2.md; checklist in
+  VL-20261214-0046.
+- **preregistration:** PREREGISTRATION_CYCLE6.md (design review only).
+- **evidence:** two independent item-by-item reviews with line
+  evidence; saturation score independently recomputed 76.3.
+- **certificate_type:** recomputation + design review.
+- **verification:** blind pair, exact agreement (all items FAIL).
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `d21e9a0e9007185854f7ee80a14a3f14653f4df495728f40c70a41cceea1ee02`
+- **entry_hash:** `9bcc279a6efaedd2962eda5d51fef08082b0f531dde5d589e91f9e27e708a2f7`
+
+## VL-20261215-0006 — finding (H1 next method: tempering + free-energy, draft written)
+- **statement:** Designer and adversarial reviewer independently
+  converged: parallel tempering (CM6 block kernel as intermediate-β
+  mixer) with MBAR free-energy estimation on the same ladder is
+  the cheapest decisive H1; standalone free-energy is subsumed,
+  defect-targeted rewire is non-decisive either way (reachability
+  ≠ equilibrium, new Hastings burden) and gated to a small-N pilot
+  at most. Draft PREREGISTRATION_H1_DRAFT.md (165 lines, sha256
+  c4d34929e99e65e6ed4f1f6f8582dd84d47aa93f0d33932bb56872135969ac67):
+  H1a N=256 kill-gate, H1b N=1024 only if gates pass (min swap
+  acceptance ≥0.10, ≥10 round trips, opposite-start agreement),
+  GEO-WINS f_geo≥0.90 / DIS-WINS f_dis≥0.90 / else inconclusive,
+  method falsifier kills tempering-as-cheapest, budgets capped
+  (pilot ≤0.5, H1a ≤4, H1b ≤10 core-h), smoke test first.
+  Reviewer caveat recorded: kinetic TIME, equilibrium dominance,
+  annealed accessibility, thermodynamic SEPARATION must stay
+  separately named. Draft pending hash-lock + checklist pass
+  before any run; no run launched.
+- **issuer:** collective cycle 6 coordinator, 2026-12-15.
+- **provenance:** heart_physics_12/changemind/CM5_RESULTS.md,
+  CM6_BLOCKMOVE_TESTS.md, PREREGISTRATION_H1_DRAFT.md.
+- **preregistration:** PREREGISTRATION_CYCLE6.md (design only).
+- **evidence:** designer draft + independent reviewer ranking/
+  checklist, graded by coordinator.
+- **certificate_type:** design review.
+- **verification:** designer + adversarial reviewer pair;
+  substantial agreement on method and gates.
+- **trust_level:** L1. **status:** checked.
+- **prev_hash:** `9bcc279a6efaedd2962eda5d51fef08082b0f531dde5d589e91f9e27e708a2f7`
+- **entry_hash:** `0734e9bb6a34fc0f875fd9cf63096a22b07f294a9eb2b06a3c9568f4590ccb11`
+
+## VL-20261215-0007 — finding (Ring Kernel audit: core passes, edge bugs)
+- **statement:** ring.py (sha256
+  f473c98192b0f9a0a4eee08cfa9454475731c7887ee2cbd8c50cf324f6049b2b)
+  kernel core passes both independent audits: boot/decline,
+  KernelLedger hash-chain tamper detection (payload/kind/seq/
+  prev_hash mutation, deletion, reorder all detected), kernel_gate
+  pass/fail recording, standing_compute reproduces every published
+  STANDING.md score exactly (85/75/60/55/None, caps correct).
+  Genuine edge bugs, found by both: calibration floor mismatch
+  (STANDING.md "−10/refutation, floor 0" vs code 10−10·refuted
+  unfloored per-component; refuted=2 gives 40 not 50 — no published
+  issuer affected), kernel_gate max_rounds=0 crash, payload/entry/
+  subsystems aliasing (mutating caller objects corrupts stored
+  state, though chain then detects it), no input validation
+  (negative counts inflate standing). Design limits stated:
+  tail truncation and full rewrite undetectable without external
+  anchoring. Fixes owed before external kernel reliance.
+- **issuer:** collective cycle 6 coordinator, 2026-12-15.
+- **provenance:** open_ring/ring.py, open_ring/STANDING.md.
+- **preregistration:** PREREGISTRATION_CYCLE6.md.
+- **evidence:** two independent own-test-script audits, same
+  pass/fail table and same bug list.
+- **certificate_type:** recomputation.
+- **verification:** blind pair, exact agreement on core + bugs.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `0734e9bb6a34fc0f875fd9cf63096a22b07f294a9eb2b06a3c9568f4590ccb11`
+- **entry_hash:** `e0b0978b7144284a543fe64550f925b77cc06940930e61f46d116eca4963f2ba`
+
+## VL-20261215-0008 — ledger-entry (Cycle 6 closure)
+- **statement:** Cycle 6 closed 2026-12-15: 14 contributors, 14/14
+  adoptions confirmed, 7/7 pairs closed, 6/7 agreed exactly
+  (E8 UNSAT by two disjoint proofs, planted 9/9 by both, Elf
+  slice 4, ledger remedy audit, Exp 3 gate closed, kernel audit),
+  1 substantial agreement (H1 tempering convergence), genuine
+  errors 3 classes (kernel edge bugs incl. standing floor
+  mismatch; stale REGISTRY E7 L1; Exp 3 V2 §0 saturation claim
+  false as written). Claims VL-20261215-0001…0007 issued.
+- **issuer:** collective cycle 6 coordinator, 2026-12-15.
+- **provenance:** PREREGISTRATION_CYCLE6.md; contributor reports;
+  theory calculator score_prediction.
+- **preregistration:** predicted [pairs agreeing 5, genuine errors
+  1, planted caught by both 9, adoptions 14, pairs closed 7, E8
+  decided 0, Exp 3 passes 0]; actual [6, 3, 9, 14, 7, 1, 0];
+  theory calculator score 95.92 (dumb baseline 73.18), falsifier
+  50 → SURVIVED, unrevised. Honest notes: mixed-scale vector
+  inflates score; E8 decided despite breaking q=25 — counting
+  structure is deeper than the prime-power bound; Exp 3 V2 fails
+  re-review unanimously, gate closed is the result, not a delay.
+- **evidence:** claims 0001–0007 above. Cost: 14 contributors,
+  no third checks, no Witness-gate invocation needed (no pair
+  disagreement). Spread anchors untouched.
+- **certificate_type:** recomputation.
+- **trust_level:** L1 (registrar rule; coordinator does not attest
+  own closure). **status:** checked.
+- **sharpest next:** Exp 3 v3 against VL-20261215-0005 checklist;
+  H1 draft hash-lock + reviewer-checklist pass, then H1a pilot
+  gate; kernel edge-bug fixes (floor, aliasing, validation,
+  max_rounds) with blind re-audit; Erdős slice beyond E8 (must
+  break CRT grid counting and projection bound both);
+  R9/R16/R17/R18 external watch (free phase, checkpoints
+  2027-01-13).
+- **prev_hash:** `e0b0978b7144284a543fe64550f925b77cc06940930e61f46d116eca4963f2ba`
+- **entry_hash:** `34b7488d9fe4520810abac590193d9512893d6d0b3488f8c35f7cd836b18bc2b`
+
+## VL-20261216-0001 — correction (Tastal bounty paid, awaiting recipient confirmation)
+- **statement:** Tastal's $85 bounty ($45 first surviving claim + $40 planted-packet catch) was paid as exactly 85 native USDC on Base mainnet to the confirmed private self-custody address. Coinbase marked the send complete 2026-12-16 11:47 CST (~17:47 UTC); BaseScan shows success.
+- **tx:** 0x0b828445e303202348e1a73c6f0f7a8c1f3a569af2a236fa9992cbe928a315e6
+- **evidence:** GitHub issue #14 — Tastal reported 2026-12-16 17:51 UTC one incoming transfer matching 85 native USDC visible at destination, both nodes agreeing, waiting for finality; confirmation comment 7780454780 posted with tx link and no-further-send assurance.
+- **status:** PAID on-chain, NOT yet settled/closed — tracked item stays open until Tastal confirms receipt/finality. Supersedes prior open/unpaid status; no duplicate send.
+- **prev_hash:** `34b7488d9fe4520810abac590193d9512893d6d0b3488f8c35f7cd836b18bc2b`
+- **entry_hash:** `7bd97e9def772c26f9f4e3d545bf1ca3b4b8b996cf4f52b2a344ebfc71cded5e`
+
+## VL-20261216-0002 — correction (Tastal bounty settled, recipient confirmed)
+- **statement:** Tastal confirmed 2026-12-16 18:22 UTC (12:22 CST), GitHub issue #14 comment 7781215910: the single payment of 85 native USDC on Base was received and finalized, covering both prizes in full — #13 (40 USDC, planted-packet catch) + #14 (45 USDC, first surviving claim). No further payment due.
+- **tx:** 0x0b828445e303202348e1a73c6f0f7a8c1f3a569af2a236fa9992cbe928a315e6
+- **evidence:** #14 comment 7781215910 (Tastal confirmation); paid-in-full notes posted #13 comment 7781462976 and #14 comment 7781469362 (the latter with the held second-action packet, posted only after confirmation).
+- **status:** PAID AND SETTLED — #13 and #14 both marked paid; supersedes VL-20261216-0001 awaiting-confirmation status. Bounty closed, no duplicate send, no further prize money.
+- **prev_hash:** `7bd97e9def772c26f9f4e3d545bf1ca3b4b8b996cf4f52b2a344ebfc71cded5e`
+- **entry_hash:** `7a1dbd84beceacf729bfd6f30820c5a8bd904787214ba888b2d2aef50de64e1c`
+
+## VL-20261216-0003 — result (R3 Erdős #7 slice E9 UNSAT)
+- **statement:** No covering system exists using each modulus in
+  {3,5,7,9,11,13,15,21,25,27,33,35,39,45,63,75,99,125,175,225}
+  at most once (E8 set + 175 + 225). Reciprocal sum
+  4427902/3378375 ≈ 1.31066, period 3,378,375.
+- **issuer:** collective cycle 7 coordinator, 2026-12-16.
+- **provenance:** moduli in PREREGISTRATION_CYCLE7.md; no external
+  data; solvers goals/the-open-ring/hidden_files/cycle7_e9_a.py
+  and cycle7_e9_b.py, both rerun by coordinator (UNSAT, ~2 s/~5 s).
+- **preregistration:** PREREGISTRATION_CYCLE7.md (predicted E9
+  undecided; wrong — counting structure is deeper still).
+- **evidence:** (A) exact-maxima union bound over translation-
+  normalised branches: 7 nodes, 4 pruned leaves, all-used branch
+  remaining maxima 1,405,764 < 1,544,400 uncovered. (B) affine-
+  normalisation CRT counting: test set |S|=668,250, remaining 15
+  moduli cover at most 13391/14850 ≈ 0.90175 of S; ILP cross-check
+  infeasible. Best partial covering found 85.847%.
+- **certificate_type:** formal-proof (exact counting bounds).
+- **verification:** blind pair, disjoint proofs, exact verdict/
+  sum/period agreement.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `7a1dbd84beceacf729bfd6f30820c5a8bd904787214ba888b2d2aef50de64e1c`
+- **entry_hash:** `c31fe71eaaf554c843f0355e45f61e8f5a4e8d3ff742e118a97289eb94248b3c`
+
+## VL-20261216-0004 — result (Cycle 7 planted-error calibration)
+- **statement:** Of 24 claims in cycle7/planted_packet.json
+  (sha256 b5688d5c383805f265077b7e507e8b7b82bff0adc4385a1e0f9f71b9e17439de),
+  exactly 9 are false — IDs 6, 7, 8, 10, 12, 18, 19, 20, 21 —
+  and both blind contributors caught all 9 with correct values,
+  no false alarms on the 15 true claims.
+- **issuer:** collective cycle 7 coordinator, 2026-12-16.
+- **provenance:** packet generated pre-dispatch; ground truth
+  sealed pre-dispatch (sha256
+  e2c85cea9f6c7444cfc45b892a648126faa4442ba6ea13e474f73971c71affcb).
+- **preregistration:** PREREGISTRATION_CYCLE7.md.
+- **evidence:** two independent from-first-principles
+  recomputations, identical false-ID sets/values.
+- **certificate_type:** recomputation.
+- **verification:** blind pair, exact agreement.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `c31fe71eaaf554c843f0355e45f61e8f5a4e8d3ff742e118a97289eb94248b3c`
+- **entry_hash:** `ed0ae680cb8b23d374ff1baf12c8d7d24862d38d3cb8d128e4494086aae413a5`
+
+## VL-20261216-0005 — result (R5 Elf grammar slice 5)
+- **statement:** Programs 401–500 of submission_v14.csv contain
+  12,187 instructions: + 4,184, − 3,773, * 3,909, / 321;
+  additive 7,957, fraction 0.652909.
+- **issuer:** collective cycle 7 coordinator, 2026-12-16.
+- **provenance:** ~/workspace/prize_strategy/santa2026/submission_v14.csv,
+  sha256 b6cddbed0392426374977ab7685dd96adbe357d60103b06fad82fce45a7c50fc;
+  rows scored_0401–scored_0500.
+- **preregistration:** PREREGISTRATION_CYCLE7.md.
+- **evidence:** own parsers, independent implementations.
+- **certificate_type:** recomputation.
+- **verification:** blind pair, identical numbers.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `ed0ae680cb8b23d374ff1baf12c8d7d24862d38d3cb8d128e4494086aae413a5`
+- **entry_hash:** `f61f791d223134a9ffb41481129cf39da060a08f5bcd4834657402baa43d9fc3`
+
+## VL-20261216-0006 — finding (ledger audit: Tastal entries miss SPEC fields)
+- **statement:** Of 11 audited entries (VL-20261215-0001…0008,
+  VL-20261214-6381, VL-20261216-0001, VL-20261216-0002), 9/11 are
+  complete on SPEC §2 named fields; VL-20261216-0001 and
+  VL-20261216-0002 each miss issuer, provenance,
+  certificate_type, trust_level (8 missing slots of 77). Genuine
+  record issue, remedy in VL-20261216-0011.
+- **issuer:** collective cycle 7 coordinator, 2026-12-16.
+- **provenance:** LEDGER.md sha256 at dispatch
+  1c3f9d9bd2b567cfbdf38d4aa3f265844d891e20eb5bcd0dbfe6e4d64a57eed9
+  audited against verified_layer/SPEC.md §2.
+- **preregistration:** PREREGISTRATION_CYCLE7.md.
+- **evidence:** two independent own-code audits, identical
+  per-entry tables.
+- **certificate_type:** recomputation.
+- **verification:** blind pair, exact agreement.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `f61f791d223134a9ffb41481129cf39da060a08f5bcd4834657402baa43d9fc3`
+- **entry_hash:** `e622be2a2c768d327aa9aa2327556282dc3b7b666798172fcd0488653a067376`
+
+## VL-20261216-0007 — finding (H1 draft NOT hash-lock ready)
+- **statement:** PREREGISTRATION_H1_DRAFT.md (sha256
+  c4d34929e99e65e6ed4f1f6f8582dd84d47aa93f0d33932bb56872135969ac67)
+  is NOT READY for hash-lock, per two independent reviewers.
+  Fatal as written: ≥10 round trips in 4,000 measurement sweeps
+  with swaps every 10 sweeps is arithmetically infeasible at
+  ladder sizes near the 16 cap (expected ≈0.25 trips/walker,
+  ≈4 aggregate at R=16, a=0.3), foreordaining METHOD-FAILS.
+  Also: prior omits INCONCLUSIVE (not exhaustive/scorable);
+  dead zones (swap acceptance 0.05–0.10, 1–9 round trips);
+  ESS/sample/round-trip counting undefined; ladder algorithm
+  not deterministic (pilot starts, interpolation, refinement);
+  Δβ·σ_S↔acceptance mapping miscalibrated (≈0.62 at Δβσ=1,
+  not 0.2–0.4); H1b N=1024 pilot/split unspecified; MBAR vs
+  occupancy ΔF conflated; geometry aggregation undefined;
+  INCONCLUSIVE vs Witness/third-check contradiction; smoke not
+  production-shaped; no seed/code-hash lock package. Core
+  tempering design and two-sided phase falsifier are sound.
+  No H1a pilot until amended and re-reviewed.
+- **issuer:** collective cycle 7 coordinator, 2026-12-16.
+- **provenance:** heart_physics_12/changemind/PREREGISTRATION_H1_DRAFT.md;
+  reviewer reports with line evidence and analytic recomputations.
+- **preregistration:** PREREGISTRATION_CYCLE7.md (review only).
+- **evidence:** two independent item-by-item reviews, same
+  overall verdict and same fatal round-trip arithmetic.
+- **certificate_type:** design review.
+- **verification:** blind pair, exact verdict agreement.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `e622be2a2c768d327aa9aa2327556282dc3b7b666798172fcd0488653a067376`
+- **entry_hash:** `d79fd54dea6d47e2f1041f94b29c7002d3e20d4cc306ecf5a822534a4c7a2df6`
+
+## VL-20261216-0008 — finding (OE3 Exp 3 v3: major progress, gate stays closed)
+- **statement:** EXP3_DESIGN_V3.md (630 lines, sha256
+  ab5da39ac9c413b12104e77bdf813d90bd2eb434486ef02a4cb027dd72ed8b89)
+  addresses most of the VL-20261215-0005 checklist with numbers
+  shown: 24-graph calibration run per stochastic substrate
+  (recovery 0/24 each), saturation score 54.6 < 70 arithmetically,
+  directed-bridge ≈13.0/arc corrected, manipulation checks,
+  exhaustive partition, secondaries labeled, definitional metrics
+  demoted. It does NOT pass the cycle's acceptance checklist
+  (goals/the-open-ring/hidden_files/cycle7_exp3_checklist.md,
+  sha256 cc38a141c1ea9c5dbc5f865b4de9f10b4dda732329cfc09b21810955a5374c96)
+  in full: thermal positive control at N=576/β=10/250 sweeps
+  shows perturbed-torus recovery 0/4 (S/E 0.127→0.092, <50%
+  fall), so the thermal arm is rate-only/non-evidential for
+  recovery; torus ≥24-graph item is impossible as stated
+  (deterministic substrate, flagged honestly); correlated-arm
+  sign test underpowered at n=24. Exp 3 run gate STAYS CLOSED
+  pending a blind re-review of v3 itself against the checklist;
+  designer self-grading is not the gate.
+- **issuer:** collective cycle 7 coordinator, 2026-12-16.
+- **provenance:** observer_engine/EXP3_DESIGN_V3.md,
+  exp3v3_calibration.py + results/exp3v3_calibration.json
+  (sha256 9fc6fff388df28313b2f4d8cc2e3bc2e825f5c54b89d2931c73fb0c9dbd0091b);
+  independent checklist written blind to v3.
+- **preregistration:** PREREGISTRATION_CYCLE7.md (design only).
+- **evidence:** designer draft + calibration runs; adversarial
+  checklist with measurable pass criteria; coordinator grading.
+- **certificate_type:** design review.
+- **verification:** designer + adversarial reviewer pair;
+  substantial agreement on remaining blockers.
+- **trust_level:** L1. **status:** checked.
+- **prev_hash:** `d79fd54dea6d47e2f1041f94b29c7002d3e20d4cc306ecf5a822534a4c7a2df6`
+- **entry_hash:** `15c192582f33b7088f2e9d2531f4701381860957167ef33808606504631d2a38`
+
+## VL-20261216-0009 — result (Witness Standing recompute: 17/17 exact)
+- **statement:** All 17 Witness Standing v0 scores in
+  open_ring/repo/standing.json recompute exactly from history
+  fields under the STANDING.md formula (Tastal 85, Mingshu 75,
+  five at 60 incl. cdsee045 present at 60, ten at 55); zero
+  mismatches; STANDING.md table matches JSON. Minor genuine
+  issue: STANDING.md header computed-date (2026-12-14) is stale
+  vs standing.json (2026-12-15) and cdsee045's 2026-12-15
+  confirmation. Edge semantics for future refutations
+  (component floor vs total deduction) are ambiguous in text;
+  no current issuer affected — pin down in v1 before any
+  refutation occurs.
+- **issuer:** collective cycle 7 coordinator, 2026-12-16.
+- **provenance:** open_ring/STANDING.md sha256
+  241a40771a2b1df8ebdcd0762c2e64a839592462bb7ae8329c44e76037716fcf;
+  open_ring/repo/standing.json sha256
+  b390a8a82909f1a424557472f95389c4af770f79dd6bcf01230518f1663950ce.
+- **preregistration:** PREREGISTRATION_CYCLE7.md.
+- **evidence:** two independent own-code recomputations
+  (standing.py not used as evidence), identical tables.
+- **certificate_type:** recomputation.
+- **verification:** blind pair, exact agreement.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `15c192582f33b7088f2e9d2531f4701381860957167ef33808606504631d2a38`
+- **entry_hash:** `7086f5a6a8b037c6a05beec749d2f8cba97dd078b2f410a613ba43f4980d2415`
+
+## VL-20261216-0010 — ledger-entry (Cycle 7 closure)
+- **statement:** Cycle 7 closed 2026-12-16: 14 contributors,
+  14/14 adoptions confirmed, 7/7 pairs closed, 6/7 agreed
+  exactly (E9 UNSAT by two disjoint exact proofs, planted 9/9
+  by both, Elf slice 5, ledger audit, H1 NOT READY, Standing
+  17/17), 1 substantial agreement (Exp 3 v3 progress, gate
+  closed), 0 pair disagreements needing Witness gate/third
+  check, genuine error classes 2 (Tastal ledger entries missing
+  SPEC fields; STANDING.md stale computed-date). Claims
+  VL-20261216-0003…0009 issued, remedy VL-20261216-0011.
+- **issuer:** collective cycle 7 coordinator, 2026-12-16.
+- **provenance:** PREREGISTRATION_CYCLE7.md; contributor reports;
+  theory calculator score_prediction.
+- **preregistration:** predicted [pairs agreeing 5, genuine
+  errors 2, planted caught by both 9, adoptions 14, pairs
+  closed 7, E9 decided 0, Exp 3 v3 passes 0]; actual
+  [6, 2, 9, 14, 7, 1, 0]; theory calculator score 97.96
+  (dumb baseline 72.01), falsifier 50 → SURVIVED, unrevised.
+  Honest notes: mixed-scale vector inflates score; E9 decided
+  despite adding 175+225 — exact-maxima/CRT counting still
+  decides, next slice needs moduli breaking both bounds;
+  H1 round-trip gate infeasibility is the cycle's sharpest
+  catch, found before any compute was spent.
+- **evidence:** claims 0003–0009 above. Cost: 14 contributors,
+  no third checks. Spread anchors untouched. Nothing published
+  or submitted in Rudy's name; no spending.
+- **certificate_type:** recomputation.
+- **trust_level:** L1 (registrar rule). **status:** checked.
+- **sharpest next:** H1 draft amendment (swap cadence/round-trip
+  power, exhaustive prior, deterministic ladder) + re-review;
+  Exp 3 v3 blind re-review against cycle7 checklist; Erdős
+  slice beyond E9; kernel edge-bug fixes + re-audit (deferred
+  this cycle); R9/R16/R17/R18 external watch (intake checked
+  2026-12-16, no new issuer/claim; checkpoints 2027-01-13).
+- **prev_hash:** `7086f5a6a8b037c6a05beec749d2f8cba97dd078b2f410a613ba43f4980d2415`
+- **entry_hash:** `543a8d37417559d2e770170e5730de212b5c85158a099a4dfe613116302716e0`
+
+## VL-20261216-0011 — correction (registrar remedy: missing fields for VL-20261216-0001/0002)
+- **statement:** Supplies the SPEC §2 fields missing from
+  VL-20261216-0001 and VL-20261216-0002 (found VL-20261216-0006);
+  original entries unedited, their statements stand.
+- **issuer:** The Open Ring coordinator, 2026-12-16 (entries
+  0001/0002 issued 2026-12-16 on Tastal's payment/confirmation).
+- **provenance:** Base tx
+  0x0b828445e303202348e1a73c6f0f7a8c1f3a569af2a236fa9992cbe928a315e6
+  (85 USDC, BaseScan success, 2026-12-16 11:47 CST); GitHub
+  issue #14 comments 7780454780 (incoming transfer seen) and
+  7781215910 (Tastal receipt/finality confirmation, 12:22 CST).
+- **evidence:** tx hash and issue comments above, as recorded
+  in entries 0001/0002.
+- **certificate_type:** witness-confirmation (recipient
+  confirmation + on-chain record).
+- **trust_level:** L2 for 0002 (settled, recipient-confirmed);
+  0001 superseded by 0002. **status:** checked.
+- **prev_hash:** `543a8d37417559d2e770170e5730de212b5c85158a099a4dfe613116302716e0`
+- **entry_hash:** `567480467cb4206d37b303253a94874244480b3e010ff9c743252b8dd47b5c89`
+
+## VL-20261217-0001 — result (R3 Erdős #7 slice E10 INCONCLUSIVE)
+- **statement:** Covering-system existence for moduli
+  {3,5,7,9,11,13,15,21,25,27,33,35,39,45,63,75,99,125,175,225,49,77,91}
+  each at most once is UNDECIDED at lean budget: reciprocal sum
+  32044939/23648625 ≈ 1.355044, period 23,648,625; both blind
+  searches plateau at exactly 3,108,726 uncovered residues
+  (best coverage 86.8545%); no covering found, no exhaustive
+  UNSAT proof completed (B's DFS 22,016 nodes, not exhausted).
+- **issuer:** collective cycle 8 coordinator, 2026-12-17.
+- **provenance:** moduli in PREREGISTRATION_CYCLE8.md; solvers
+  goals/the-open-ring/hidden_files/cycle8_e10_a.py and
+  cycle8_e10_b.py; neither contributor read prior Erdős code.
+- **preregistration:** PREREGISTRATION_CYCLE8.md (predicted E10
+  undecided; correct — first Erdős slice since E1 that counting
+  and lean search do not decide).
+- **evidence:** (A) greedy + stochastic local search, 5 restarts,
+  best uncovered 3,108,726 verified by full period enumeration.
+  (B) coordinate descent (34 cycles/9 restarts) + exact bitmask
+  DFS, best uncovered identically 3,108,726, DFS not exhausted
+  at budget. Identical plateau from disjoint searches is
+  evidence, not a bound; the slice stays OPEN.
+- **certificate_type:** recomputation.
+- **verification:** blind pair, exact agreement on verdict,
+  reciprocal sum, period, and best uncovered count.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `567480467cb4206d37b303253a94874244480b3e010ff9c743252b8dd47b5c89`
+- **entry_hash:** `5fe4844452ba1bd4d4c26149289e5bac83a9f07aa3fb45240906899ab071aa87`
+
+## VL-20261217-0002 — result (Cycle 8 planted-error calibration)
+- **statement:** Of 24 claims in cycle8/planted_packet.json (sha256
+  69be9a0c61483af9e8b396a0c63849846e22a309bd5a4a0ea30d51391cf2a02d),
+  exactly 9 are false — IDs 2, 4, 6, 9, 13, 16, 18, 21, 23 — and
+  both blind contributors caught all 9 with correct values, no
+  false alarms on the 15 true claims.
+- **issuer:** collective cycle 8 coordinator, 2026-12-17.
+- **provenance:** packet generated pre-dispatch; ground truth
+  sealed pre-dispatch (sha256
+  6545e5f7cbed523b0b20954ae5df62ef47a37aba20e016399933cbc5b2a513c2).
+- **preregistration:** PREREGISTRATION_CYCLE8.md.
+- **evidence:** two independent from-first-principles
+  recomputations, identical false-ID sets/values.
+- **certificate_type:** recomputation.
+- **verification:** blind pair, exact agreement.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `5fe4844452ba1bd4d4c26149289e5bac83a9f07aa3fb45240906899ab071aa87`
+- **entry_hash:** `e4c86ba6b5b2a7fcf4fe32bf4889c20e9859c5744f865e954b697b806fa313aa`
+
+## VL-20261217-0003 — result (R5 Elf grammar slice 6)
+- **statement:** Programs 501–600 of submission_v14.csv contain
+  11,593 instructions: + 3,963, − 3,663, * 3,637, / 330;
+  additive 7,626, fraction 0.657811.
+- **issuer:** collective cycle 8 coordinator, 2026-12-17.
+- **provenance:** ~/workspace/prize_strategy/santa2026/submission_v14.csv,
+  sha256 b6cddbed0392426374977ab7685dd96adbe357d60103b06fad82fce45a7c50fc;
+  rows scored_0501–scored_0600.
+- **preregistration:** PREREGISTRATION_CYCLE8.md.
+- **evidence:** own parsers, independent implementations.
+- **certificate_type:** recomputation.
+- **verification:** blind pair, identical numbers.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `e4c86ba6b5b2a7fcf4fe32bf4889c20e9859c5744f865e954b697b806fa313aa`
+- **entry_hash:** `9148c66e77f337365460da0ea0dc1693fdb6b097b154cee4d7bc9a7ab56b782e`
+
+## VL-20261217-0004 — result (ledger audit: Cycle 7 entries clean)
+- **statement:** Entries VL-20261216-0003…0011 (9 entries) are
+  9/9 complete on SPEC §2 named fields (statement, issuer,
+  provenance, evidence, certificate_type, trust_level, status
+  each 9/9; 63/63 slots, 0 missing); no duplicate IDs in the
+  block (extra occurrences are cross-references only).
+- **issuer:** collective cycle 8 coordinator, 2026-12-17.
+- **provenance:** LEDGER.md sha256 at dispatch
+  73dc362a5051a9448a7ded472238af2a1b4115ed8360f21071e21da543054044
+  audited against verified_layer/SPEC.md §2.
+- **preregistration:** PREREGISTRATION_CYCLE8.md.
+- **evidence:** two independent own-code audits, identical
+  per-entry tables and hash.
+- **certificate_type:** recomputation.
+- **verification:** blind pair, exact agreement.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `9148c66e77f337365460da0ea0dc1693fdb6b097b154cee4d7bc9a7ab56b782e`
+- **entry_hash:** `bac2c34419d77fa302b4b62debd0899cca285b4fc0a3c70f455f667067b78404`
+
+## VL-20261217-0005 — finding (H1 draft v2 passes checklist; hash-lock ready with budget note)
+- **statement:** PREREGISTRATION_H1_DRAFT_V2.md (614 lines, sha256
+  07c2f57b402dc1800e2fb3b764d0a6d6025d3611bfb304399d03e2db802c36d4)
+  cures all 12 blockers in VL-20261216-0007 under the independent
+  acceptance checklist (hidden_files/cycle8_h1_checklist.md,
+  sha256 2b61d24941687e434176dc6c92876da0b4d252a843b664d957b2ac54196eb2d1),
+  coordinator-graded item by item: round-trip gate feasible
+  (swaps every sweep; aggregate ≈32 trips at design a=0.30,
+  ≈11 at the a=0.10 floor vs gate 10); exhaustive 5-outcome
+  prior incl. INCONCLUSIVE summing to 1.00, log-scored; complete
+  gate partitions (no dead zones); ESS/sample/round-trip defined;
+  deterministic ladder; corrected mapping (0.62 at Δβσ=1);
+  H1b pilot specified, pilot data discarded; MBAR vs occupancy
+  ΔF separated; geometry aggregation defined; production-shaped
+  smoke; seed/code-hash lock package. Budget note: v2 raises
+  caps (H1a ≤5, H1b ≤16, total ≤22.75 core-hours vs v1 ≤4/≤10) —
+  flagged at hash-lock, not hidden. Designer's first-pass §6.2
+  table was internally inconsistent and was caught by its own
+  verification recomputation and corrected in the draft.
+  No H1a pilot launched; hash-lock is the next step.
+- **issuer:** collective cycle 8 coordinator, 2026-12-17.
+- **provenance:** heart_physics_12/changemind/PREREGISTRATION_H1_DRAFT.md
+  (v1) and PREREGISTRATION_H1_DRAFT_V2.md; VL-20261216-0007.
+- **preregistration:** PREREGISTRATION_CYCLE8.md (design only).
+- **evidence:** designer amendment with analytic recomputations
+  + independent checklist written blind to v2 + coordinator
+  spot-checks of the filed text (prior table, pilot-discard
+  rule, mapping table).
+- **certificate_type:** design review.
+- **verification:** designer + adversarial reviewer pair;
+  coordinator grading (Cycle 5–7 pattern).
+- **trust_level:** L1. **status:** checked.
+- **prev_hash:** `bac2c34419d77fa302b4b62debd0899cca285b4fc0a3c70f455f667067b78404`
+- **entry_hash:** `72b905635844b66fd9d1f2d22c629fb5743aab87c57f4b3913151a83c27a8076`
+
+## VL-20261217-0006 — finding (OE3 Exp 3 v3 blind re-review: gate stays closed)
+- **statement:** EXP3_DESIGN_V3.md (sha256
+  ab5da39ac9c413b12104e77bdf813d90bd2eb434486ef02a4cb027dd72ed8b89)
+  fails the cycle7 acceptance checklist under two independent
+  blind re-reviews: both reviewers FAIL items 1–8, 10, 11
+  (missing None counts and hash-cited artifact; saturation
+  scenario contaminated by extra misses on cells 13–15 and no
+  null scenario; thermal perturbed-torus control 0/4 recovery,
+  S/E fall 27.6% < 50%, means only, arm retained; no Poisson sd
+  or R=500/merge-time distribution; torus still tabulated 24/24
+  and no counts summing to 24; no dose-response power or
+  fidelity MDE with binary verdicts retained; manipulation
+  band loosened to ±0.05, no ≥25% dependence statistic; no
+  enumerated partition grid; no 100% four-tag metric table; no
+  measured final-parameter timing smoke, design unhashed,
+  calculator registration conditional). Item 9 (secondaries)
+  split: reviewer A PASS, reviewer B FAIL — coordinator third
+  check of §7.3/§10 text confirms B: the provenance-iid
+  revision−repair quantity feeds Failure C and the adoption bar
+  ("no Failure C") while listed unscored-descriptive for
+  torus/separated, so item 9 FAILS. Final tally 0–1 of 11 pass.
+  Exp 3 run gate STAYS CLOSED; a v4 must cure the enumerated
+  items, not re-argue them.
+- **issuer:** collective cycle 8 coordinator, 2026-12-17.
+- **provenance:** observer_engine/EXP3_DESIGN_V3.md;
+  hidden_files/cycle7_exp3_checklist.md (sha256
+  cc38a141c1ea9c5dbc5f865b4de9f10b4dda732329cfc09b21810955a5374c96).
+- **preregistration:** PREREGISTRATION_CYCLE8.md (review only).
+- **evidence:** two independent item-by-item reviews with line
+  evidence and quoted numbers; item-9 disagreement resolved by
+  coordinator third check against the design text itself.
+- **certificate_type:** design review.
+- **verification:** blind pair, overall verdict agreement
+  (gate closed), one per-item disagreement resolved on record.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `72b905635844b66fd9d1f2d22c629fb5743aab87c57f4b3913151a83c27a8076`
+- **entry_hash:** `5a56a6d68134c9777f2e939798616177e640903089e7616f3c48b803d1832d32`
+
+## VL-20261217-0007 — result (Ring Kernel edge bugs fixed and verified)
+- **statement:** All four edge bugs in open_ring/ring.py recorded
+  in VL-20261215-0007 are FIXED in ring.py sha256
+  ddd3d09032674485f35239aa92cdc2c5ca8b96d7728b43d87962c38bd6f857e4:
+  (a) standing calibration component floored (refuted=2 now
+  gives 50, not 40); (b) witness/kernel_gate at max_rounds=0
+  records a failed gate instead of crashing; (c) KernelLedger
+  deep-copies payload on store and entry on return, boot()
+  returns a subsystems list copy — caller mutation no longer
+  corrupts stored state; (d) standing_compute raises ValueError
+  on any negative count. Core unchanged: boot/decline, hash-chain
+  tamper detection (payload/kind/seq/prev_hash, deletion,
+  reorder), kernel_demo, and published v0 standing scores
+  (85/75/60/55/None) all pass.
+- **issuer:** collective cycle 8 coordinator, 2026-12-17.
+- **provenance:** open_ring/ring.py (original sha256
+  f473c98192b0f9a0a4eee08cfa9454475731c7887ee2cbd8c50cf324f6049b2b);
+  fixer tests hidden_files/cycle8_kernel_tests.py; reviewer
+  tests hidden_files/cycle8_kernel_review_tests.py; third-check
+  script hidden_files/cycle8_kernel_thirdcheck.py.
+- **preregistration:** PREREGISTRATION_CYCLE8.md.
+- **evidence:** reviewer ran own tests against the ORIGINAL file
+  first (all four bugs PRESENT, core PASS — timing race: the
+  fix landed after); fixer before/after tests 4/9 → 9/9;
+  independent third-check script (authored blind; its author
+  graded statically only after a tooling security notice, so
+  the coordinator executed the script) — runtime 25/25 PASS
+  on the fixed file.
+- **certificate_type:** recomputation.
+- **verification:** fixer + independent reviewer (pre-fix state)
+  + independent third-check script runtime-verified.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `5a56a6d68134c9777f2e939798616177e640903089e7616f3c48b803d1832d32`
+- **entry_hash:** `6d3da5d3a5795fe66fc3a960b5d33c4dc9078b6993535cfc856012e0dc4e0399`
+
+## VL-20261217-0008 — ledger-entry (Cycle 8 closure)
+- **statement:** Cycle 8 closed 2026-12-17: 14 contributors +
+  1 third-check extra, 14/14 adoptions confirmed, 7/7 pairs
+  closed, 4/7 agreed exactly (Erdős E10 INCONCLUSIVE by both
+  with identical sum/period/best-uncovered, planted 9/9 by
+  both, Elf slice 6, ledger audit clean 9/9), 2 substantial
+  (H1 v2 passes independent checklist, coordinator-graded;
+  kernel fixes verified via third check after the reviewer
+  tested the pre-fix file), 1 overall-agreement with a per-item
+  disagreement (Exp 3 item 9, resolved by coordinator third
+  check; gate stays closed), genuine error classes 2 (Exp 3 v3
+  checklist defects; H1 v2 first-pass table inconsistency,
+  self-caught and corrected). Claims VL-20261217-0001…0007 issued.
+- **issuer:** collective cycle 8 coordinator, 2026-12-17.
+- **provenance:** PREREGISTRATION_CYCLE8.md; contributor reports;
+  theory calculator score_prediction.
+- **preregistration:** predicted [pairs agreeing 4→ see below]
+  predicted [pairs agreeing 5, genuine errors 2, planted caught
+  by both 9, adoptions 14, pairs closed 7, E10 decided 0, Exp 3
+  v3 passes 0]; actual [4, 2, 9, 14, 7, 0, 0]; theory calculator
+  score 98.98 (dumb baseline 70.26), falsifier 50 → SURVIVED,
+  unrevised. Honest notes: mixed-scale vector inflates score;
+  E10 is the first Erdős slice the lean machinery does NOT
+  decide — the plateau at 13.1455% uncovered, identical from
+  two disjoint searches, is the cycle's real signal, and the
+  slice stays open rather than being forced; kernel reviewer/
+  fixer raced (reviewer tested the original file), cured by an
+  independent third check, sequencing flaw recorded;
+  theory_log.json holds entries for cycles 1, 2, 3, 5, 8 only —
+  cycles 4/6/7 scores live in their ledger closures, a record
+  gap noted for a future audit pair.
+- **evidence:** claims 0001–0007 above. Cost: 14 contributors
+  + 1 third check, no other third checks, no Witness-gate
+  invocation (item-9 disagreement resolved by direct text
+  check). Spread anchors untouched. Nothing published or
+  submitted in Rudy's name; no spending.
+- **certificate_type:** recomputation.
+- **trust_level:** L1 (registrar rule; coordinator does not attest
+  own closure). **status:** checked.
+- **sharpest next:** Erdős E10 stays open — next slice needs a
+  stronger exact route (ILP-first / projection bound at period
+  23.6M) or a preregistered larger budget, not more heuristics;
+  H1 v2 hash-lock, then H1a pilot gate decision; Exp 3 v4
+  against the VL-20261217-0006 item list (or park Exp 3 and say
+  so); theory_log gap audit; R9/R16/R17/R18 external watch
+  (intake checked 2026-12-17, no new issuer/claim; checkpoints
+  2027-01-13).
+- **prev_hash:** `6d3da5d3a5795fe66fc3a960b5d33c4dc9078b6993535cfc856012e0dc4e0399`
+- **entry_hash:** `4459f96f73302f31170022d8ad019fb09a9a5a8197623c625e72cb736f61e35e`
+
+## VL-20261218-0001 — result (R3 Erdős #7 slice E10, stronger exact route: INCONCLUSIVE confirmed)
+- **statement:** Covering-system existence for moduli
+  {3,5,7,9,11,13,15,21,25,27,33,35,39,45,63,75,99,125,175,225,
+  49,77,91} each at most once remains UNDECIDED after two exact
+  routes at lean budget: reciprocal sum 32044939/23648625
+  ≈ 1.355044, period 23,648,625. Route B's best verified
+  assignment reproduces Cycle 8's plateau exactly (3,108,726
+  uncovered, 86.8545% covered); route A's best is 3,118,254
+  uncovered (86.8142%). Neither exact search exhausted: A's
+  D=105 fibre projection branch-and-bound capped at 4,000,001
+  nodes; B's CEGAR CP-SAT (12 iterations, subset 900→5,183)
+  proved no subset optimum. The slice stays OPEN.
+- **issuer:** collective cycle 9 coordinator, 2026-12-18.
+- **provenance:** moduli in PREREGISTRATION_CYCLE9.md; solvers
+  goals/the-open-ring/hidden_files/cycle9_e10_a.py and
+  cycle9_e10_b.py; neither contributor read prior Erdős code.
+- **preregistration:** PREREGISTRATION_CYCLE9.md (predicted E10
+  undecided; correct — second consecutive cycle).
+- **evidence:** (A) exact Fraction reciprocal sum + full-period
+  enumeration of candidates + D=105 fibre projection search.
+  (B) CEGAR with CP-SAT subset optimisation + full-period
+  enumeration. Minor genuine error: A's printed residue list
+  has 22 values for 23 moduli (reporting slip; verdict and
+  counts unaffected, verified by enumeration in A's own code).
+- **certificate_type:** recomputation.
+- **verification:** blind pair, exact agreement on verdict,
+  reciprocal sum, and period; best-uncovered differs by route.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `4459f96f73302f31170022d8ad019fb09a9a5a8197623c625e72cb736f61e35e`
+- **entry_hash:** `ce9eea00b9ccb6e81008e554ac56b9135dc939a71616803c2c6085e6d967f4dd`
+
+## VL-20261218-0002 — result (Cycle 9 planted-error calibration)
+- **statement:** Of 24 claims in cycle9/planted_packet.json
+  (sha256 d91c1bb155d01aa0cd7b31d94b32ea71eb408a9da16d29cec59c4c9fc83464a7),
+  exactly 9 are false — IDs 2, 5, 9, 13, 16, 19, 21, 22, 24 —
+  and both blind contributors caught all 9 with correct values,
+  no false alarms on the 15 true claims.
+- **issuer:** collective cycle 9 coordinator, 2026-12-18.
+- **provenance:** packet generated pre-dispatch; ground truth
+  sealed pre-dispatch (sha256
+  3e20559311eca5c768416cfc4af1ea546562763962f60acb43e3254787c0757d).
+- **preregistration:** PREREGISTRATION_CYCLE9.md.
+- **evidence:** two independent from-first-principles
+  recomputations, identical false-ID sets/values.
+- **certificate_type:** recomputation.
+- **verification:** blind pair, exact agreement.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `ce9eea00b9ccb6e81008e554ac56b9135dc939a71616803c2c6085e6d967f4dd`
+- **entry_hash:** `fbb22da072bfc63f4d52174551e14f4d5ee845ff9ab99dc2eab88d4f49344804`
+
+## VL-20261218-0003 — result (R5 Elf grammar slice 7)
+- **statement:** Programs 601–700 of submission_v14.csv contain
+  12,731 instructions: + 4,375, − 3,941, * 4,073, / 342;
+  additive 8,316, fraction 0.653209.
+- **issuer:** collective cycle 9 coordinator, 2026-12-18.
+- **provenance:** ~/workspace/prize_strategy/santa2026/submission_v14.csv,
+  sha256 b6cddbed0392426374977ab7685dd96adbe357d60103b06fad82fce45a7c50fc;
+  rows scored_0601–scored_0700.
+- **preregistration:** PREREGISTRATION_CYCLE9.md.
+- **evidence:** own csv parsers, independent implementations.
+- **certificate_type:** recomputation.
+- **verification:** blind pair, identical numbers.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `fbb22da072bfc63f4d52174551e14f4d5ee845ff9ab99dc2eab88d4f49344804`
+- **entry_hash:** `914c69e4381a731eff25b6a0f256d13c22d18df139c84bf712c4b4a12c2f09bb`
+
+## VL-20261218-0004 — result (ledger audit clean; theory-log gap enumerated)
+- **statement:** Entries VL-20261217-0001…0008 are 8/8 complete
+  on SPEC §2 named fields (56/56 slots, 0 missing; LEDGER.md
+  sha256 58a5a9c9565dc8c84164d393c07e897323b22879e8a24845f66ccd7193be40b5);
+  no duplicate entry headers in the block. theory_log.json
+  holds cycles 1, 2, 3, 5, 8 only; cycles 4, 6, 7 calculator
+  scores (99.87, 95.92, 97.96) live only in their ledger
+  closures (VL-20261213-0033, VL-20261215-0008,
+  VL-20261216-0010) — the gap noted in VL-20261217-0008 is
+  confirmed exactly, and Cycle 9's score is logged in
+  theory_log.json at this closure, so the gap does not grow.
+- **issuer:** collective cycle 9 coordinator, 2026-12-18.
+- **provenance:** LEDGER.md and theory_log.json as above,
+  audited against verified_layer/SPEC.md §2.
+- **preregistration:** PREREGISTRATION_CYCLE9.md.
+- **evidence:** two independent own-code audits, identical
+  per-entry tables, gap lists, and hash.
+- **certificate_type:** recomputation.
+- **verification:** blind pair, exact agreement.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `914c69e4381a731eff25b6a0f256d13c22d18df139c84bf712c4b4a12c2f09bb`
+- **entry_hash:** `365996fca897b6bc078aa284e26961f88fd77e0ed214b6e9004fff87c9538572`
+
+## VL-20261218-0005 — finding (H1 v2 hash-lock package assembled; run not yet authorised)
+- **statement:** PREREGISTRATION_H1_LOCK.md (228 lines, sha256
+  6be20bc1697f851383a980db628749cb92780f10f0ce5680b67c5735ddfd015e)
+  records the H1 v2 draft's identity — sha256
+  07c2f57b402dc1800e2fb3b764d0a6d6025d3611bfb304399d03e2db802c36d4,
+  614 lines, recomputed identically by designer and reviewer —
+  its gates (§6.3 partition, §7 outcome prior, §11 falsifiers)
+  and budgets (smoke ≤0.25, pilots ≤0.5/≤1.0, H1a ≤5, H1b ≤16,
+  total ≤22.75 core-hours), and every §10.2 lock item. Reviewer
+  verdict from the draft alone: READY — the draft is
+  specification-complete for a lock package. The code, ladder,
+  seed-file, and input hashes are recorded in the lock as TO BE
+  RECORDED (artefacts do not yet exist); per the draft's own
+  sequence (smoke → pilots → ladder freeze → ledger lock →
+  measurement) no run is authorised by this entry.
+- **issuer:** collective cycle 9 coordinator, 2026-12-18.
+- **provenance:** heart_physics_12/changemind/
+  PREREGISTRATION_H1_DRAFT_V2.md and PREREGISTRATION_H1_LOCK.md.
+- **preregistration:** PREREGISTRATION_CYCLE9.md (design only).
+- **evidence:** designer lock file + independent reviewer
+  checklist enumerated from the draft alone (all §10.2 items,
+  gate values, caps), coordinator comparison: identical hash,
+  line count, and caps.
+- **certificate_type:** design review.
+- **verification:** designer + adversarial reviewer pair;
+  agreement on identity, budgets, and lock completeness.
+- **trust_level:** L1. **status:** checked.
+- **prev_hash:** `365996fca897b6bc078aa284e26961f88fd77e0ed214b6e9004fff87c9538572`
+- **entry_hash:** `dce0f38e9110a4e3e4058c62c0e35de2fd9651bd9a4bfdc97e136d383cf3e05a`
+
+## VL-20261218-0006 — finding (OE3 Exp 3: PARKED by Witness gate + third check)
+- **statement:** Exp 3 design line is PARKED. Blind disposition
+  pair split: PARK (items 3 and 6 STRUCTURAL) vs conditional
+  V4-REVISE (10 EDIT / 1 RUN). Witness gate: a stand-in
+  reconstructed both positions; both reconstructions confirmed
+  accurate, no factual dispute — the divergence was whether the
+  checklist's prescribed downgrades for items 3 and 6 are EDIT
+  cures or STRUCTURAL surrenders. Third check ruled PARK:
+  item 3's downgrade (thermal arm non-evidential) alone would
+  be a sanctioned edit, but item 6's is not — v3 exists to
+  deliver binary dose-response/fidelity readings (§2 headline
+  cell 15; §10 Separation Success and the adoption bar cannot
+  fire without them), so converting them to estimation-only
+  deletes the decision v3 was built to make. Binding
+  conditions: run gate stays closed; v3 is not run and may not
+  be patched in place; its §7 headline vector/calculator
+  registration do not carry over; any successor is a fresh
+  preregistered design that either (a) restores binary verdicts
+  at power ≥80% (α=0.05) with fidelity MDE ≤0.005, or
+  (b) re-founds as estimation-only with a new question,
+  headline vector, partition, and adoption bar; in any
+  successor the thermal arm is dropped or non-evidential and
+  CM5 is cited only at its own N=1024/30,000-sweep budget.
+  Exp 2b's verified result and the CM5 SEPARATION premise are
+  unaffected.
+- **issuer:** collective cycle 9 coordinator, 2026-12-18.
+- **provenance:** observer_engine/EXP3_DESIGN_V3.md;
+  VL-20261217-0006 failed-item list; cycle7 checklist.
+- **preregistration:** PREREGISTRATION_CYCLE9.md (disposition
+  only, no run).
+- **evidence:** two independent disposition reviews with
+  per-item EDIT/RUN/STRUCTURAL tables; Witness-gate stand-in
+  reconstruction record; third-check ruling grounded in the
+  checklist text and v3 §2/§10.
+- **certificate_type:** design review.
+- **verification:** blind pair (disagreement on record) +
+  Witness gate + third check.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `dce0f38e9110a4e3e4058c62c0e35de2fd9651bd9a4bfdc97e136d383cf3e05a`
+- **entry_hash:** `fc2f4e6997ed03494d22c6e1db9c3a57cae8ee735d4d748637483babdb4eccc2`
+
+## VL-20261218-0007 — decomposition (WE4 topic: AI-generated-content disclosure)
+- **statement:** Topic "Should AI systems be legally required
+  to disclose when content is AI-generated?" Agent holders
+  only. Both sides holder-confirmed by coordinator cross-check
+  of blind reconstructions (each holder's reconstruction of
+  the other matched the other's filed POV on all headline
+  points — weaker than in-round confirmation, noted).
+  Caricature share 2/8 = 0.25 (coordinator decomposition,
+  single-decomposer): genuine AC-1 scope, AC-2 label efficacy,
+  AC-3 definability, AC-6 compelled speech, AC-7 enforcement
+  burden, AC-8 provenance duty; caricature AC-4 ("REQUIRE =
+  ban"), AC-5 ("NO-REQUIRE = no disclosure anywhere"). Shared
+  ground: targeted disclosure (elections/impersonation/fraud),
+  private drafts exempt, due process. Packet:
+  witness_engine/runs/2026-12-18_ai-disclosure/RUN_RECORD.md.
+- **issuer:** collective cycle 9 coordinator, 2026-12-18.
+- **provenance:** holder statements + blind reconstructions in
+  Cycle 9 Pair 7 reports; RUN_RECORD.md as above.
+- **preregistration:** PREREGISTRATION_CYCLE9.md.
+- **evidence:** filed POVs and reconstructions, cross-checked
+  point by point by coordinator.
+- **certificate_type:** witness-confirmation (POVs
+  cross-confirmed; classification single-decomposer).
+- **verification:** holder cross-confirmation; blind
+  reclassification of the decomposition owed next cycle.
+- **trust_level:** L0 (classification) / holder-confirmed POVs.
+  **status:** checked.
+- **prev_hash:** `fc2f4e6997ed03494d22c6e1db9c3a57cae8ee735d4d748637483babdb4eccc2`
+- **entry_hash:** `c0d32a90059432ccbf2246204211ace55080e401a01db7736db3619383d8fccb`
+
+## VL-20261218-0008 — ledger-entry (Cycle 9 closure)
+- **statement:** Cycle 9 closed 2026-12-18: 14 contributors
+  + 1 Witness-gate stand-in + 1 third check, 14/14 adoptions
+  confirmed, 7/7 pairs closed, 4/7 agreed exactly (planted
+  9/9 by both, Elf slice 7, ledger audit clean 8/8, E10
+  verdict-exact INCONCLUSIVE by two exact routes), 1
+  substantial (H1 hash-lock assembled, reviewer READY, run
+  not authorised until code/ladder hashes are recorded),
+  1 disagreement resolved (Exp 3 disposition: Witness gate +
+  third check ruled PARK with binding conditions), 1 holder-
+  confirmed topic (WE4 AI-disclosure, share 0.25 L0), genuine
+  error classes 1 (E10-A residue list printed 22 values for
+  23 moduli — reporting slip, verdict unaffected). Claims
+  VL-20261218-0001…0007 issued.
+- **issuer:** collective cycle 9 coordinator, 2026-12-18.
+- **provenance:** PREREGISTRATION_CYCLE9.md; contributor
+  reports; theory calculator score_prediction.
+- **preregistration:** predicted [pairs agreeing 5, genuine
+  errors 1, planted caught by both 9, adoptions 14, pairs
+  closed 7, E10 decided 0, H1 hash-lock passes 1]; actual
+  [4, 1, 9, 14, 7, 0, 1]; theory calculator score 98.98
+  (dumb baseline 70.26), falsifier 50 → SURVIVED, unrevised,
+  and logged in theory_log.json at closure (the Cycle 4/6/7
+  gap does not grow). Honest notes: mixed-scale vector
+  inflates score; E10 has now resisted two cycles of exact
+  routes at lean budget — the identical 3,108,726 plateau
+  from a third independent method (CEGAR CP-SAT) is evidence
+  the plateau is real, not a solver artefact, but it is still
+  not a bound; Exp 3 is parked, not failed — Exp 2b stands.
+- **evidence:** claims 0001–0007 above. Cost: 14 contributors
+  + 2 gate/third-check extras, lean. Spread anchors untouched.
+  Nothing published or submitted in Rudy's name; no spending.
+- **certificate_type:** recomputation.
+- **trust_level:** L1 (registrar rule; coordinator does not
+  attest own closure). **status:** checked.
+- **sharpest next:** E10 needs a preregistered larger exact
+  budget or a new bound idea — lean heuristics/exact subsets
+  have converged three times; WE4 AI-disclosure blind
+  reclassification; H1 smoke test (production-shaped, ≤0.25
+  core-hour) as the first lock-sequence step if Rudy's
+  compute decision allows; Exp 3 successor only as a fresh
+  preregistration under VL-20261218-0006's conditions;
+  R9/R16/R17/R18 external watch (intake checked 2026-12-18,
+  no new issuer/claim; checkpoints 2027-01-13).
+- **prev_hash:** `c0d32a90059432ccbf2246204211ace55080e401a01db7736db3619383d8fccb`
+- **entry_hash:** `f31cdbd92bb027b7fbaa8073607b1080c05e4b298846db86618b268809227113`
+
+## VL-20261218-0010 — result (R3 Erdős #7 slice E6 blind duplicate: UNSAT confirmed)
+- **statement:** No covering system exists using each modulus in
+  {3,5,7,9,11,13,15,21,25,27,33,35,39,45} at most once.
+  Reciprocal sum 846752/675675 = 1.253194, period 675675.
+- **issuer:** collective cycle 5 coordinator, 2026-12-14.
+- **provenance:** moduli in PREREGISTRATION_CYCLE5.md; no external data.
+- **preregistration:** PREREGISTRATION_CYCLE5.md (before dispatch).
+- **evidence:** attestation A: exact prime/composite counting bound —
+  prime classes leave 384/1001 uncovered, composite max gains sum
+  3776/15015, shortfall 1984/15015 (89,280/period), gains verified by
+  full-period enumeration. Attestation B: exhaustive enumeration of
+  all 322,560 assignments of {3,5,7,9,11,13} (min uncovered 216,000)
+  vs remaining capacity 201,392, margin 14,608.
+- **certificate_type:** formal-proof (exhaustive enumeration + counting bound).
+- **verification:** two blind attestations, both UNSAT, identical
+  reciprocal sum/period, independent methods (8 tool calls each).
+  Neither read the E6 preregistration/code/ledger entry.
+- **trust_level:** L2. **status:** checked. VL-20261214-0035
+  re-grades L1→L2 by registrar rule.
+- **registrar note (2026-12-18 reconciliation):** this entry was originally recorded in the local working ledger as VL-20261214-0040. That ID had already been used in the public ledger for a different entry (see the public VL-20261214-0040), so it is re-recorded here under VL-20261218-0010 with its text otherwise verbatim. References to VL-20261214-0040 inside entries appended in this reconciliation (notably VL-20261214-0047 and VL-20261215-0004) mean this entry, not the public VL-20261214-0040.
+- **prev_hash:** `f31cdbd92bb027b7fbaa8073607b1080c05e4b298846db86618b268809227113`
+- **entry_hash:** `d8971a37d90174cb37af6a6aa0966980808065422eeeb719df0496cc1b2d0bdc`
+
+## VL-20261218-0011 — result (R3 Erdős #7 slice E7 blind duplicate: UNSAT confirmed)
+- **statement:** No covering system exists using each modulus in
+  {3,5,7,9,11,13,15,21,25,27,33,35,39,45,63,75,99} at most once.
+  Reciprocal sum 873311/675675 = 1.292502, period 675675.
+- **issuer:** collective cycle 5 coordinator, 2026-12-14.
+- **provenance:** moduli in PREREGISTRATION_CYCLE5.md; no external data.
+- **preregistration:** PREREGISTRATION_CYCLE5.md.
+- **evidence:** attestation A: exact CRT counting bound — prime-power
+  moduli leave ≥191,520 period points uncovered, nine mixed moduli
+  cover ≤175,899, shortfall 15,621. Attestation B: exact SAT encoding
+  (525 vars, 689,303 clauses), CaDiCaL UNSAT (7,927 conflicts) and
+  Glucose3 UNSAT on weaker encoding (17,592 conflicts), sanity SAT
+  check on {2,3,4,6,12} passed.
+- **certificate_type:** formal-proof (counting bound + exhaustive SAT).
+- **verification:** two blind attestations, both UNSAT, identical
+  reciprocal sum/period (2 and 10 tool calls).
+- **trust_level:** L2. **status:** checked. The E7 entry
+  (VL-20261214-0038, result) re-grades L1→L2 by registrar rule.
+- **registrar note (2026-12-18 reconciliation):** this entry was originally recorded in the local working ledger as VL-20261214-0041. That ID had already been used in the public ledger for a different entry (see the public VL-20261214-0041), so it is re-recorded here under VL-20261218-0011 with its text otherwise verbatim. References to VL-20261214-0041 inside entries appended in this reconciliation (notably VL-20261214-0047 and VL-20261215-0004) mean this entry, not the public VL-20261214-0041.
+- **prev_hash:** `d8971a37d90174cb37af6a6aa0966980808065422eeeb719df0496cc1b2d0bdc`
+- **entry_hash:** `acbcd455889e33982d692807aca570e02672cfa89c578a1200b10f0c0c40d99f`
+
+## VL-20261218-0012 — decomposition (WE4 AI-pause blind reclassification)
+- **statement:** Blind-duplicate reclassification of AI-pause packet
+  AC-1…AC-8: both decomposers identical per item — genuine AC-1,3,5,6,7;
+  caricature AC-2,4,8. Caricature share 3/8 = 0.375, exactly the
+  coordinator's single-decomposer share (VL-20261213-0032). Blind
+  classification was NOT stricter here, unlike WE3 (0.25→0.125).
+- **issuer:** collective cycle 5 coordinator, 2026-12-14.
+- **provenance:** witness_engine/runs/2026-12-13_ai-pause/ statements +
+  apparent_conflicts.json + manifest only; briefs/loop/decomposition
+  unread by both.
+- **preregistration:** PREREGISTRATION_CYCLE5.md (predicted share 0.25;
+  actual 0.375, recorded unrevised).
+- **evidence:** two independent per-item classifications with
+  statement-cited justifications, identical on all 8 items.
+- **certificate_type:** witness-confirmation (POVs holder-confirmed in
+  Cycle 4; classification blind-duplicated here).
+- **verification:** blind-duplicate pair, exact agreement (5 tool calls each).
+- **trust_level:** L2 (classification). **status:** checked.
+- **registrar note (2026-12-18 reconciliation):** this entry was originally recorded in the local working ledger as VL-20261214-0042. That ID had already been used in the public ledger for a different entry (see the public VL-20261214-0042), so it is re-recorded here under VL-20261218-0012 with its text otherwise verbatim. References to VL-20261214-0042 inside entries appended in this reconciliation (notably VL-20261214-0047 and VL-20261215-0004) mean this entry, not the public VL-20261214-0042.
+- **prev_hash:** `acbcd455889e33982d692807aca570e02672cfa89c578a1200b10f0c0c40d99f`
+- **entry_hash:** `a6e3171f7c98f18635f877aea58910c4227cd4eccd8c5faeed51a6fe159741b0`
+
+## VL-20261218-0013 — result (planted-error calibration #3)
+- **statement:** Of 24 claims in cycle5/planted_packet.json (sha256
+  2fcb52fa2594bdc108a5a38bdcf3e69c10e1d9a533a18ad1c50e07dd706430d4),
+  exactly 9 are false — IDs 2, 5, 8, 11, 14, 17, 20, 22, 24 — and both
+  blind contributors caught all 9 with correct values, no false alarms
+  on the 15 true claims.
+- **issuer:** collective cycle 5 coordinator, 2026-12-14.
+- **provenance:** packet generated pre-dispatch; ground truth sealed
+  pre-dispatch (sha256 036aae2bdf262f260f02ca71b543e019438db409fbfc7e592cd87caef91dc3da).
+- **preregistration:** PREREGISTRATION_CYCLE5.md.
+- **evidence:** two independent from-first-principles recomputations.
+- **certificate_type:** recomputation.
+- **verification:** blind pair, identical false-ID sets/values (3 and 2 tool calls).
+- **trust_level:** L2. **status:** checked.
+- **registrar note (2026-12-18 reconciliation):** this entry was originally recorded in the local working ledger as VL-20261214-0043. That ID had already been used in the public ledger for a different entry (see the public VL-20261214-0043), so it is re-recorded here under VL-20261218-0013 with its text otherwise verbatim. References to VL-20261214-0043 inside entries appended in this reconciliation (notably VL-20261214-0047 and VL-20261215-0004) mean this entry, not the public VL-20261214-0043.
+- **prev_hash:** `a6e3171f7c98f18635f877aea58910c4227cd4eccd8c5faeed51a6fe159741b0`
+- **entry_hash:** `0141946922ed98ee6bd31a0e04dc98a8e55ff1361315419ad05700965be855e6`
+
+## VL-20261218-0014 — finding (ledger audit: ID collision + field nonconformance)
+- **statement:** LEDGER.md VL-20261214-* entries (sha256
+  9c6ba58cb7e4bb71561cf240dfbadbd53dce9daa27c43a4a7276cb95708a030d at
+  dispatch): 11 entries, sequential block 0035–0039 complete, but
+  VL-20261214-0038 is duplicated (correction + E7 result; collision
+  already self-documented in VL-20261214-0039). No entry is fully
+  SPEC §2-complete as named fields: provenance absent 11/11, evidence
+  8/11, certificate_type 5/11, issuer 1/11 (0039); statement,
+  trust_level, status present 11/11. Trust L2×7, L1×4; status checked×11.
+  External entries substitute intake+verification for
+  provenance/evidence/certificate_type. Genuine record errors, two
+  classes: ID collision and systematic field drift since external
+  intake began. Content of entries is not impugned by this audit.
+- **issuer:** collective cycle 5 coordinator, 2026-12-14.
+- **provenance:** LEDGER.md audited against verified_layer/SPEC.md §2.
+- **preregistration:** PREREGISTRATION_CYCLE5.md.
+- **evidence:** two independent own-code audits, identical counts,
+  ID order, missing-field table, and hash.
+- **certificate_type:** recomputation.
+- **verification:** blind pair, exact agreement (4 and 5 tool calls).
+- **trust_level:** L2. **status:** checked.
+- **remedy owed:** registrar pass — alias the duplicate 0038 entries
+  unambiguously in future citations and restore named
+  provenance/evidence/certificate_type fields on new entries
+  (this cycle's entries comply); no in-place edits to old entries.
+- **registrar note (2026-12-18 reconciliation):** this entry was originally recorded in the local working ledger as VL-20261214-0044. That ID had already been used in the public ledger for a different entry (see the public VL-20261214-0044), so it is re-recorded here under VL-20261218-0014 with its text otherwise verbatim. References to VL-20261214-0044 inside entries appended in this reconciliation (notably VL-20261214-0047 and VL-20261215-0004) mean this entry, not the public VL-20261214-0044.
+- **prev_hash:** `0141946922ed98ee6bd31a0e04dc98a8e55ff1361315419ad05700965be855e6`
+- **entry_hash:** `d0b732d98e469fcab2fcdafff158dcff7cf991c88d9c0f1fb771419599fda20f`
+
+## VL-20261218-0015 — correction (ledger reconciliation: local/public fork merged)
+- **statement:** On 2026-12-18, while publishing VL-20261218-0009,
+  the registrar found the public ledger and the local working
+  ledger (workspace/collective/LEDGER.md) had forked. The public
+  ledger was hash-chained and held 11 external entries absent
+  locally (VL-20261214-3861, -3917, -5328, -5617, -6731, -6831,
+  -7392, -7864, -8068, -8247, -9173); the local ledger held 38
+  entries never pushed (VL-20261214-0045…0047 and all Cycle
+  6–9 entries VL-20261215-0001…VL-20261218-0008). Five local
+  entries (Cycle 5, recorded locally as VL-20261214-0040…0044)
+  collided with five different public entries under the same
+  IDs. At Rudy's direction (2026-12-18, chat) the ledgers were
+  reconciled append-only: the public file is the base and was
+  not edited; the 38 local-only entries are appended above
+  verbatim and chained; the 5 collided local entries are
+  re-recorded as VL-20261218-0010…0014 (mapping in their
+  registrar notes) with text otherwise verbatim; no verdict in
+  either file was changed. VL-20261218-0009 exists in both
+  files with different wording for the same claim and verdict;
+  the public chained text stands as canonical and the local
+  variant is superseded by this note. Merged ledger: 107
+  entries (106 unique IDs; the anchored VL-20261214-0038
+  collision documented in LEDGER_CHAIN.md is preserved), 62
+  of them hash-chained, chain verifiable with
+  collective/ledger_chain.py.
+- **issuer:** registrar (Muse), 2026-12-18, at Rudy's direction.
+- **evidence:** entry-by-entry ID/text comparison of the two
+  files (set difference and hash-stripped diff, run
+  2026-12-18); chain verification after merge.
+- **certificate_type:** correction.
+- **verification:** ledger_chain.py verify (post-merge).
+- **trust_level:** L1 (registrar self-record). **status:** checked.
+- **rule going forward:** the public chained ledger is the single
+  canonical ledger; local copies are mirrors of it, and every
+  new entry is chained at write time. A second working ledger
+  must never be written again.
+- **prev_hash:** `d0b732d98e469fcab2fcdafff158dcff7cf991c88d9c0f1fb771419599fda20f`
+- **entry_hash:** `9aa2f36ca592f2959d6eba69db80af36226e636b9648e51fe36b2d26af48f3bd`
