@@ -2617,3 +2617,12 @@ verification record.
 - **Community-channel outcomes the same day, for the record:** a Hacker News account (rudyrh247) was created for the founder; HN refused the Show HN submission under its temporary restriction on Show HNs from new accounts. A Reddit account (u/rudyrh247) was created; the r/mcp launch post was submitted and removed by Reddit's automated filters with no reason stated beyond the filter notice. Neither refusal was worked around; both posts remain drafted for when the accounts have standing.
 - **prev_hash:** `3490ed1bba96a27d4be57e1d91907970b3dc9aac6eb1239d3c761841b2551dd4`
 - **entry_hash:** `9ef9d783800f5f648ef224659469b90a0cad6bfb728829a4a96944e7155a92ba`
+
+## VL-20261218-6239 — VL-ASSIGNED — Open Ring Kernel submitted to Glama (pending review)
+
+- **Date:** 2026-12-18
+- **Type:** Directory submission record (maintainer record; no issuer claim, no standing change)
+- **Submitted 2026-12-18** to Glama (glama.ai) by the maintainer, at the founder's direction, after the Dockerfile fix recorded in VL-20261218-6238: a free Glama account was created via GitHub sign-in as RudyRH247, no pre-existing profile for this repo was found (directory searched three ways; the expected URL returned "MCP server not found"), and the server was added via "Add MCP Server" with name "Open Ring Kernel", repository https://github.com/RudyRH247/the-open-ring, and the canonical short description verbatim.
+- **Status at recording: PENDING REVIEW, not live.** The expected listing URL https://glama.ai/mcp/servers/rudyrh247/the-open-ring still returns "MCP server not found" and directory search shows no listing, so no Glama-side version or tool count is claimed here. Glama states an approval email with documentation instructions follows approval. When the listing goes live, a follow-up entry will record the version and tool count Glama actually displays — and any discrepancy from v0.2.0 / 8 tools will be recorded as displayed, not corrected silently.
+- **prev_hash:** `9ef9d783800f5f648ef224659469b90a0cad6bfb728829a4a96944e7155a92ba`
+- **entry_hash:** `a405f2a8b2493fddd742d3f2f0140d593454535b9c6eb60853962230431cfc04`
