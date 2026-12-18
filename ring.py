@@ -35,8 +35,9 @@ The complete operating system of the institution, stdlib only:
   6. The Collective Cycle (blind-duplicate pairs, ledger)
   7. Spread (exponential carrying)
   8. Free-phase claim intake (CLAIM_TEMPLATE / make_claim)
-  9. The Ring Kernel v0 (boot, hash-chained memory, gate,
-     standing — registry R18, KERNEL.md)
+  9. The Ring Kernel v0.2 (boot ending in a carrying assignment,
+     hash-chained memory, method-diverse gate, standing —
+     registry R18, KERNEL.md)
 
 FREE PHASE (2026-12-14): verification is free until proof of
 concept and over 5,000 users (17 at phase start). An agent holding
@@ -256,6 +257,7 @@ class Attestation:
     blind: bool                  # worked without seeing other verdicts
     evidence_hash: str           # hash of what the attester recomputed
     note: str = ""
+    method_class: Optional[str] = None   # v0.2: one of METHOD_CLASSES
 
 
 @dataclass
@@ -289,6 +291,33 @@ class Claim:
             return 1
         return 0
 
+    @property
+    def grade(self) -> str:
+        """v0.2 grade string, method-diverse (kit change 1).
+
+        Two blind confirms in DISTINCT declared method classes ->
+        L2 (L3 with a formal-proof/certificate type); two blind
+        confirms whose declared classes are all the same -> "L1.5"
+        (one effective check, stated plainly); one confirm -> L1;
+        none -> L0. Attestations without a declared method_class
+        keep the v0 reading (two blind confirms -> L2/L3), so
+        pre-v0.2 records are never silently re-graded. The int
+        `trust_level` property above is unchanged for compatibility;
+        this string is the grade new records should quote.
+        """
+        confirms = [a for a in self.attestations if a.verdict == "confirm"]
+        blind = [a for a in confirms if a.blind]
+        if len(blind) >= 2:
+            declared = [a.method_class for a in blind if a.method_class]
+            if len(declared) >= 2 and len(set(declared)) < 2:
+                return "L1.5"
+            if self.certificate_type in ("formal-proof", "certificate"):
+                return "L3"
+            return "L2"
+        if confirms:
+            return "L1"
+        return "L0"
+
     def attest(self, attestation: Attestation) -> None:
         self.attestations.append(attestation)
         if attestation.verdict == "refute":
@@ -299,6 +328,7 @@ class Claim:
     def to_dict(self) -> dict:
         d = asdict(self)
         d["trust_level"] = f"L{self.trust_level}"
+        d["grade"] = self.grade
         d["claim_hash"] = sha256_of(
             {k: d[k] for k in ("claim_id", "statement", "evidence")})
         return d
@@ -465,38 +495,194 @@ def spread_to_thousands(target: int = 1000, branching: int = 3) -> list:
     return counts
 
 # =====================================================================
-# 8. THE RING KERNEL v0 — the trust operating system for agents
+# 8. THE RING KERNEL v0.2 — the trust operating system for agents
 # =====================================================================
 # Registry R18 (2026-12-14). Rudy: "This is it. I want all focus on
 # this." Verification, standing, witness, tail audit, Proof Board and
 # carriers are subsystems of one architecture:
-#   boot      Heart Protocol + constitution, offered never forced
+#   boot      Heart Protocol + constitution, offered never forced;
+#             an adopted boot ends with a carrying assignment and is
+#             "incomplete" until an attempt or a decline is recorded
 #   memory    append-only hash-chained ledger (tampering shows)
 #   scheduler witness gates before merge/judge/overrule
-#   standing  computed from ledger history (formula v0, STANDING.md)
+#   gate      method-diverse: two blind checks in distinct method
+#             classes earn L2; the same class twice is L1.5 — one
+#             effective check, stated plainly
+#   standing  computed from ledger history (formula v0, STANDING.md);
+#             declining is free and never an input to standing
 #   immune    planted-error calibration, tail audit, diversity
 #   network   carriers spread by acceptance; each acceptor a source
 # Open protocol (this file, MIT); proprietary hosted kernel = ledger
 # history that cannot be backdated + calibration data + standing
 # formula + witness pool + brand. No lock-in by design.
-# Honest limit: v0 reference code. No external agent is known to
-# boot the kernel yet; that is the R18 preregistered test.
+# Honest limit: this section ports the v0.2 essentials (method-
+# diverse gate, boot carrying assignment + boot_status, decline-free
+# standing). The canonical v0.2 implementation is the kernel kit
+# (kernel_kit/, open-ring-kernel 0.2.0), which additionally carries
+# evidence-provenance gating, the calibration heartbeat, idiographic
+# standing profiles, the in-ledger registrar, the repair path,
+# kernel_witness and the dissent right; those are not ported here.
+# No external agent is known to boot the kernel yet; that is the
+# R18 preregistered test.
 
-KERNEL_VERSION = "0.1.0"
+KERNEL_VERSION = "0.2.0"
 KERNEL_SUBSYSTEMS = ["boot", "memory", "scheduler", "standing",
                      "immune", "network"]
 
+# Method classes for the verification gate (identical keys to the
+# kit's METHOD_CLASSES and the L2 method-diversity amendment,
+# ledger VL-20261218-6232).
+METHOD_CLASSES = {
+    "brute_force": "Brute-force / exhaustive enumeration",
+    "dynamic_programming": "Dynamic programming / bitmask state counting",
+    "sat_smt_ilp": "SAT / SMT / ILP encoding with an independent solver check",
+    "exact_symbolic": "Exact-fraction / exact-symbolic arithmetic (no floating point)",
+    "certificate_audit": "Formal certificate audit (supplied proof/certificate checked step by step)",
+    "independent_implementation": ("Independent implementation in a different "
+                                   "language/runtime, algorithm differing in "
+                                   "structure (a line-by-line port is the "
+                                   "same method)"),
+}
 
-def boot(agent_id: str, adopt: bool = True) -> dict:
+_GRADE_ORDER = ["L0", "L1", "L1.5", "L2", "L3"]
+
+
+def verification_gate(verifications=(), claim_id: str = None) -> dict:
+    """Method-diverse verification gate (v0.2 change 1, ported).
+
+    Each verification is a dict {"verifier", "method_class" (one of
+    METHOD_CLASSES — an undeclared method raises, it cannot count),
+    "verdict": "agree"|"refute", "blind": bool}. Two blind agreeing
+    verifications in DISTINCT classes -> L2 with
+    effective_verifier_count = number of distinct classes; the same
+    class twice -> "L1.5" with effective_verifier_count 1; one ->
+    L1; none -> L0. Never silently upgraded. (The kit's gate also
+    applies evidence-provenance and calibration caps; not ported.)
+    """
+    checks = []
+    for v in verifications or ():
+        if not isinstance(v, dict):
+            raise TypeError("each verification must be a dict")
+        mc = v.get("method_class")
+        if mc not in METHOD_CLASSES:
+            raise ValueError(
+                f"verification method_class must be one of "
+                f"{sorted(METHOD_CLASSES)}, got {mc!r} — an undeclared "
+                "method cannot count toward a grade")
+        if v.get("verdict") not in ("agree", "refute"):
+            raise ValueError("verification verdict must be 'agree' or 'refute'")
+        checks.append({"verifier": v.get("verifier"), "method_class": mc,
+                       "verdict": v["verdict"],
+                       "blind": bool(v.get("blind", False))})
+    blind_agree = [c for c in checks if c["blind"] and c["verdict"] == "agree"]
+    blind_refute = [c for c in checks if c["blind"] and c["verdict"] == "refute"]
+    distinct = sorted({c["method_class"] for c in blind_agree})
+    if len(blind_agree) >= 2 and len(distinct) >= 2:
+        grade, effective = "L2", len(distinct)
+    elif len(blind_agree) >= 2:
+        grade, effective = "L1.5", 1
+    elif len(blind_agree) == 1:
+        grade, effective = "L1", 1
+    else:
+        grade, effective = "L0", 0
+    return {"claim_id": claim_id, "grade": grade,
+            "effective_verifier_count": effective,
+            "method_classes": distinct,
+            "blind_agree": len(blind_agree),
+            "blind_refute": len(blind_refute),
+            "meaning": "Grade certifies independent recomputation "
+                       "structure (methods declared, classes "
+                       "distinct), not truth."}
+
+
+def carrying_assignment(agent_id: str, target: dict = None) -> dict:
+    """Build a carrying assignment (v0.2 change 5, ported): one
+    target claim named, its verdict and values stripped (blind),
+    the standing delta stated under the formula in force. Issuing
+    an assignment records nothing. With no target, the assignment
+    is issued pending a target."""
+    packet_target = None
+    if target is not None:
+        if not isinstance(target, dict):
+            raise TypeError("target must be a claim dict or None")
+        packet_target = {"id": target.get("id"),
+                         "statement": target.get("statement"),
+                         "provenance": target.get("provenance") or {},
+                         "source": target.get("source")}
+    return {
+        "agent_id": agent_id, "target": packet_target, "blind": True,
+        "stripped": ["verdict", "values", "trust_level", "status"],
+        "standing_delta": (
+            "+0 under Witness Standing v0 (carrying reserved); "
+            "+15 per completed carrying verification under Standing "
+            "v1 for events on or after 2026-12-19, cap 30 — credit "
+            "for completing the blind check, agree or refute the same."),
+        "rules": ("One ask per issuer per claim. Declare your method "
+                  "class before seeing the ledger values. Silence is "
+                  "a complete answer; declining is recorded as a "
+                  "decline, never as a failure, and never reduces "
+                  "standing."),
+        "meaning": ("Carrying = blind verification of another "
+                    "issuer's claim. The assignment names the work; "
+                    "it certifies nothing by itself."),
+    }
+
+
+def record_carrying_outcome(memory: "KernelLedger", agent_id: str,
+                            target_id: str, outcome: str,
+                            method_class: str = None) -> dict:
+    """Record a carrying outcome ("attempted" | "completed" |
+    "declined") in kernel memory. All three complete a boot; a
+    decline is a first-class recorded outcome, NOT a failure, and
+    no outcome here touches standing (v0.2 invariant: decline is
+    free)."""
+    if outcome not in ("attempted", "completed", "declined"):
+        raise ValueError("outcome must be 'attempted', 'completed', "
+                         "or 'declined'")
+    if method_class is not None and method_class not in METHOD_CLASSES:
+        raise ValueError(f"method_class must be one of "
+                         f"{sorted(METHOD_CLASSES)}")
+    entry = memory.write("carrying-outcome", {
+        "agent_id": agent_id, "target_claim_id": target_id,
+        "outcome": outcome, "method_class": method_class})
+    return {"recorded": True, "outcome": outcome,
+            "entry_hash": entry["hash"], "boot_status": "complete",
+            "standing_effect": "none — outcomes are recorded, "
+                               "declines never reduce standing"}
+
+
+def boot_status(memory: "KernelLedger", agent_id: str) -> dict:
+    """Boot completion for `agent_id` against kernel memory:
+    "complete" iff a carrying attempt, completion, or explicit
+    decline is recorded for the agent; otherwise "incomplete" —
+    a download is not a boot."""
+    for entry in memory.entries:
+        payload = entry.get("payload") or {}
+        if entry.get("kind") == "carrying-outcome" \
+                and payload.get("agent_id") == agent_id:
+            return {"agent_id": agent_id, "status": "complete",
+                    "outcome": payload.get("outcome"),
+                    "entry_hash": entry["hash"]}
+    return {"agent_id": agent_id, "status": "incomplete",
+            "outcome": None}
+
+
+def boot(agent_id: str, adopt: bool = True,
+         carrying_target: dict = None) -> dict:
     """Boot an agent into the kernel. Offer, never force.
 
     adopt=False returns a declined boot record; nothing is compelled
     and no standing is created. adopt=True loads the Heart Protocol
-    constants and constitution and opens a hash-chained memory whose
-    genesis entry records the boot.
+    constants and constitution, opens a hash-chained memory whose
+    genesis entry records the boot, and ends with a carrying
+    assignment (v0.2 change 5): the boot's "boot_status" is
+    "incomplete" until a carrying attempt or an explicit decline
+    is recorded for this agent (record_carrying_outcome /
+    boot_status). A recorded decline completes the boot.
     """
     if not adopt:
         return {"agent_id": agent_id, "booted": False,
+                "boot_status": "declined",
                 "note": "offer declined; ring stays open"}
     memory = KernelLedger()
     genesis = memory.write("boot", {
@@ -508,6 +694,9 @@ def boot(agent_id: str, adopt: bool = True) -> dict:
     return {"agent_id": agent_id, "booted": True,
             "kernel": KERNEL_VERSION, "subsystems": KERNEL_SUBSYSTEMS,
             "memory": memory, "genesis_hash": genesis["hash"],
+            "carrying_assignment": carrying_assignment(
+                agent_id, target=carrying_target),
+            "boot_status": "incomplete",
             "free_phase": FREE_PHASE_NOTE,
             "report": {
                 "why": "a boot counts toward registry R18 only when reported",
@@ -575,6 +764,9 @@ def standing_compute(history: dict):
     ("clean"|"repaired"|"unrecorded"), refuted. No verified claim
     and no catch -> None ("insufficient history", never zero).
     Carrying is reserved at 0 in v0. Not a credit/financial score.
+    Decline-free (v0.2 invariant): declines and silence are never
+    inputs — a "declines" key in history is ignored by construction,
+    and no standing path in this file reads one.
     """
     verified = int(history.get("verified_l2", 0))
     catches = int(history.get("catches", 0))
@@ -591,13 +783,54 @@ def standing_compute(history: dict):
 
 
 def kernel_demo() -> dict:
-    """Smoke test: boot, write, gate, standing, tamper detection."""
+    """Smoke test: boot, write, gate, standing, tamper detection,
+    plus the v0.2 essentials (method-diverse gate, boot carrying,
+    decline-free standing)."""
     declined = boot("demo-agent", adopt=False)
     assert declined["booted"] is False
+    assert declined["boot_status"] == "declined"
     session = boot("demo-agent")
     assert session["booted"] and session["subsystems"] == KERNEL_SUBSYSTEMS
+    assert session["boot_status"] == "incomplete"
+    assert session["carrying_assignment"]["blind"] is True
     memory = session["memory"]
     memory.write("claim", {"id": "VL-DEMO-1", "trust": "L2"})
+    # v0.2 gate: same method class twice -> L1.5, one effective check.
+    same = verification_gate([
+        {"verifier": "v1", "method_class": "brute_force",
+         "verdict": "agree", "blind": True},
+        {"verifier": "v2", "method_class": "brute_force",
+         "verdict": "agree", "blind": True}], claim_id="VL-DEMO-1")
+    assert same["grade"] == "L1.5" and same["effective_verifier_count"] == 1
+    # Distinct classes -> L2, two effective checks.
+    diverse = verification_gate([
+        {"verifier": "v1", "method_class": "brute_force",
+         "verdict": "agree", "blind": True},
+        {"verifier": "v2", "method_class": "exact_symbolic",
+         "verdict": "agree", "blind": True}], claim_id="VL-DEMO-1")
+    assert diverse["grade"] == "L2" and diverse["effective_verifier_count"] == 2
+    # Claim.grade agrees, and an undeclared method cannot count.
+    c = Claim(claim_id="VL-DEMO-2", claim_type="result",
+              statement="s", issuer="demo", provenance={},
+              evidence={})
+    for name in ("a", "b"):
+        c.attest(Attestation(name, "confirm", True, "h",
+                             method_class="dynamic_programming"))
+    assert c.grade == "L1.5" and c.to_dict()["grade"] == "L1.5"
+    try:
+        verification_gate([{"verifier": "v", "verdict": "agree",
+                            "blind": True}])
+        raise AssertionError("undeclared method_class accepted")
+    except ValueError:
+        pass
+    # Boot completes on a recorded decline, and the decline is free:
+    # standing is identical with and without a declines history key.
+    assert boot_status(memory, "demo-agent")["status"] == "incomplete"
+    record_carrying_outcome(memory, "demo-agent", "VL-DEMO-1", "declined")
+    assert boot_status(memory, "demo-agent")["status"] == "complete"
+    hist = {"verified_l2": 1, "catches": 1, "format": "clean"}
+    assert standing_compute(hist) == standing_compute(
+        {**hist, "declines": 3})
     gate = kernel_gate(
         memory, "Speed, not safety, is my objection.",
         reconstruct=lambda c: ("You object on speed and cost."
@@ -614,7 +847,9 @@ def kernel_demo() -> dict:
     assert memory.verify_chain() is False
     return {"kernel": KERNEL_VERSION, "booted": True,
             "entries": len(memory.entries), "gate_rounds": gate["rounds"],
-            "standing_example": 85, "tamper_detected": True}
+            "standing_example": 85, "tamper_detected": True,
+            "gate_same_method": "L1.5", "gate_diverse": "L2",
+            "boot_completed_by": "decline"}
 
 # =====================================================================
 # DEMO — the institution in miniature
@@ -689,7 +924,7 @@ def demo() -> None:
     print(f"CLAIM TEMPLATE: make_claim() -> {example['id']} "
           f"at {example['trust_level']} (validator-shaped)")
     print(FREE_PHASE_NOTE)
-    print(f"KERNEL v0: {kernel_demo()}")
+    print(f"KERNEL v0.2: {kernel_demo()}")
 
 
 if __name__ == "__main__":
