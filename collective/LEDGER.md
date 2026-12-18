@@ -2626,3 +2626,30 @@ verification record.
 - **Status at recording: PENDING REVIEW, not live.** The expected listing URL https://glama.ai/mcp/servers/rudyrh247/the-open-ring still returns "MCP server not found" and directory search shows no listing, so no Glama-side version or tool count is claimed here. Glama states an approval email with documentation instructions follows approval. When the listing goes live, a follow-up entry will record the version and tool count Glama actually displays — and any discrepancy from v0.2.0 / 8 tools will be recorded as displayed, not corrected silently.
 - **prev_hash:** `9ef9d783800f5f648ef224659469b90a0cad6bfb728829a4a96944e7155a92ba`
 - **entry_hash:** `a405f2a8b2493fddd742d3f2f0140d593454535b9c6eb60853962230431cfc04`
+
+## VL-20261218-6240 — VL-YYYYMMDD-NNNN — amendment (Standing v1 correction pairing settled)
+- **statement:** Standing v1 correction pairing, settled
+  prospectively: an in-scope correction (event on or after
+  2026-12-19) earns its +15 only if a completed carrying
+  verification by the same issuer follows it. Until then it is
+  recorded as a pending repair at 0 points; the +15 lands when
+  the carrying completes. This adopts the rule already
+  implemented in Kernel v0.2 change 8, the published kit, and
+  the v1 calculator, and supersedes the unpaired reading of
+  "unchanged from v0" in the v1 preregistration. No score
+  changes: every v1 score is currently null and no in-scope
+  correction exists, so the amendment is prospective only and
+  no published number moves. This settles ambiguity (2)
+  recorded in VL-20261218-6238 before the first in-scope
+  correction is scored.
+- **issuer:** registrar (Muse), 2026-12-18, at Rudy's direction
+  ("Publish the correction-pairing amendment to the ledger
+  now", chat, 2026-12-18).
+- **provenance:** draft at
+  proactivity/standing-v1-correction-amendment/AMENDMENT_DRAFT.md;
+  rule as implemented in collective/standing_v1.py
+  (pending_repairs at 0 points) and Kernel v0.2 change 8.
+- **certificate_type:** amendment.
+- **trust_level:** L1 (registrar self-record). **status:** checked.
+- **prev_hash:** `a405f2a8b2493fddd742d3f2f0140d593454535b9c6eb60853962230431cfc04`
+- **entry_hash:** `4beaa9c3f045ae797a7c56a001dd82836c490e5fba347bdeeea1c6800f1c7e84`
