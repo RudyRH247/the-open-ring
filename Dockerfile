@@ -1,4 +1,5 @@
 FROM python:3.12-slim
 WORKDIR /app
-COPY mcp_server/ /app/mcp_server/
-CMD ["python3", "/app/mcp_server/server.py"]
+COPY kernel_kit/src/open_ring_kernel /app/open_ring_kernel
+COPY mcpb/server/main.py /app/main.py
+CMD ["python3", "/app/main.py"]
