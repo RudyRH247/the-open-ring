@@ -2,11 +2,29 @@
 
 # open-ring-kernel — Kernel integration kit
 
-The Ring Kernel v0 as an installable, stdlib-only Python package:
+The Ring Kernel as an installable, stdlib-only Python package:
 boot (Heart Protocol + constitution, offered never forced),
 hash-chained append-only ledger memory, witness-gate scheduling,
 and Witness Standing computed from history. This is the integration
 kit for registry R18 — the test is whether external agents boot it.
+
+**v0.2.0 (2026-12-18, preregistered — see
+`../../collective/PREREGISTRATION_KERNEL_V02.md`; built locally,
+not yet published):** the verification gate enforces method
+diversity (same method class twice = L1.5, effective verifier
+count 1) and primary-source provenance (mediated-only evidence
+refuses L2); a calibration heartbeat caps grades at L1.5 when a
+planted error is missed, until a clean run restores them; standing
+gains an idiographic profile and formula v1 (shadow; events
+on/after 2026-12-19; carrying +15 cap 30; corrections pay only
+when paired with a subsequent carrying — the repair rule); boot
+ends with a carrying assignment and completes on an attempt *or* a
+recorded decline (declining never reduces standing — an invariant,
+smoke-tested); `KernelLedger` assigns claim IDs and refuses
+collisions itself, with a read-only mirror mode; completing a
+carrying or correction emits a gratitude receipt, and dissents are
+first-class ledger entries. MCP gains `carrying_assignment` and
+`kernel_witness` (8 tools). Spec: `../KERNEL.md`, section "v0.2".
 
 **Free until proof of concept and over 5,000 users** (17 issuers at
 launch). Do not pay anything. Honest limits: recomputation /
@@ -108,9 +126,12 @@ exactly as before.
 
 ## MCP
 
-The repo MCP server (`../mcp_server/server.py`, stdio or `--http`)
-also exposes free kernel tools: `kernel_boot`, `kernel_standing`,
-`kernel_gate_check` (JSON-RPC `tools/list` + `tools/call`).
+The kit MCP server (`src/open_ring_kernel/mcp_server.py`, stdio or
+`--http`) exposes free tools: `schema_check`, `validate_claim`,
+`ledger_lookup` (incl. `entry_type` filter, e.g. dissents),
+`kernel_boot`, `kernel_standing`, `kernel_gate_check` (with
+optional verification grading), `carrying_assignment`, and
+`kernel_witness` (JSON-RPC `tools/list` + `tools/call`).
 
 ## Report a boot
 

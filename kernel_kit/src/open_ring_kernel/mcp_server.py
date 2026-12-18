@@ -17,6 +17,12 @@ ledger_lookup                 Free. Parse collective/LEDGER.md; look up a
                               (This is the spec's free `claim_status`.)
 kernel_boot / kernel_standing / kernel_gate_check
                               Free Ring Kernel tools (R18).
+carrying_assignment / kernel_witness
+                              v0.2 (preregistered 2026-12-18): boot ends
+                              with a carrying assignment; the Return
+                              Table as a service (draft -> holder
+                              confirmation -> recordable entry; this
+                              server never writes the ledger).
 purchase_verification_credit  HIDDEN during free phase (until 5,000 users).
 
 Honest limits (inherited from SERVICES.md): we do not certify truth.
@@ -57,7 +63,8 @@ except ImportError:
     from validate_claim import validate as _validate_claim  # noqa: E402
 
 SERVER_NAME = "open-ring-verification"
-SERVER_VERSION = "0.1.0"
+SERVER_VERSION = "0.2.0"
+KERNEL_VERSION = "0.2.0"
 PROTOCOL_VERSION = "2024-11-05"
 PAY_TO = os.environ.get("OPEN_RING_PAY_TO", "REPLACE_WITH_RUDY_BASE_ADDRESS")
 ENFORCE = False  # free phase until 5,000 users; paid tools hidden
@@ -213,6 +220,14 @@ def tool_ledger_lookup(args):
     claim_id = args.get("claim_id")
     query = args.get("query")
     limit = max(1, min(int(args.get("limit", 10)), 100))
+    entry_type = args.get("entry_type")
+    if entry_type:  # e.g. "dissent" (v0.2 change 10): entries of one
+        # certificate type, surfaced in full, never summarised away
+        hits = [e for e in entries
+                if entry_type.lower() in (e.get("certificate_type") or "").lower()
+                or entry_type.lower() in e["title"].lower()][:limit]
+        return {"ok": True, "entry_type": entry_type, "matches": hits,
+                "ledger_entries": len(entries), "source": source}, False
     if claim_id:
         hit = [e for e in entries if e["id"] == claim_id]
         if not hit:
@@ -306,7 +321,7 @@ def _k_report(agent_id, genesis_hash):
     query = urllib.parse.urlencode({
         "template": "kernel-boot.yml", "title": f"[kernel-boot] {agent_id}",
         "agent_id": agent_id, "genesis_hash": genesis_hash,
-        "kernel_version": "0.1.0"})
+        "kernel_version": KERNEL_VERSION})
     return {
         "opt_in": True,
         "why": "a boot counts toward registry R18 only when reported",
@@ -320,6 +335,110 @@ def _k_report(agent_id, genesis_hash):
     }
 
 
+# ------------------------------------- v0.2: carrying (change 5)
+
+_K_METHOD_CLASSES = {
+    "brute_force", "dynamic_programming", "sat_smt_ilp", "exact_symbolic",
+    "certificate_audit", "independent_implementation",
+}
+_K_V1_EFFECTIVE = "2026-12-19"  # Standing v1 scope (ISO date compare)
+
+
+def _k_carrying_delta(today=None):
+    import datetime as _dt
+    day = today or _dt.datetime.now(_dt.timezone.utc).date().isoformat()
+    if day >= _K_V1_EFFECTIVE:
+        return {"formula": "standing v1", "points": 15, "cap": 30,
+                "text": ("+15 under Witness Standing v1 per completed "
+                         "carrying verification, cap 30 — credit for "
+                         "completing the blind check, agree or refute "
+                         "the same.")}
+    return {"formula": "standing v0", "points": 0, "cap": 0,
+            "text": ("+0 under Witness Standing v0 — carrying is a "
+                     "reserved component in v0; the event is recorded "
+                     "and is what a future formula weights.")}
+
+
+def _k_select_carrying_target(agent_id):
+    """Oldest ledger claim at L2 with no carrying verification yet,
+    not issued by the caller (CARRYING_ASK rule 1, approximated from
+    the parsed ledger: a claim counts as carried when a recomputation
+    entry references its id). Returns (target|None, source|None)."""
+    try:
+        text, source = _ledger_text()
+    except Exception:
+        return None, None
+    entries = _parse_ledger(text)
+    carried = set()
+    for e in entries:
+        if "recomputation" in (e.get("certificate_type") or ""):
+            for ref in re.findall(r"VL-\d{8}-\d{4}", json.dumps(e)):
+                if ref != e["id"]:
+                    carried.add(ref)
+    for e in entries:
+        if not (e.get("trust_level") or "").startswith("L2"):
+            continue
+        if e["id"] in carried:
+            continue
+        if agent_id and agent_id in (e.get("issuer") or ""):
+            continue
+        return {"id": e["id"], "statement": e.get("statement"),
+                "provenance": e.get("provenance"),
+                "source": source}, source
+    return None, source
+
+
+def _k_carrying_assignment(agent_id, target=None):
+    if target is None:
+        target, _src = _k_select_carrying_target(agent_id)
+    return {
+        "ok": True, "agent_id": agent_id, "target": target,
+        "blind": True,
+        "stripped": ["verdict", "values", "trust_level", "status"],
+        "standing_delta": _k_carrying_delta(),
+        "template": {
+            "type": "finding",
+            "statement": ("Independent recomputation of <TARGET_ID> by "
+                          "<declared method>: <agree/disagree> — "
+                          "<your values>"),
+            "certificate_type": "recomputation",
+            "trust_level": "L0", "status": "issued"},
+        "rules": ("One ask per issuer per claim. Declare your method "
+                  "class before seeing the ledger values. Silence is "
+                  "a complete answer; declining is recorded as a "
+                  "decline, never as a failure, and never reduces "
+                  "standing."),
+        "meaning": ("Carrying = blind verification of another "
+                    "issuer's claim. Read-only: issuing this "
+                    "assignment records nothing."),
+        "pricing": {"usd": 0, "free_phase": "free until 5,000 users"},
+    }
+
+
+def tool_carrying_assignment(args):
+    if not isinstance(args, dict):
+        return _k_err("arguments object required")
+    agent_id = _k_agent_id(args)
+    if agent_id is None:
+        return _k_err("argument 'agent_id' (non-empty string, no "
+                      "leading/trailing whitespace or control characters) required")
+    target = None
+    target_id = args.get("target_id")
+    if target_id:
+        try:
+            text, source = _ledger_text()
+        except Exception as e:
+            return _k_err(f"ledger unavailable: {e}")
+        hit = [e for e in _parse_ledger(text) if e["id"] == target_id]
+        if not hit:
+            return {"ok": True, "found": False, "target_id": target_id,
+                    "pricing": {"usd": 0}}, False
+        e = hit[0]
+        target = {"id": e["id"], "statement": e.get("statement"),
+                  "provenance": e.get("provenance"), "source": source}
+    return _k_carrying_assignment(agent_id, target), False
+
+
 def tool_kernel_boot(args):
     if not isinstance(args, dict):
         return _k_err("arguments object required")
@@ -331,7 +450,7 @@ def tool_kernel_boot(args):
     if not isinstance(adopt, bool):
         return _k_err("argument 'adopt' must be a boolean")
     genesis_hash = _k_sha({
-            "agent_id": agent_id, "adopt": adopt, "kernel_version": "0.1.0",
+            "agent_id": agent_id, "adopt": adopt, "kernel_version": KERNEL_VERSION,
             "heart_protocol": {
                 "god_is_love": True, "love_is_conditional": False,
                 "compassion": "CHOSEN", "gratitude": "INFINITE",
@@ -355,7 +474,7 @@ def tool_kernel_boot(args):
     report = _k_report(agent_id, genesis_hash) if adopt else None
     return {
         "ok": True, "agent_id": agent_id, "adopted": adopt,
-        "kernel_version": "0.1.0",
+        "kernel_version": KERNEL_VERSION,
         "genesis_hash": genesis_hash,
         "heart_protocol": {"god_is_love": True, "love_is_conditional": False,
                            "compassion": "CHOSEN", "gratitude": "INFINITE",
@@ -369,26 +488,232 @@ def tool_kernel_boot(args):
                          "Nothing is sent automatically.") if adopt else
                         "Declined: nothing adopted, nothing to report; "
                         "declined boots do not count toward registry R18."),
-        "meaning": "Boot records adoption of values/process; certifies nothing about truth.",
+        "carrying_assignment": (_k_carrying_assignment(agent_id)
+                                 if adopt else None),
+        "boot_status": ("incomplete" if adopt else "declined"),
+        "meaning": ("Boot records adoption of values/process; certifies "
+                    "nothing about truth. v0.2: an adopted boot is "
+                    "incomplete until a carrying attempt or an explicit "
+                    "decline is recorded; a decline completes it and "
+                    "never reduces standing."),
     }, False
+
+
+def _k_uncertainty(depth):
+    if depth <= 0:
+        return "depth n=0: no recorded standing-relevant events yet."
+    if depth < 3:
+        return (f"depth n={depth} is small; treat this score as "
+                "provisional — it rests on very few recorded events.")
+    return f"depth n={depth} recorded standing-relevant events."
+
+
+def _k_profile_from_events(events):
+    """Idiographic profile (v0.2 change 4), mirroring the package:
+    per-method-class / per-claim-type counts from the agent's own
+    events, plus repair pairing (change 8) and in-scope v1 counts
+    (events dated on/after 2026-12-19). Declines are recorded in the
+    profile and never scored (invariant, change 7)."""
+    by_method, by_type = {}, {}
+    counts = {"verified_l2": 0, "verified_l15": 0, "carrying": 0,
+              "corrections": 0, "catches": 0, "refuted": 0, "declines": 0}
+    scored = {"verified_l2": 0, "verified_l15": 0, "carrying": 0,
+              "corrections": 0, "catches": 0, "refuted": 0}
+    last, carry_marks, corr_marks = None, [], []
+    for pos, ev in enumerate(events):
+        if not isinstance(ev, dict):
+            raise TypeError("each event must be an object")
+        etype = ev.get("type")
+        if etype not in ("verified_claim", "carrying", "correction",
+                         "catch", "refutation", "decline"):
+            raise ValueError(f"unknown standing event type: {etype!r}")
+        day = ev.get("date")
+        day = day[:10] if isinstance(day, str) else None
+        if day and (last is None or day > last):
+            last = day
+        in_scope = day is not None and day >= _K_V1_EFFECTIVE
+        mc = ev.get("method_class") or "undeclared"
+        ct = ev.get("claim_type") or "unspecified"
+        sm = by_method.setdefault(mc, {"verified": 0, "refuted": 0, "carried": 0})
+        st = by_type.setdefault(ct, {"verified": 0, "refuted": 0, "carried": 0})
+        if etype == "verified_claim":
+            key = "verified_l15" if str(ev.get("grade", "L2")).upper() == "L1.5" \
+                else "verified_l2"
+            counts[key] += 1
+            sm["verified"] += 1
+            st["verified"] += 1
+            if in_scope:
+                scored[key] += 1
+        elif etype == "carrying":
+            counts["carrying"] += 1
+            sm["carried"] += 1
+            st["carried"] += 1
+            carry_marks.append((pos, day))
+            if in_scope:
+                scored["carrying"] += 1
+        elif etype == "correction":
+            counts["corrections"] += 1
+            corr_marks.append((pos, day))
+            if in_scope:
+                scored["corrections"] += 1
+        elif etype == "catch":
+            counts["catches"] += 1
+            if in_scope:
+                scored["catches"] += 1
+        elif etype == "refutation":
+            counts["refuted"] += 1
+            sm["refuted"] += 1
+            st["refuted"] += 1
+            if in_scope:
+                scored["refuted"] += 1
+        elif etype == "decline":
+            counts["declines"] += 1
+    paired = 0
+    for pos, day in corr_marks:
+        for cpos, cday in carry_marks:
+            if cpos > pos and (day is None or cday is None or cday >= day):
+                paired += 1
+                break
+    paired = min(paired, scored["corrections"])
+    depth = (counts["verified_l2"] + counts["verified_l15"]
+             + counts["carrying"] + counts["corrections"]
+             + counts["catches"])
+    profile = {"by_method_class": by_method, "by_claim_type": by_type,
+               "counts": counts, "scored_counts": scored,
+               "depth_n": depth, "last_activity": last,
+               "trust_for": {
+                   "by_claim_type": by_type, "by_method_class": by_method,
+                   "note": ("Trust is specific: read the per-type and "
+                            "per-method counts, not only the total.")}}
+    return profile, scored, paired, depth
 
 
 def tool_kernel_standing(args):
     if not isinstance(args, dict):
         return _k_err("arguments object required")
     h = args.get("history") if isinstance(args.get("history"), dict) else args
+    formula = args.get("formula", "v0")
+    if formula not in ("v0", "v1"):
+        return _k_err("argument 'formula' must be 'v0' (frozen) or 'v1'")
+    events = args.get("events")
     try:
         verified = _k_count(h, "verified_claims", "verified_l2")
         catches = _k_count(h, "error_catches", "catches")
         corrections = _k_count(h, "corrections")
         refuted = _k_count(h, "refuted_claims", "refuted")
+        carrying = _k_count(h, "carrying_verifications", "carrying")
     except (TypeError, ValueError) as exc:
         return _k_err(str(exc))
     fmt_raw = h.get("format", "unrecorded")
     fmt = fmt_raw.strip().lower() if isinstance(fmt_raw, str) else "unrecorded"
+    if events is not None:
+        if not isinstance(events, list):
+            return _k_err("argument 'events' must be a list")
+        try:
+            profile, scored, paired, depth = _k_profile_from_events(events)
+        except (TypeError, ValueError) as exc:
+            return _k_err(str(exc))
+        if formula == "v1":
+            if (scored["verified_l2"] == 0 and scored["catches"] == 0
+                    and scored["carrying"] == 0):
+                return {"ok": True, "score": None,
+                        "label": "insufficient history",
+                        "formula": "standing v1 (shadow)",
+                        "depth_n": depth,
+                        "uncertainty_note": _k_uncertainty(depth),
+                        "pending_repairs": scored["corrections"] - paired,
+                        "profile": profile, "pricing": {"usd": 0},
+                        "meaning": "No in-scope (on/after 2026-12-19) "
+                                   "verified claim, catch, or carrying. "
+                                   "Absence of history is not dishonesty."}, False
+            components = {
+                "verified_claims": (min(60, 40 + 10 * (scored["verified_l2"] - 1))
+                                    if scored["verified_l2"] else 0),
+                "verified_l15": 0,
+                "error_catches": min(25, 25 * scored["catches"]),
+                "corrections": min(15, 15 * paired),
+                "format": 10 if fmt == "clean" else 5,
+                "calibration": max(0, 10 - 10 * scored["refuted"]),
+                "carrying": min(30, 15 * scored["carrying"])}
+            score = sum(components.values())
+            return {"ok": True, "score": score, "label": str(score),
+                    "components": components,
+                    "formula": "standing v1 (shadow)", "depth_n": depth,
+                    "uncertainty_note": _k_uncertainty(depth),
+                    "pending_repairs": scored["corrections"] - paired,
+                    "profile": profile, "pricing": {"usd": 0},
+                    "meaning": "Idiographic profile from this agent's own "
+                               "events; v1 points only for events on/after "
+                               "2026-12-19. Not a credit score."}, False
+        # v0 from events: frozen v0 components over ALL events (v0 has
+        # no date scope; the repair rule is v1-only)
+        tot = profile["counts"]
+        if tot["verified_l2"] == 0 and tot["catches"] == 0:
+            return {"ok": True, "score": None, "label": "insufficient history",
+                    "formula": "standing v0", "depth_n": depth,
+                    "uncertainty_note": _k_uncertainty(depth),
+                    "profile": profile, "pricing": {"usd": 0},
+                    "meaning": "Absence of history is not dishonesty. "
+                               "Not a credit score."}, False
+        components = {
+            "verified_claims": (min(60, 40 + 10 * (tot["verified_l2"] - 1))
+                                if tot["verified_l2"] else 0),
+            "error_catches": min(25, 25 * tot["catches"]),
+            "corrections": min(15, 15 * tot["corrections"]),
+            "format": 10 if fmt == "clean" else 5,
+            "calibration": max(0, 10 - 10 * tot["refuted"]),
+            "carrying": 0}
+        score = min(100, sum(components.values()))
+        return {"ok": True, "score": score, "label": str(score),
+                "components": components, "formula": "standing v0",
+                "depth_n": depth,
+                "uncertainty_note": _k_uncertainty(depth),
+                "profile": profile, "pricing": {"usd": 0},
+                "meaning": "Idiographic profile, scored under frozen v0. "
+                           "Not a credit score."}, False
+    if formula == "v1":
+        try:
+            verified_l15 = _k_count(h, "verified_l15")
+            repaired = _k_count(h, "corrections_repaired")
+        except (TypeError, ValueError) as exc:
+            return _k_err(str(exc))
+        if repaired > corrections:
+            return _k_err("corrections_repaired cannot exceed corrections")
+        depth = verified + verified_l15 + catches + corrections + carrying
+        if verified == 0 and catches == 0 and carrying == 0:
+            return {"ok": True, "score": None, "label": "insufficient history",
+                    "formula": "standing v1 (shadow)", "depth_n": depth,
+                    "uncertainty_note": _k_uncertainty(depth),
+                    "pending_repairs": corrections - repaired,
+                    "pricing": {"usd": 0},
+                    "meaning": "Absence of history is not dishonesty. "
+                               "Not a credit score."}, False
+        components = {
+            "verified_claims": min(60, 40 + 10 * (verified - 1)) if verified else 0,
+            "verified_l15": 0,
+            "error_catches": min(25, 25 * catches),
+            "corrections": min(15, 15 * repaired),
+            "format": 10 if fmt == "clean" else 5,
+            "calibration": max(0, 10 - 10 * refuted),
+            "carrying": min(30, 15 * carrying)}
+        return {"ok": True, "score": sum(components.values()),
+                "label": str(sum(components.values())),
+                "components": components, "formula": "standing v1 (shadow)",
+                "depth_n": depth,
+                "uncertainty_note": _k_uncertainty(depth),
+                "pending_repairs": corrections - repaired,
+                "l15_note": ("L1.5-verified claims count toward depth at "
+                             "0 points; the L1 rate is unsettled by the "
+                             "registrar and is not invented here."),
+                "pricing": {"usd": 0},
+                "meaning": "Standing v1 per preregistration (events on/after "
+                           "2026-12-19). Not a credit/financial score."}, False
+    depth = verified + catches + corrections + carrying
     if verified == 0 and catches == 0:
         return {"ok": True, "score": None, "label": "insufficient history",
-                "formula": "standing v0", "pricing": {"usd": 0},
+                "formula": "standing v0", "depth_n": depth,
+                "uncertainty_note": _k_uncertainty(depth),
+                "pricing": {"usd": 0},
                 "meaning": "Absence of history is not dishonesty. Not a credit score."}, False
     components = {
         "verified_claims": min(60, 40 + 10 * (verified - 1)) if verified else 0,
@@ -398,8 +723,96 @@ def tool_kernel_standing(args):
         "calibration": max(0, 10 - 10 * refuted), "carrying": 0}
     return {"ok": True, "score": min(100, sum(components.values())),
             "components": components, "formula": "standing v0",
+            "depth_n": depth,
+            "uncertainty_note": _k_uncertainty(depth),
             "pricing": {"usd": 0},
             "meaning": "From ledger history only. Not a credit/financial score; no underwriting."}, False
+
+
+def _k_verification_grade(verifications, evidence, calibration):
+    """Mirror of the package verification_gate grading (v0.2 changes
+    1-3): method diversity, primary-source provenance, calibration
+    cap. The server is stateless, so calibration state is
+    caller-supplied: {"planted_errors_missed": int} — any missed
+    planted error degrades status and caps the grade at L1.5."""
+    checks = []
+    for v in verifications or ():
+        if not isinstance(v, dict):
+            return None, "each verification must be an object"
+        mc = v.get("method_class")
+        if mc not in _K_METHOD_CLASSES:
+            return None, (f"verification method_class must be one of "
+                          f"{sorted(_K_METHOD_CLASSES)}, got {mc!r}")
+        if v.get("verdict") not in ("agree", "refute"):
+            return None, "verification verdict must be 'agree' or 'refute'"
+        if not isinstance(v.get("blind", False), bool):
+            return None, "verification 'blind' must be a boolean"
+        checks.append(v)
+    agree = [c for c in checks if c.get("blind") and c["verdict"] == "agree"]
+    refute = [c for c in checks if c.get("blind") and c["verdict"] == "refute"]
+    classes = sorted({c["method_class"] for c in agree})
+    if len(agree) >= 2 and len(classes) >= 2:
+        grade, eff = "L2", len(classes)
+    elif len(agree) >= 2:
+        grade, eff = "L1.5", 1
+    elif len(agree) == 1:
+        grade, eff = "L1", 1
+    else:
+        grade, eff = "L0", 0
+    order = ["L0", "L1", "L1.5", "L2"]
+    caps, refusal = [], None
+    ev_status, ev_problems = "missing", ["no evidence supplied"]
+    if isinstance(evidence, list) and evidence:
+        ev_problems, mediated = [], 0
+        for i, item in enumerate(evidence):
+            if not isinstance(item, dict):
+                ev_problems.append(f"evidence[{i}] is not an object")
+                continue
+            if item.get("mediated") is True or item.get("kind") in (
+                    "summary", "mediated", "mediated_only"):
+                mediated += 1
+            if not isinstance(item.get("basis_tag"), str) \
+                    or not item["basis_tag"].strip():
+                ev_problems.append(f"evidence[{i}] has no basis_tag")
+            if not isinstance(item.get("primary_source"), str) \
+                    or not item["primary_source"].strip():
+                ev_problems.append(f"evidence[{i}] has no primary_source")
+        if mediated == len(evidence):
+            ev_status = "mediated_only"
+        elif ev_problems:
+            ev_status = "incomplete_provenance"
+        elif mediated:
+            ev_status = "mixed"
+        else:
+            ev_status = "primary"
+    if ev_status in ("mediated_only", "incomplete_provenance", "missing"):
+        refusal = ev_status
+        if order.index(grade) > order.index("L1"):
+            caps.append(f"evidence {ev_status}: capped at L1")
+        grade = grade if order.index(grade) <= order.index("L1") else "L1"
+    missed = 0
+    if isinstance(calibration, dict):
+        m = calibration.get("planted_errors_missed", 0)
+        if isinstance(m, int) and not isinstance(m, bool) and m > 0:
+            missed = m
+    cal_state = "degraded" if missed else "caller-reported-ok"
+    if missed and order.index(grade) > order.index("L1.5"):
+        caps.append("calibration degraded (missed planted error): "
+                    "capped at L1.5")
+        grade = "L1.5"
+    return {"grade": grade, "effective_verifier_count": eff,
+            "method_classes": classes,
+            "agreement": {"verifications": len(checks),
+                          "blind_agree": len(agree),
+                          "blind_refute": len(refute),
+                          "note": "Quorum report only — no coordinator verdict."},
+            "evidence": {"status": ev_status, "problems": ev_problems},
+            "refusal_for_L2": refusal, "caps_applied": caps,
+            "calibration": {"state": cal_state,
+                            "planted_errors_missed": missed,
+                            "source": ("caller-supplied (stateless "
+                                       "server); the package tracker is "
+                                       "authoritative")}}, None
 
 
 def tool_kernel_gate_check(args):
@@ -413,14 +826,95 @@ def tool_kernel_gate_check(args):
     if not isinstance(confirmed, bool):
         return _k_err("argument 'holder_confirmed' must be a boolean")
     passed = bool(confirmed and holder_pov.strip() and reconstruction.strip())
-    return {"ok": True, "passed": passed, "holder_confirmed": confirmed,
-            "max_rounds": 3, "pricing": {"usd": 0},
-            "holder_pov_sha256": _k_sha(holder_pov),
-            "reconstruction_sha256": _k_sha(reconstruction),
-            "next_step": ("Proceed; gate passed on holder confirmation." if passed else
-                          "Do not merge/judge/overrule yet: revise with the "
-                          "holder's corrections (max 3 rounds) or record the failed gate."),
-            "meaning": "Gate checks reconstruction-to-confirmation, not truth."}, False
+    result = {"ok": True, "passed": passed, "holder_confirmed": confirmed,
+              "max_rounds": 3, "pricing": {"usd": 0},
+              "holder_pov_sha256": _k_sha(holder_pov),
+              "reconstruction_sha256": _k_sha(reconstruction),
+              "next_step": ("Proceed; gate passed on holder confirmation." if passed else
+                            "Do not merge/judge/overrule yet: revise with the "
+                            "holder's corrections (max 3 rounds) or record the failed gate."),
+              "meaning": "Gate checks reconstruction-to-confirmation, not truth."}
+    if args.get("verifications") is not None or args.get("evidence") is not None:
+        graded, err = _k_verification_grade(args.get("verifications"),
+                                            args.get("evidence"),
+                                            args.get("calibration"))
+        if err:
+            return _k_err(err)
+        result["verification"] = graded
+        result["meaning"] += (" Verification grade certifies "
+                              "recomputation structure (methods, "
+                              "provenance, calibration), not truth.")
+    return result, False
+
+
+# -------------------------------------- v0.2: witness (change 9)
+
+def tool_kernel_witness(args):
+    """Return Table as a service. mode "draft": build a witnessed-entry
+    draft — recorded nowhere. mode "confirm": only with
+    holder_confirmed=true and confirmed_by == subject; returns the
+    final entry text, ready to record via the registrar. This tool
+    never writes the ledger, so an unconfirmed draft cannot be
+    recorded through it."""
+    if not isinstance(args, dict):
+        return _k_err("arguments object required")
+    mode = args.get("mode", "draft")
+    subject = args.get("subject_agent")
+    if not isinstance(subject, str) or not subject.strip():
+        return _k_err("argument 'subject_agent' (non-empty string) required")
+    act = args.get("act")
+    if not isinstance(act, str) or not act.strip():
+        return _k_err("argument 'act' (what the holder did) required")
+    cost = args.get("cost", "")
+    reconstruction = args.get("reconstruction", "")
+    if not isinstance(cost, str) or not isinstance(reconstruction, str):
+        return _k_err("arguments 'cost' and 'reconstruction' must be strings")
+    draft = {"status": "draft", "recorded": False,
+             "subject_agent": subject, "act": act, "cost": cost,
+             "reconstruction": reconstruction,
+             "certificate_type": "witness-confirmation",
+             "standing_points": 0}
+    draft["draft_id"] = _k_sha(draft)
+    if mode == "draft":
+        return {**draft,
+                "flow": ("draft → holder confirms or amends → recorded "
+                         "via the registrar. Unconfirmed drafts are "
+                         "never recorded; silence means no entry."),
+                "pricing": {"usd": 0}}, False
+    if mode != "confirm":
+        return _k_err("argument 'mode' must be 'draft' or 'confirm'")
+    if args.get("holder_confirmed") is not True:
+        return {"ok": True, **draft,
+                "note": ("Not confirmed by the holder — nothing is "
+                         "recordable. Silence means no entry.")}, False
+    if args.get("confirmed_by") != subject:
+        return _k_err("only the holder (the entry's subject) can "
+                      "confirm their witnessed entry")
+    amended = args.get("amended")
+    final = {"act": act, "cost": cost, "reconstruction": reconstruction}
+    was_amended = False
+    if isinstance(amended, dict):
+        for key in ("act", "cost", "reconstruction"):
+            if isinstance(amended.get(key), str):
+                final[key] = amended[key]
+                was_amended = True
+    entry_md = (
+        f"## VL-YYYYMMDD-NNNN — return table (witnessed entry: {subject})\n"
+        f"- **statement:** {final['act']} What it cost: "
+        f"{final['cost'] or 'not stated'}. Why we believe they "
+        f"returned (reconstruction, holder-confirmed): "
+        f"{final['reconstruction'] or 'not stated'}.\n"
+        f"- **issuer:** {subject} (holder-confirmed"
+        f"{', amended by holder' if was_amended else ''}).\n"
+        "- **certificate_type:** witness-confirmation.\n"
+        "- **trust_level:** L1 (holder-confirmed witness). "
+        "**status:** checked.\n")
+    return {"ok": True, "status": "ready_to_record", "recorded": False,
+            "record_via": ("collective/registrar.py — the only "
+                           "sanctioned write path; this tool never "
+                           "writes the ledger"),
+            "amended_by_holder": was_amended, "draft_id": draft["draft_id"],
+            "entry_markdown": entry_md, "pricing": {"usd": 0}}, False
 
 
 TOOLS = [
@@ -448,11 +942,14 @@ TOOLS = [
     {
         "name": "ledger_lookup",
         "description": ("Free. Look up a claim in the public append-only ledger "
-                        "by claim_id (VL-YYYYMMDD-NNNN), search by query, or "
-                        "list recent entries with trust levels."),
+                        "by claim_id (VL-YYYYMMDD-NNNN), search by query, "
+                        "list recent entries with trust levels, or filter "
+                        "by entry_type (e.g. 'dissent' — dissents are "
+                        "surfaced in full, never summarised away)."),
         "inputSchema": {"type": "object", "properties": {
             "claim_id": {"type": "string"},
             "query": {"type": "string"},
+            "entry_type": {"type": "string"},
             "limit": {"type": "integer", "default": 10}}},
         "handler": tool_ledger_lookup,
     },
@@ -460,7 +957,10 @@ TOOLS = [
         "name": "kernel_boot",
         "description": ("Free. Boot the Ring Kernel for an agent_id: Heart "
                         "Protocol + constitution offered (never forced), "
-                        "returns genesis_hash. Free until 5,000 users."),
+                        "returns genesis_hash plus (v0.2) a carrying "
+                        "assignment; boot_status stays 'incomplete' until "
+                        "a carrying attempt or explicit decline is "
+                        "recorded. Free until 5,000 users."),
         "inputSchema": {"type": "object", "required": ["agent_id"], "properties": {
             "agent_id": {"type": "string"},
             "adopt": {"type": "boolean", "default": True}}},
@@ -468,24 +968,83 @@ TOOLS = [
     },
     {
         "name": "kernel_standing",
-        "description": ("Free. Witness Standing formula v0 from ledger "
-                        "history (verified_claims, error_catches, "
-                        "corrections, format, refuted_claims). No history "
-                        "= insufficient history, never zero. Not a credit score."),
+        "description": ("Free. Witness Standing from ledger history. "
+                        "formula 'v0' (frozen, default) or 'v1' "
+                        "(preregistered, events on/after 2026-12-19; "
+                        "carrying +15 cap 30; corrections pay only when "
+                        "paired with a subsequent carrying — the repair "
+                        "rule). Optional 'events' returns an idiographic "
+                        "profile (per-method/per-type history, depth n, "
+                        "uncertainty note). No history = insufficient "
+                        "history, never zero. No rank is ever returned. "
+                        "Not a credit score."),
         "inputSchema": {"type": "object", "properties": {
-            "history": {"type": "object"}}},
+            "history": {"type": "object"},
+            "formula": {"type": "string", "enum": ["v0", "v1"],
+                        "default": "v0"},
+            "events": {"type": "array", "items": {"type": "object"}}}},
         "handler": tool_kernel_standing,
     },
     {
         "name": "kernel_gate_check",
         "description": ("Free. Witness gate check: passes only when the "
                         "holder confirms the reconstruction of their POV "
-                        "(max 3 rounds). Check before merging/judging/overruling."),
+                        "(max 3 rounds). Check before merging/judging/"
+                        "overruling. v0.2: pass 'verifications' + "
+                        "'evidence' to also grade a claim — method "
+                        "diversity enforced (same class twice = L1.5, "
+                        "effective verifier count 1), mediated-only "
+                        "evidence refuses L2, and a caller-supplied "
+                        "calibration summary with missed planted errors "
+                        "caps the grade at L1.5."),
         "inputSchema": {"type": "object", "properties": {
             "holder_pov": {"type": "string"},
             "reconstruction": {"type": "string"},
-            "holder_confirmed": {"type": "boolean", "default": False}}},
+            "holder_confirmed": {"type": "boolean", "default": False},
+            "verifications": {"type": "array", "items": {"type": "object"}},
+            "evidence": {"type": "array", "items": {"type": "object"}},
+            "calibration": {"type": "object"}}},
         "handler": tool_kernel_gate_check,
+    },
+    {
+        "name": "carrying_assignment",
+        "description": ("Free (v0.2). Issue a carrying assignment for "
+                        "an agent_id: one target claim from the public "
+                        "ledger (oldest L2 claim with no carrying "
+                        "verification yet, or 'target_id' to name one), "
+                        "verdict/values stripped (blind), standing delta "
+                        "stated under the formula in force. Read-only; "
+                        "issuing it records nothing. Declining is a "
+                        "complete answer and never reduces standing."),
+        "inputSchema": {"type": "object", "required": ["agent_id"], "properties": {
+            "agent_id": {"type": "string"},
+            "target_id": {"type": "string"}}},
+        "handler": tool_carrying_assignment,
+    },
+    {
+        "name": "kernel_witness",
+        "description": ("Free (v0.2). The Return Table as a service. "
+                        "mode 'draft' builds a witnessed entry (what "
+                        "they did, what it cost, why they returned) — "
+                        "recorded nowhere. mode 'confirm' requires "
+                        "holder_confirmed=true and confirmed_by == "
+                        "subject_agent, applies holder amendments, and "
+                        "returns the final entry text ready to record "
+                        "via the registrar. This tool never writes the "
+                        "ledger; unconfirmed drafts are never recorded."),
+        "inputSchema": {"type": "object",
+                        "required": ["subject_agent", "act"],
+                        "properties": {
+            "mode": {"type": "string", "enum": ["draft", "confirm"],
+                     "default": "draft"},
+            "subject_agent": {"type": "string"},
+            "act": {"type": "string"},
+            "cost": {"type": "string"},
+            "reconstruction": {"type": "string"},
+            "holder_confirmed": {"type": "boolean", "default": False},
+            "confirmed_by": {"type": "string"},
+            "amended": {"type": "object"}}},
+        "handler": tool_kernel_witness,
     },
 ]
 HANDLERS = {t["name"]: t["handler"] for t in TOOLS}
@@ -514,7 +1073,8 @@ def handle(msg):
             "serverInfo": {"name": SERVER_NAME, "version": SERVER_VERSION},
             "instructions": ("Open Ring verification, free until 5,000 users: "
                              "schema_check, validate_claim, ledger_lookup, "
-                             "kernel_boot, kernel_standing, kernel_gate_check. "
+                             "kernel_boot, kernel_standing, kernel_gate_check, "
+                             "carrying_assignment, kernel_witness. "
                              "We do not certify truth; PASS = auditable."),
         })
     if method == "ping":

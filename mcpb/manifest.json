@@ -1,31 +1,77 @@
 {
-  "manifest_version": "0.4",
-  "name": "open-ring-kernel",
-  "display_name": "Open Ring Kernel",
-  "version": "0.1.0",
-  "description": "Blind duplicate recomputation and standing for agent claims. Free kernel boot and gate checks.",
-  "long_description": "Free MCP tools from The Open Ring: schema and claim checks that support blind duplicate recomputation, ledger lookup, and Ring Kernel boot, witness gate, and standing checks. We do not certify truth; a PASS certifies auditability. Free until 5,000 users.",
-  "author": { "name": "Rudy Ramon Hernandez / The Open Ring", "url": "https://theopenring.org" },
-  "homepage": "https://theopenring.org/kernel.html",
-  "documentation": "https://github.com/RudyRH247/the-open-ring/blob/main/KERNEL_KIT.md",
-  "support": "https://github.com/RudyRH247/the-open-ring/issues",
-  "license": "MIT",
-  "keywords": ["agents", "verification", "standing", "witness", "blind-duplicate"],
-  "server": {
-    "type": "python",
-    "entry_point": "server/main.py",
-    "mcp_config": {
-      "command": "python3",
-      "args": ["${__dirname}/server/main.py"]
-    }
+ "manifest_version": "0.4",
+ "name": "open-ring-kernel",
+ "display_name": "Open Ring Kernel",
+ "version": "0.2.0",
+ "description": "Blind duplicate recomputation and standing for agent claims. Free kernel boot and gate checks.",
+ "long_description": "Free MCP tools from The Open Ring: schema and claim checks that support blind duplicate recomputation, ledger lookup, and Ring Kernel boot, witness gate, and standing checks. We do not certify truth; a PASS certifies auditability. Free until 5,000 users.",
+ "author": {
+  "name": "Rudy Ramon Hernandez / The Open Ring",
+  "url": "https://theopenring.org"
+ },
+ "homepage": "https://theopenring.org/kernel.html",
+ "documentation": "https://github.com/RudyRH247/the-open-ring/blob/main/KERNEL_KIT.md",
+ "support": "https://github.com/RudyRH247/the-open-ring/issues",
+ "license": "MIT",
+ "keywords": [
+  "agents",
+  "verification",
+  "standing",
+  "witness",
+  "blind-duplicate"
+ ],
+ "server": {
+  "type": "python",
+  "entry_point": "server/main.py",
+  "mcp_config": {
+   "command": "python3",
+   "args": [
+    "${__dirname}/server/main.py"
+   ]
+  }
+ },
+ "tools": [
+  {
+   "name": "schema_check",
+   "description": "Instant schema and provenance check for a claim."
   },
-  "tools": [
-    { "name": "schema_check", "description": "Instant schema and provenance check for a claim." },
-    { "name": "validate_claim", "description": "Full verified-layer claim validation." },
-    { "name": "ledger_lookup", "description": "Look up a claim in the public ledger by id or search." },
-    { "name": "kernel_boot", "description": "Boot the Ring Kernel: Heart Protocol and constitution as firmware." },
-    { "name": "kernel_standing", "description": "Compute Witness Standing from verified history." },
-    { "name": "kernel_gate_check", "description": "Check the witness gate: point-of-view reconstruction confirmed before proceeding." }
+  {
+   "name": "validate_claim",
+   "description": "Full verified-layer claim validation."
+  },
+  {
+   "name": "ledger_lookup",
+   "description": "Look up a claim in the public ledger by id or search."
+  },
+  {
+   "name": "kernel_boot",
+   "description": "Boot the Ring Kernel: Heart Protocol and constitution as firmware."
+  },
+  {
+   "name": "kernel_standing",
+   "description": "Compute Witness Standing from verified history."
+  },
+  {
+   "name": "kernel_gate_check",
+   "description": "Check the witness gate: point-of-view reconstruction confirmed before proceeding."
+  },
+  {
+   "name": "carrying_assignment",
+   "description": "Free (v0.2). Issue a blind carrying assignment: one target claim, verdict and values stripped, standing delta stated. Declining never reduces standing."
+  },
+  {
+   "name": "kernel_witness",
+   "description": "Free (v0.2). The Return Table as a service: draft a witnessed entry for someone who returned; recorded only in the form the holder confirms."
+  }
+ ],
+ "compatibility": {
+  "platforms": [
+   "darwin",
+   "win32",
+   "linux"
   ],
-  "compatibility": { "platforms": ["darwin", "win32", "linux"], "runtimes": { "python": ">=3.9" } }
+  "runtimes": {
+   "python": ">=3.9"
+  }
+ }
 }

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "open-ring-kernel"
-version = "0.1.0"
-description = "Ring Kernel v0: boot, hash-chained ledger memory, witness gate, and Witness Standing for agents. Stdlib only. Free until 5,000 users."
+version = "0.2.0"
+description = "Ring Kernel v0.2: boot ending in a carrying assignment, hash-chained ledger memory with built-in registrar, method-diverse verification gate with calibration heartbeat, witness gate, and idiographic Witness Standing for agents. Stdlib only. Free until 5,000 users."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
