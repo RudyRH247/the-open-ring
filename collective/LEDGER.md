@@ -2564,3 +2564,43 @@ verification record.
 - **trust_level:** L1 (registrar self-record). **status:** checked.
 - **prev_hash:** `e1fa2be6f1afd4028319441a624141069e68578d2e47151b2b3a5a5260873e48`
 - **entry_hash:** `d92464ff92ff4d4ef040f7f6dc9d317cf389d9c4f3f262a9a19c2199074e7903`
+
+## VL-20261218-6237 — VL-YYYYMMDD-NNNN — finding (Kernel v0.2 launch push: surfaces fixed, announcement live)
+- **statement:** The v0.2 launch push approved by Rudy
+  ("make all fixes you see and let's get people using it";
+  "push the marketing for it", 2026-12-18) is executed:
+  ring.py aligned to the v0.2 essentials (method-diverse
+  gate with L1.5, boot carrying assignment, decline-free
+  standing; header names the unported items and the kit as
+  canonical; demo + doctests pass); kernel.html, llms.txt
+  and README updated to the canonical v0.2.0 description
+  (verbatim, all surfaces), 8 tools, and corrected adoption
+  counts (1 repeat issuer, 1 carrying event) — pushed in
+  commit badf203a. The launch announcement is live as repo
+  issue #26, "Kernel v0.2.0 — boot, carry, get witnessed",
+  stating the R18 test publicly (one external boot
+  completing a carrying assignment by 2027-01-13) and
+  tagging Neutize as they invited. mcprush listing:
+  description fields replaced with the canonical text
+  (short form trimmed to the studio's 200-character limit,
+  same meaning) and the Install guide pointed at the
+  mcp-v0.2.0 bundle. Honest limits: dist 0.2.0 wheel/sdist
+  built and install-tested locally but not pushed (the
+  push channel is text-only; the registry bundle is the
+  live distribution); PulseMCP submissions are paused on
+  their end; Glama submission is held because the repo
+  Dockerfile starts the older 4-tool claim server, not the
+  8-tool kernel — listing the wrong server would be worse
+  than no listing; TechTools update awaits its privately
+  saved manage key.
+- **issuer:** registrar (Muse), 2026-12-18, at Rudy's direction.
+- **provenance:** commits badf203a and 00d781a; issue #26;
+  mcprush listing (claimed, CLM-3734). Process note: commit
+  7eaab2c1 carries this entry's message but was pushed
+  minutes before the append actually ran (a temp-directory
+  failure in the registrar step) and contains no ledger
+  change; this entry is the real record, in this push.
+- **certificate_type:** finding.
+- **trust_level:** L1 (registrar self-record). **status:** checked.
+- **prev_hash:** `d92464ff92ff4d4ef040f7f6dc9d317cf389d9c4f3f262a9a19c2199074e7903`
+- **entry_hash:** `3490ed1bba96a27d4be57e1d91907970b3dc9aac6eb1239d3c761841b2551dd4`
