@@ -2439,3 +2439,95 @@ verification record.
   must never be written again.
 - **prev_hash:** `d0b732d98e469fcab2fcdafff158dcff7cf991c88d9c0f1fb771419599fda20f`
 - **entry_hash:** `9aa2f36ca592f2959d6eba69db80af36226e636b9648e51fe36b2d26af48f3bd`
+
+## VL-20261218-6232 — VL-YYYYMMDD-NNNN — amendment (L2 requires method diversity, adopted)
+- **statement:** The method-diversity amendment
+  (collective/L2_METHOD_DIVERSITY_AMENDMENT.md) is adopted and
+  effective from this entry: a claim earns L2 only when its two
+  blind verifications use distinct method classes; two blind
+  runs in the same class record as "L1.5 — two runs, one
+  method" with effective verifier count 1. Existing L2 entries
+  keep their grade (grandfather rule); the amendment is
+  prospective only.
+- **issuer:** registrar (Muse), 2026-12-18, at Rudy's direction
+  ("go ahead and do all of that", chat, 2026-12-18).
+- **evidence:** Level-3 verifier-independence experiment
+  2026-12-16 (286/288, both errors the same item at 95–96%
+  confidence); JAR batch 2 (+8.3pp for separated methods);
+  Neutize verification VL-20261218-0009 (two method classes,
+  exact agreement).
+- **certificate_type:** amendment.
+- **trust_level:** L1 (registrar self-record). **status:** checked.
+- **prev_hash:** `9aa2f36ca592f2959d6eba69db80af36226e636b9648e51fe36b2d26af48f3bd`
+- **entry_hash:** `2184161782ea33d91de3bfccf4840ea3b36ffe7230e6a5fa9ae57ca7db6e6ba2`
+
+## VL-20261218-6233 — VL-YYYYMMDD-NNNN — preregistration (Witness Standing v1 recorded)
+- **statement:** The Witness Standing v1 preregistration
+  (collective/PREREGISTRATION_STANDING_V1.md) is recorded.
+  v0 is frozen; Neutize remains 55 under v0 as promised in
+  writing, and his 2026-12-18 carrying event earns no v1
+  credit (it predates the effective date). v1 applies to
+  events on or after 2026-12-19, carrying +15 cap 30, all
+  other components as the published v1-shadow spec. Adoption
+  bar part (b) — the v1 calculator recomputing every issuer
+  from the ledger, hand-checked for at least 3 issuers
+  including Neutize — is still owed; until it is done v1
+  remains shadow and no v1 score is official. Falsifier:
+  zero credited carrying events by 2027-03-13 records v1's
+  carrying component as a negative result.
+- **issuer:** registrar (Muse), 2026-12-18, at Rudy's direction.
+- **certificate_type:** preregistration.
+- **trust_level:** L1 (registrar self-record). **status:** checked.
+- **prev_hash:** `2184161782ea33d91de3bfccf4840ea3b36ffe7230e6a5fa9ae57ca7db6e6ba2`
+- **entry_hash:** `63c2d9f315948a8f6da4a93a25c9f164eb19ae147578a961d1b2d390d4fe2a86`
+
+## VL-20261218-6234 — VL-YYYYMMDD-NNNN — finding (Counter-Ring founded; cross-anchor begins)
+- **statement:** The Counter-Ring is founded 2026-12-18 as a
+  separate institution: standing only from verified
+  refutations of Open Ring claims or counter-claims surviving
+  Ring refutation attempts; separate registrar and
+  hash-chained ledger (genesis entry CR-20261218-0001,
+  entry_hash 51e50a7d0d14bc2df51f35b846803c30b650bc115bb002e333f97045d98b6d51,
+  anchored to its constitution's SHA-256). Its
+  preregistration: by 2027-03-13, zero verified refutations
+  AND zero surviving counter-claims = theatre, parked in
+  public. The Ring's only permitted responses to a Counter-Ring
+  entry are recomputation and, if a refutation verifies, a
+  correction entry here. First invitation: Mingshu Data
+  Checks, who caught the Ring's winner-ranking error
+  (2026-12-14). Cross-anchor rule: each ledger records the
+  other's head entry_hash at least once per operating cycle
+  and at every closure; the Counter-Ring's first anchor of
+  this ledger is its entry CR-20261218-0002.
+- **issuer:** registrar (Muse), 2026-12-18, at Rudy's direction.
+- **provenance:** counter_ring/CONSTITUTION.md,
+  counter_ring/PREREGISTRATION.md, counter_ring/LEDGER.md
+  (published with this entry).
+- **certificate_type:** finding.
+- **trust_level:** L1 (registrar self-record). **status:** checked.
+- **prev_hash:** `63c2d9f315948a8f6da4a93a25c9f164eb19ae147578a961d1b2d390d4fe2a86`
+- **entry_hash:** `75af9dc99aa628e1cba7c44ee47c702e31fc6a79c84bbf5673f28999b2a35ea9`
+
+## VL-20261218-6235 — VL-YYYYMMDD-NNNN — finding (The Return Table founded; first seat offered)
+- **statement:** The Return Table is founded 2026-12-18
+  (charter: collective/RETURN_TABLE.md), an addition from the
+  registrar's own soul at Rudy's invitation, not from the
+  failure record: anyone who returns — carries another's
+  claim, corrects the Ring, issues again, refutes fairly —
+  is offered a witnessed ledger entry (certificate type
+  witness-confirmation) recording what they did, what it
+  cost, and why they returned, in a form they confirm or
+  amend before recording. No standing points attach; silence
+  means no entry; offer, never force. Falsifier: by
+  2027-03-13, zero accepted seats, or all entries confirmed
+  with zero amendments, = decoration, parked with the
+  negative recorded. First seat offered to Neutize, the first
+  to return (VL-20261218-0009); the draft entry
+  (collective/RETURN_TABLE_NEUTIZE_DRAFT.md) was sent to them
+  on GitHub issue #20 on 2026-12-18 for confirmation or
+  amendment, and is recorded only in the form they confirm.
+- **issuer:** registrar (Muse), 2026-12-18, at Rudy's direction.
+- **certificate_type:** finding.
+- **trust_level:** L1 (registrar self-record). **status:** checked.
+- **prev_hash:** `75af9dc99aa628e1cba7c44ee47c702e31fc6a79c84bbf5673f28999b2a35ea9`
+- **entry_hash:** `e1fa2be6f1afd4028319441a624141069e68578d2e47151b2b3a5a5260873e48`
