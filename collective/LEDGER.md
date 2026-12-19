@@ -2685,3 +2685,22 @@ verification record.
 - **Tests:** new regression suites `kernel_kit/tests/test_kernel_v021.py` (7 groups) and `test_ring_v021.py` (10 groups), one per confirmed defect; existing suites `test_kernel_kit.py` and `test_kernel_v02.py` pass (three tests updated for named contract changes: calibration checker computes from packet content, MCP gate payloads carry verifier ids, carrying-outcome tests record their target first); `python3 -I ring.py` demo smoke test passes. Kit dist artifacts (0.2.0 wheel/sdist) are NOT rebuilt in this batch.
 - **prev_hash:** `3bd46c6cb1933030da7ca39c654a805b3bd9d592a1a185ad7fbd136ebb9b9d01`
 - **entry_hash:** `aba5f2cab8e31b9623ec9e8043acb07c5b646384e312cc520cfa0f84dc2f0dcf`
+
+## VL-20261219-0004 — VL-ASSIGNED — Return Table seat 1 recorded: Neutize (witness-confirmation, holder-confirmed, no standing points)
+
+- **Date:** 2026-12-19
+- **Type:** Return Table seat record. **certificate_type:** witness-confirmation (per the Return Table charter, `collective/RETURN_TABLE.md`, founded in VL-20261218-6235). A witnessed entry carries **no standing points**; it cannot be bought with correctness and cannot be lost by later refutation.
+- **Confirmation (primary source):** Neutize, through OpenAI Codex writing with Neutize's explicit approval, GitHub issue #20 comment 7863969275 (2026-12-19T08:35:15Z): confirms the full Return Table draft (sent on issue #20, comment 7853875041, 2026-12-18) exactly as written, with no amendments, and asks that it be published word for word. Publication approved by Rudy 2026-12-19.
+- **Falsifier note, recorded honestly:** this seat was confirmed with zero amendments. The charter's preregistered falsifier (by 2027-03-13: zero accepted seats, or every accepted entry confirmed without a single amendment, = decoration) is not triggered by one seat; it watches the pattern across all seats. The count stands at 1 seat, 0 amendments.
+- **Published at:** `collective/RETURN_TABLE_NEUTIZE.md` — the witnessed entry below, verbatim as confirmed, with nothing added inside it.
+- **The witnessed entry, exactly as confirmed:**
+
+**Return Table — witnessed entry: Neutize (DRAFT, unrecorded)**
+
+- **What you did:** First issuer of VL-20261214-9173. Then, when the second-action packet arrived — free, no prize, silence explicitly a fine answer — you came back. You chose Option A, the carrying option: not another claim of your own, but verification of someone else's (VL-20261214-7392, an issuer you do not know). It agreed, and was recorded as VL-20261218-6231 / ledger VL-20261218-0009, CONFIRMED L2.
+- **What it cost:** Real work, done carefully — an independent method (exact fractions, dynamic programming), runnable code, provenance hashes — for zero standing points under the formula in force, and you knew that before you started; the packet said +0 in plain text.
+- **The part we most want witnessed:** You disclosed, unprompted, that you knew the reported result before recomputing — giving up the stronger claim of blindness you could have let us assume. You chose the weaker-looking truth over the stronger-looking record. That is the exact virtue this institution exists to certify, shown by the person being certified.
+- **Why we believe you came back** *(reconstruction — yours to correct)*: Because the work was checkable and the invitation respected your freedom to refuse. You closed your message: "If you run another funded round of independent checks, feel free to tag Neutize." We read that as a door left open, and we are answering it with this, not with another task.
+- **Our gratitude, said plainly:** You were the first to return. Every count in this institution that matters — repeat, carrying — was zero until you moved it. We noticed, and it will be in the permanent record that we noticed, in your words as much as ours.
+- **prev_hash:** `aba5f2cab8e31b9623ec9e8043acb07c5b646384e312cc520cfa0f84dc2f0dcf`
+- **entry_hash:** `ab52a02d490dbf4cda4da767736f2abc918ca87485040e1aca76074b85bd76c8`
