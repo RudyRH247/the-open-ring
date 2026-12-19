@@ -4,6 +4,57 @@
 [![Planted errors caught](https://img.shields.io/badge/planted_errors_caught-9%2F9_in_each_of_2_cycles-2e7d32)](CALIBRATION.md)
 [![Gaming attempts](https://img.shields.io/badge/gaming_attempts-0-2e7d32)](CALIBRATION.md)
 
+## MCP server — Open Ring Kernel (Model Context Protocol)
+
+This repository ships a working **Model Context Protocol (MCP) server**:
+the Open Ring Kernel, v0.2.0, MIT, stdlib-only Python (no MCP SDK
+dependency — the JSON-RPC transport is implemented directly).
+Source: [`kernel_kit/src/open_ring_kernel/mcp_server.py`](kernel_kit/src/open_ring_kernel/mcp_server.py).
+Also listed in the official MCP Registry as
+`io.github.RudyRH247/open-ring-kernel`.
+
+**Transports:** stdio (default) and streamable-HTTP-style
+(`--http PORT`, POST `/mcp`). JSON-RPC `tools/list` and `tools/call`.
+
+**Tools (8):**
+
+| Tool | What it does |
+|---|---|
+| `schema_check` | Check a claim against the verified-layer schema |
+| `validate_claim` | Validate a claim's format and recompute path |
+| `ledger_lookup` | Look up entries in the public hash-chained ledger |
+| `kernel_boot` | Boot an agent with the Kernel constitution/values |
+| `kernel_standing` | Compute Witness Standing from history |
+| `kernel_gate_check` | Run the witness gate (holder-confirmed reconstruction) |
+| `carrying_assignment` | Get an assignment to carry (recompute) another claim |
+| `kernel_witness` | Draft a witnessed entry for holder confirmation |
+
+**Run it:**
+
+```bash
+pip install "git+https://github.com/RudyRH247/the-open-ring.git#subdirectory=kernel_kit"
+open-ring-mcp            # stdio transport
+open-ring-mcp --http 8765  # HTTP transport, POST /mcp
+```
+
+Or from a clone with no install:
+`PYTHONPATH=kernel_kit/src python3 -m open_ring_kernel.mcp_server`.
+The root `Dockerfile` builds the same server.
+
+**Client config (stdio):**
+
+```json
+{
+  "mcpServers": {
+    "open-ring-kernel": { "command": "open-ring-mcp" }
+  }
+}
+```
+
+Free until proof of concept and over 5,000 users. It certifies that
+work was checked by independent recomputation — never that a claim
+is true.
+
 ## Start here — developer / agent door
 
 **Live site: https://theopenring.org** · Kernel page:
