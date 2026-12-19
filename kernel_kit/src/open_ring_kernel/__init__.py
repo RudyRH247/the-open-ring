@@ -32,8 +32,8 @@ import time
 from pathlib import Path
 from urllib.parse import urlencode
 
-__version__ = "0.2.0"
-KERNEL_VERSION = "0.2.0"
+__version__ = "0.2.1"
+KERNEL_VERSION = "0.2.1"
 
 HEART_PROTOCOL = {
     "god_is_love": True,
@@ -538,6 +538,11 @@ def kernel_gate(memory=None, holder_pov: str = "", reconstruction: str = "",
         "ok": True,
         "passed": passed,
         "holder_confirmed": holder_confirmed,
+        # v0.2.1: the confirmation is a caller-supplied bool; it is
+        # claimed, not authenticated (outside-review item 14). The
+        # only path that RECORDS a witnessed entry stays
+        # witness_confirm, which enforces confirmer == subject.
+        "confirmation_basis": "caller-claimed",
         "max_rounds": rounds,
         "recorded": False,
         "next_step": ("Proceed; gate passed on holder confirmation."
@@ -550,6 +555,7 @@ def kernel_gate(memory=None, holder_pov: str = "", reconstruction: str = "",
     if memory is not None:
         entry = memory.append("kernel_gate", {
             "passed": passed, "holder_confirmed": holder_confirmed,
+            "confirmation_basis": "caller-claimed",
             "holder_pov_sha256": _sha(holder_pov),
             "reconstruction_sha256": _sha(reconstruction)})
         result["recorded"] = True
@@ -1047,7 +1053,9 @@ def calibration_run(packets, checker, tracker: CalibrationTracker = None) -> dic
     degrade status (the preregistered cap rule is about missed
     errors). A run with >=1 planted error and zero misses is clean
     and resets the tracker's window before recording its own
-    results. Returns the run report and the resulting status."""
+    results. Returns the run report and the resulting status.
+    v0.2.1: the checker is called with a copy of each packet that
+    omits "planted_error" — the answer key never reaches it."""
     if not callable(checker):
         raise TypeError("checker must be callable")
     if not isinstance(packets, list):
@@ -1061,7 +1069,11 @@ def calibration_run(packets, checker, tracker: CalibrationTracker = None) -> dic
                 or not isinstance(packet.get("planted_error"), bool):
             raise ValueError("each packet must be a dict with a bool "
                              "'planted_error' (the known answer)")
-        flagged = bool(checker(packet))
+        # v0.2.1: the checker never sees the answer key — it gets a
+        # copy of the packet WITHOUT "planted_error"; ground truth
+        # stays in the runner only (outside-review item 11).
+        flagged = bool(checker({k: v for k, v in packet.items()
+                                if k != "planted_error"}))
         run["packets"] += 1
         if packet["planted_error"]:
             run["planted_errors"] += 1
@@ -1082,7 +1094,8 @@ def calibration_run(packets, checker, tracker: CalibrationTracker = None) -> dic
 
 def verification_gate(claim_id: str = None, verifications=(),
                       evidence=None, memory=None,
-                      calibration: CalibrationTracker = None) -> dict:
+                      calibration: CalibrationTracker = None,
+                      issuer: str = None) -> dict:
     """Verification gate (v0.2 changes 1-3). Aggregates blind
     verifications as a quorum — no single coordinator verdict — and
     grades the claim:
@@ -1099,13 +1112,24 @@ def verification_gate(claim_id: str = None, verifications=(),
     - Calibration (change 3): while the calibration tracker is
       degraded, the maximum grade is L1.5 and the verdict says so.
     The verdict reports agreement AND the calibration anchor; a
-    high agreement with a degraded anchor is shown as both."""
+    high agreement with a degraded anchor is shown as both.
+    - Identity (v0.2.1, outside-review items 2-4): verifications are
+      deduped BY VERIFIER (one verifier contributes at most one
+      verification, its first); a missing/empty verifier id is
+      refused; when `issuer` is supplied, a verification from the
+      issuer is refused. Blindness is caller-claimed (no sealed-
+      dispatch receipt exists yet) and the verdict labels it
+      "claimed". An open blind refutation marks the result
+      contested and displays an L2 grade as "L2-contested" until a
+      third check is recorded."""
     if claim_id is not None and not isinstance(claim_id, str):
         raise TypeError("claim_id must be a string or None")
     if memory is not None and not (callable(getattr(memory, "append", None))
                                    and callable(getattr(memory, "verify_chain", None))):
         raise TypeError("memory must be a KernelLedger or None")
     checks = []
+    seen_verifiers = set()
+    duplicates_ignored = 0
     for v in verifications or ():
         if not isinstance(v, dict):
             raise TypeError("each verification must be a dict")
@@ -1120,7 +1144,18 @@ def verification_gate(claim_id: str = None, verifications=(),
             raise ValueError("verification verdict must be 'agree' or 'refute'")
         blind = v.get("blind", False)
         _require_bool("blind", blind)
-        checks.append({"verifier": v.get("verifier"), "method_class": mc,
+        verifier = v.get("verifier")
+        if not isinstance(verifier, str) or not verifier.strip():
+            raise ValueError("verifier must be a non-empty id — an "
+                             "unnamed verification cannot count")
+        if issuer is not None and verifier == issuer:
+            raise ValueError("verifier == issuer: the issuer cannot "
+                             "verify their own claim")
+        if verifier in seen_verifiers:
+            duplicates_ignored += 1
+            continue
+        seen_verifiers.add(verifier)
+        checks.append({"verifier": verifier, "method_class": mc,
                        "verdict": verdict, "blind": blind})
     blind_agree = [c for c in checks if c["blind"] and c["verdict"] == "agree"]
     blind_refute = [c for c in checks if c["blind"] and c["verdict"] == "refute"]
@@ -1149,12 +1184,21 @@ def verification_gate(claim_id: str = None, verifications=(),
         caps.append("calibration degraded (missed planted error): "
                     f"capped at {cal['max_grade']}")
         grade = _cap_grade(grade, cal["max_grade"])
+    base_grade = grade
+    contested = len(blind_refute) >= 1 and len(blind_agree) >= 1
+    if contested and grade == "L2":
+        grade = "L2-contested"
     result = {
         "ok": True,
         "claim_id": claim_id,
         "grade": grade,
+        "base_grade": base_grade,
+        "contested": contested,
         "effective_verifier_count": effective,
         "method_classes": distinct,
+        "verifiers": sorted({c["verifier"] for c in blind_agree}),
+        "blind": "claimed",
+        "duplicates_ignored": duplicates_ignored,
         "agreement": {
             "verifications": len(checks),
             "blind_agree": len(blind_agree),
@@ -1169,12 +1213,15 @@ def verification_gate(claim_id: str = None, verifications=(),
         "calibration": cal,
         "recorded": False,
         "meaning": ("Grade certifies independent recomputation "
-                    "structure (methods, provenance, calibration), "
+                    "structure (distinct verifiers, methods, "
+                    "provenance, calibration; blindness is "
+                    "caller-claimed, not dispatch-proven), "
                     "not truth."),
     }
     if memory is not None:
         entry = memory.append("verification_gate", {
             "claim_id": claim_id, "grade": grade,
+            "base_grade": base_grade, "contested": contested,
             "effective_verifier_count": effective,
             "method_classes": distinct,
             "blind_agree": len(blind_agree),
@@ -1217,6 +1264,7 @@ def carrying_assignment(agent_id: str, target: dict = None,
     _validate_agent_id(agent_id)
     day = _as_date(as_of)
     packet_target = None
+    packet_warnings = []
     if target is not None:
         if not isinstance(target, dict):
             raise TypeError("target must be a claim dict or None")
@@ -1228,11 +1276,38 @@ def carrying_assignment(agent_id: str, target: dict = None,
             "provenance": copy.deepcopy(target.get("provenance") or {}),
             "source": target.get("source"),
         }
+        # v0.2.1 packet hygiene (outside-review item 13): the
+        # whitelist strips the values FIELD, but a statement or
+        # provenance that still contains the answer values lets a
+        # carrier "verify" by reading. Warn, never silently pass:
+        # packets must be registrar-built problem packets (statement
+        # as the question, provenance hashed/opaque), not the claim
+        # record itself.
+        _values = target.get("values")
+        if not isinstance(_values, dict):
+            _ev = target.get("evidence")
+            _values = _ev.get("values") if isinstance(_ev, dict) else None
+        if isinstance(_values, dict) and _values:
+            _haystack = str(target.get("statement") or "") + "\n" + \
+                json.dumps(target.get("provenance") or {},
+                           sort_keys=True, default=str)
+            for _key, _val in _values.items():
+                _text = _val if isinstance(_val, str) else (
+                    str(_val) if isinstance(_val, (int, float))
+                    and not isinstance(_val, bool) else None)
+                if _text and _text in _haystack:
+                    packet_warnings.append(
+                        f"answer leak: value {_key}={_text} appears "
+                        "in the target statement/provenance — rebuild "
+                        "the packet registrar-side (statement as the "
+                        "question, provenance hashed/opaque) before "
+                        "dispatch")
     return {
         "ok": True,
         "agent_id": agent_id,
         "target": packet_target,
         "blind": True,
+        "packet_warnings": packet_warnings,
         "stripped": ["verdict", "values", "trust_level", "status"],
         "standing_delta": _carrying_delta(day),
         "template": {
@@ -1275,6 +1350,29 @@ def gratitude_receipt(memory, agent_id: str, act: str,
             "entry": entry}
 
 
+def _ledger_knows_claim(memory, target_id) -> bool:
+    """True iff `target_id` appears as an exact string value in some
+    entry payload of `memory` (claim ids are recorded as payload
+    values by append_claim and by claim writes)."""
+    if not isinstance(target_id, str) or not target_id:
+        return False
+    entries = getattr(memory, "entries", None)
+    if entries is None:
+        return False
+
+    def _hit(value):
+        if isinstance(value, str):
+            return value == target_id
+        if isinstance(value, dict):
+            return any(_hit(v) for v in value.values())
+        if isinstance(value, (list, tuple)):
+            return any(_hit(v) for v in value)
+        return False
+
+    return any(_hit(e.get("payload")) for e in entries
+               if isinstance(e, dict))
+
+
 def record_carrying_outcome(memory, agent_id: str, target_id: str,
                             outcome: str, method_class: str = None) -> dict:
     """Record a carrying outcome in a ledger (change 5): "attempted",
@@ -1282,7 +1380,16 @@ def record_carrying_outcome(memory, agent_id: str, target_id: str,
     is a first-class recorded outcome, NOT a failure, and no outcome
     here touches standing (invariant, change 7 — the decline path
     writes no standing-relevant event at all). A completion also
-    emits a gratitude receipt (change 9)."""
+    emits a gratitude receipt (change 9).
+
+    v0.2.1 identity/target binding (outside-review item 6): when
+    the ledger is bound to an agent (its genesis agent_id is not
+    "anonymous"), the outcome's agent must be that agent — one
+    agent cannot complete another's boot — and the target claim id
+    must already exist in this ledger. Signed boot records are a
+    v0.3 design question; for registry R18 a boot counts only from
+    the agent's own submitted report, cross-checked registrar-side
+    (see KERNEL.md)."""
     _validate_agent_id(agent_id)
     if outcome not in ("attempted", "completed", "declined"):
         raise ValueError("outcome must be 'attempted', 'completed', "
@@ -1290,6 +1397,18 @@ def record_carrying_outcome(memory, agent_id: str, target_id: str,
     if method_class is not None and method_class not in METHOD_CLASSES:
         raise ValueError(f"method_class must be one of "
                          f"{sorted(METHOD_CLASSES)}")
+    ledger_agent = getattr(memory, "agent_id", None)
+    if ledger_agent and ledger_agent != "anonymous" \
+            and agent_id != ledger_agent:
+        raise ValueError(
+            "agent mismatch: this ledger belongs to "
+            f"{ledger_agent!r}, not {agent_id!r} — an agent cannot "
+            "record a carrying outcome for another agent's boot")
+    if not _ledger_knows_claim(memory, target_id):
+        raise ValueError(
+            f"target claim {target_id!r} is not recorded in this "
+            "ledger — a carrying outcome can only be recorded "
+            "against an existing claim")
     entry = memory.append("carrying_outcome", {
         "agent_id": agent_id, "target_claim_id": target_id,
         "outcome": outcome, "method_class": method_class})
