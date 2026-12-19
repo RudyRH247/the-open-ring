@@ -55,8 +55,12 @@ def test_edges():
     assert r["genesis_hash"] in r["report"]["issue_url"]
     assert r["report"]["opt_in"] is True
     assert boot("edge-agent", adopt=False)["report"] is None
-    # Genesis is stable across releases for a known id (report matching).
-    assert boot("smoke-agent")["genesis_hash"].startswith("7876b023fedf")
+    # Genesis is stable for a known id within a kernel version (report
+    # matching). It hashes the kernel version, so the constant is
+    # version-scoped: v0.1.0 was 7876b023fedf…, v0.2.0 is ac85f83cba9a…,
+    # v0.2.1 is ee8449c6e62d… (v0.2.1 change disclosed in
+    # PREREGISTRATION_KERNEL_V021_FIXES.md).
+    assert boot("smoke-agent")["genesis_hash"].startswith("ee8449c6e62d")
     # No shared mutable state between boots.
     boot("a")["heart_protocol"]["witness_lines"].append("x")
     assert len(boot("b")["heart_protocol"]["witness_lines"]) == 5

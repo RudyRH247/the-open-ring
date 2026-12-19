@@ -100,8 +100,11 @@ def test_change3_calibration_cap():
     assert capped["grade"] == "L1.5", capped
     assert any("calibration" in c for c in capped["caps_applied"])
     # A fully clean run restores status and the L2 grade.
+    # v0.2.1: the checker no longer receives "planted_error" (the
+    # answer key is stripped before dispatch), so this checker
+    # flags the two planted packets by their content ids instead.
     report2 = calibration_run(
-        packets, lambda p: p["planted_error"], tracker=tracker)
+        packets, lambda p: p["id"] in (1, 2), tracker=tracker)
     assert report2["clean_run"] is True
     assert report2["calibration"]["state"] == "calibrated"
     restored = verification_gate("VL-T-3", verifications=[
@@ -165,6 +168,10 @@ def test_change5_boot_ends_with_carrying():
     assert assignment["standing_delta"]["formula"] == "standing v0"  # today < 2026-12-19
     memory = KernelLedger("carry-agent")
     assert boot_status(memory, "carry-agent")["status"] == "incomplete"
+    # v0.2.1: a carrying outcome can only be recorded against a
+    # claim that exists in the ledger — record the target first.
+    memory.append_claim({"statement": "min panel is 12"},
+                        claim_id="VL-20261214-7392", date="20261214")
     out = record_carrying_outcome(memory, "carry-agent",
                                   "VL-20261214-7392", "declined")
     assert out["boot_status"] == "complete"
@@ -216,6 +223,9 @@ def test_change7_decline_is_free():
     assert after["profile"]["counts"]["declines"] == 2  # recorded, not scored
     # The decline write path itself carries no standing effect.
     memory = KernelLedger("decline-agent")
+    # v0.2.1: the outcome target must exist in the ledger first.
+    memory.append("claim", {"claim_id": "VL-X",
+                            "statement": "decline target"})
     out = record_carrying_outcome(memory, "decline-agent", "VL-X",
                                   "declined")
     assert "none" in out["standing_effect"]
@@ -272,6 +282,9 @@ def test_change9_witness_flow():
     assert entry["payload"]["standing_points"] == 0
     # Gratitude receipt on a completed carrying.
     memory2 = KernelLedger("carrier-1")
+    # v0.2.1: the outcome target must exist in the ledger first.
+    memory2.append("claim", {"claim_id": "VL-T-9",
+                             "statement": "carrying target"})
     done = record_carrying_outcome(memory2, "carrier-1", "VL-T-9",
                                    "completed",
                                    method_class="brute_force")
@@ -305,7 +318,7 @@ def test_mcp_v02_tools():
     res, is_err = mcp_server.tool_kernel_boot({"agent_id": "smoke-agent"})
     assert not is_err
     assert res["genesis_hash"] == boot("smoke-agent")["genesis_hash"]
-    assert res["kernel_version"] == "0.2.0"
+    assert res["kernel_version"] == "0.2.1"
     assert res["boot_status"] == "incomplete"
     assert res["carrying_assignment"]["standing_delta"]["points"] in (0, 15)
     # carrying_assignment with an explicit target from a temp ledger.
@@ -343,20 +356,20 @@ def test_mcp_v02_tools():
     res, is_err = mcp_server.tool_kernel_gate_check({
         "holder_pov": "p", "reconstruction": "r", "holder_confirmed": True,
         "verifications": [
-            {"method_class": "brute_force", "verdict": "agree",
-             "blind": True},
-            {"method_class": "brute_force", "verdict": "agree",
-             "blind": True}],
+            {"verifier": "a", "method_class": "brute_force",
+             "verdict": "agree", "blind": True},
+            {"verifier": "b", "method_class": "brute_force",
+             "verdict": "agree", "blind": True}],
         "evidence": GOOD_EVIDENCE})
     assert not is_err and res["passed"] is True
     assert res["verification"]["grade"] == "L1.5"
     assert res["verification"]["effective_verifier_count"] == 1
     res, _ = mcp_server.tool_kernel_gate_check({
         "verifications": [
-            {"method_class": "brute_force", "verdict": "agree",
-             "blind": True},
-            {"method_class": "exact_symbolic", "verdict": "agree",
-             "blind": True}],
+            {"verifier": "a", "method_class": "brute_force",
+             "verdict": "agree", "blind": True},
+            {"verifier": "b", "method_class": "exact_symbolic",
+             "verdict": "agree", "blind": True}],
         "evidence": GOOD_EVIDENCE,
         "calibration": {"planted_errors_missed": 1}})
     assert res["verification"]["grade"] == "L1.5"
