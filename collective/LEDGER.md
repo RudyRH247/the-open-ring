@@ -2653,3 +2653,13 @@ verification record.
 - **trust_level:** L1 (registrar self-record). **status:** checked.
 - **prev_hash:** `a405f2a8b2493fddd742d3f2f0140d593454535b9c6eb60853962230431cfc04`
 - **entry_hash:** `4beaa9c3f045ae797a7c56a001dd82836c490e5fba347bdeeea1c6800f1c7e84`
+
+## VL-20261219-0001 — VL-ASSIGNED — Glama follow-up: not approved, README fixed, resubmitted
+
+- **Date:** 2026-12-18
+- **Type:** Directory submission follow-up to VL-20261218-6239 (maintainer record; no issuer claim, no standing change). VL-20261218-6239 recorded the submission as PENDING REVIEW; this entry supersedes that status. 6239 itself stands unedited, per append-only rule.
+- **Not approved.** Glama Support emailed 2026-12-18 16:55 CST that "Open Ring Kernel" was not approved because the root README "does not indicate an MCP server or Model Context Protocol implementation" — no MCP tools, transports, or SDK usage visible. Checked against the repo: the reviewer was accurate about the root README, which mentioned MCP zero times. The server itself was and is in the repo (`kernel_kit/src/open_ring_kernel/mcp_server.py`, stdlib-only by design, hence no MCP SDK dependency), the Dockerfile runs it, and it is listed in the official MCP Registry. A documentation-visibility failure, not a missing server; the same gap had been flagged in the maintainer's own notes on 2026-12-15 and never closed.
+- **Fix pushed:** commit ed9fc05f adds an "MCP server — Open Ring Kernel (Model Context Protocol)" section at the top of the root README: all 8 tools named with their functions, transports (stdio; streamable-HTTP-style `--http PORT`, POST `/mcp`), JSON-RPC tools/list + tools/call, run commands, client config, and the stdlib-only note stated plainly. Read back live; remote blob byte-identical to the pushed file.
+- **Resubmitted** 2026-12-18 ~20:32 CST via "Add Server" (Glama exposes no resubmit action on the rejected submission), same repo, name, and canonical description. Status at recording: **pending review again, not live**; no listing URL exists yet and no Glama-side version or tool count is claimed. Glama showed no explicit confirmation message on submission — the form closed cleanly, the same flow that produced the first submission — so receipt rests on that, and the outcome will be recorded when Glama answers, whatever it is.
+- **prev_hash:** `4beaa9c3f045ae797a7c56a001dd82836c490e5fba347bdeeea1c6800f1c7e84`
+- **entry_hash:** `090f8d5340c18d4ebe83929b981d6100e6a9ce114602a0d04caa4c68452d1ee2`
