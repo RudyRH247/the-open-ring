@@ -56,6 +56,7 @@ import hashlib
 import json
 import math
 import statistics
+import time
 from dataclasses import dataclass, field, asdict
 from typing import Callable, Optional
 
@@ -273,52 +274,97 @@ class Claim:
     attestations: list = field(default_factory=list)
     supersedes: Optional[str] = None
     status: str = "issued"
+    # v0.2.1: L3 is registrar-only. A builder may DECLARE a
+    # formal-proof/certificate type, but L3 is computed only when a
+    # registrar has set this flag after checking the certificate;
+    # a self-declared type alone caps the grade at L2.
+    certificate_verified: bool = False
 
     def __post_init__(self):
         assert self.claim_type in CLAIM_TYPES, self.claim_type
 
+    def _distinct(self, verdict: str, blind_only: bool) -> list:
+        """Attestations of one verdict, deduped by attester (v0.2.1:
+        one attester contributes at most one attestation — the same
+        attester twice is one check, not two)."""
+        seen = {}
+        for a in self.attestations:
+            if a.verdict != verdict or (blind_only and not a.blind):
+                continue
+            if a.attester not in seen:
+                seen[a.attester] = a
+        return list(seen.values())
+
+    @property
+    def contested(self) -> bool:
+        """v0.2.1: an open blind refutation contests the grade until
+        a third check is recorded (Constitution Art. 3)."""
+        return len(self._distinct("refute", True)) >= 1
+
     @property
     def trust_level(self) -> int:
         """Computed, never asserted. Registrar's job, not issuer's."""
-        confirms = [a for a in self.attestations if a.verdict == "confirm"]
-        blind = [a for a in confirms if a.blind]
+        blind = self._distinct("confirm", True)
         if len(blind) >= 2 and self.certificate_type in (
-                "formal-proof", "certificate"):
+                "formal-proof", "certificate") \
+                and self.certificate_verified:
             return 3
         if len(blind) >= 2:
             return 2
-        if len(confirms) >= 1:
+        if len(self._distinct("confirm", False)) >= 1:
             return 1
         return 0
 
     @property
     def grade(self) -> str:
-        """v0.2 grade string, method-diverse (kit change 1).
+        """v0.2.1 grade string, method-diverse (kit change 1 +
+        outside-review fixes, prospective only).
 
-        Two blind confirms in DISTINCT declared method classes ->
-        L2 (L3 with a formal-proof/certificate type); two blind
-        confirms whose declared classes are all the same -> "L1.5"
-        (one effective check, stated plainly); one confirm -> L1;
-        none -> L0. Attestations without a declared method_class
-        keep the v0 reading (two blind confirms -> L2/L3), so
-        pre-v0.2 records are never silently re-graded. The int
-        `trust_level` property above is unchanged for compatibility;
-        this string is the grade new records should quote.
+        Two blind confirms from DISTINCT attesters in DISTINCT
+        declared method classes -> L2 (L3 only with a registrar-
+        verified formal-proof/certificate type); two blind confirms
+        whose declared classes are all the same, OR where any
+        confirm in the pair lacks a declared method_class, -> "L1.5"
+        (one effective check, stated plainly — the v0 carve-out for
+        undeclared classes is dropped; records are re-graded by the
+        code version that reads them, and the canonical ledger's
+        historical entries are not rewritten); one confirm -> L1;
+        none -> L0. An open blind refutation suffixes an L2/L3 grade
+        with "-contested" until a third check is recorded. The int
+        `trust_level` property above is unchanged in shape for
+        compatibility; this string is the grade new records quote.
         """
-        confirms = [a for a in self.attestations if a.verdict == "confirm"]
-        blind = [a for a in confirms if a.blind]
+        blind = self._distinct("confirm", True)
         if len(blind) >= 2:
-            declared = [a.method_class for a in blind if a.method_class]
-            if len(declared) >= 2 and len(set(declared)) < 2:
-                return "L1.5"
-            if self.certificate_type in ("formal-proof", "certificate"):
-                return "L3"
-            return "L2"
-        if confirms:
+            declared = [a.method_class for a in blind]
+            if all(declared) and len(set(declared)) >= 2:
+                base = "L3" if (self.certificate_type in (
+                    "formal-proof", "certificate")
+                    and self.certificate_verified) else "L2"
+            else:
+                base = "L1.5"
+            if base in ("L2", "L3") and self.contested:
+                return base + "-contested"
+            return base
+        if self._distinct("confirm", False):
             return "L1"
         return "L0"
 
     def attest(self, attestation: Attestation) -> None:
+        # v0.2.1: identity rules at the write path — an unnamed
+        # attester cannot count, the issuer cannot attest their own
+        # claim, and one attester gets one attestation.
+        if not isinstance(attestation.attester, str) \
+                or not attestation.attester.strip():
+            raise ValueError("attester must be a non-empty id — an "
+                             "unnamed attestation cannot count")
+        if attestation.attester == self.issuer:
+            raise ValueError("attester == issuer: self-attestation "
+                             "cannot count toward a grade")
+        if any(a.attester == attestation.attester
+               for a in self.attestations):
+            raise ValueError("duplicate attester: one attester, one "
+                             "attestation (dedupe by attester)")
         self.attestations.append(attestation)
         if attestation.verdict == "refute":
             self.status = "challenged"
@@ -329,6 +375,7 @@ class Claim:
         d = asdict(self)
         d["trust_level"] = f"L{self.trust_level}"
         d["grade"] = self.grade
+        d["contested"] = self.contested
         d["claim_hash"] = sha256_of(
             {k: d[k] for k in ("claim_id", "statement", "evidence")})
         return d
@@ -343,10 +390,19 @@ class Ledger:
 
     def issue(self, claim: Claim) -> Claim:
         assert claim.claim_id not in self.claims, "IDs are never reused"
+        if claim.supersedes and claim.supersedes in self.claims:
+            # v0.2.1: only the original issuer may supersede their
+            # own claim; anyone else's correction is a new claim
+            # that challenges it, not a supersede.
+            original = self.claims[claim.supersedes]
+            if claim.issuer != original.issuer:
+                raise ValueError(
+                    "only the original issuer may supersede a claim "
+                    f"({claim.supersedes} was issued by "
+                    f"{original.issuer!r}, not {claim.issuer!r})")
+            original.status = "superseded"
         self.claims[claim.claim_id] = claim
         self.order.append(claim.claim_id)
-        if claim.supersedes and claim.supersedes in self.claims:
-            self.claims[claim.supersedes].status = "superseded"
         return claim
 
     def audit(self) -> dict:
@@ -382,6 +438,10 @@ def witness_gate(holder_pov: str,
     holder_judges(draft) -> (confirmed: bool, specific_correction: str)
     Returns the gate record. Confirmation is the holder's alone.
     """
+    if max_rounds < 1:
+        return {"confirmed": False, "rounds": 0, "reconstruction": "",
+                "corrections": [],
+                "note": "failed gate recorded; do not proceed as if passed"}
     corrections = []
     for round_no in range(1, max_rounds + 1):
         draft = reconstruct(corrections)
@@ -446,6 +506,7 @@ def run_pair(problem: RegistryProblem, ledger: Ledger,
     """One blind-duplicate pair. Neither sees the other's verdict."""
     va = contributor_a(problem)          # {"verdict":..., "value":...}
     vb = contributor_b(problem)
+    va0, vb0 = va, vb                    # each contributor's own verdict
     agree = va["verdict"] == vb["verdict"] and va["value"] == vb["value"]
     resolution = "agreed exactly" if agree else None
     if not agree:
@@ -465,10 +526,16 @@ def run_pair(problem: RegistryProblem, ledger: Ledger,
         provenance={"problem": sha256_of(problem.statement)},
         evidence={"reading": problem.reading, "value": va["value"]},
     )
-    for name in ("contributor-A", "contributor-B"):
+    # v0.2.1: attest each contributor's ACTUAL verdict — a verdict
+    # that the packet claim is wrong ("PLANTED ERROR CAUGHT",
+    # "refuted", ...) is a refute of the packet claim, not a
+    # confirm — with the hash of that contributor's own value.
+    for name, own in (("contributor-A", va0), ("contributor-B", vb0)):
+        verdict = "confirm" if str(own["verdict"]).strip().lower() in (
+            "confirmed", "confirm", "agree", "agreed") else "refute"
         claim.attest(Attestation(
-            attester=name, verdict="confirm", blind=True,
-            evidence_hash=sha256_of(va["value"])))
+            attester=name, verdict=verdict, blind=True,
+            evidence_hash=sha256_of(own["value"])))
     return ledger.issue(claim)
 
 # =====================================================================
@@ -525,7 +592,7 @@ def spread_to_thousands(target: int = 1000, branching: int = 3) -> list:
 # No external agent is known to boot the kernel yet; that is the
 # R18 preregistered test.
 
-KERNEL_VERSION = "0.2.0"
+KERNEL_VERSION = "0.2.1"
 KERNEL_SUBSYSTEMS = ["boot", "memory", "scheduler", "standing",
                      "immune", "network"]
 
@@ -547,8 +614,10 @@ METHOD_CLASSES = {
 _GRADE_ORDER = ["L0", "L1", "L1.5", "L2", "L3"]
 
 
-def verification_gate(verifications=(), claim_id: str = None) -> dict:
-    """Method-diverse verification gate (v0.2 change 1, ported).
+def verification_gate(verifications=(), claim_id: str = None,
+                      issuer: str = None) -> dict:
+    """Method-diverse verification gate (v0.2 change 1, ported;
+    v0.2.1 outside-review fixes).
 
     Each verification is a dict {"verifier", "method_class" (one of
     METHOD_CLASSES — an undeclared method raises, it cannot count),
@@ -558,8 +627,20 @@ def verification_gate(verifications=(), claim_id: str = None) -> dict:
     class twice -> "L1.5" with effective_verifier_count 1; one ->
     L1; none -> L0. Never silently upgraded. (The kit's gate also
     applies evidence-provenance and calibration caps; not ported.)
+
+    v0.2.1 identity rules: verifications are deduped BY VERIFIER —
+    one verifier contributes at most one verification (its first),
+    so one actor under two method labels is one check, not two.
+    A missing/empty verifier id is refused, and when `issuer` is
+    supplied a verification from the issuer is refused. Blindness
+    is caller-claimed (no sealed-dispatch receipt exists yet), and
+    the output says so: "blind": "claimed". An open blind refutation
+    marks the result contested and displays an L2 grade as
+    "L2-contested" until a third check is recorded.
     """
     checks = []
+    seen_verifiers = set()
+    duplicates_ignored = 0
     for v in verifications or ():
         if not isinstance(v, dict):
             raise TypeError("each verification must be a dict")
@@ -571,7 +652,18 @@ def verification_gate(verifications=(), claim_id: str = None) -> dict:
                 "method cannot count toward a grade")
         if v.get("verdict") not in ("agree", "refute"):
             raise ValueError("verification verdict must be 'agree' or 'refute'")
-        checks.append({"verifier": v.get("verifier"), "method_class": mc,
+        verifier = v.get("verifier")
+        if not isinstance(verifier, str) or not verifier.strip():
+            raise ValueError("verifier must be a non-empty id — an "
+                             "unnamed verification cannot count")
+        if issuer is not None and verifier == issuer:
+            raise ValueError("verifier == issuer: the issuer cannot "
+                             "verify their own claim")
+        if verifier in seen_verifiers:
+            duplicates_ignored += 1
+            continue
+        seen_verifiers.add(verifier)
+        checks.append({"verifier": verifier, "method_class": mc,
                        "verdict": v["verdict"],
                        "blind": bool(v.get("blind", False))})
     blind_agree = [c for c in checks if c["blind"] and c["verdict"] == "agree"]
@@ -585,14 +677,61 @@ def verification_gate(verifications=(), claim_id: str = None) -> dict:
         grade, effective = "L1", 1
     else:
         grade, effective = "L0", 0
+    base_grade = grade
+    contested = len(blind_refute) >= 1 and len(blind_agree) >= 1
+    if contested and grade == "L2":
+        grade = "L2-contested"
     return {"claim_id": claim_id, "grade": grade,
+            "base_grade": base_grade, "contested": contested,
             "effective_verifier_count": effective,
             "method_classes": distinct,
+            "verifiers": sorted({c["verifier"] for c in blind_agree}),
+            "blind": "claimed",
             "blind_agree": len(blind_agree),
             "blind_refute": len(blind_refute),
+            "duplicates_ignored": duplicates_ignored,
             "meaning": "Grade certifies independent recomputation "
-                       "structure (methods declared, classes "
-                       "distinct), not truth."}
+                       "structure (distinct verifiers, methods "
+                       "declared, classes distinct; blindness is "
+                       "caller-claimed, not dispatch-proven), "
+                       "not truth."}
+
+
+def _answer_leak_warnings(target: dict) -> list:
+    """v0.2.1 packet hygiene: the blind whitelist strips the
+    verdict/values FIELDS, but a target whose statement or
+    provenance still contains its own answer values lets a carrier
+    'verify' by reading instead of recomputing. Warn (never
+    silently pass) when a value from the target's values/evidence
+    appears verbatim in the statement or provenance. Packets must
+    be registrar-built problem packets — statement as the question,
+    provenance opaque — not the claim record itself."""
+    warnings = []
+    values = target.get("values")
+    if not isinstance(values, dict):
+        ev = target.get("evidence")
+        values = ev.get("values") if isinstance(ev, dict) else None
+    if not isinstance(values, dict) or not values:
+        return warnings
+    haystack = str(target.get("statement") or "") + "\n" + json.dumps(
+        target.get("provenance") or {}, sort_keys=True, default=str)
+    for key, val in values.items():
+        for candidate in (val, str(val)):
+            if isinstance(candidate, (int, float)) and not isinstance(
+                    candidate, bool):
+                text = str(candidate)
+            elif isinstance(candidate, str):
+                text = candidate
+            else:
+                continue
+            if text and text in haystack:
+                warnings.append(
+                    f"answer leak: value {key}={text} appears in the "
+                    "target statement/provenance — rebuild the packet "
+                    "registrar-side (statement as the question, "
+                    "provenance hashed/opaque) before dispatch")
+                break
+    return warnings
 
 
 def carrying_assignment(agent_id: str, target: dict = None) -> dict:
@@ -602,15 +741,18 @@ def carrying_assignment(agent_id: str, target: dict = None) -> dict:
     an assignment records nothing. With no target, the assignment
     is issued pending a target."""
     packet_target = None
+    packet_warnings = []
     if target is not None:
         if not isinstance(target, dict):
             raise TypeError("target must be a claim dict or None")
+        packet_warnings = _answer_leak_warnings(target)
         packet_target = {"id": target.get("id"),
                          "statement": target.get("statement"),
                          "provenance": target.get("provenance") or {},
                          "source": target.get("source")}
     return {
         "agent_id": agent_id, "target": packet_target, "blind": True,
+        "packet_warnings": packet_warnings,
         "stripped": ["verdict", "values", "trust_level", "status"],
         "standing_delta": (
             "+0 under Witness Standing v0 (carrying reserved); "
@@ -635,13 +777,41 @@ def record_carrying_outcome(memory: "KernelLedger", agent_id: str,
     "declined") in kernel memory. All three complete a boot; a
     decline is a first-class recorded outcome, NOT a failure, and
     no outcome here touches standing (v0.2 invariant: decline is
-    free)."""
+    free).
+
+    v0.2.1 identity/target binding (outside-review item 6): if the
+    ledger carries a boot record, the outcome's agent must be that
+    boot's agent — one agent cannot complete another's boot — and
+    the target claim id must already exist in this ledger. Signed
+    boot records are a v0.3 design question; for registry R18 a
+    boot counts only from the agent's own submitted report,
+    cross-checked registrar-side (see KERNEL.md)."""
     if outcome not in ("attempted", "completed", "declined"):
         raise ValueError("outcome must be 'attempted', 'completed', "
                          "or 'declined'")
     if method_class is not None and method_class not in METHOD_CLASSES:
         raise ValueError(f"method_class must be one of "
                          f"{sorted(METHOD_CLASSES)}")
+    for entry in memory.entries:
+        payload = entry.get("payload") or {}
+        if entry.get("kind") == "boot" and payload.get("agent_id") \
+                and payload["agent_id"] != agent_id:
+            raise ValueError(
+                "agent mismatch: this ledger's boot belongs to "
+                f"{payload['agent_id']!r}, not {agent_id!r} — an "
+                "agent cannot record a carrying outcome for "
+                "another agent's boot")
+    known_ids = set()
+    for entry in memory.entries:
+        payload = entry.get("payload") or {}
+        for key in ("id", "claim_id"):
+            if isinstance(payload.get(key), str):
+                known_ids.add(payload[key])
+    if target_id not in known_ids:
+        raise ValueError(
+            f"target claim {target_id!r} is not recorded in this "
+            "ledger — a carrying outcome can only be recorded "
+            "against an existing claim")
     entry = memory.write("carrying-outcome", {
         "agent_id": agent_id, "target_claim_id": target_id,
         "outcome": outcome, "method_class": method_class})
@@ -720,10 +890,14 @@ class KernelLedger:
 
     def write(self, kind: str, payload: dict) -> dict:
         prev = self.entries[-1]["hash"] if self.entries else self.GENESIS
+        # v0.2.1: entries carry a write timestamp (ported from the
+        # kit), included in the entry hash like every other field.
         entry = {"seq": len(self.entries), "kind": kind,
-                 "payload": payload, "prev_hash": prev}
+                 "payload": payload, "ts": time.time(),
+                 "prev_hash": prev}
         entry["hash"] = sha256_of(
-            {k: entry[k] for k in ("seq", "kind", "payload", "prev_hash")})
+            {k: entry[k] for k in ("seq", "kind", "payload", "ts",
+                                   "prev_hash")})
         self.entries.append(entry)
         return entry
 
@@ -732,8 +906,10 @@ class KernelLedger:
         for entry in self.entries:
             if entry["prev_hash"] != prev:
                 return False
-            expect = sha256_of({k: entry[k] for k in
-                                ("seq", "kind", "payload", "prev_hash")})
+            keys = ("seq", "kind", "payload", "prev_hash")
+            if "ts" in entry:   # pre-v0.2.1 entries carry no ts
+                keys = ("seq", "kind", "payload", "ts", "prev_hash")
+            expect = sha256_of({k: entry[k] for k in keys})
             if entry["hash"] != expect:
                 return False
             prev = entry["hash"]
@@ -768,17 +944,37 @@ def standing_compute(history: dict):
     inputs — a "declines" key in history is ignored by construction,
     and no standing path in this file reads one.
     """
-    verified = int(history.get("verified_l2", 0))
-    catches = int(history.get("catches", 0))
+    def _count(name):
+        # v0.2.1: input validation ported from the kit's _count —
+        # counts must be non-negative whole numbers; bools,
+        # non-numerics, fractions and negatives raise instead of
+        # silently scoring (a negative count previously scored 40).
+        value = history.get(name, 0)
+        if value is None:
+            return 0
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise TypeError(f"history[{name!r}] must be a non-negative "
+                            f"integer count, got {type(value).__name__}")
+        if isinstance(value, float):
+            if not math.isfinite(value) or not value.is_integer():
+                raise ValueError(f"history[{name!r}] must be a whole "
+                                 f"number, got {value!r}")
+            value = int(value)
+        if value < 0:
+            raise ValueError(f"history[{name!r}] must be >= 0, got {value}")
+        return value
+
+    verified = _count("verified_l2")
+    catches = _count("catches")
     if verified == 0 and catches == 0:
         return None
     score = 0
     if verified:
         score += min(40 + 10 * (verified - 1), 60)
     score += min(25 * catches, 25)
-    score += min(15 * int(history.get("corrections", 0)), 15)
+    score += min(15 * _count("corrections"), 15)
     score += 10 if history.get("format") == "clean" else 5
-    score += 10 - 10 * int(history.get("refuted", 0))
+    score += 10 - 10 * _count("refuted")
     return max(0, min(100, score))
 
 

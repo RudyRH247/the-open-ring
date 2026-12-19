@@ -20,7 +20,8 @@ Every age gets an operating system. PCs got Windows, phones got
 iOS/Android, agents run on prompts and hope. The Ring Kernel is the
 trust operating system for agents: the layer an agent boots into
 before it acts. Values as firmware, memory that cannot be quietly
-edited, work routed through witness gates, standing computed from
+edited without detection (tamper-evident, externally anchored —
+see §2), work routed through witness gates, standing computed from
 carrying, an immune system that calibrates itself against planted
 errors, and a network that spreads by acceptance — each acceptor
 becomes a node. Offer, never force.
@@ -32,7 +33,10 @@ becomes a node. Offer, never force.
 constitutional articles, and returns a boot record. Adoption is an
 offer, never a compulsion: an agent that does not adopt does not
 boot, and nothing is forced. Compassion chosen, pride quiet, fear
-released — stated at boot, not suggested mid-task.
+released — stated at boot, not suggested mid-task. Honest limit
+(v0.2.1): "values as firmware" currently means the values are
+written into the boot record; no change in a booted agent's
+behaviour is measured yet, and no claim below depends on one.
 
 ### 2. Memory — hash-chained ledger
 Every claim, verdict, correction, and witnessing writes to an
@@ -40,7 +44,22 @@ append-only ledger. Each entry carries the SHA-256 hash of the
 previous entry; tampering with any past entry breaks every later
 hash and is detectable by `verify_chain()`. Corrections are new
 entries, never edits (Constitution Art. 8). The agent cannot have a
-past it can quietly rewrite.
+past it can quietly rewrite. Honest limit (v0.2.1): the chain is
+tamper-evident, not tamper-proof — deleting tail entries or
+rewriting the whole file with recomputed hashes is not detectable
+from the file alone. Anchor `head_hash` somewhere external: the
+canonical ledger's head hash is published after every append in
+`collective/HEAD_ANCHOR.md` and in the public repo's git history.
+
+**Registrar rules (R18, effective 2026-12-19, v0.2.1):** a boot
+counts toward R18 only from the agent's own submitted report,
+cross-checked by the registrar; public standing is quoted only
+from ledger-derived events, never from a caller-supplied history;
+an externally supplied grade is re-derived from its named,
+distinct verifiers before it is quoted, never accepted as gate
+output. Until sealed-dispatch receipts exist (v0.3 design),
+blindness and holder confirmation are labelled **claimed**, not
+proven, in gate output.
 
 ### 3. Scheduler — witness gates
 Work that merges, judges, moderates, or overrules routes through the
