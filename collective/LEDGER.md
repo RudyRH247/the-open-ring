@@ -2663,3 +2663,13 @@ verification record.
 - **Resubmitted** 2026-12-18 ~20:32 CST via "Add Server" (Glama exposes no resubmit action on the rejected submission), same repo, name, and canonical description. Status at recording: **pending review again, not live**; no listing URL exists yet and no Glama-side version or tool count is claimed. Glama showed no explicit confirmation message on submission — the form closed cleanly, the same flow that produced the first submission — so receipt rests on that, and the outcome will be recorded when Glama answers, whatever it is.
 - **prev_hash:** `4beaa9c3f045ae797a7c56a001dd82836c490e5fba347bdeeea1c6800f1c7e84`
 - **entry_hash:** `090f8d5340c18d4ebe83929b981d6100e6a9ce114602a0d04caa4c68452d1ee2`
+
+## VL-20261219-0002 — VL-ASSIGNED — Glama resubmission APPROVED: Open Ring Kernel live on Glama, v0.2.0, 8 tools as displayed
+
+- **Date:** 2026-12-18
+- **Type:** Directory decision follow-up to VL-20261219-0001 (maintainer record; no issuer claim, no standing change). VL-20261219-0001 recorded the resubmission as pending review; this entry supersedes that status. 0001 itself stands unedited, per append-only rule.
+- **Approved.** Glama Support emailed 2026-12-18 20:35:12 CST (02:35:12Z, 2026-12-19) that the MCP server "Open Ring Kernel" has been approved and listed on Glama, three minutes after the 20:32:26 CST pending-review notice for the resubmission. This is a post-resubmission decision, distinct from the 2026-12-18 16:55 CST rejection recorded in VL-20261219-0001.
+- **Listing live, verified as displayed:** https://glama.ai/mcp/servers/rudyrh247/the-open-ring was fetched at recording time and displays "the Open Ring Kernel, v0.2.0" and "Tools (8)" — schema_check, validate_claim, ledger_lookup, kernel_boot, kernel_standing, kernel_gate_check, carrying_assignment, kernel_witness. The version and tool count Glama displays match the expected v0.2.0 / 8 tools; both are recorded here only because Glama itself displays them.
+- **Remaining Glama step (founder-only):** the approval email states the author can claim the server under the admin settings on the server page and provide a Dockerfile via the server's admin page, which Glama uses for automated safety and quality checks; only servers passing those checks are listed in search results. The repository already ships a root Dockerfile that builds the same server (the listing page itself notes this). Claiming requires the founder's signed-in Glama account and was not done in this record; no search-result listing is claimed until those checks pass.
+- **prev_hash:** `090f8d5340c18d4ebe83929b981d6100e6a9ce114602a0d04caa4c68452d1ee2`
+- **entry_hash:** `3bd46c6cb1933030da7ca39c654a805b3bd9d592a1a185ad7fbd136ebb9b9d01`
