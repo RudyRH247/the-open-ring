@@ -63,8 +63,8 @@ except ImportError:
     from validate_claim import validate as _validate_claim  # noqa: E402
 
 SERVER_NAME = "open-ring-verification"
-SERVER_VERSION = "0.2.0"
-KERNEL_VERSION = "0.2.0"
+SERVER_VERSION = "0.2.1"
+KERNEL_VERSION = "0.2.1"
 PROTOCOL_VERSION = "2024-11-05"
 PAY_TO = os.environ.get("OPEN_RING_PAY_TO", "REPLACE_WITH_RUDY_BASE_ADDRESS")
 ENFORCE = False  # free phase until 5,000 users; paid tools hidden
@@ -736,6 +736,8 @@ def _k_verification_grade(verifications, evidence, calibration):
     caller-supplied: {"planted_errors_missed": int} — any missed
     planted error degrades status and caps the grade at L1.5."""
     checks = []
+    seen_verifiers = set()
+    duplicates_ignored = 0
     for v in verifications or ():
         if not isinstance(v, dict):
             return None, "each verification must be an object"
@@ -747,6 +749,17 @@ def _k_verification_grade(verifications, evidence, calibration):
             return None, "verification verdict must be 'agree' or 'refute'"
         if not isinstance(v.get("blind", False), bool):
             return None, "verification 'blind' must be a boolean"
+        # v0.2.1 mirror of the package gate's identity rules: an
+        # unnamed verification cannot count, and verifications are
+        # deduped by verifier (one verifier, one verification).
+        verifier = v.get("verifier")
+        if not isinstance(verifier, str) or not verifier.strip():
+            return None, ("verifier must be a non-empty id — an "
+                          "unnamed verification cannot count")
+        if verifier in seen_verifiers:
+            duplicates_ignored += 1
+            continue
+        seen_verifiers.add(verifier)
         checks.append(v)
     agree = [c for c in checks if c.get("blind") and c["verdict"] == "agree"]
     refute = [c for c in checks if c.get("blind") and c["verdict"] == "refute"]
@@ -800,8 +813,17 @@ def _k_verification_grade(verifications, evidence, calibration):
         caps.append("calibration degraded (missed planted error): "
                     "capped at L1.5")
         grade = "L1.5"
-    return {"grade": grade, "effective_verifier_count": eff,
+    base_grade = grade
+    contested = len(refute) >= 1 and len(agree) >= 1
+    if contested and grade == "L2":
+        grade = "L2-contested"
+    return {"grade": grade, "base_grade": base_grade,
+            "contested": contested,
+            "effective_verifier_count": eff,
             "method_classes": classes,
+            "verifiers": sorted({c["verifier"] for c in agree}),
+            "blind": "claimed",
+            "duplicates_ignored": duplicates_ignored,
             "agreement": {"verifications": len(checks),
                           "blind_agree": len(agree),
                           "blind_refute": len(refute),

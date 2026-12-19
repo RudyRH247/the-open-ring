@@ -8,6 +8,17 @@ hash-chained append-only ledger memory, witness-gate scheduling,
 and Witness Standing computed from history. This is the integration
 kit for registry R18 — the test is whether external agents boot it.
 
+**v0.2.1 (2026-12-19, outside-review fix batch, preregistered —
+see `../../collective/PREREGISTRATION_KERNEL_V021_FIXES.md`):**
+verifications are deduped by verifier identity (one verifier =
+one check; unnamed verifiers and issuer self-verification are
+refused), an open blind refutation displays the grade as
+contested, calibration checkers no longer receive the planted-
+error answer key, carrying outcomes are bound to the ledger's
+own agent and an existing target claim, and blindness / holder
+confirmation are labelled "claimed" in gate output. Grades are
+prospective: v0.2.0 ledger entries are not rewritten.
+
 **v0.2.0 (2026-12-18, preregistered — see
 `../../collective/PREREGISTRATION_KERNEL_V02.md`; built locally,
 not yet published):** the verification gate enforces method
