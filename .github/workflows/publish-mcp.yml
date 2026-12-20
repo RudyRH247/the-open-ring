@@ -1,4 +1,4 @@
-name: Publish MCP Registry listing (v0.2.1 update)
+name: Publish MCP Registry listing (v0.3.0 update)
 on:
   push:
     branches: [main]
@@ -14,12 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Guard - skip if v0.2.1 already published
+      - name: Guard - skip if v0.3.0 already published
         id: guard
         run: |
-          FOUND=$(curl -s "https://registry.modelcontextprotocol.io/v0/servers/io.github.RudyRH247%2Fopen-ring-kernel/versions" | python3 -c "import sys,json; d=json.load(sys.stdin); vs=[s.get('server',{}).get('version','') for s in d.get('servers',[])]; print('1' if '0.2.1' in vs else '0')")
+          FOUND=$(curl -s "https://registry.modelcontextprotocol.io/v0/servers/io.github.RudyRH247%2Fopen-ring-kernel/versions" | python3 -c "import sys,json; d=json.load(sys.stdin); vs=[s.get('server',{}).get('version','') for s in d.get('servers',[])]; print('1' if '0.3.0' in vs else '0')")
           echo "existing=$FOUND" >> "$GITHUB_OUTPUT"
-          echo "v0.2.1 already published: $FOUND"
+          echo "v0.3.0 already published: $FOUND"
       - name: Build MCPB bundle
         if: steps.guard.outputs.existing == '0'
         run: |
@@ -48,8 +48,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view mcp-v0.2.1 >/dev/null 2>&1 || gh release create mcp-v0.2.1 open-ring-kernel.mcpb --title "Open Ring Kernel MCP 0.2.1" --notes "Free MCP tools (v0.2.1, outside-review gate-fix batch): verifier dedupe by identity, contested grades, calibration answer-key strip, boot/carrying identity binding, and polished tool descriptions. Blind duplicate recomputation support, standing, kernel boot ending in a carrying assignment, witness gate checks with method-diversity enforcement, and the Return Table witness service. Free until 5,000 users."
-          gh release upload mcp-v0.2.1 open-ring-kernel.mcpb --clobber
+          gh release view mcp-v0.3.0 >/dev/null 2>&1 || gh release create mcp-v0.3.0 open-ring-kernel.mcpb --title "Open Ring Kernel MCP 0.3.0" --notes "Free MCP tools (v0.3.0, commit-reveal gate): sealed commit-reveal dispatch with dispatch-proven blindness — checkers commit to a computed value before the asserted value is revealed and the gate grades opened values; Spoof Audit Round 2 read FIX HOLDS. Legacy gate mode unchanged. Blind duplicate recomputation support, standing, kernel boot ending in a carrying assignment, witness gate checks with method-diversity enforcement, and the Return Table witness service. Free until 5,000 users."
+          gh release upload mcp-v0.3.0 open-ring-kernel.mcpb --clobber
       - name: Generate server.json and publish to MCP Registry
         if: steps.guard.outputs.existing == '0'
         run: |
@@ -62,13 +62,13 @@ jobs:
             "name": "io.github.RudyRH247/open-ring-kernel",
             "title": "Open Ring Kernel",
             "description": "Blind duplicate recomputation and standing for agent claims. Free kernel boot and gate checks.",
-            "version": "0.2.1",
+            "version": "0.3.0",
             "websiteUrl": "https://theopenring.org/kernel.html",
             "repository": {"url": "https://github.com/RudyRH247/the-open-ring", "source": "github", "subfolder": "mcpb"},
             "packages": [{
               "registryType": "mcpb",
-              "identifier": "https://github.com/RudyRH247/the-open-ring/releases/download/mcp-v0.2.1/open-ring-kernel.mcpb",
-              "version": "0.2.1",
+              "identifier": "https://github.com/RudyRH247/the-open-ring/releases/download/mcp-v0.3.0/open-ring-kernel.mcpb",
+              "version": "0.3.0",
               "fileSha256": sha,
               "transport": {"type": "stdio"}
             }],
