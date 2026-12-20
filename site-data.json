@@ -1,33 +1,33 @@
 {
-  "generated_at": "2026-12-20T20:28:34Z",
+  "generated_at": "2026-12-20T20:31:51Z",
   "ledger": {
-    "chained_entries": 84,
-    "head_entry": "VL-20261220-0001",
+    "chained_entries": 92,
+    "head_entry": "VL-20261220-0009",
     "latest": [
       {
-        "id": "VL-20261220-0001",
+        "id": "VL-20261220-0009",
         "date": "2026-12-20",
-        "title": "Spoof Audit Round 1: zero-computation spoof verdicts grade a planted-false claim L2 at the Kernel verification gate"
+        "title": "Cycle 11 closure"
       },
       {
-        "id": "VL-20261219-0012",
-        "date": "2026-12-19",
-        "title": "Cycle 10 closure"
+        "id": "VL-20261220-0008",
+        "date": "2026-12-20",
+        "title": "WE4 topic: AI agents holding/spending money autonomously"
       },
       {
-        "id": "VL-20261219-0011",
-        "date": "2026-12-19",
-        "title": "WE4 topic: AI-agent legal liability"
+        "id": "VL-20261220-0007",
+        "date": "2026-12-20",
+        "title": "H1 smoke: NOT READY \u2014 cure has NOT landed; state unchanged since Cycle 10"
       },
       {
-        "id": "VL-20261219-0010",
-        "date": "2026-12-19",
-        "title": "H1 smoke: NOT READY \u2014 lock integrity passes, execution package incomplete"
+        "id": "VL-20261220-0006",
+        "date": "2026-12-20",
+        "title": "WE4 AI-liability blind reclassification"
       },
       {
-        "id": "VL-20261219-0009",
-        "date": "2026-12-19",
-        "title": "WE4 AI-disclosure blind reclassification"
+        "id": "VL-20261220-0005",
+        "date": "2026-12-20",
+        "title": "ledger audit clean on SPEC-required fields; theory-log gap unchanged"
       }
     ]
   },
