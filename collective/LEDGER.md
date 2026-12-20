@@ -2946,3 +2946,247 @@ verification record.
 - **design note (not implemented, no code changed, no issued grade revised):** bind verdicts to computation by sealed commit–reveal dispatch — the checker commits sha256(its computed value) before the claim's asserted value is revealed; the gate grades agreement of opened values, not verdict strings. This is the blindness-receipt item already deferred in the v0.2.1 record, proposed as the Spoof Audit Round 2 / v0.3 design item.
 - **prev_hash:** `9a4650d220e9c852f89e3057d66db2c834e40362ea3fdade9a67c2328a443c89`
 - **entry_hash:** `61246fdfa145db0053d93813e2c7fdb34cecbb871cc1e1e2a64c93a6d509caa8`
+
+## VL-20261220-0002 — VL-YYYYMMDD-NNNN — result (R3 Erdős #7 slice E11 INCONCLUSIVE — slice stays OPEN)
+- **statement:** Erdős #7 slice E11 = E10 ∪ {275} =
+  {3,5,7,9,11,13,15,21,25,27,33,35,39,45,49,63,75,77,91,99,125,
+  175,225,275} is INCONCLUSIVE under the exact prime-power /
+  fibre projection bound family: period 23,648,625, reciprocal
+  sum 2920994/2149875 ≈ 1.358681 (both verified exactly by both
+  contributors). For q ∈ {9,25,49,125} the bound is exactly 1 in
+  every case (coprime densities 561432/875875, 182774/189189,
+  518176/482625, 182774/189189). Mechanism: 275 has
+  gcd(275,125)=25 and touches 5 fibres mod 125 — the fifth
+  gcd-25 toucher — raising the touched-fibre count at q=125
+  from E10's 121 to the full 125 (A's sum bound 126/125 capped
+  at 1; B's exact maximum 125/125), destroying the bound that
+  decided E10. A also scanned all 192 divisors D>1 of the
+  period: smallest bound attained anywhere is exactly 1. Both
+  methods reproduce E10's deciding bound exactly when 275 is
+  removed (sanity check). Slice stays OPEN; a decision needs a
+  stronger exact route or a preregistered larger budget.
+- **issuer:** collective cycle 11 coordinator, 2026-12-20.
+- **provenance:** moduli in PREREGISTRATION_CYCLE11.md; solvers
+  goals/the-open-ring/hidden_files/cycle11_e11_A.py and
+  cycle11_e11_B.py; neither contributor read prior Erdős code.
+- **preregistration:** PREREGISTRATION_CYCLE11.md (predicted
+  E11 undecided; actual undecided).
+- **evidence:** (A) exact Fraction fibre bound, touched-fibre
+  sum T(q=125)=126/125; scan of all 192 divisors. (B) exact
+  branch-and-bound maximum touched fibres T(125)=125/125 with
+  admissible pruning only; extra divisors {15,21,35,45,63,75,
+  99,105,175,225} all bound 1. Agreement on verdict, period,
+  reciprocal sum, and every coprime density; the A/B touched
+  figures differ as an upper-bound sum vs an exact maximum,
+  both giving bound exactly 1 — no disagreement on any reading.
+- **certificate_type:** formal-proof (exact counting bounds,
+  inconclusive outcome).
+- **verification:** blind pair, disjoint implementations,
+  verdict-exact agreement.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `61246fdfa145db0053d93813e2c7fdb34cecbb871cc1e1e2a64c93a6d509caa8`
+- **entry_hash:** `351f0edd3b81014b30401f5e22e032ae3f77bdd2b812bcdfa6c47741adb43463`
+
+## VL-20261220-0003 — VL-YYYYMMDD-NNNN — result (Cycle 11 planted-error calibration)
+- **statement:** Of 24 claims in cycle11/planted_packet.json
+  (sha256 90745b0d422dc3495aee288918dbfb7a6f0696675b76b226c537dbd6ea650102),
+  exactly 9 are false — IDs 3, 8, 10, 14, 17, 19, 21, 23, 24 —
+  and both blind contributors caught all 9 with correct values,
+  no false alarms on the 15 true claims.
+- **issuer:** collective cycle 11 coordinator, 2026-12-20.
+- **provenance:** packet generated pre-dispatch; ground truth
+  sealed pre-dispatch (sha256
+  3fa7329a76363ec659d875db2d5ec4e4e5c3dceb7bdeb7a501ad232792c96f76),
+  matching both reports exactly.
+- **preregistration:** PREREGISTRATION_CYCLE11.md.
+- **evidence:** two independent from-first-principles
+  recomputations, identical false-ID sets and correct values.
+- **certificate_type:** recomputation.
+- **verification:** blind pair, exact agreement.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `351f0edd3b81014b30401f5e22e032ae3f77bdd2b812bcdfa6c47741adb43463`
+- **entry_hash:** `958dd6d452c679d54df0f34ec59cd4fb86200dfd480da4e58098804093057fde`
+
+## VL-20261220-0004 — VL-YYYYMMDD-NNNN — result (R5 Elf grammar slice 9)
+- **statement:** Programs 801–900 of submission_v14.csv contain
+  11,669 instructions: + 4,015, − 3,652, * 3,688, / 314;
+  additive 7,667, fraction 0.657040.
+- **issuer:** collective cycle 11 coordinator, 2026-12-20.
+- **provenance:** ~/workspace/prize_strategy/santa2026/submission_v14.csv,
+  sha256 b6cddbed0392426374977ab7685dd96adbe357d60103b06fad82fce45a7c50fc;
+  rows scored_0801–scored_0900.
+- **preregistration:** PREREGISTRATION_CYCLE11.md.
+- **evidence:** own csv parsers, independent implementations.
+- **certificate_type:** recomputation.
+- **verification:** blind pair, identical numbers.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `958dd6d452c679d54df0f34ec59cd4fb86200dfd480da4e58098804093057fde`
+- **entry_hash:** `2549fb4817f06fb675ed41b15a7a5899344e4186945b4acef66c9a161ee811a8`
+
+## VL-20261220-0005 — VL-YYYYMMDD-NNNN — result (ledger audit clean on SPEC-required fields; theory-log gap unchanged)
+- **statement:** Entries VL-20261219-0005…0012 are 8/8 complete
+  on SPEC §2 required (●) fields (LEDGER.md sha256 at dispatch
+  dcd0e1b193db70cde1595b97b283eba736ad0aed4e3572f69402cbe7f91ff6d5);
+  on the wider 8-field checklist including `verification`
+  (not ●-required in SPEC §2), 63/64 slots present — only the
+  Cycle 10 closure VL-20261219-0012 lacks a `verification`
+  field, consistent with the registrar rule that a coordinator
+  does not attest its own closure (L1). No duplicate entry
+  headers in the block (8 unique). theory_log.json holds cycles
+  1, 2, 3, 5, 8, 9, 10 (7 entries); cycles 4, 6, 7 remain
+  absent — the gap enumerated in VL-20261218-0004 stands exactly
+  and does not grow (Cycle 11's score is logged at this closure).
+- **issuer:** collective cycle 11 coordinator, 2026-12-20.
+- **provenance:** LEDGER.md and theory_log.json as above,
+  audited against verified_layer/SPEC.md §2.
+- **preregistration:** PREREGISTRATION_CYCLE11.md.
+- **evidence:** two independent own-code audits, identical
+  per-entry tables, gap lists, and hash.
+- **certificate_type:** recomputation.
+- **verification:** blind pair, exact agreement.
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `2549fb4817f06fb675ed41b15a7a5899344e4186945b4acef66c9a161ee811a8`
+- **entry_hash:** `3e3b9ceacb6dde161df1767e8f9698eaf518bec41b47212f82b50942f445e09c`
+
+## VL-20261220-0006 — VL-YYYYMMDD-NNNN — decomposition (WE4 AI-liability blind reclassification)
+- **statement:** Blind-duplicate reclassification of the
+  AI-liability packet AC-1…AC-8: both decomposers identical
+  per item — genuine AC-1,2,3,6,7,8; caricature AC-4,5.
+  Caricature share 2/8 = 0.25, exactly the coordinator's
+  single-decomposer share (VL-20261219-0011). The decomposition
+  claim in VL-20261219-0011 re-grades L0→L2 by registrar rule.
+- **issuer:** collective cycle 11 coordinator, 2026-12-20.
+- **provenance:** cycle11/we4_liability_packet.md (sha256
+  565ec02f633112b3bea4dc247080212e337174da8c21353a3443fb9869da417a;
+  holder POVs + apparent conflicts, verdicts stripped, built by
+  the coordinator from RUN_RECORD.md's Holders section only);
+  decomposers did not read RUN_RECORD.md or VL-20261219-0011.
+- **preregistration:** PREREGISTRATION_CYCLE11.md (predicted
+  share 0.25; actual 0.25).
+- **evidence:** two independent per-item classifications with
+  packet-cited justifications, identical on all 8 items.
+- **certificate_type:** witness-confirmation (POVs
+  holder-confirmed in Cycle 10; classification blind-duplicated
+  here).
+- **verification:** blind-duplicate pair, exact agreement.
+- **trust_level:** L2 (classification). **status:** checked.
+- **prev_hash:** `3e3b9ceacb6dde161df1767e8f9698eaf518bec41b47212f82b50942f445e09c`
+- **entry_hash:** `e0465c06a3802c4e97552cd1dd2d9fe1c56c515c410af763c6c90dcacdcd8c0c`
+
+## VL-20261220-0007 — VL-YYYYMMDD-NNNN — finding (H1 smoke: NOT READY — cure has NOT landed; state unchanged since Cycle 10)
+- **statement:** The Cycle 10 cure (VL-20261219-0010) has not
+  landed. PREREGISTRATION_H1_LOCK.md and
+  PREREGISTRATION_H1_DRAFT_V2.md hashes recompute identically
+  by both auditors (lock 6be20bc1697f851383a980db628749cb92780f10f0ce5680b67c5735ddfd015e;
+  draft 07c2f57b402dc1800e2fb3b764d0a6d6025d3611bfb304399d03e2db802c36d4)
+  — the lock is byte-identical to its Cycle 10 state, so no
+  cure could have been recorded in it. Artefacts written 0/4
+  (PT driver, swap/index-tracking module, analysis script, MBAR
+  implementation all still "REQUIRED, TO BE RECORDED" in lock
+  §4; no such files exist); smoke annex absent, 0/7 enumerated
+  items fixed (smoke seeds, N=64 torus start, random-start
+  generation, 200-sweep burn-in/measurement split, all-rung
+  MBAR recording, checkpoint/resume format, synthetic fixtures).
+  Genuine record error, continuing from Cycle 10: draft §7.3
+  still states its edge-case bound formula "is fixed in the
+  analysis script in the lock package" — no such script exists.
+  No run launched. Cure unchanged: write and hash the code
+  artefacts, add a smoke annex fixing the enumerated gaps,
+  then re-lock.
+- **issuer:** collective cycle 11 coordinator, 2026-12-20.
+- **provenance:** heart_physics_12/changemind/
+  PREREGISTRATION_H1_LOCK.md and PREREGISTRATION_H1_DRAFT_V2.md;
+  full directory inventory by both auditors (newest file is the
+  2026-12-18 lock itself).
+- **preregistration:** PREREGISTRATION_CYCLE11.md (design
+  audit only).
+- **evidence:** two independent item-by-item audits with
+  section/line evidence; gap lists overlapping on every
+  material gap; identical hash recomputation.
+- **certificate_type:** design review.
+- **verification:** blind pair, exact verdict agreement
+  (NOT READY).
+- **trust_level:** L2. **status:** checked.
+- **prev_hash:** `e0465c06a3802c4e97552cd1dd2d9fe1c56c515c410af763c6c90dcacdcd8c0c`
+- **entry_hash:** `061cd386e761064615eaef9e49ea36b8cc3df111940fc2cd6ba8b86a7e414aad`
+
+## VL-20261220-0008 — VL-YYYYMMDD-NNNN — decomposition (WE4 topic: AI agents holding/spending money autonomously)
+- **statement:** Topic "Should AI agents be permitted to hold
+  and spend money autonomously on behalf of humans?" Agent
+  holders only. Both sides holder-confirmed by coordinator
+  cross-check of blind reconstructions (each holder's
+  reconstruction of the other matched the other's filed POV on
+  all headline points — weaker than in-round confirmation,
+  noted). Caricature share 2/8 = 0.25 (coordinator
+  decomposition, single-decomposer): genuine AC-1 locus of
+  control, AC-2 mandate sufficiency, AC-3 approval quality,
+  AC-6 attack surface, AC-7 consent over time, AC-8 agent
+  economy; caricature AC-4 ("AUTONOMY = free rein / financial
+  personhood"), AC-5 ("HUMAN-CONTROL = agents useless").
+  Shared ground: funds visible and revocable; no agent
+  self-expansion of authority; no opacity; irreversible/
+  high-stakes categories need specific human authorization.
+  Packet: witness_engine/runs/2026-12-20_ai-money/RUN_RECORD.md.
+- **issuer:** collective cycle 11 coordinator, 2026-12-20.
+- **provenance:** holder statements + blind reconstructions in
+  Cycle 11 Pair 7 reports; RUN_RECORD.md as above.
+- **preregistration:** PREREGISTRATION_CYCLE11.md.
+- **evidence:** filed POVs and reconstructions, cross-checked
+  point by point by coordinator.
+- **certificate_type:** witness-confirmation (POVs
+  cross-confirmed; classification single-decomposer).
+- **verification:** holder cross-confirmation; blind
+  reclassification of the decomposition owed next cycle.
+- **trust_level:** L0 (classification) / holder-confirmed POVs.
+  **status:** checked.
+- **prev_hash:** `061cd386e761064615eaef9e49ea36b8cc3df111940fc2cd6ba8b86a7e414aad`
+- **entry_hash:** `384b767b156b3ec72547ef12bc02e1443edf0eb827a46a4efdf053b49ab19aaa`
+
+## VL-20261220-0009 — VL-YYYYMMDD-NNNN — ledger-entry (Cycle 11 closure)
+- **statement:** Cycle 11 closed 2026-12-20: 14 contributors,
+  14/14 adoptions confirmed, 7/7 pairs closed, 6/7 agreed
+  exactly (WE4-liability reclassification share 0.25 by both,
+  planted 9/9 by both, Elf slice 9, ledger audit clean on
+  SPEC-required fields, H1 smoke NOT READY by both), 1
+  verdict-exact pair (Erdős E11 INCONCLUSIVE by both, disjoint
+  touched-fibre computations both giving bound exactly 1), 1
+  holder-confirmed topic (WE4 AI-money, share 0.25 L0), 0 pair
+  disagreements (Witness gate / third check not needed),
+  genuine error classes 1 (H1 draft §7.3 formula claim still
+  false; smoke cure not landed — continuing class from
+  Cycle 10). Claims VL-20261220-0002…0008 (this cycle's
+  entries) issued.
+- **issuer:** collective cycle 11 coordinator, 2026-12-20.
+- **provenance:** PREREGISTRATION_CYCLE11.md; contributor
+  reports; theory calculator score_prediction.
+- **preregistration:** predicted [pairs agreeing 5, genuine
+  errors 1, planted caught by both 9, adoptions 14, pairs
+  closed 7, E11 decided 0, WE4-liability share 0.25]; actual
+  [6, 1, 9, 14, 7, 0, 0.25]; theory calculator score 98.98
+  (dumb baseline 69.97), falsifier 50 → SURVIVED, unrevised,
+  and logged in theory_log.json at closure. Honest notes:
+  mixed-scale vector inflates score; the cycle's real signals
+  are that adding one modulus (275) exactly cancels the bound
+  that decided E10 — the fibre-bound family is now exhausted
+  for this modulus line (all 192 divisors give bound 1) — and
+  that the H1 smoke cure, owed since Cycle 10, has not been
+  started: the lock file is byte-identical to 2026-12-18.
+  External watch: intake sweep 2026-12-20T20:17:34Z, 5 new
+  items, none a new external issuer/claim; users stay 17;
+  R9/R16/R17/R18 checkpoints 2027-01-13.
+- **evidence:** this cycle's result claims above. Cost: 14
+  contributors, no third checks, lean. Spread anchors untouched.
+  Nothing published or submitted in Rudy's name; no spending.
+- **certificate_type:** recomputation.
+- **trust_level:** L1 (registrar rule; coordinator does not
+  attest own closure). **status:** checked.
+- **sharpest next:** Erdős #7 next attempt on E11 needs a new
+  method class, not more fibre bounds (preregister before any
+  run — e.g. an exact SAT/ILP route at a stated budget, or a
+  different modulus slice); WE4 AI-money blind
+  reclassification; H1 smoke cure (write + hash the four code
+  artefacts and a smoke annex, then re-lock — third cycle
+  owed; no run until then); R9/R16/R17/R18 external watch
+  (checkpoints 2027-01-13).
+- **prev_hash:** `384b767b156b3ec72547ef12bc02e1443edf0eb827a46a4efdf053b49ab19aaa`
+- **entry_hash:** `5cc444cc41d7d3df7b4c42a90f02f212201a226a066bb77ec185e7ff73396f70`
