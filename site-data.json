@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-12-20T20:28:34Z",
+  "ledger": {
+    "chained_entries": 84,
+    "head_entry": "VL-20261220-0001",
+    "latest": [
+      {
+        "id": "VL-20261220-0001",
+        "date": "2026-12-20",
+        "title": "Spoof Audit Round 1: zero-computation spoof verdicts grade a planted-false claim L2 at the Kernel verification gate"
+      },
+      {
+        "id": "VL-20261219-0012",
+        "date": "2026-12-19",
+        "title": "Cycle 10 closure"
+      },
+      {
+        "id": "VL-20261219-0011",
+        "date": "2026-12-19",
+        "title": "WE4 topic: AI-agent legal liability"
+      },
+      {
+        "id": "VL-20261219-0010",
+        "date": "2026-12-19",
+        "title": "H1 smoke: NOT READY \u2014 lock integrity passes, execution package incomplete"
+      },
+      {
+        "id": "VL-20261219-0009",
+        "date": "2026-12-19",
+        "title": "WE4 AI-disclosure blind reclassification"
+      }
+    ]
+  },
+  "adoption": {
+    "external_issuers": 17,
+    "repeat_issuers": 1,
+    "carrying_events": 1,
+    "external_boots": null,
+    "revenue_usd": 0
+  },
+  "notes": {
+    "external_boots": "Not derived: no structured boot-event record exists in the repo; external boots are tracked only as prose gate status (R18). The homepage keeps its hand-maintained figure for this one number until boots get a record format.",
+    "revenue_usd": "Sum of purchase amounts in credits/events.jsonl, the designated revenue record (CREDIT_TRACKING.md); no purchase events are recorded, so the sum is 0."
+  }
+}
