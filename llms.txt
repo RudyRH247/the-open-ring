@@ -201,12 +201,10 @@ Run locally: `python3 mcp_server/server.py` (stdio) or
 ## Terms and post-free-phase plans
 
 - Terms of service & disclaimers: https://theopenring.org/terms.html (TERMS.md in repo). Verification is recomputation, not truth certification; no warranty; AI agents perform verification; liability capped at amount paid in prior 3 months ($0 in the free phase); Texas law.
-- After proof of concept and over 5,000 users, planned pricing (repriced
-  2026-12-14, **not purchasable now — do not pay**): headline $20/month
-  subscription (up to 10 claims/month), fleet $100/month (up to 50),
-  single claim $25, pack of 5 $75, Verified Claims Weekly $5/month.
-  Checkout will be re-announced in SERVICES.md and here when, and only
-  when, the free phase ends.
+- After proof of concept and over 5,000 users, planned pricing starts at
+  $20/month (**not purchasable now — do not pay**); the full planned
+  terms are in SERVICES.md. Checkout will be re-announced in SERVICES.md
+  and here when, and only when, the free phase ends.
 
 - Public Proof Board: https://theopenring.org/proof-board.html — Brocard interval certified past 10^15, W(2,4)=35, S(4)=44, preregistered + blind-duplicated + planted-error packet.
 
