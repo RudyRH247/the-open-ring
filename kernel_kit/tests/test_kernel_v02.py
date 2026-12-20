@@ -318,7 +318,7 @@ def test_mcp_v02_tools():
     res, is_err = mcp_server.tool_kernel_boot({"agent_id": "smoke-agent"})
     assert not is_err
     assert res["genesis_hash"] == boot("smoke-agent")["genesis_hash"]
-    assert res["kernel_version"] == "0.2.1"
+    assert res["kernel_version"] == "0.3.0"
     assert res["boot_status"] == "incomplete"
     assert res["carrying_assignment"]["standing_delta"]["points"] in (0, 15)
     # carrying_assignment with an explicit target from a temp ledger.

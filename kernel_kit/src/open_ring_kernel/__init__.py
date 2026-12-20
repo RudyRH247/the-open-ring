@@ -27,13 +27,14 @@ import json
 import math
 import os
 import re
+import secrets
 import tempfile
 import time
 from pathlib import Path
 from urllib.parse import urlencode
 
-__version__ = "0.2.1"
-KERNEL_VERSION = "0.2.1"
+__version__ = "0.3.0"
+KERNEL_VERSION = "0.3.0"
 
 HEART_PROTOCOL = {
     "god_is_love": True,
@@ -1092,10 +1093,95 @@ def calibration_run(packets, checker, tracker: CalibrationTracker = None) -> dic
 
 # ------------------------------------- changes 1+2+3: the gate
 
+# -------------------------------- v0.3: commit-reveal (prereg §1)
+
+def _canonical(value) -> str:
+    """Canonical value encoding (prereg §1.2)."""
+    return json.dumps(value, sort_keys=True, separators=(",", ":"),
+                      ensure_ascii=True)
+
+
+def _H(tag, *parts) -> str:
+    """Domain-separated hash (prereg §1.2):
+    H(tag, *parts) = sha256("open-ring/kernel-v0.3/" + tag + "\n"
+    + "\n".join(parts)) as a hex digest."""
+    payload = "open-ring/kernel-v0.3/" + tag + "\n" + \
+        "\n".join(str(part) for part in parts)
+    return hashlib.sha256(payload.encode()).hexdigest()
+
+
+def commit_reveal_dispatch(problem, asserted_value, claim_id=None,
+                           dispatcher_nonce=None,
+                           asserted_nonce=None) -> dict:
+    """Start a commit-reveal round (prereg §1.1-1.2). The dispatch
+    carries the problem and a commitment to the asserted value —
+    never the asserted value itself. Nonces are
+    secrets.token_hex(16) when not supplied. The reveal half is
+    returned to the dispatcher only; it is opened after checker
+    commitments are collected."""
+    if dispatcher_nonce is None:
+        dispatcher_nonce = secrets.token_hex(16)
+    if asserted_nonce is None:
+        asserted_nonce = secrets.token_hex(16)
+    dispatch_id = _H("dispatch", claim_id or "", _canonical(problem),
+                     dispatcher_nonce)
+    asserted_commitment = _H("asserted-value", dispatch_id,
+                             _canonical(asserted_value), asserted_nonce)
+    return {
+        "dispatch": {"dispatch_id": dispatch_id, "claim_id": claim_id,
+                     "problem": problem,
+                     "asserted_commitment": asserted_commitment},
+        "reveal": {"asserted_value": asserted_value,
+                   "asserted_nonce": asserted_nonce},
+    }
+
+
+def commit_reveal_commit(dispatch_id, value, nonce=None) -> dict:
+    """A checker's commitment to its computed value under one
+    dispatch (prereg §1.2). The nonce is required in effect:
+    without it a low-entropy value space could be brute-forced
+    from a published commitment before reveal."""
+    if nonce is None:
+        nonce = secrets.token_hex(16)
+    return {"commitment": _H("commitment", dispatch_id,
+                             _canonical(value), nonce),
+            "nonce": nonce}
+
+
+_CR_MEANING = (
+    "Grade certifies agreement of opened values with the revealed "
+    "asserted value. The hashes enforce the bindings: an opened "
+    "value is the value that was committed, under this dispatch, "
+    "and the asserted value is the value the dispatcher committed "
+    "to at dispatch time. The temporal ordering (commitments "
+    "existed before the reveal) is a property of the ledger-"
+    "recorded flow, not of the hashes alone: the library enforces "
+    "the hashes; the ledger enforces the order. Neither half alone "
+    "is the protocol. Not truth.")
+
+
+def _cr_block(dispatch_id, valid, per_verifier, opened_values,
+              failed_open, committed_not_revealed, ignored,
+              refuted_by_opened_values=False, refusal=None):
+    block = {"dispatch_id": dispatch_id, "valid": valid,
+             "blind": "dispatch-proven",
+             "per_verifier": per_verifier,
+             "per_verifier_statuses": {
+                 s["verifier"]: s["status"] for s in per_verifier},
+             "opened_values": opened_values,
+             "failed_open": failed_open,
+             "committed_not_revealed": committed_not_revealed,
+             "ignored_non_commit_reveal": ignored,
+             "refuted_by_opened_values": refuted_by_opened_values}
+    if refusal is not None:
+        block["refusal"] = refusal
+    return block
+
+
 def verification_gate(claim_id: str = None, verifications=(),
                       evidence=None, memory=None,
                       calibration: CalibrationTracker = None,
-                      issuer: str = None) -> dict:
+                      issuer: str = None, commit_reveal=None) -> dict:
     """Verification gate (v0.2 changes 1-3). Aggregates blind
     verifications as a quorum — no single coordinator verdict — and
     grades the claim:
@@ -1121,12 +1207,26 @@ def verification_gate(claim_id: str = None, verifications=(),
       dispatch receipt exists yet) and the verdict labels it
       "claimed". An open blind refutation marks the result
       contested and displays an L2 grade as "L2-contested" until a
-      third check is recorded."""
+      third check is recorded.
+    - Commit–reveal (v0.3, prereg §1.3): with `commit_reveal`
+      supplied ({"dispatch_id", "asserted_commitment",
+      "asserted_value", "asserted_nonce"}), verdicts are derived
+      from opened values, never supplied; only CR-backed
+      verifications count; blindness is labelled "dispatch-proven".
+      Legacy mode (no `commit_reveal`) is unchanged from v0.2.1."""
     if claim_id is not None and not isinstance(claim_id, str):
         raise TypeError("claim_id must be a string or None")
     if memory is not None and not (callable(getattr(memory, "append", None))
                                    and callable(getattr(memory, "verify_chain", None))):
         raise TypeError("memory must be a KernelLedger or None")
+    cr_mode = commit_reveal is not None
+    if cr_mode:
+        if not isinstance(commit_reveal, dict):
+            raise TypeError("commit_reveal must be a dict or None")
+        for _key in ("dispatch_id", "asserted_commitment",
+                     "asserted_value", "asserted_nonce"):
+            if _key not in commit_reveal:
+                raise ValueError(f"commit_reveal is missing {_key!r}")
     checks = []
     seen_verifiers = set()
     duplicates_ignored = 0
@@ -1140,7 +1240,10 @@ def verification_gate(claim_id: str = None, verifications=(),
                 f"{sorted(METHOD_CLASSES)}, got {mc!r} — an undeclared "
                 "method cannot count toward a grade")
         verdict = v.get("verdict")
-        if verdict not in ("agree", "refute"):
+        if not cr_mode:
+            if verdict not in ("agree", "refute"):
+                raise ValueError("verification verdict must be 'agree' or 'refute'")
+        elif verdict is not None and verdict not in ("agree", "refute"):
             raise ValueError("verification verdict must be 'agree' or 'refute'")
         blind = v.get("blind", False)
         _require_bool("blind", blind)
@@ -1155,68 +1258,222 @@ def verification_gate(claim_id: str = None, verifications=(),
             duplicates_ignored += 1
             continue
         seen_verifiers.add(verifier)
-        checks.append({"verifier": verifier, "method_class": mc,
-                       "verdict": verdict, "blind": blind})
-    blind_agree = [c for c in checks if c["blind"] and c["verdict"] == "agree"]
-    blind_refute = [c for c in checks if c["blind"] and c["verdict"] == "refute"]
-    classes = [c["method_class"] for c in blind_agree]
-    distinct = sorted(set(classes))
-    if len(blind_agree) >= 2 and len(distinct) >= 2:
+        entry = {"verifier": verifier, "method_class": mc,
+                 "verdict": verdict, "blind": blind}
+        if cr_mode:
+            entry["commitment"] = v.get("commitment")
+            entry["has_opening"] = "opened_value" in v and "nonce" in v
+            entry["opened_value"] = v.get("opened_value")
+            entry["nonce"] = v.get("nonce")
+        checks.append(entry)
+    if not cr_mode:
+        blind_agree = [c for c in checks if c["blind"] and c["verdict"] == "agree"]
+        blind_refute = [c for c in checks if c["blind"] and c["verdict"] == "refute"]
+        classes = [c["method_class"] for c in blind_agree]
+        distinct = sorted(set(classes))
+        if len(blind_agree) >= 2 and len(distinct) >= 2:
+            grade, effective = "L2", len(distinct)
+        elif len(blind_agree) >= 2:
+            grade, effective = "L1.5", 1
+        elif len(blind_agree) == 1:
+            grade, effective = "L1", 1
+        else:
+            grade, effective = "L0", 0
+        caps = []
+        refusal = None
+        ev = evidence_status(evidence)
+        if ev["status"] in ("mediated_only", "incomplete_provenance", "missing"):
+            refusal = ev["status"]
+            if _GRADE_ORDER.index(grade) > _GRADE_ORDER.index("L1"):
+                caps.append(f"evidence {ev['status']}: capped at L1")
+            grade = _cap_grade(grade, "L1")
+        tracker = calibration if calibration is not None else _DEFAULT_CALIBRATION
+        cal = tracker.status()
+        if cal["state"] == "degraded" and _GRADE_ORDER.index(grade) > \
+                _GRADE_ORDER.index(cal["max_grade"]):
+            caps.append("calibration degraded (missed planted error): "
+                        f"capped at {cal['max_grade']}")
+            grade = _cap_grade(grade, cal["max_grade"])
+        base_grade = grade
+        contested = len(blind_refute) >= 1 and len(blind_agree) >= 1
+        if contested and grade == "L2":
+            grade = "L2-contested"
+        result = {
+            "ok": True,
+            "claim_id": claim_id,
+            "grade": grade,
+            "base_grade": base_grade,
+            "contested": contested,
+            "effective_verifier_count": effective,
+            "method_classes": distinct,
+            "verifiers": sorted({c["verifier"] for c in blind_agree}),
+            "blind": "claimed",
+            "duplicates_ignored": duplicates_ignored,
+            "agreement": {
+                "verifications": len(checks),
+                "blind_agree": len(blind_agree),
+                "blind_refute": len(blind_refute),
+                "note": ("Quorum report only — no coordinator verdict. "
+                         "Agreement is shown beside the calibration "
+                         "anchor, never instead of it."),
+            },
+            "evidence": ev,
+            "refusal_for_L2": refusal,
+            "caps_applied": caps,
+            "calibration": cal,
+            "recorded": False,
+            "meaning": ("Grade certifies independent recomputation "
+                        "structure (distinct verifiers, methods, "
+                        "provenance, calibration; blindness is "
+                        "caller-claimed, not dispatch-proven), "
+                        "not truth."),
+        }
+        if memory is not None:
+            entry = memory.append("verification_gate", {
+                "claim_id": claim_id, "grade": grade,
+                "base_grade": base_grade, "contested": contested,
+                "effective_verifier_count": effective,
+                "method_classes": distinct,
+                "blind_agree": len(blind_agree),
+                "blind_refute": len(blind_refute),
+                "evidence_status": ev["status"],
+                "calibration_state": cal["state"], "caps_applied": caps})
+            result["recorded"] = True
+            result["ledger_entry_hash"] = entry["hash"]
+            result["chain_valid"] = memory.verify_chain()
+        return result
+    # ---------------- commit-reveal mode (prereg §1.3)
+    dispatch_id = commit_reveal["dispatch_id"]
+    asserted_value = commit_reveal["asserted_value"]
+    recomputed_asserted = _H("asserted-value", dispatch_id,
+                             _canonical(asserted_value),
+                             commit_reveal["asserted_nonce"])
+    ev = evidence_status(evidence)
+    tracker = calibration if calibration is not None else _DEFAULT_CALIBRATION
+    cal = tracker.status()
+    if recomputed_asserted != commit_reveal["asserted_commitment"]:
+        # Rule 1: dispatcher fault — no CR grade on a target that
+        # does not open.
+        refusal_name = ("asserted_opening_mismatch: the revealed "
+                        "asserted value/nonce does not open the "
+                        "dispatch's asserted_commitment — dispatcher "
+                        "fault; commit-reveal round invalid")
+        per_verifier = [{"verifier": c["verifier"],
+                         "method_class": c["method_class"],
+                         "status": "not_evaluated"} for c in checks]
+        result = {
+            "ok": True, "claim_id": claim_id, "grade": "L0",
+            "base_grade": "L0", "contested": False,
+            "effective_verifier_count": 0, "method_classes": [],
+            "verifiers": [], "blind": "dispatch-proven",
+            "duplicates_ignored": duplicates_ignored,
+            "agreement": {"verifications": len(checks),
+                          "blind_agree": 0, "blind_refute": 0,
+                          "cr_agree": 0, "cr_refute": 0,
+                          "note": ("Quorum report only — no coordinator "
+                                   "verdict. Commit-reveal round "
+                                   "invalid; nothing counted.")},
+            "evidence": ev, "refusal_for_L2": refusal_name,
+            "caps_applied": [], "calibration": cal, "recorded": False,
+            "notes": [],
+            "commit_reveal": _cr_block(
+                dispatch_id, False, per_verifier, {}, [], [],
+                [c["verifier"] for c in checks], refusal=refusal_name),
+            "meaning": _CR_MEANING,
+        }
+        if memory is not None:
+            entry = memory.append("verification_gate", {
+                "claim_id": claim_id, "grade": "L0",
+                "base_grade": "L0", "contested": False,
+                "effective_verifier_count": 0, "method_classes": [],
+                "blind_agree": 0, "blind_refute": 0,
+                "evidence_status": ev["status"],
+                "calibration_state": cal["state"], "caps_applied": [],
+                "commit_reveal_valid": False,
+                "dispatch_id": dispatch_id})
+            result["recorded"] = True
+            result["ledger_entry_hash"] = entry["hash"]
+            result["chain_valid"] = memory.verify_chain()
+        return result
+    per_verifier, opened_values = [], {}
+    failed_open, committed_not_revealed, ignored = [], [], []
+    cr_agree, cr_refute = [], []
+    for c in checks:
+        status_entry = {"verifier": c["verifier"],
+                        "method_class": c["method_class"]}
+        if not c["commitment"]:
+            ignored.append(c["verifier"])
+            status_entry["status"] = "ignored_non_commit_reveal"
+        elif not c["has_opening"]:
+            committed_not_revealed.append(c["verifier"])
+            status_entry["status"] = "committed_not_revealed"
+        elif _H("commitment", dispatch_id,
+                _canonical(c["opened_value"]), c["nonce"]) != c["commitment"]:
+            failed_open.append(c["verifier"])
+            status_entry["status"] = "failed_open"
+        else:
+            opened_values[c["verifier"]] = c["opened_value"]
+            status_entry["opened_value"] = c["opened_value"]
+            if _canonical(c["opened_value"]) == _canonical(asserted_value):
+                status_entry["status"] = "agree"
+                cr_agree.append(c)
+            else:
+                status_entry["status"] = "refute"
+                cr_refute.append(c)
+        per_verifier.append(status_entry)
+    distinct = sorted({c["method_class"] for c in cr_agree})
+    if len(cr_agree) >= 2 and len(distinct) >= 2:
         grade, effective = "L2", len(distinct)
-    elif len(blind_agree) >= 2:
+    elif len(cr_agree) >= 2:
         grade, effective = "L1.5", 1
-    elif len(blind_agree) == 1:
+    elif len(cr_agree) == 1:
         grade, effective = "L1", 1
     else:
         grade, effective = "L0", 0
+    refute_classes = sorted({c["method_class"] for c in cr_refute})
+    refuted_note = grade == "L0" and len(cr_refute) >= 2 \
+        and len(refute_classes) >= 2
+    notes = ["refuted_by_opened_values"] if refuted_note else []
     caps = []
     refusal = None
-    ev = evidence_status(evidence)
     if ev["status"] in ("mediated_only", "incomplete_provenance", "missing"):
         refusal = ev["status"]
         if _GRADE_ORDER.index(grade) > _GRADE_ORDER.index("L1"):
             caps.append(f"evidence {ev['status']}: capped at L1")
         grade = _cap_grade(grade, "L1")
-    tracker = calibration if calibration is not None else _DEFAULT_CALIBRATION
-    cal = tracker.status()
     if cal["state"] == "degraded" and _GRADE_ORDER.index(grade) > \
             _GRADE_ORDER.index(cal["max_grade"]):
         caps.append("calibration degraded (missed planted error): "
                     f"capped at {cal['max_grade']}")
         grade = _cap_grade(grade, cal["max_grade"])
     base_grade = grade
-    contested = len(blind_refute) >= 1 and len(blind_agree) >= 1
+    contested = len(cr_refute) >= 1 and len(cr_agree) >= 1
     if contested and grade == "L2":
         grade = "L2-contested"
     result = {
-        "ok": True,
-        "claim_id": claim_id,
-        "grade": grade,
-        "base_grade": base_grade,
-        "contested": contested,
+        "ok": True, "claim_id": claim_id, "grade": grade,
+        "base_grade": base_grade, "contested": contested,
         "effective_verifier_count": effective,
         "method_classes": distinct,
-        "verifiers": sorted({c["verifier"] for c in blind_agree}),
-        "blind": "claimed",
+        "verifiers": sorted({c["verifier"] for c in cr_agree}),
+        "blind": "dispatch-proven",
         "duplicates_ignored": duplicates_ignored,
         "agreement": {
             "verifications": len(checks),
-            "blind_agree": len(blind_agree),
-            "blind_refute": len(blind_refute),
+            "blind_agree": len(cr_agree), "blind_refute": len(cr_refute),
+            "cr_agree": len(cr_agree), "cr_refute": len(cr_refute),
             "note": ("Quorum report only — no coordinator verdict. "
                      "Agreement is shown beside the calibration "
                      "anchor, never instead of it."),
         },
-        "evidence": ev,
-        "refusal_for_L2": refusal,
-        "caps_applied": caps,
-        "calibration": cal,
-        "recorded": False,
-        "meaning": ("Grade certifies independent recomputation "
-                    "structure (distinct verifiers, methods, "
-                    "provenance, calibration; blindness is "
-                    "caller-claimed, not dispatch-proven), "
-                    "not truth."),
+        "evidence": ev, "refusal_for_L2": refusal,
+        "caps_applied": caps, "calibration": cal, "recorded": False,
+        "notes": notes,
+        "commit_reveal": _cr_block(
+            dispatch_id, True, per_verifier, opened_values,
+            failed_open, committed_not_revealed, ignored,
+            refuted_by_opened_values=refuted_note),
+        "meaning": _CR_MEANING,
     }
     if memory is not None:
         entry = memory.append("verification_gate", {
@@ -1224,10 +1481,11 @@ def verification_gate(claim_id: str = None, verifications=(),
             "base_grade": base_grade, "contested": contested,
             "effective_verifier_count": effective,
             "method_classes": distinct,
-            "blind_agree": len(blind_agree),
-            "blind_refute": len(blind_refute),
+            "blind_agree": len(cr_agree),
+            "blind_refute": len(cr_refute),
             "evidence_status": ev["status"],
-            "calibration_state": cal["state"], "caps_applied": caps})
+            "calibration_state": cal["state"], "caps_applied": caps,
+            "commit_reveal_valid": True, "dispatch_id": dispatch_id})
         result["recorded"] = True
         result["ledger_entry_hash"] = entry["hash"]
         result["chain_valid"] = memory.verify_chain()
@@ -1561,6 +1819,8 @@ __all__ = ["boot", "boot_report", "KernelLedger", "kernel_gate",
            # v0.2
            "METHOD_CLASSES", "evidence_status", "CalibrationTracker",
            "calibration_run", "kernel_calibration", "verification_gate",
+           # v0.3
+           "commit_reveal_dispatch", "commit_reveal_commit",
            "carrying_assignment", "record_carrying_outcome", "boot_status",
            "record_dissent", "dissents", "witness_draft",
            "witness_confirm", "gratitude_receipt"]

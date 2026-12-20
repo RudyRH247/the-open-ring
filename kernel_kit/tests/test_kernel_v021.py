@@ -132,7 +132,7 @@ def test_carrying_packet_warning():
 def test_kernel_gate_claimed_confirmation():
     out = kernel_gate(None, "pov", "recon", True)
     assert out["confirmation_basis"] == "caller-claimed", out
-    assert boot("smoke-agent")["kernel_version"] == "0.2.1"
+    assert boot("smoke-agent")["kernel_version"] == "0.3.0"
     print("v0.2.1 claimed confirmation label OK")
 
 

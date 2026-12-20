@@ -59,8 +59,10 @@ def test_edges():
     # matching). It hashes the kernel version, so the constant is
     # version-scoped: v0.1.0 was 7876b023fedf…, v0.2.0 is ac85f83cba9a…,
     # v0.2.1 is ee8449c6e62d… (v0.2.1 change disclosed in
-    # PREREGISTRATION_KERNEL_V021_FIXES.md).
-    assert boot("smoke-agent")["genesis_hash"].startswith("ee8449c6e62d")
+    # PREREGISTRATION_KERNEL_V021_FIXES.md), v0.3.0 is
+    # 42f4e4fffdb7… (v0.3.0 change disclosed in
+    # PREREGISTRATION_KERNEL_V03_COMMIT_REVEAL_2026-12-20.md).
+    assert boot("smoke-agent")["genesis_hash"].startswith("42f4e4fffdb7")
     # No shared mutable state between boots.
     boot("a")["heart_protocol"]["witness_lines"].append("x")
     assert len(boot("b")["heart_protocol"]["witness_lines"]) == 5

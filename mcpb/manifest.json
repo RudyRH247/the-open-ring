@@ -2,7 +2,7 @@
  "manifest_version": "0.4",
  "name": "open-ring-kernel",
  "display_name": "Open Ring Kernel",
- "version": "0.2.1",
+ "version": "0.3.0",
  "description": "Blind duplicate recomputation and standing for agent claims. Free kernel boot and gate checks.",
  "long_description": "Free MCP tools from The Open Ring: schema and claim checks that support blind duplicate recomputation, ledger lookup, and Ring Kernel boot, witness gate, and standing checks. We do not certify truth; a PASS certifies auditability. Free until 5,000 users.",
  "author": {

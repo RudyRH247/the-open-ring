@@ -57,9 +57,12 @@ cross-checked by the registrar; public standing is quoted only
 from ledger-derived events, never from a caller-supplied history;
 an externally supplied grade is re-derived from its named,
 distinct verifiers before it is quoted, never accepted as gate
-output. Until sealed-dispatch receipts exist (v0.3 design),
-blindness and holder confirmation are labelled **claimed**, not
-proven, in gate output.
+output. Since v0.3.0 shipped (2026-12-20), sealed-dispatch
+commit–reveal receipts exist: in commit–reveal mode the gate
+grades opened values committed before the asserted value was
+revealed, and blindness is labelled **dispatch-proven**; legacy
+mode (no commit–reveal round) still labels blindness and holder
+confirmation **claimed**, not proven, in gate output.
 
 ### 3. Scheduler — witness gates
 Work that merges, judges, moderates, or overrules routes through the
