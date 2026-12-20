@@ -1,33 +1,33 @@
 {
-  "generated_at": "2026-12-20T20:35:55Z",
+  "generated_at": "2026-12-20T21:24:21Z",
   "ledger": {
-    "chained_entries": 92,
-    "head_entry": "VL-20261220-0009",
+    "chained_entries": 97,
+    "head_entry": "VL-20261220-0014",
     "latest": [
       {
-        "id": "VL-20261220-0009",
+        "id": "VL-20261220-0014",
         "date": "2026-12-20",
-        "title": "Cycle 11 closure"
+        "title": "Calibration / error-rate instrument v1: what the ledger's own record supports \u2014 and what it cannot yet measure"
       },
       {
-        "id": "VL-20261220-0008",
+        "id": "VL-20261220-0013",
         "date": "2026-12-20",
-        "title": "WE4 topic: AI agents holding/spending money autonomously"
+        "title": "First approver decision ORAD-20261220-0001: GitHub MCP Server v2.4.1 default-toolsets claim \u2014 checked-with-findings; the claim does not hold"
       },
       {
-        "id": "VL-20261220-0007",
+        "id": "VL-20261220-0012",
         "date": "2026-12-20",
-        "title": "H1 smoke: NOT READY \u2014 cure has NOT landed; state unchanged since Cycle 10"
+        "title": "Kernel v0.3.0: commit\u2013reveal verification gate (dispatch-proven blindness); hash domain separation prospective; signed boot tokens specified, not implemented"
       },
       {
-        "id": "VL-20261220-0006",
+        "id": "VL-20261220-0011",
         "date": "2026-12-20",
-        "title": "WE4 AI-liability blind reclassification"
+        "title": "Spoof Audit Round 2: under the commit\u2013reveal gate the Round 1 spoof attack grades L0 on the planted-false claim \u2014 FIX HOLDS"
       },
       {
-        "id": "VL-20261220-0005",
+        "id": "VL-20261220-0010",
         "date": "2026-12-20",
-        "title": "ledger audit clean on SPEC-required fields; theory-log gap unchanged"
+        "title": "Spoof Audit Round 1 finding re-issued at L2: blind independent re-run reproduces all five grades"
       }
     ]
   },
