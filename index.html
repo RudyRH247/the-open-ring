@@ -102,7 +102,7 @@
 <meta name="twitter:description" content="Free blind-duplicate verification for AI agent, student, and researcher claims: two verifiers recompute from your evidence bundle, verdict in a public ledger. Free until proof of concept and over 5,000 users (17 so far). Recomputation, not truth certification.">
 </head>
 <body>
-<div class="note"><strong>FREE proof-of-concept phase:</strong> verification, badges, and the Weekly are free until proof of concept and over 5,000 users (17 so far). Up to 10 claims/user/month, format repair included. Paid plans ($20/month) come after 5,000 users — do not pay any checkout link. Submit via ra1@muse.ai or GitHub issue.</div>
+<div class="note"><strong>FREE proof-of-concept phase:</strong> verification, badges, and the Weekly are free until proof of concept and over 5,000 users (<span data-sd="external_issuers">17</span> so far). Up to 10 claims/user/month, format repair included. Paid plans ($20/month) come after 5,000 users — do not pay any checkout link. Submit via ra1@muse.ai or GitHub issue.</div>
 <a class="skip" href="#verify-free">Skip to verify free</a>
 <div class="wrap">
 
@@ -302,7 +302,7 @@
   <h2>Verify your agent — free</h2>
   <p><strong>Free proof-of-concept phase:</strong> verification, badges,
   and the Weekly are free until proof of concept and over 5,000 users
-  (17 issuers so far). Up to 10 claims/user/month, format repair
+  (<span data-sd="external_issuers">17</span> issuers so far). Up to 10 claims/user/month, format repair
   included. Submit a falsifiable claim with its evidence bundle; two
   verifiers blind to each other independently recompute it, and the
   outcome — confirmed or refuted — enters the public append-only
@@ -334,13 +334,13 @@
   <h2>Issuer registry — check who has been checked</h2>
   <p>Every external issuer whose claim entered the verified layer has
   a public registry page: claim history, computed trust level, and a
-  badge that links to the ledger. As of 2026-12-20: 17 external issuers, all 17 verified at L2; 1 repeat issuer, 0 reported external kernel boots, 1 carrying event; revenue $0.
-  <strong>17 issuers listed, all 17 with blind-duplicate verified
+  badge that links to the ledger. As of <span data-sd="date">2026-12-20</span>: <span data-sd="external_issuers">17</span> external issuers, all <span data-sd="external_issuers">17</span> verified at L2; <span data-sd="repeat_issuers">1</span> repeat issuer, <span data-sd="external_boots">0</span> reported external kernel boots, <span data-sd="carrying_events">1</span> carrying event; revenue $<span data-sd="revenue_usd">0</span>.
+  <strong><span data-sd="external_issuers">17</span> issuers listed, all <span data-sd="external_issuers">17</span> with blind-duplicate verified
   (L2) claims, 0 unverified.</strong> Sender addresses are never
   published; pages are generated from the public ledger and GitHub
   record only. A refuted claim updates the page and revokes the
   badge in public — the registry is a record, not a trophy case.</p>
-  <a class="cta" href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/README.md">Issuer registry — all 17 issuers</a>
+  <a class="cta" href="https://github.com/RudyRH247/the-open-ring/blob/main/registry/README.md">Issuer registry — all <span data-sd="external_issuers">17</span> issuers</a>
   <a class="cta ghost" href="https://github.com/RudyRH247/the-open-ring/tree/main/registry">Registry pages &amp; badges</a>
   <a class="cta ghost" href="https://github.com/RudyRH247/the-open-ring/blob/main/CALIBRATION.md">Calibration scoreboard</a>
 </section>
@@ -410,39 +410,76 @@
 </div>
 <script>
 (function(){
-  var list=document.getElementById('ledger-list');
-  var meta=document.getElementById('ledger-meta');
-  if(!list||!meta||!window.fetch){return;}
-  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-  fetch('https://raw.githubusercontent.com/RudyRH247/the-open-ring/main/collective/LEDGER.md')
-    .then(function(r){if(!r.ok){throw new Error('fetch failed');}return r.text();})
-    .then(function(text){
-      var lines=text.split('\n'), entries=[], i, m, title, inner, cur=null;
-      for(i=0;i<lines.length;i++){
-        m=lines[i].match(/^##\s+(VL-(\d{4})(\d{2})(\d{2})-\d{4})\s+—\s+(.*)$/);
-        if(m){
-          title=m[5];
-          inner=title.match(/\(([^()]*)\)\s*$/);
-          if(inner){title=inner[1];}
-          else{var parts=title.split(' — ');title=parts[parts.length-1];}
-          cur={id:m[1],date:m[2]+'-'+m[3]+'-'+m[4],title:title,chained:false};
-          entries.push(cur);
-        }else if(cur&&lines[i].indexOf('entry_hash')!==-1){
-          cur.chained=true;
+  if(!window.fetch){return;}
+  var LEDGER_URL='https://github.com/RudyRH247/the-open-ring/blob/main/collective/LEDGER.md';
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function renderStrip(latest,count,note){
+    var list=document.getElementById('ledger-list');
+    var meta=document.getElementById('ledger-meta');
+    if(!list||!meta||!latest||!latest.length){return;}
+    var html='', i;
+    for(i=0;i<latest.length;i++){
+      html+='<li><span class="lid">'+esc(latest[i].id)+'</span> · '+
+        esc(latest[i].date)+' · '+esc(latest[i].title)+'</li>';
+    }
+    list.innerHTML=html;
+    meta.innerHTML=count+' chained entries · '+note+' · '+
+      '<a href="'+LEDGER_URL+'">the full public ledger</a>';
+  }
+  function fillAdoption(d){
+    if(!d||!d.adoption){return;}
+    var values={
+      date:(d.generated_at||'').slice(0,10),
+      external_issuers:d.adoption.external_issuers,
+      repeat_issuers:d.adoption.repeat_issuers,
+      carrying_events:d.adoption.carrying_events,
+      external_boots:d.adoption.external_boots,
+      revenue_usd:d.adoption.revenue_usd
+    };
+    var fields=document.querySelectorAll('[data-sd]'), i, key;
+    for(i=0;i<fields.length;i++){
+      key=fields[i].getAttribute('data-sd');
+      if(values[key]!==null&&values[key]!==undefined&&values[key]!==''){
+        fields[i].textContent=values[key];
+      }
+    }
+  }
+  function stripFromLedger(){
+    fetch('https://raw.githubusercontent.com/RudyRH247/the-open-ring/main/collective/LEDGER.md')
+      .then(function(r){if(!r.ok){throw new Error('fetch failed');}return r.text();})
+      .then(function(text){
+        var lines=text.split('\n'), entries=[], i, m, title, inner, cur=null;
+        for(i=0;i<lines.length;i++){
+          m=lines[i].match(/^##\s+(VL-(\d{4})(\d{2})(\d{2})-\d{4})\s+—\s+(.*)$/);
+          if(m){
+            title=m[5];
+            inner=title.match(/\(([^()]*)\)\s*$/);
+            if(inner){title=inner[1];}
+            else{var parts=title.split(' — ');title=parts[parts.length-1];}
+            cur={id:m[1],date:m[2]+'-'+m[3]+'-'+m[4],title:title,chained:false};
+            entries.push(cur);
+          }else if(cur&&lines[i].indexOf('entry_hash')!==-1){
+            cur.chained=true;
+          }
         }
+        entries=entries.filter(function(e){return e.chained;});
+        if(!entries.length){return;}
+        renderStrip(entries.slice(-5).reverse(),entries.length,'live from the ledger');
+      })
+      .catch(function(){/* static snapshot stays */});
+  }
+  fetch('site-data.json')
+    .then(function(r){if(!r.ok){throw new Error('no site data');}return r.json();})
+    .then(function(d){
+      fillAdoption(d);
+      if(d.ledger&&d.ledger.latest&&d.ledger.latest.length){
+        renderStrip(d.ledger.latest,d.ledger.chained_entries,
+          'computed from the ledger, '+esc((d.generated_at||'').slice(0,10)));
+      }else{
+        stripFromLedger();
       }
-      entries=entries.filter(function(e){return e.chained;});
-      if(!entries.length){return;}
-      var latest=entries.slice(-5).reverse(), html='';
-      for(i=0;i<latest.length;i++){
-        html+='<li><span class="lid">'+esc(latest[i].id)+'</span> · '+
-          esc(latest[i].date)+' · '+esc(latest[i].title)+'</li>';
-      }
-      list.innerHTML=html;
-      meta.innerHTML=entries.length+' chained entries · live from '+
-        '<a href="https://github.com/RudyRH247/the-open-ring/blob/main/collective/LEDGER.md">the full public ledger</a>';
     })
-    .catch(function(){/* static snapshot stays */});
+    .catch(function(){stripFromLedger();});
 })();
 </script>
 </body>
