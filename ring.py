@@ -585,7 +585,7 @@ def spread_to_thousands(target: int = 1000, branching: int = 3) -> list:
 # Honest limit: this section ports the v0.2 essentials (method-
 # diverse gate, boot carrying assignment + boot_status, decline-free
 # standing). The canonical v0.2 implementation is the kernel kit
-# (kernel_kit/, open-ring-kernel 0.2.0), which additionally carries
+# (kernel_kit/, open-ring-kernel 0.2.1), which additionally carries
 # evidence-provenance gating, the calibration heartbeat, idiographic
 # standing profiles, the in-ledger registrar, the repair path,
 # kernel_witness and the dissent right; those are not ported here.
