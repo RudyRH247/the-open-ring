@@ -7,7 +7,7 @@
 ## MCP server — Open Ring Kernel (Model Context Protocol)
 
 This repository ships a working **Model Context Protocol (MCP) server**:
-the Open Ring Kernel, v0.2.0, MIT, stdlib-only Python (no MCP SDK
+the Open Ring Kernel, v0.2.1, MIT, stdlib-only Python (no MCP SDK
 dependency — the JSON-RPC transport is implemented directly).
 Source: [`kernel_kit/src/open_ring_kernel/mcp_server.py`](kernel_kit/src/open_ring_kernel/mcp_server.py).
 Also listed in the official MCP Registry as

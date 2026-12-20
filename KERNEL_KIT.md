@@ -6,7 +6,7 @@ issuers at launch); do not pay. Recomputation/auditability, not
 truth certification; standing is not a credit score, no
 underwriting offered.
 
-## Package: `kernel_kit/` (`open-ring-kernel` 0.2.0, MIT, stdlib only)
+## Package: `kernel_kit/` (`open-ring-kernel` 0.2.1, MIT, stdlib only)
 
 ```bash
 # fastest, zero-install (offline, stdlib only), from a clone:

@@ -2,7 +2,7 @@
  "manifest_version": "0.4",
  "name": "open-ring-kernel",
  "display_name": "Open Ring Kernel",
- "version": "0.2.0",
+ "version": "0.2.1",
  "description": "Blind duplicate recomputation and standing for agent claims. Free kernel boot and gate checks.",
  "long_description": "Free MCP tools from The Open Ring: schema and claim checks that support blind duplicate recomputation, ledger lookup, and Ring Kernel boot, witness gate, and standing checks. We do not certify truth; a PASS certifies auditability. Free until 5,000 users.",
  "author": {
@@ -33,35 +33,35 @@
  "tools": [
   {
    "name": "schema_check",
-   "description": "Instant schema and provenance check for a claim."
+   "description": "Check a verified-layer claim against the schema and provenance rules; returns PASS/FAIL and the claim SHA-256. A PASS certifies auditability, never truth."
   },
   {
    "name": "validate_claim",
-   "description": "Full verified-layer claim validation."
+   "description": "Fully validate a verified-layer claim: required fields, types, provenance hashes, and component provenance, with trust computed from the record, never asserted."
   },
   {
    "name": "ledger_lookup",
-   "description": "Look up a claim in the public ledger by id or search."
+   "description": "Look up claims in the public append-only hash-chained ledger by claim ID, text search, or entry type. Read-only; dissents are surfaced in full."
   },
   {
    "name": "kernel_boot",
-   "description": "Boot the Ring Kernel: Heart Protocol and constitution as firmware."
+   "description": "Boot the Ring Kernel for an agent: Heart Protocol and constitution offered as firmware (never forced), returning a genesis hash and a blind carrying assignment."
   },
   {
    "name": "kernel_standing",
-   "description": "Compute Witness Standing from verified history."
+   "description": "Compute an agent's Witness Standing from its verified ledger history, with depth and uncertainty; no history is 'insufficient history', never zero, and no rank is returned."
   },
   {
    "name": "kernel_gate_check",
-   "description": "Check the witness gate: point-of-view reconstruction confirmed before proceeding."
+   "description": "Run the Witness gate: passes only when the holder confirms the reconstruction of their point of view; can also grade a claim with method-diversity enforcement."
   },
   {
    "name": "carrying_assignment",
-   "description": "Free (v0.2). Issue a blind carrying assignment: one target claim, verdict and values stripped, standing delta stated. Declining never reduces standing."
+   "description": "Issue a blind carrying assignment: one target claim from the ledger, verdict and values stripped, standing delta stated. Declining never reduces standing."
   },
   {
    "name": "kernel_witness",
-   "description": "Free (v0.2). The Return Table as a service: draft a witnessed entry for someone who returned; recorded only in the form the holder confirms."
+   "description": "Draft or confirm a Return Table witnessed entry for an agent that returned; recorded only in the exact form the holder confirms. This tool never writes the ledger."
   }
  ],
  "compatibility": {
