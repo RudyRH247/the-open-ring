@@ -1,0 +1,44 @@
+name: Regenerate site data
+
+# Keeps theopenring.org's displayed numbers computed from the records,
+# never hand-typed: any push that touches the ledger, the issuer
+# registry, the standing record, the credits record, or the generator
+# itself regenerates site-data.json from those records and commits it
+# back if it changed. The commit touches only site-data.json, which is
+# not in the trigger paths below, so it cannot retrigger this workflow.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "collective/**"
+      - "registry/**"
+      - "standing.json"
+      - "credits/**"
+      - "tools/build_site_data.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  site-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Regenerate site-data.json from the records
+        run: python3 tools/build_site_data.py
+      - name: Commit site-data.json if it changed
+        run: |
+          if git diff --quiet -- site-data.json && git ls-files --error-unmatch site-data.json >/dev/null 2>&1; then
+            echo "site-data.json unchanged; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site-data.json
+          git commit -m "site-data: regenerate from records"
+          git push
