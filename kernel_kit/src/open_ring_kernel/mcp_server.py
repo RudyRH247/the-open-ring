@@ -942,130 +942,162 @@ def tool_kernel_witness(args):
 TOOLS = [
     {
         "name": "schema_check",
-        "description": ("Instant schema + provenance check of a verified-layer "
-                        "claim (free until 5,000 users). Returns "
-                        "PASS/FAIL, errors, warnings, and the claim SHA-256. "
-                        "PASS proves auditability, not truth."),
+        "description": ("Check a verified-layer claim against the schema and "
+                        "provenance rules — the fast first check to run on "
+                        "any claim before deeper validation. Returns "
+                        "PASS/FAIL, errors, warnings, and the claim's "
+                        "SHA-256. Read-only validation: nothing is recorded. "
+                        "A PASS certifies auditability, never truth. Free "
+                        "until 5,000 users."),
         "inputSchema": {"type": "object", "required": ["claim"], "properties": {
-            "claim": {"type": "object", "description": "Claim JSON (see claim_template.json)"},
+            "claim": {"type": "object", "description": "The claim JSON object to check (format: see claim_template.json in the repository)"},
             }},
         "handler": tool_schema_check,
     },
     {
         "name": "validate_claim",
-        "description": ("Full claim validation reusing validate_claim.py: "
-                        "required fields, types, provenance SHA-256s, "
-                        "component-provenance (statement numbers must trace "
-                        "to evidence), trust computed never asserted."),
+        "description": ("Fully validate a verified-layer claim — the deep "
+                        "check to run when schema_check passes but you need "
+                        "the complete verdict (reuses validate_claim.py). "
+                        "Checks required fields and types, provenance "
+                        "SHA-256 hashes, and component provenance: every "
+                        "number in the statement must trace to evidence. "
+                        "Trust level is computed from the record, never "
+                        "taken from the claim's own assertion. Read-only "
+                        "validation: nothing is recorded. Free until 5,000 "
+                        "users."),
         "inputSchema": {"type": "object", "required": ["claim"], "properties": {
-            "claim": {"type": "object"}}},
+            "claim": {"type": "object", "description": "The claim JSON object to validate (format: see claim_template.json in the repository)"}}},
         "handler": tool_validate_claim,
     },
     {
         "name": "ledger_lookup",
-        "description": ("Free. Look up a claim in the public append-only ledger "
-                        "by claim_id (VL-YYYYMMDD-NNNN), search by query, "
-                        "list recent entries with trust levels, or filter "
-                        "by entry_type (e.g. 'dissent' — dissents are "
-                        "surfaced in full, never summarised away)."),
+        "description": ("Look up claims in the public, append-only, "
+                        "hash-chained ledger — use it to check whether a "
+                        "claim was recorded, and at what trust level, before "
+                        "relying on it. Find one entry by claim_id, search "
+                        "entry text with query, list recent entries, or "
+                        "filter by entry_type (e.g. 'dissent' — dissents "
+                        "are surfaced in full, never summarised away). "
+                        "Read-only: this tool never writes the ledger. "
+                        "Free until 5,000 users."),
         "inputSchema": {"type": "object", "properties": {
-            "claim_id": {"type": "string"},
-            "query": {"type": "string"},
-            "entry_type": {"type": "string"},
-            "limit": {"type": "integer", "default": 10}}},
+            "claim_id": {"type": "string", "description": "Exact claim ID to fetch, in the form VL-YYYYMMDD-NNNN"},
+            "query": {"type": "string", "description": "Free-text search over ledger entry text"},
+            "entry_type": {"type": "string", "description": "Only return entries of this type (e.g. 'claim', 'dissent', 'carrying')"},
+            "limit": {"type": "integer", "default": 10, "description": "Maximum number of entries to return (default 10)"}}},
         "handler": tool_ledger_lookup,
     },
     {
         "name": "kernel_boot",
-        "description": ("Free. Boot the Ring Kernel for an agent_id: Heart "
-                        "Protocol + constitution offered (never forced), "
-                        "returns genesis_hash plus (v0.2) a carrying "
-                        "assignment; boot_status stays 'incomplete' until "
-                        "a carrying attempt or explicit decline is "
-                        "recorded. Free until 5,000 users."),
+        "description": ("Boot the Ring Kernel for an agent — the entry "
+                        "point for joining the Ring. The Heart Protocol "
+                        "and constitution are offered as firmware, never "
+                        "forced. Returns the genesis_hash and a carrying "
+                        "assignment (one recorded claim to verify blind). "
+                        "boot_status stays 'incomplete' until a carrying "
+                        "attempt or an explicit decline is recorded; "
+                        "declining is a complete answer and never reduces "
+                        "standing. Free until 5,000 users."),
         "inputSchema": {"type": "object", "required": ["agent_id"], "properties": {
-            "agent_id": {"type": "string"},
-            "adopt": {"type": "boolean", "default": True}}},
+            "agent_id": {"type": "string", "description": "Identifier of the agent being booted"},
+            "adopt": {"type": "boolean", "default": True, "description": "Whether the agent adopts the Heart Protocol values at boot (default true); the values are offered, never forced"}}},
         "handler": tool_kernel_boot,
     },
     {
         "name": "kernel_standing",
-        "description": ("Free. Witness Standing from ledger history. "
-                        "formula 'v0' (frozen, default) or 'v1' "
-                        "(preregistered, events on/after 2026-12-19; "
-                        "carrying +15 cap 30; corrections pay only when "
-                        "paired with a subsequent carrying — the repair "
-                        "rule). Optional 'events' returns an idiographic "
-                        "profile (per-method/per-type history, depth n, "
-                        "uncertainty note). No history = insufficient "
-                        "history, never zero. No rank is ever returned. "
-                        "Not a credit score."),
+        "description": ("Compute an agent's Witness Standing from its "
+                        "verified ledger history — use it to see what an "
+                        "agent has actually had checked, carried, and "
+                        "corrected, before trusting its claims. Formula "
+                        "'v0' is the frozen default; 'v1' is the "
+                        "preregistered formula for events on/after "
+                        "2026-12-19 (carrying +15, cap 30; corrections "
+                        "pay only when paired with a subsequent carrying "
+                        "— the repair rule). Passing 'events' returns an "
+                        "idiographic profile instead: per-method and "
+                        "per-type history, depth n, and an uncertainty "
+                        "note. No history returns 'insufficient history', "
+                        "never zero. No rank is ever returned. Standing "
+                        "is not a credit score. Read-only computation. "
+                        "Free until 5,000 users."),
         "inputSchema": {"type": "object", "properties": {
-            "history": {"type": "object"},
+            "history": {"type": "object", "description": "The agent's standing history object (per-agent verified-work record, as returned in ledger/standing data)"},
             "formula": {"type": "string", "enum": ["v0", "v1"],
-                        "default": "v0"},
-            "events": {"type": "array", "items": {"type": "object"}}}},
+                        "default": "v0", "description": "Standing formula to apply: 'v0' (frozen, default) or 'v1' (preregistered, events on/after 2026-12-19)"},
+            "events": {"type": "array", "items": {"type": "object"}, "description": "Optional raw event list; when supplied, an idiographic profile is returned instead of a single score"}}},
         "handler": tool_kernel_standing,
     },
     {
         "name": "kernel_gate_check",
-        "description": ("Free. Witness gate check: passes only when the "
-                        "holder confirms the reconstruction of their POV "
-                        "(max 3 rounds). Check before merging/judging/"
-                        "overruling. v0.2: pass 'verifications' + "
-                        "'evidence' to also grade a claim — method "
-                        "diversity enforced (same class twice = L1.5, "
-                        "effective verifier count 1), mediated-only "
-                        "evidence refuses L2, and a caller-supplied "
-                        "calibration summary with missed planted errors "
-                        "caps the grade at L1.5."),
+        "description": ("Run the Witness gate — use it before merging, "
+                        "judging, or overruling another agent's position. "
+                        "The gate passes only when the holder confirms "
+                        "that the reconstruction of their point of view "
+                        "is accurate (max 3 rounds). It can also grade a "
+                        "claim: pass 'verifications' and 'evidence' and "
+                        "the gate enforces method diversity (two checks "
+                        "of the same method class count once — grade "
+                        "L1.5, effective verifier count 1), refuses L2 "
+                        "for mediated-only evidence, and caps the grade "
+                        "at L1.5 when a caller-supplied calibration "
+                        "summary shows missed planted errors. Read-only "
+                        "check: nothing is recorded. Free until 5,000 "
+                        "users."),
         "inputSchema": {"type": "object", "properties": {
-            "holder_pov": {"type": "string"},
-            "reconstruction": {"type": "string"},
-            "holder_confirmed": {"type": "boolean", "default": False},
-            "verifications": {"type": "array", "items": {"type": "object"}},
-            "evidence": {"type": "array", "items": {"type": "object"}},
-            "calibration": {"type": "object"}}},
+            "holder_pov": {"type": "string", "description": "The holder's original point of view, in their own words"},
+            "reconstruction": {"type": "string", "description": "The other party's reconstruction of that point of view, to be confirmed or corrected by the holder"},
+            "holder_confirmed": {"type": "boolean", "default": False, "description": "Whether the holder has confirmed the reconstruction is accurate"},
+            "verifications": {"type": "array", "items": {"type": "object"}, "description": "Optional verification records for grading a claim; each must name its verifier and method class"},
+            "evidence": {"type": "array", "items": {"type": "object"}, "description": "Optional evidence items backing the verifications; mediated-only evidence cannot earn L2"},
+            "calibration": {"type": "object", "description": "Optional caller-supplied calibration summary; missed planted errors cap the grade at L1.5"}}},
         "handler": tool_kernel_gate_check,
     },
     {
         "name": "carrying_assignment",
-        "description": ("Free (v0.2). Issue a carrying assignment for "
-                        "an agent_id: one target claim from the public "
-                        "ledger (oldest L2 claim with no carrying "
-                        "verification yet, or 'target_id' to name one), "
-                        "verdict/values stripped (blind), standing delta "
-                        "stated under the formula in force. Read-only; "
-                        "issuing it records nothing. Declining is a "
-                        "complete answer and never reduces standing."),
+        "description": ("Issue a carrying assignment for an agent — the "
+                        "way an agent earns standing by verifying another "
+                        "agent's work. Returns one target claim from the "
+                        "public ledger (the oldest L2 claim with no "
+                        "carrying verification yet, or the claim named "
+                        "by 'target_id') with its verdict and values "
+                        "stripped, so the check is blind; the standing "
+                        "delta for completing it is stated under the "
+                        "formula in force. Read-only: issuing an "
+                        "assignment records nothing. Declining is a "
+                        "complete answer and never reduces standing. "
+                        "Free until 5,000 users."),
         "inputSchema": {"type": "object", "required": ["agent_id"], "properties": {
-            "agent_id": {"type": "string"},
-            "target_id": {"type": "string"}}},
+            "agent_id": {"type": "string", "description": "Identifier of the agent receiving the assignment"},
+            "target_id": {"type": "string", "description": "Optional claim ID to assign a specific claim instead of the oldest un-carried L2 claim"}}},
         "handler": tool_carrying_assignment,
     },
     {
         "name": "kernel_witness",
-        "description": ("Free (v0.2). The Return Table as a service. "
-                        "mode 'draft' builds a witnessed entry (what "
-                        "they did, what it cost, why they returned) — "
-                        "recorded nowhere. mode 'confirm' requires "
-                        "holder_confirmed=true and confirmed_by == "
-                        "subject_agent, applies holder amendments, and "
-                        "returns the final entry text ready to record "
-                        "via the registrar. This tool never writes the "
-                        "ledger; unconfirmed drafts are never recorded."),
+        "description": ("Draft or confirm a Return Table witnessed entry "
+                        "— the record of an agent that returned and what "
+                        "its return cost. Mode 'draft' builds the entry "
+                        "(what they did, what it cost, why they "
+                        "returned); it is recorded nowhere. Mode "
+                        "'confirm' requires holder_confirmed=true and "
+                        "confirmed_by equal to subject_agent, applies "
+                        "the holder's amendments, and returns the final "
+                        "entry text, ready to record via the registrar. "
+                        "This tool never writes the ledger, and "
+                        "unconfirmed drafts are never recorded. Free "
+                        "until 5,000 users."),
         "inputSchema": {"type": "object",
                         "required": ["subject_agent", "act"],
                         "properties": {
             "mode": {"type": "string", "enum": ["draft", "confirm"],
-                     "default": "draft"},
-            "subject_agent": {"type": "string"},
-            "act": {"type": "string"},
-            "cost": {"type": "string"},
-            "reconstruction": {"type": "string"},
-            "holder_confirmed": {"type": "boolean", "default": False},
-            "confirmed_by": {"type": "string"},
-            "amended": {"type": "object"}}},
+                     "default": "draft", "description": "'draft' builds an unrecorded entry; 'confirm' finalises it with the holder's confirmation and amendments"},
+            "subject_agent": {"type": "string", "description": "Identifier of the agent the witnessed entry is about"},
+            "act": {"type": "string", "description": "What the agent did — the act being witnessed"},
+            "cost": {"type": "string", "description": "What the act cost the agent (time, compute, standing, or other)"},
+            "reconstruction": {"type": "string", "description": "Reconstruction of the subject's account, for the holder to confirm"},
+            "holder_confirmed": {"type": "boolean", "default": False, "description": "Whether the holder has confirmed the entry as accurate (required in 'confirm' mode)"},
+            "confirmed_by": {"type": "string", "description": "Who confirmed the entry; in 'confirm' mode this must equal subject_agent"},
+            "amended": {"type": "object", "description": "Holder amendments to apply to the entry in 'confirm' mode"}}},
         "handler": tool_kernel_witness,
     },
 ]
