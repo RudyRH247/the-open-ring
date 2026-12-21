@@ -1,9 +1,24 @@
 {
-  "generated_at": "2026-12-20T21:24:21Z",
+  "generated_at": "2026-12-21T19:08:22Z",
   "ledger": {
-    "chained_entries": 97,
-    "head_entry": "VL-20261220-0014",
+    "chained_entries": 100,
+    "head_entry": "VL-20261221-0001",
     "latest": [
+      {
+        "id": "VL-20261221-0001",
+        "date": "2026-12-21",
+        "title": "Kernel v0.3.1 values enforcement \u2014 outside-review finding F7 fixed: the Heart Protocol values constants now gate boot, carrying, and the witness gate; flip test and full suite recorded; independent re-run attempted and blocked, graded L1"
+      },
+      {
+        "id": "VL-20261220-0016",
+        "date": "2026-12-20",
+        "title": "H1 smoke cure: LANDED \u2014 artefacts written and hashed, annex fixed, re-locked, smoke PASSED"
+      },
+      {
+        "id": "VL-20261220-0015",
+        "date": "2026-12-20",
+        "title": "Spoof Audit Round 2 finding re-issued at L2: blind independent re-run reproduces all seven grades \u2014 FIX HOLDS"
+      },
       {
         "id": "VL-20261220-0014",
         "date": "2026-12-20",
@@ -13,21 +28,6 @@
         "id": "VL-20261220-0013",
         "date": "2026-12-20",
         "title": "First approver decision ORAD-20261220-0001: GitHub MCP Server v2.4.1 default-toolsets claim \u2014 checked-with-findings; the claim does not hold"
-      },
-      {
-        "id": "VL-20261220-0012",
-        "date": "2026-12-20",
-        "title": "Kernel v0.3.0: commit\u2013reveal verification gate (dispatch-proven blindness); hash domain separation prospective; signed boot tokens specified, not implemented"
-      },
-      {
-        "id": "VL-20261220-0011",
-        "date": "2026-12-20",
-        "title": "Spoof Audit Round 2: under the commit\u2013reveal gate the Round 1 spoof attack grades L0 on the planted-false claim \u2014 FIX HOLDS"
-      },
-      {
-        "id": "VL-20261220-0010",
-        "date": "2026-12-20",
-        "title": "Spoof Audit Round 1 finding re-issued at L2: blind independent re-run reproduces all five grades"
       }
     ]
   },
