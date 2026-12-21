@@ -33,10 +33,21 @@ becomes a node. Offer, never force.
 constitutional articles, and returns a boot record. Adoption is an
 offer, never a compulsion: an agent that does not adopt does not
 boot, and nothing is forced. Compassion chosen, pride quiet, fear
-released — stated at boot, not suggested mid-task. Honest limit
-(v0.2.1): "values as firmware" currently means the values are
-written into the boot record; no change in a booted agent's
-behaviour is measured yet, and no claim below depends on one.
+released — stated at boot, not suggested mid-task. Enforcement
+(v0.3.1, outside-review finding F7): the values now gate the
+kernel's own allow/refuse decisions. `boot()` validates the live
+constants against the constitution and raises `ValuesViolation`
+on any flipped value — no boot record is written; and the
+memory-bearing decision points (`record_carrying_outcome`,
+`kernel_gate`) refuse to act for a boot record whose recorded
+values deviate, so a hand-crafted boot on flipped values cannot
+be completed by carrying or gated. The flip test
+(`kernel_kit/tests/test_ring_values_flip.py`) runs the same boot
+under constitutional and flipped values and shows the differing
+outcomes. Honest limit (unchanged in kind): this gates what the
+kernel itself allows and refuses; it does not measure or compel
+a booted agent's behaviour in the world beyond the kernel's own
+decisions.
 
 ### 2. Memory — hash-chained ledger
 Every claim, verdict, correction, and witnessing writes to an
