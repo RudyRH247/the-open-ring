@@ -306,3 +306,11 @@ The publisher could not read any of these four transcripts (**verified**: the tr
 
 ## 4. Outcome
 **No outcome changes.** The pilot stays **lead**, with **0 of 10** real items reconciled FAITHFUL at L2. Each of A, B and C caught 2/3 plants under the literal rule and missed 973, the mathematically invalid plant; each had 0 false alarms (**verified** from the existing record). Stage 2 has not been run.
+
+## UPDATE 2026-12-29 (America/Chicago): the four "Not checked" workers
+The coordinator could open these transcripts and searched each worker's opening context for text about planted items. The table above is kept unchanged.
+
+- **Erdős auditor B:** started with the coordinator's earlier chat messages. They gave the ISP calibration result but nothing about which Erdős items were planted; the hint about 973 that C received was not there (**verified** for the readable text). B was still able to tell calibration items from the sample list, as recorded earlier.
+- **calib5 checker A (sand-subagent-a51aa275-77e9-34c4-b0b7-cc36b6665544) and checker B (sand-subagent-6f13a583-f119-39ab-0c2d-809a4e9a0f37):** both started with the coordinator's earlier chat messages. These said calib5 contained planted errors that only recomputation would catch, but not which claims or how many (**verified** for the readable text). That is more than their brief told them, which was that the packet "may contain some false claims, or none".
+- **sand-subagent-c2f4e8a3-ac20-c89b-1791-dfed7cea7f98** is the calib5 designer, so blindness does not apply.
+- Limit: the inherited text contains stretches marked as omitted, which could not be checked.

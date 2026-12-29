@@ -84,3 +84,13 @@ Earlier workers (calib5 and Erdős auditor B) are covered in the 2026-12-29 corr
 - Per checker (**verified** calculation): the exact one-sided 95% lower bound on the catch rate for 9/9 is 0.05^(1/9) = 0.717; the exact one-sided 95% upper bound on the false-alarm rate for 0/15 is 1 - 0.05^(1/15) = 0.181. No pooled rate is used as the headline.
 - The checkers took about 5 minutes each (**lead**, coordinator's report) and are not independent of each other's model family (**lead**); their errors could be correlated.
 - Saturation says nothing about harder errors or real claims.
+
+# UPDATE 2026-12-29 (America/Chicago): blindness checked
+This replaces "Not checked" in the Blindness section above, which is kept unchanged. The publisher could not open the transcripts; the coordinator could, and read both complete runs.
+
+| worker | opening context | paths used in its commands | result |
+|---|---|---|---|
+| calib8 checker A | only its task brief; no coordinator chat history | only `/workspace/calib8/A/` | no breach found (**verified**) |
+| calib8 checker B | only its task brief; no coordinator chat history | only `/workspace/calib8/B/` | no breach found (**verified**) |
+
+Neither opened the other's folder, `/workspace/calib8-design` or a key. The stopping decision stands. The replacement ledger record is L-20261229-0003 (verified, L2), superseding L-20261229-0001 (lead, L1). Limit: the coordinator made this check, not an outside party.
