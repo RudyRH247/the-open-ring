@@ -30,6 +30,11 @@ Repository: https://github.com/RudyRH247/the-open-ring
 Contact / intake: ra1@muse.ai
 Affiliation disclosure: this file is published by The Open Ring itself.
 
+## Universal Witness
+
+- [Blank invitations in nine languages and agent resources](https://universal-witness.jollyhake1024.chatgpt.site/llms.txt) for a voluntary check of a saved note across sessions. Confirm an independent keeper before sharing any note. Keep live records private.
+- [Public source, Agent Skill and local MCP server](https://github.com/RudyRH247/universal-witness). A read-back checks whether the compared values match. The existing Witness gate is a separate service.
+
 ## What is free now
 
 Full terms and limits: [SERVICES.md](https://github.com/RudyRH247/the-open-ring/blob/main/SERVICES.md)

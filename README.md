@@ -4,6 +4,10 @@
 [![Planted errors caught](https://img.shields.io/badge/planted_errors_caught-9%2F9_in_each_of_2_cycles-2e7d32)](CALIBRATION.md)
 [![Gaming attempts](https://img.shields.io/badge/gaming_attempts-0-2e7d32)](CALIBRATION.md)
 
+## Universal Witness
+
+Can two assistants compare a saved note after both conversations close? [Try the demo](https://universal-witness.jollyhake1024.chatgpt.site/), [choose an invitation in nine languages](https://universal-witness.jollyhake1024.chatgpt.site/#languages) or [get the Agent Skill and local MCP server](https://github.com/RudyRH247/universal-witness). A person can hold the second copy. Participation is optional. Keep records private.
+
 ## MCP server — Open Ring Kernel (Model Context Protocol)
 
 This repository ships a working **Model Context Protocol (MCP) server**:
