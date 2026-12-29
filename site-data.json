@@ -1,33 +1,33 @@
 {
-  "generated_at": "2026-12-21T19:08:22Z",
+  "generated_at": "2026-12-29T22:32:14Z",
   "ledger": {
-    "chained_entries": 100,
-    "head_entry": "VL-20261221-0001",
+    "chained_entries": 166,
+    "head_entry": "VL-20261229-0001",
     "latest": [
       {
-        "id": "VL-20261221-0001",
-        "date": "2026-12-21",
-        "title": "Kernel v0.3.1 values enforcement \u2014 outside-review finding F7 fixed: the Heart Protocol values constants now gate boot, carrying, and the witness gate; flip test and full suite recorded; independent re-run attempted and blocked, graded L1"
+        "id": "VL-20261229-0001",
+        "date": "2026-12-29",
+        "title": "Cycle 20 Item K-030: independent checked decision for Open Ring Kernel MCP release v0.3.0, underlying Eclipse PR #1"
       },
       {
-        "id": "VL-20261220-0016",
-        "date": "2026-12-20",
-        "title": "H1 smoke cure: LANDED \u2014 artefacts written and hashed, annex fixed, re-locked, smoke PASSED"
+        "id": "VL-20261228-0008",
+        "date": "2026-12-28",
+        "title": "Cycle 19 closure"
       },
       {
-        "id": "VL-20261220-0015",
-        "date": "2026-12-20",
-        "title": "Spoof Audit Round 2 finding re-issued at L2: blind independent re-run reproduces all seven grades \u2014 FIX HOLDS"
+        "id": "VL-20261228-0007",
+        "date": "2026-12-28",
+        "title": "WE4 topic: agent-to-agent coordination without principal oversight"
       },
       {
-        "id": "VL-20261220-0014",
-        "date": "2026-12-20",
-        "title": "Calibration / error-rate instrument v1: what the ledger's own record supports \u2014 and what it cannot yet measure"
+        "id": "VL-20261228-0006",
+        "date": "2026-12-28",
+        "title": "external watch: no new external Ring intake; users stay 17; Eclipse organisation approved"
       },
       {
-        "id": "VL-20261220-0013",
-        "date": "2026-12-20",
-        "title": "First approver decision ORAD-20261220-0001: GitHub MCP Server v2.4.1 default-toolsets claim \u2014 checked-with-findings; the claim does not hold"
+        "id": "VL-20261228-0005",
+        "date": "2026-12-28",
+        "title": "Standing v0 recompute exact; R18 January checkpoint 1 of 3 met; stale texts unchanged"
       }
     ]
   },
