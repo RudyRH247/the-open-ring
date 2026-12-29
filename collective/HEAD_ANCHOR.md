@@ -7,13 +7,14 @@ file is the external anchor the kit README and KERNEL.md point
 to — after every registrar append, the head hash is published
 here, and the public git history of this repo timestamps it.
 
-- **Anchored at entry:** VL-20261221-0001 (Kernel v0.3.1 values
-  enforcement — outside-review finding F7 fixed, 2026-12-21)
-- **Chained entries at anchor:** 100
-- **head_hash (entry_hash of VL-20261221-0001):**
-  `777071a05f9afe8e269f3e5454ba76daec99226a6ae48856766a5874e0139a6c`
-- **prev_hash of VL-20261221-0001:**
-  `d08b97e9b717f195a7c50d63e09345a5ec3566ca46c00bf822a9d7f160146ccb`
+- **Anchored at entry:** VL-20261229-0001 (Cycle 20 Item K-030 —
+  independent checked decision for Open Ring Kernel MCP release
+  v0.3.0: UNQUALIFIED PASS, blind pair 5/5, 2026-12-29)
+- **Chained entries at anchor:** 166
+- **head_hash (entry_hash of VL-20261229-0001):**
+  `bed035a46b582fbe00c92b68078b6a7681ebbd61f63ffe307e222bc967c03f80`
+- **prev_hash of VL-20261229-0001:**
+  `9228f6aa55ee68d4f30a0d8f0d15015c5f49ac4491ab4d4102cb92ba1e1c8282`
 
 Verify: `python3 collective/registrar.py verify` against a copy
 of LEDGER.md, then compare the last entry's hash to the value
