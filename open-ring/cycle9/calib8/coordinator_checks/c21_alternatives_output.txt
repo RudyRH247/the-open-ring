@@ -1,0 +1,12 @@
+correct: synchronous, count after recovery: {"infected_node_steps": 42, "final": [2, 1, 2, 2, 2, 2, 2, 2, 2, 1], "ever_infected": 10, "trace": [1, 4, 5, 5, 5, 4, 3, 3, 2, 2, 2, 2, 2, 2]}
+designer: new infections transmit in same step: {"infected_node_steps": 50, "final": [2, 1, 2, 2, 2, 2, 2, 2, 2, 1], "ever_infected": 10, "trace": [1, 7, 8, 7, 5, 4, 3, 3, 2, 2, 2, 2, 2, 2]}
+checkers: synchronous, count before recovery: {"infected_node_steps": 50, "final": [2, 1, 2, 2, 2, 2, 2, 2, 2, 1], "ever_infected": 10, "trace": [2, 4, 6, 6, 7, 5, 4, 3, 3, 2, 2, 2, 2, 2]}
+same-step transmission, count before recovery: {"infected_node_steps": 58, "final": [2, 1, 2, 2, 2, 2, 2, 2, 2, 1], "ever_infected": 10, "trace": [2, 7, 9, 8, 7, 5, 4, 3, 3, 2, 2, 2, 2, 2]}
+same-step transmission, new infections may also recover: {"infected_node_steps": 31, "final": [2, 0, 2, 2, 2, 2, 2, 2, 2, 1], "ever_infected": 9, "trace": [1, 6, 5, 4, 3, 2, 2, 2, 1, 1, 1, 1, 1, 1]}
+correct model, count at beginning of step: {"infected_node_steps": 42, "final": [2, 1, 2, 2, 2, 2, 2, 2, 2, 1], "ever_infected": 10, "trace": [2, 1, 4, 5, 5, 5, 4, 3, 3, 2, 2, 2, 2, 2]}
+edge order reversed, same-step transmission (exploratory): {"infected_node_steps": 45, "final": [2, 1, 2, 2, 2, 2, 2, 2, 1, 1], "ever_infected": 10, "trace": [1, 4, 2, 3, 5, 4, 4, 4, 3, 3, 3, 3, 3, 3]}
+C10 conflicts 10 of 860
+C11 conflicts 572 of 6084
+C17 conflicts 55 of 244
+C17 witness x=-19,y=2: -10 -9
+bounds 0.7168711644368865 0.18103627252208465

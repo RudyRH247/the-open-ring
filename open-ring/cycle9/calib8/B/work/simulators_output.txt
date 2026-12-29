@@ -1,0 +1,8 @@
+C02: verdict=ERROR | recomputed=(orders=9, units=153, lost=31, cum_stock=220) | claimed=(orders=11, units=221, lost=4, cum_stock=684)
+C03: verdict=ERROR | recomputed=(final_state=2, cum_abs=148, control_changes=9) | claimed=(final_state=2, cum_abs=128, control_changes=12)
+C04: verdict=CORRECT | recomputed=(state=(2, 0, 0, 0, 0, 0, 3, 2, 2, 3, 1, 0), cum_count=41) | claimed=(state=(2, 0, 0, 0, 0, 0, 3, 2, 2, 3, 1, 0), cum_count=41)
+C06: verdict=CORRECT | recomputed=(accepted=31, rejected=14, consumed=76, remaining=1.000000 exact=1) | claimed=(accepted=31, rejected=14, consumed=76, remaining=1.0)
+C12: verdict=CORRECT | recomputed=(completed=16, abandoned=12, final_comp=70) | claimed=(completed=16, abandoned=12, final_comp=70)
+C16: verdict=CORRECT | recomputed=(order=('P01', 'P03', 'P10', 'P06', 'P02', 'P09', 'P11', 'P04', 'P12', 'P05', 'P07', 'P08'), turnaround=613) | claimed=(order=('P01', 'P03', 'P10', 'P06', 'P02', 'P09', 'P11', 'P04', 'P12', 'P05', 'P07', 'P08'), turnaround=613)
+C21: verdict=ERROR | recomputed=(infected_steps=42, final_states=(2, 1, 2, 2, 2, 2, 2, 2, 2, 1), ever_infected=10) | claimed=(infected_steps=50, final_states=(2, 1, 2, 2, 2, 2, 2, 2, 2, 1), ever_infected=10)
+C23: verdict=CORRECT | recomputed=(hits=53, evictions=19, rejected=3, order=('B', 'E', 'F', 'D', 'H')) | claimed=(hits=53, evictions=19, rejected=3, order=('B', 'E', 'F', 'D', 'H'))

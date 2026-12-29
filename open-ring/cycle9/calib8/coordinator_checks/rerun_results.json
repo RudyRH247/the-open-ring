@@ -1,0 +1,92 @@
+[
+  {
+    "checker": "A",
+    "script": "verify_bootstraps.py",
+    "output": "work/bootstraps_out.txt",
+    "exit": 0,
+    "equal": true,
+    "stderr": "",
+    "bytes": 1000
+  },
+  {
+    "checker": "A",
+    "script": "verify_rules.py",
+    "output": "work/rules_out.txt",
+    "exit": 0,
+    "equal": true,
+    "stderr": "",
+    "bytes": 1353
+  },
+  {
+    "checker": "A",
+    "script": "verify_simulations.py",
+    "output": "work/simulations_out.txt",
+    "exit": 0,
+    "equal": true,
+    "stderr": "",
+    "bytes": 843
+  },
+  {
+    "checker": "A",
+    "script": "sanity_checks.py",
+    "output": "work/sanity_out.txt",
+    "exit": 0,
+    "equal": true,
+    "stderr": "",
+    "bytes": 1510
+  },
+  {
+    "checker": "A",
+    "script": "build_verdicts.py",
+    "output": "verdicts.csv",
+    "exit": 0,
+    "equal": true,
+    "stderr": "",
+    "bytes": 7559
+  },
+  {
+    "checker": "B",
+    "script": "verify_bootstraps.py",
+    "output": "work/bootstraps_output.txt",
+    "exit": 0,
+    "equal": true,
+    "stderr": "",
+    "bytes": 895
+  },
+  {
+    "checker": "B",
+    "script": "verify_classification.py",
+    "output": "work/classification_output.txt",
+    "exit": 0,
+    "equal": true,
+    "stderr": "",
+    "bytes": 908
+  },
+  {
+    "checker": "B",
+    "script": "verify_simulators.py",
+    "output": "work/simulators_output.txt",
+    "exit": 0,
+    "equal": true,
+    "stderr": "",
+    "bytes": 1386
+  },
+  {
+    "checker": "B",
+    "script": "diagnose_errors.py",
+    "output": "work/diagnose_output.txt",
+    "exit": 0,
+    "equal": true,
+    "stderr": "",
+    "bytes": 685
+  },
+  {
+    "checker": "B",
+    "script": "generate_verdicts.py",
+    "output": "verdicts.csv",
+    "exit": 0,
+    "equal": true,
+    "stderr": "",
+    "bytes": 6856
+  }
+]

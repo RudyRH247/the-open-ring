@@ -1,0 +1,8 @@
+C02 (bug hyp: stock instead of inv_pos): orders=11, units=221, lost=4, cum=684 (claimed: 11, 221, 4, 684)
+C03 (bug hyp: o=x[k-1] no delay): final=2, cum_abs=128, cc=12 (claimed: 2, 128, 12)
+C21 (bug hyp: in-place mutation): steps=31, final=(2, 0, 2, 2, 2, 2, 2, 2, 2, 1), ever=9 (claimed: 50, (2,1,2,2,2,2,2,2,2,1), 10)
+C21 (bug hyp: count before recovery): steps=50, final=(2, 1, 2, 2, 2, 2, 2, 2, 2, 1)
+C14 (bug hyp: non-circular 0..25): [3.333, 4.960] (claimed: [3.333, 4.960])
+C14 (bug hyp: iid 24 diffs): [3.415, 7.294]
+C19 (bug hyp: row-level 60 draws): [47.346, 62.364] (claimed: [47.346, 62.364])
+C24 (bug hyp: 1-stage group only): [40.600, 50.315] (claimed: [40.600, 50.315])

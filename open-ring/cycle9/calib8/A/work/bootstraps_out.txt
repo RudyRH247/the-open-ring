@@ -1,0 +1,11 @@
+C01: MATCH | claimed=[60.817, 67.367] | recomputed=[60.817, 67.367] | exact=(60.81738889, 67.36733333)
+C07: MATCH | claimed=[0.050, 5.603] | recomputed=[0.050, 5.603] | exact=(0.05000000, 5.60250000)
+  [C13 debug] n=20, discarded=0
+C13: MATCH | claimed=[1.478, 3.037] | recomputed=[1.478, 3.037] | exact=(1.47755381, 3.03692259)
+C14: DIFF | claimed=[3.333, 4.960] | recomputed=[3.583, 6.958] | exact=(3.58333333, 6.95833333)
+  [C18 debug] k_lo=20, k_hi=380, b[k_lo-1]=8, b[k_hi-1]=20, linear=[8.000000, 20.000000]
+C18: MATCH | claimed=[8.000, 20.000] | recomputed=[8.000, 20.000] | exact=(8.00000000, 20.00000000)
+C19: DIFF | claimed=[47.346, 62.364] | recomputed=[39.917, 67.570] | exact=(39.91664762, 67.56960555)
+  [C20 debug] theta=386.242424, L=63.328896, U=702.622511, perc=[63.33, 702.62]
+C20: MATCH | claimed=[69.86, 709.16] | recomputed=[69.86, 709.16] | exact=(69.86233766, 709.15595238)
+C24: DIFF | claimed=[40.600, 50.315] | recomputed=[35.400, 47.105] | exact=(35.40000000, 47.10500000)

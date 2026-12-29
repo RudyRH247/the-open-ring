@@ -1,0 +1,8 @@
+C01: verdict=CORRECT | recomputed=[60.817, 67.367] (exact=60.81738889, 67.36733333) | claimed=[60.817, 67.367]
+C07: verdict=CORRECT | recomputed=[0.050, 5.603] (exact=0.05000000, 5.60250000) | claimed=[0.050, 5.603]
+C13: verdict=CORRECT | recomputed=[1.478, 3.037] (exact=1.47755381, 3.03692259, discarded=0) | claimed=[1.478, 3.037]
+C14: verdict=ERROR | recomputed=[3.583, 6.958] (exact=3.58333333, 6.95833333) | claimed=[3.333, 4.960]
+C18: verdict=CORRECT | recomputed=[8.000, 20.000] (k=20,380; exact=8.00000000, 20.00000000) | claimed=[8.000, 20.000]
+C19: verdict=ERROR | recomputed=[39.917, 67.570] (exact=39.91664762, 67.56960555) | claimed=[47.346, 62.364]
+C20: verdict=CORRECT | recomputed=[69.86, 709.16] (theta=386.242424, L=63.328896, U=702.622511) | claimed=[69.86, 709.16]
+C24: verdict=ERROR | recomputed=[35.400, 47.105] (exact=35.40000000, 47.10500000) | claimed=[40.600, 50.315]

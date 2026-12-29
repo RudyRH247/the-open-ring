@@ -279,3 +279,30 @@ The mathematical fact does not change: the 973 plant does not change the truth c
 - New ledger record, an update to L-20261214-0014 (a new line; the old line is not edited): L-20261214-0015, label lead, supersedes L-20261214-0014.
 - Published now: C/ (FROZEN.sha256, logs/, report/). C's packets are left out for the same reason as A/ and B/ packets (third-party text, PREREG §9). coordinator_checks/check_604_witness.py and its output are added.
 - Not run: Stage 2 (linkage), the static scan, the optional build, the AI-audit comparator.
+
+# CORRECTION 2026-12-29 (America/Chicago): attribution of the literal-rule choice, and auditor C's blindness
+
+This section is appended. All earlier text, including sections 0–12 and the 2026-12-14 update, is kept unchanged as the historical record; the parts corrected here are superseded.
+Ledger: **L-20261229-0002**, **lead**, a new record that supersedes L-20261214-0015. The old ledger line is not edited.
+
+## 1. Who chose the literal rule
+- **Verified** (text in this repository): the 2026-12-14 update attributes the literal-rule choice, under which 973 counts as a valid plant, to the owner. It says "under the owner's literal-rule choice" (update heading), "Owner's ruling" (U0), "The owner chose the literal rule" and "by the owner's ruling" (U0), and "scored valid by the owner's ruling" (U3). `reconcile.json` also has the field name `owner_ruling`, and ledger L-20261214-0015 says "owner's literal-rule choice".
+- **Correction:** that attribution is wrong (**lead**, reported by the coordinator Ring, which made the choice). The coordinator, Ring, chose the literal rule. Rudy has not ruled on it.
+
+## 2. Auditor C was not fully blind
+- **Lead** (reported by the coordinator Ring): auditor C started with the coordinator's earlier chat messages in its context. These included the 2026-12-14 4:38 PM CT message saying that 3 of the 5 calibration items carried planted defects, and that one planted item is stated in Lean as "no such constant exists" while the page only asks. That description identifies 973.
+- C still marked 973 FAITHFUL (**verified** from the table in U3), so the hint did not produce a catch. C's blindness attestation is nevertheless weaker than recorded. Ledger L-20261214-0015 records C as `blind: true`; the new correction records C as `blind: false`. The partial unblinding described in U6 is therefore incomplete: C could identify the calibration items from SPEC 1.2, and it also received the hint above.
+- From 2026-12-29, blind checkers must be started without the coordinator's chat history.
+
+## 3. Other earlier workers: opening context
+| worker | identifier | result |
+|---|---|---|
+| calib5 worker (role not determined; one of the three is the designer) | sand-subagent-c2f4e8a3-ac20-c89b-1791-dfed7cea7f98 | Not checked |
+| calib5 worker (role not determined; one of the three is the designer) | sand-subagent-a51aa275-77e9-34c4-b0b7-cc36b6665544 | Not checked |
+| calib5 worker (role not determined; one of the three is the designer) | sand-subagent-6f13a583-f119-39ab-0c2d-809a4e9a0f37 | Not checked |
+| Erdős auditor B | sand-subagent-ab23b77f-f48c-1d8f-f61b-feca7f3000d7 | Not checked |
+
+The publisher could not read any of these four transcripts (**verified**: the transcript tool returned that no readable session, agent or subagent had those ids). No conclusion is drawn about whether their opening context revealed which items were planted. This is not a clean result. calib8 checkers A and B could not be read either; see `cycle9/calib8/RECONCILE.md`.
+
+## 4. Outcome
+**No outcome changes.** The pilot stays **lead**, with **0 of 10** real items reconciled FAITHFUL at L2. Each of A, B and C caught 2/3 plants under the literal rule and missed 973, the mathematically invalid plant; each had 0 false alarms (**verified** from the existing record). Stage 2 has not been run.

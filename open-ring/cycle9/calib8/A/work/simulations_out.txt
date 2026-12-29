@@ -1,0 +1,8 @@
+C02: DIFF | claimed=(11, 221, 4, 684) | recomputed=(9, 153, 31, 220)
+C03: DIFF | claimed=(2, 128, 12) | recomputed=(2, 148, 9)
+C04: MATCH | claimed=((2, 0, 0, 0, 0, 0, 3, 2, 2, 3, 1, 0), 41) | recomputed=((2, 0, 0, 0, 0, 0, 3, 2, 2, 3, 1, 0), 41)
+C06: MATCH | claimed=(31, 14, 76, '1.0') | recomputed=(31, 14, 76, '1.0') | exact_tokens=1
+C12: MATCH | claimed=(16, 12, 70) | recomputed=(16, 12, 70)
+C16: MATCH | claimed=(('P01', 'P03', 'P10', 'P06', 'P02', 'P09', 'P11', 'P04', 'P12', 'P05', 'P07', 'P08'), 613) | recomputed=(('P01', 'P03', 'P10', 'P06', 'P02', 'P09', 'P11', 'P04', 'P12', 'P05', 'P07', 'P08'), 613)
+C21: DIFF | claimed=(50, (2, 1, 2, 2, 2, 2, 2, 2, 2, 1), 10) | recomputed=(42, (2, 1, 2, 2, 2, 2, 2, 2, 2, 1), 10)
+C23: MATCH | claimed=(53, 19, 3, ('B', 'E', 'F', 'D', 'H')) | recomputed=(53, 19, 3, ('B', 'E', 'F', 'D', 'H'))
